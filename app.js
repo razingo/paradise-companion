@@ -152,7 +152,11 @@ function arrangeBar() {
   const top = document.querySelector('.top');
   const jumps = top?.querySelector('.jumps');
   const back = top?.querySelector('.back');
-  if (jumps && (narrow.matches ? jumps.previousElementSibling : jumps.nextElementSibling) !== back) jumps[narrow.matches ? 'before' : 'after'](back);
+  if (jumps && (narrow.matches ? jumps.previousElementSibling : jumps.nextElementSibling) !== back) {
+    const inUse = document.activeElement === back;
+    jumps[narrow.matches ? 'before' : 'after'](back);
+    if (inUse) back.focus({ preventScroll: true });
+  }
   // What the keyboard or a jump brings into view stops below the bar.
   document.documentElement.style.setProperty('--bar', `${top?.offsetHeight ?? 0}px`);
 }

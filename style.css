@@ -78,7 +78,8 @@ ul { padding-left: 20px; }
 @keyframes drift { from { transform: scale(1.12) translateX(-3%); } to { transform: scale(1.12) translateX(3%); } }
 @keyframes bob { 50% { transform: translateY(-5px) rotate(3deg); } }
 @media (hover: hover) { .version:hover, a.card:hover { transform: translateY(-2px); } .button:hover { text-decoration: underline; } }
-@media (min-width: 700px) { .field { height: 220px; } .field .face { width: 110px; height: 110px; } }
+@media (min-width: 700px) { .top { flex-wrap: nowrap; } .top h1 { flex-basis: 0; min-width: min-content; } .field { height: 220px; } .field .face { width: 110px; height: 110px; } }
+@media (min-width: 700px) and (max-width: 899px) { .top h1 { font-size: 20px; } .back { max-width: 150px; } }
 @media (max-width: 1099px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 699px) { .cards { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 19px; flex-basis: 0; min-width: min-content; } .back { max-width: 150px; font-size: 15px; } .jumps { flex: 1 0 100%; } .jumps .button { flex: 1 1 auto; min-width: min-content; padding: 4px; font-size: 15px; } }
 @media (max-width: 619px) { .steps { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 22px; } }

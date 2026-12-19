@@ -371,6 +371,38 @@ test('the Tab key goes through the bar in the order the eye does, with a ring th
   await browser.size(1200);
 });
 
+test('turning the device puts the bar in order again and keeps the keyboard where it is', async () => {
+  const bar = () => browser.run(`({ order: [...document.querySelector('.top').children].map((e) => e.className || e.tagName), focus: document.activeElement.innerText })`);
+  const turn = async (width, height) => {
+    await browser.size(width, height);
+    await browser.run('new Promise((r) => requestAnimationFrame(() => setTimeout(r, 50)))');
+  };
+  await turn(844, 390);
+  await browser.open(`${page}#pink-land`);
+  for (const words of ['Change', 'Sky']) {
+    await browser.run(`[...document.querySelectorAll('.top .button')].find((b) => b.innerText === '${words}').focus()`);
+    await turn(390, 844);
+    assert.deepEqual(await bar(), { order: ['H1', 'button back', 'jumps'], focus: words });
+    await turn(844, 390);
+    assert.deepEqual(await bar(), { order: ['H1', 'jumps', 'button back'], focus: words });
+  }
+  await browser.size(1200);
+});
+
+test('from 700 wide the bar is one row, also with the longest titles', async () => {
+  for (const width of [700, 768, 844, 1200]) {
+    await browser.size(width, 390);
+    for (const address of ['#orange-tropics/tropical-potsunentchi', '#white-glacier/namakemotchi', '#neon-planets/mimimimitchi', '#neon-planets']) {
+      await browser.open(page + address);
+      const rows = await browser.run(`[...document.querySelectorAll('.top > *')].map((e) => { const r = e.getBoundingClientRect(); return Math.round(r.top + r.height / 2); })`);
+      assert.ok(Math.max(...rows) - Math.min(...rows) <= 2, `${width} ${address} ${rows}`);
+      assert.ok(await browser.run('document.querySelector(".top").offsetHeight < 390 / 4'), `${width} ${address}`);
+      assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), `${width} ${address}`);
+    }
+  }
+  await browser.size(1200);
+});
+
 test('each field shows its own scene and the kid that grows up there', async () => {
   await browser.open(`${page}#jade-forest`);
   const fields = await browser.run(`[...document.querySelectorAll('.field')].map((f) => [f.querySelector('.scene').dataset.place, f.querySelector('.face').dataset.name, f.querySelector('h2').innerText])`);
