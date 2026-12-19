@@ -156,6 +156,8 @@ test('on a phone a button of the bar also answers to a finger beside it', async 
 });
 
 test('the Tab key goes through the bar in the order the eye does, with a ring that can be seen', async () => {
+  // The lightbulb opens to the left, over its neighbour, so the right edges count. With less motion it is open at once when the keyboard reaches it, on every computer.
+  await browser.stillness(true);
   for (const [width, height] of [...SIZES, [1200, 900]]) {
     await browser.size(width, height);
     for (const address of ['#neon-planets', '#pink-land/mametchi', '#neon-planets/chart/tamagotchi-planet']) {
@@ -170,13 +172,14 @@ test('the Tab key goes through the bar in the order the eye does, with a ring th
       const way = [];
       for (let i = 0; i < count; i += 1) {
         await browser.tab();
-        way.push(await browser.run(`(() => { const e = document.activeElement; const r = e.getBoundingClientRect(); return { words: e.innerText, row: Math.round(r.top + r.height / 2), left: r.left, inBar: !!e.closest('.top'), ring: getComputedStyle(e).outlineColor === window.on && getComputedStyle(e).outlineStyle === 'solid' }; })()`));
+        way.push(await browser.run(`(() => { const e = document.activeElement; const r = e.getBoundingClientRect(); return { words: e.innerText, row: Math.round(r.top + r.height / 2), right: r.right, inBar: !!e.closest('.top'), ring: getComputedStyle(e).outlineColor === window.on && getComputedStyle(e).outlineStyle === 'solid' }; })()`));
       }
       const where = `${width} ${address} ${JSON.stringify(way)}`;
       assert.ok(way.every((e) => e.inBar && e.ring), where);
-      assert.deepEqual(way, [...way].sort((a, b) => (Math.abs(a.row - b.row) > 10 ? a.row - b.row : a.left - b.left)), where);
+      assert.deepEqual(way, [...way].sort((a, b) => (Math.abs(a.row - b.row) > 10 ? a.row - b.row : a.right - b.right)), where);
     }
   }
+  await browser.stillness(false);
   await browser.size(1200);
 });
 
