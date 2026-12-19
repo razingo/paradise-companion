@@ -347,6 +347,12 @@ ul { padding-left: 20px; }
 @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1); } }
 @keyframes drift { from { transform: scale(1.12) translateX(-3%); } to { transform: scale(1.12) translateX(3%); } }
 @keyframes bob { 50% { transform: translateY(var(--up, -5px)) rotate(var(--tilt, 3deg)); } }
+/* What comes into view pops up. What is as high as a page grows only a little, from its top, so that it does not jump. */
+@keyframes pop { 0% { opacity: 0; transform: scale(.85); } 65% { opacity: 1; transform: scale(1.03); } }
+@keyframes pop-large { 0% { opacity: 0; transform: scale(.95); } 65% { opacity: 1; transform: scale(1.008); } }
+.fresh .version, .fresh .land, .fresh .card, .fresh .field { animation: pop .34s ease-out; }
+.fresh .step, .fresh .plant { animation: pop-large .34s ease-out; transform-origin: 50% 0; }
+.turning body, .turning h2, .turning h3, .turning h4, .turning p, .turning li, .turning b, .turning .card, .turning .step, .turning .meals, .turning .chart, .turning .needs span { transition: background-color .3s, color .3s; }
 @media (hover: hover) { .version:hover, .land:hover, a.card:hover { transform: translateY(-2px); } .button:hover { text-decoration: underline; } .lamp .button:hover { text-decoration: none; } .lamp .button:hover .words { max-width: 9em; margin-right: 8px; } }
 /* Home and the way back are pictures with words where there is room, else the words are there for a screen reader. */
 @media (max-width: 1099px) { .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
@@ -360,6 +366,7 @@ ul { padding-left: 20px; }
 @media (max-width: 699px) {
   .ways { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
   .switch { display: flex; }
+  .land b { font-size: 15px; }
   .door:not(.chosen), .crowd, .hello .star { display: none; }
   .hello { min-height: 0; padding: max(16px, calc(env(safe-area-inset-top) + 8px)) 16px 14px; }
   .top .button { position: relative; min-width: 30px; min-height: 30px; padding: 2px 6px; font-size: 13px; border-radius: 11px; box-shadow: 0 2px 0 var(--cap-edge); }

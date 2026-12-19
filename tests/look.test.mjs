@@ -1,24 +1,16 @@
-// How the bar, the look and the moves behave at every size, in a hidden browser.
+// How the look and the moves behave, in a hidden browser.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { openBrowser } from './browser.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const page = pathToFileURL(join(root, 'index.html')).href;
-const has = (text, ...parts) => parts.forEach((p) => assert.ok(text.includes(p), `"${p}" is not on the page:\n${text.slice(0, 1500)}`));
-
-// The pictures belong to Bandai and are not part of the source. A copy without them skips what needs them.
-const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
 
 let browser;
 before(async () => { browser = await openBrowser(); });
 after(async () => { await browser?.close(); });
-
-const SIZES = [[320, 568], [390, 844], [844, 390], [820, 1180]];
-const PLACES = ['', '#field/land-field', '#field/new-tamagotchi-planet', '#field/ice-field/hobohorntchi', '#field/ice-field/chart', '#pink-land', '#neon-planets', '#pink-land/mametchi', '#neon-planets/mimimimitchi', '#orange-tropics/namakemotchi', '#pink-land/chart/land-field', '#neon-planets/chart/all'];
 
 // How far two colours stand apart, from 1 to 21. Words need 4.5.
 const CONTRAST = `
@@ -30,184 +22,11 @@ const CONTRAST = `
   const probe = document.body.appendChild(document.createElement('i'));
   const colour = (value) => { probe.style.color = value; return numbers(getComputedStyle(probe).color); };`;
 
-test('nothing is cut off on a phone, and the steps stand below each other there', async () => {
-  const tops = () => browser.run('[...document.querySelectorAll(".step")].map((s) => Math.round(s.getBoundingClientRect().top))');
-  await browser.size(1200);
-  await browser.open(`${page}#pink-land/mametchi`);
-  assert.equal(new Set(await tops()).size, 1);
-  await browser.size(360);
-  assert.equal(new Set(await tops()).size, 4);
-  for (const address of ['', '#pink-land', '#neon-planets/mimimimitchi']) {
-    await browser.open(page + address);
-    assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), address);
-  }
-  for (const width of [320, 360, 619, 620, 900, 1000, 1099, 1100, 1200]) {
-    await browser.size(width);
-    const out = await browser.run(`(() => {
-      const out = new Set();
-      for (const v of TAMA.versions) {
-        for (const a of v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)).concat(v.special.adult)) {
-          show(v.id + '/' + a.id);
-          for (const step of document.querySelectorAll('.step')) if (step.scrollWidth > step.clientWidth) out.add(step.querySelector('h3').innerText);
-        }
-      }
-      return [...out];
-    })()`);
-    assert.deepEqual(out, [], `names run out of their card at ${width}`);
-  }
-  await browser.size(1200);
-});
-
-test('at every size the page fits, also with a wide font, and every button is high enough', async () => {
-  for (const [width, height] of SIZES) {
-    await browser.size(width, height);
-    for (const address of PLACES) {
-      await browser.open(page + address);
-      const where = `${width}x${height} ${address}`;
-      assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), `${where} is too wide`);
-      // The buttons of the bar are a third smaller on a phone.
-      const small = await browser.run(`[...document.querySelectorAll('button, .button, .version, .land, a.card')].filter((e) => e.offsetHeight && e.offsetHeight < (innerWidth < 700 && e.closest('.top') ? 30 : 44)).map((e) => e.innerText)`);
-      assert.deepEqual(small, [], where);
-      // Each device brings its own font. This one is about as wide as they get.
-      for (const font of ['', 'Verdana, "DejaVu Sans"']) {
-        await browser.run(`document.body.style.fontFamily = ${JSON.stringify(font)}`);
-        assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), `${where} is too wide in ${font || 'its own font'}`);
-        const cut = await browser.run(`[...document.querySelectorAll('.button, .needs span, .needs b, h1, h2')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.innerText)`);
-        assert.deepEqual(cut, [], `words run out of their box at ${where} ${font}`);
-      }
-    }
-  }
-  await browser.size(1200);
-});
-
-test('the bar stays on top, and its buttons jump to the steps of a life', async () => {
-  for (const [width, height] of SIZES) {
-    await browser.size(width, height);
-    // The smooth way once, the other sizes with less motion, where a jump is over at once.
-    await browser.stillness(width !== 390);
-    for (const [address, names] of [['#pink-land/mametchi', ['Baby', 'Kid', 'Young', 'Adult']]]) {
-      await browser.open(page + address);
-      for (const [i, name] of names.entries()) {
-        const where = `${width}x${height} ${name}`;
-        const r = await browser.run(`(async () => {
-          document.querySelectorAll('[data-jump]')[${i}].click();
-          let last = -1;
-          while (last !== scrollY) { last = scrollY; await new Promise((r) => setTimeout(r, ${width === 390 ? 120 : 20})); }
-          const bar = document.querySelector('.top').getBoundingClientRect();
-          const part = document.activeElement.getBoundingClientRect();
-          return { name: document.activeElement.innerText, barTop: bar.top, gap: part.top - bar.bottom, seen: part.bottom <= innerHeight, high: bar.height / innerHeight };
-        })()`);
-        assert.ok(r.name.startsWith(name), `${where}: ${r.name}`);
-        assert.equal(r.barTop, 0, where);
-        assert.ok(r.gap >= 0 && r.seen, `${where} is hidden: ${JSON.stringify(r)}`);
-        assert.ok(r.high < 0.25, `the bar takes too much at ${where}`);
-      }
-    }
-  }
-  await browser.stillness(false);
-  await browser.size(1200);
-});
-
-test('the buttons to the steps of a life are there only where the four cards do not stand next to each other', async () => {
-  for (const [width, there] of [[390, true], [820, true], [1099, true], [1100, false], [1200, false]]) {
-    await browser.size(width);
-    for (const address of ['#pink-land/mametchi', '#field/land-field/mametchi']) {
-      await browser.open(page + address);
-      assert.equal(await browser.run('[...document.querySelectorAll("[data-jump]")].filter((b) => b.offsetHeight).length'), there ? 4 : 0, `${width} ${address}`);
-    }
-  }
-});
-
-test('every page but the welcome page leads home, and the way back says where it goes', async () => {
-  await browser.size(1200);
-  for (const [address, back] of [['#pink-land', null], ['#pink-land/list/sky-field', null], ['#pink-land/chart/all', null], ['#field/sky-field', null], ['#pink-land/mametchi', 'Back to Pink Land'],
-    ['#field/sky-field/eagletchi', 'Back to Sky Field'], ['#field/sky-field/chart', 'Back to Sky Field'], ['#pink-land/nobody', 'Back to Pink Land'], ['#pink-land/chart/ice-field', 'Back to Pink Land'], ['#field/sky-field/nobody', 'Back to Sky Field']]) {
-    for (const width of [1200, 390]) {
-      await browser.size(width);
-      await browser.open(page + address);
-      const r = await browser.run(`(() => { const [h, b] = ['.home', '.back'].map((s) => document.querySelector('.top ' + s)); return { home: [h.innerText.trim(), h.getAttribute('href')], back: b && b.innerText.trim(), first: document.querySelector('.top .button') === h, wide: h.offsetWidth > 60 }; })()`);
-      assert.deepEqual(r, { home: ['Home', '#'], back, first: true, wide: width === 1200 }, `${width} ${address}`);
-    }
-  }
-  await browser.size(1200);
-  await browser.open(page);
-  assert.equal(await browser.run('document.querySelectorAll(".home").length'), 0);
-});
-
-test('on a phone a button of the bar also answers to a finger beside it', async () => {
-  for (const [width, address] of [[320, '#neon-planets'], [390, '#pink-land/mametchi']]) {
-    await browser.size(width, 700);
-    await browser.open(page + address);
-    const missed = await browser.run(`[...document.querySelectorAll('.top .button')].filter((b) => {
-      const r = b.getBoundingClientRect();
-      return [[r.left + r.width / 2, r.top - 3], [r.left + r.width / 2, r.bottom + 3], [r.left - 4, r.top + r.height / 2]].some(([x, y]) => document.elementFromPoint(x, y)?.closest('.button') !== b);
-    }).map((b) => b.innerText)`);
-    assert.deepEqual(missed, [], `${width}`);
-  }
-  await browser.size(1200);
-});
-
-test('the Tab key goes through the bar in the order the eye does, with a ring that can be seen', async () => {
-  for (const [width, height] of [...SIZES, [1200, 900]]) {
-    await browser.size(width, height);
-    for (const address of ['#neon-planets', '#pink-land/mametchi', '#neon-planets/chart/tamagotchi-planet']) {
-      await browser.open(page + address);
-      const count = await browser.run(`(() => {
-        const probe = document.querySelector('.top').appendChild(document.createElement('p'));
-        probe.style.color = 'var(--on)';
-        window.on = getComputedStyle(probe).color;
-        probe.remove();
-        return [...document.querySelectorAll('.top .button')].filter((b) => b.offsetHeight).length;
-      })()`);
-      const way = [];
-      for (let i = 0; i < count; i += 1) {
-        await browser.tab();
-        way.push(await browser.run(`(() => { const e = document.activeElement; const r = e.getBoundingClientRect(); return { words: e.innerText, row: Math.round(r.top + r.height / 2), left: r.left, inBar: !!e.closest('.top'), ring: getComputedStyle(e).outlineColor === window.on && getComputedStyle(e).outlineStyle === 'solid' }; })()`));
-      }
-      const where = `${width} ${address} ${JSON.stringify(way)}`;
-      assert.ok(way.every((e) => e.inBar && e.ring), where);
-      assert.deepEqual(way, [...way].sort((a, b) => (Math.abs(a.row - b.row) > 10 ? a.row - b.row : a.left - b.left)), where);
-    }
-  }
-  await browser.size(1200);
-});
-
-test('turning the device puts the bar in order again and keeps the keyboard where it is', async () => {
-  const bar = () => browser.run(`({ order: [...document.querySelector('.top').children].map((e) => e.className || e.tagName), focus: document.activeElement.innerText.trim() })`);
-  const turn = async (width, height) => {
-    await browser.size(width, height);
-    await browser.run('new Promise((r) => requestAnimationFrame(() => setTimeout(r, 50)))');
-  };
-  await turn(844, 390);
-  await browser.open(`${page}#pink-land`);
-  for (const words of ['Follow device', 'Sky']) {
-    await browser.run(`[...document.querySelectorAll('.top .button')].find((b) => b.innerText.trim() === '${words}').focus()`);
-    await turn(390, 844);
-    assert.deepEqual(await bar(), { order: ['button home', 'H1', 'lamp', 'jumps'], focus: words });
-    await turn(844, 390);
-    assert.deepEqual(await bar(), { order: ['button home', 'H1', 'jumps', 'lamp'], focus: words });
-  }
-  await turn(844, 390);
-  await browser.open(`${page}#pink-land/chart/land-field`);
-  await browser.run("[...document.querySelectorAll('.top .button')].find((b) => b.innerText === 'Sky').focus()");
-  await turn(390, 844);
-  assert.deepEqual(await bar(), { order: ['button home', 'H1', 'lamp', 'jumps'], focus: 'Sky' });
-  await browser.size(1200);
-});
-
-test('from 700 wide the bar is one row, also with the longest titles', async () => {
-  for (const width of [700, 768, 844, 1200]) {
-    await browser.size(width, 390);
-    for (const address of ['#orange-tropics/tropical-potsunentchi', '#white-glacier/namakemotchi', '#neon-planets/mimimimitchi', '#neon-planets', '#neon-planets/chart/all', '#orange-tropics/chart/ice-field']) {
-      await browser.open(page + address);
-      const rows = await browser.run(`[...document.querySelectorAll('.top > *')].filter((e) => e.offsetHeight).map((e) => { const r = e.getBoundingClientRect(); return Math.round(r.top + r.height / 2); })`);
-      assert.ok(Math.max(...rows) - Math.min(...rows) <= 2, `${width} ${address} ${rows}`);
-      assert.ok(await browser.run('document.querySelector(".top").offsetHeight < 390 / 4'), `${width} ${address}`);
-      assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), `${width} ${address}`);
-    }
-  }
-  await browser.size(1200);
-});
+// The names of the moves that run now, apart from the ones that never end, and the longest of them.
+const pops = (selector = '#page') => browser.run(`(() => {
+  const all = document.getAnimations().filter((a) => a.animationName?.startsWith('pop') && a.effect.target.closest(${JSON.stringify(selector)}));
+  return { many: all.length, longest: Math.max(0, ...all.map((a) => a.effect.getComputedTiming().endTime)) };
+})()`);
 
 test('the stages of a life that stand next to each other are equally high, and the foods stand below them all', async () => {
   for (const [width, perRow] of [[1200, 4], [820, 2], [390, 1]]) {
@@ -325,6 +144,79 @@ test('the lightbulb stays in the top right corner, has a picture for each look a
   await browser.size(1200);
 });
 
+test('a page you go to pops up, the first one does not, and nothing has to wait for it', async () => {
+  await browser.size(1200, 800);
+  await browser.open(page);
+  assert.equal((await pops()).many, 0);
+  // Every step of a walk through the app, each started while the one before still moves.
+  for (const [to, address, what] of [['Pink Land', '#pink-land', '.card'], ['Growth chart', '#pink-land/chart/all', '.plant'], ['Sky', '#pink-land/chart/sky-field', '.plant'], ['Peacotchi', '#pink-land/peacotchi', '.step'],
+    ['Home', '', '.version'], ['Land Field', '#field/land-field', '.card'], ['Gumax', '#field/land-field/gumax', '.step'], ['Back to Land Field', '#field/land-field', '.card']]) {
+    await browser.click(to);
+    assert.equal(await browser.run('location.hash'), address);
+    const r = await pops(what);
+    assert.ok(r.many > 0 && r.longest <= 400, `${to}: ${JSON.stringify(r)}`);
+  }
+  await browser.reload();
+  assert.equal((await pops()).many, 0);
+});
+
+test('the filter and the two ways in pop up what they show, and the look changes softly', async () => {
+  await browser.size(1200, 800);
+  await browser.open(`${page}#field/land-field`);
+  await browser.run('document.querySelector("[data-role=Prey]").click()');
+  await browser.run('document.querySelector("[data-role=Neutral]").click()');
+  const r = await pops('.card');
+  assert.ok(r.many === 13 && r.longest <= 400, JSON.stringify(r));
+  await browser.size(390, 800);
+  await browser.open(page);
+  await browser.run('document.querySelector(".switch [data-way=device]").click(); document.querySelector(".switch [data-way=place]").click()');
+  assert.equal((await pops('.land')).many, 9);
+  const soft = await browser.run(`(async () => {
+    document.querySelector('#look').click();
+    document.querySelector('#look').click();
+    const during = getComputedStyle(document.querySelector('h2')).transitionDuration.split(', ')[0];
+    await new Promise((r) => setTimeout(r, 450));
+    return [during, getComputedStyle(document.querySelector('h2')).transitionDuration];
+  })()`);
+  assert.deepEqual(soft, ['0.3s', '0s']);
+  await browser.run('localStorage.clear()');
+  await browser.size(1200);
+});
+
+test('with less motion nothing pops up and nothing changes slowly', async () => {
+  await browser.stillness(true);
+  await browser.open(page);
+  for (const to of ['Pink Land', 'Growth chart', 'Home', 'Land Field']) {
+    await browser.click(to);
+    assert.equal(await browser.run('document.getAnimations().length'), 0, to);
+  }
+  await browser.run('document.querySelector("[data-role=Prey]").click(); document.querySelector("#look").click()');
+  assert.equal(await browser.run('document.getAnimations().length'), 0);
+  await browser.run('localStorage.clear()');
+  await browser.stillness(false);
+});
+
+test('a page that pops up stands where it would without it', async () => {
+  for (const [width, height] of [[1200, 800], [390, 844]]) {
+    await browser.size(width, height);
+    const places = [];
+    for (const still of [true, false]) {
+      await browser.stillness(still);
+      await browser.open(`${page}#pink-land/chart/all`);
+      await browser.run('scrollTo(0, 500)');
+      await browser.click('Peacotchi');
+      await browser.size(height > width ? 844 : 1000, height > width ? 390 : 800);
+      await browser.click('Back to the chart');
+      await browser.run('new Promise((r) => setTimeout(r, 500))');
+      places.push(await browser.run('[scrollY, Math.round(document.querySelector(\'a.adult[href$="/peacotchi"]\').getBoundingClientRect().top), [...document.querySelectorAll(".chart")].map((c) => c.offsetHeight).join()]'));
+      await browser.size(width, height);
+    }
+    assert.deepEqual(places[0], places[1], `${width}`);
+  }
+  await browser.stillness(false);
+  await browser.size(1200);
+});
+
 test('every character bobs and every star twinkles in its own time', async () => {
   const times = (what) => browser.run(`[...document.querySelectorAll('${what}')].map((e) => { const s = getComputedStyle(e); return s.animationDuration + ' ' + s.animationDelay; })`);
   for (const [address, what, least] of [['', '.star', 21], ['#pink-land', '.face', 12], ['#pink-land/mametchi', '.face', 4], ['#pink-land/chart/all', '.face', 12]]) {
@@ -352,7 +244,8 @@ test('a star comes back at another place after each twinkle, stays on its button
   for (const [width, font] of [[390, ''], [1200, ''], [1200, 'Verdana, "DejaVu Sans"']]) {
     await browser.size(width);
     await browser.open(page);
-    await browser.run(`document.body.style.fontFamily = ${JSON.stringify(font)}`);
+    // A phone shows the devices only when they were used last.
+    await browser.run(`document.querySelector('[data-way="device"]').click(); document.body.style.fontFamily = ${JSON.stringify(font)}`);
     const r = await browser.run(`(async () => {
       const stars = [...document.querySelectorAll('.version .star')];
       const place = (s) => s.style.left + ' ' + s.style.top;

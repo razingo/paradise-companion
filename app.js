@@ -264,6 +264,9 @@ function show(address) {
   arrangeCharts();
 }
 
+// What comes into view pops up, see style.css. That covers a new page, and what a button shows on this one.
+const popUp = (on) => document.getElementById('page').classList.toggle('fresh', on);
+
 // A phone has room for one of the two ways in. It shows the one used last.
 function showWay() {
   const way = places.way === 'place' ? 'place' : 'device';
@@ -287,13 +290,17 @@ document.addEventListener('click', ({ target }) => {
   if (!button) return;
   if (button.matches('[data-role]')) {
     places[`${shown} role`] = button.dataset.role;
+    popUp(true);
     showRole(button.dataset.role);
     return;
   }
   // A field opened from the welcome page shows all its characters.
   if (button.matches('.land')) delete places[`${button.getAttribute('href').slice(1)} role`];
   places.way = button.dataset.way ?? (button.matches('.land') ? 'place' : 'device');
-  if (button.dataset.way) showWay();
+  if (button.dataset.way) {
+    popUp(true);
+    showWay();
+  }
 });
 
 // Every star and every character moves in its own time, so that no two go in step.
@@ -451,11 +458,16 @@ function showLook() {
 }
 darkDevice.addEventListener('change', showLook);
 let telling;
+let turning;
 document.addEventListener('click', ({ target }) => {
   const button = target.closest?.('#look');
   if (!button) return;
   [look] = LOOKS[(LOOKS.findIndex(([n]) => n === look) + 1) % LOOKS.length];
   try { localStorage['paradise-look'] = look; } catch { /* no storage */ }
+  // The colours change softly, and only now: nothing else on the page is slowed down by it.
+  document.documentElement.classList.add('turning');
+  clearTimeout(turning);
+  turning = setTimeout(() => document.documentElement.classList.remove('turning'), 350);
   showLook();
   // Nothing hovers on a phone, so after a tap the words stay for a moment.
   button.classList.add('told');
@@ -508,6 +520,7 @@ function follow() {
     remember(from);
     if (isLife) places[`${address} from`] = near && isView(from) ? from : undefined;
   }
+  popUp(false);
   show(address);
   let link = null;
   if (from !== null) {
@@ -518,6 +531,8 @@ function follow() {
   }
   const land = () => goTo(address, from, isLife, link);
   land();
+  // The first page is simply there. One that pops up is measured and put in its place before it starts to move.
+  if (from !== null) popUp(true);
   if (from === null) {
     letters.then(() => {
       arrangeBar();

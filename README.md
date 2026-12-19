@@ -1,6 +1,6 @@
 # Paradise Companion
 
-A small web app that shows which adults you can breed on each version of the Tamagotchi Paradise, and the whole life of each one: baby, kid, young and adult, with needs and how to get there. A growth chart shows a whole field at a glance, with the foods and the care each character needs.
+A small web app that shows which adults you can breed on each version of the Tamagotchi Paradise, and the whole life of each one: baby, kid, young and adult, with needs and how to get there. Start with your device, or with a field or planet to see everyone who grows up there and pick out the prey or the predators. A growth chart shows a whole field at a glance, with the foods and the care each character needs.
 
 Open it at https://razingo.github.io/paradise-companion/. On an iPhone or iPad, open that address in Safari and choose Share, then Add to Home Screen, to get an icon. On newer ones Share is behind the three dots.
 
@@ -12,7 +12,7 @@ The facts come from the [character list](https://tamagotchi.fandom.com/wiki/Tama
 
 Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. The pictures on the site were saved from the same wiki. They are not part of this project and not under that licence. Without them the app shows drawings of its own.
 
-The code is under the MIT licence, see `LICENSE`.
+The code is under the MIT licence, see `LICENSE`. The letters are Pixelify Sans and M PLUS Rounded 1c, both under the SIL Open Font License. They are in `fonts`, each with its licence.
 
 ## Changing it
 
