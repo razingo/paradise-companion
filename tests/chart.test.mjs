@@ -352,18 +352,33 @@ test('every chart fits from 320 wide up, also in a wide font, and every name sta
             words.selectNodeContents(name);
             const r = words.getBoundingClientRect();
             if (r.left < cell.left - 1 || r.right > cell.right + 1) say(name.textContent + ' leaves its column');
-            // It goes on in the next line before tchi, if the part before it fits.
-            const [first, , second] = name.childNodes;
-            if (second) {
-              words.selectNode(first);
-              const lines = new Set([...words.getClientRects()].map((x) => Math.round(x.top))).size;
-              const probe = Object.assign(document.createElement('span'), { textContent: first.textContent.split(' ').pop() });
+            // A word goes on in the next line only when it does not fit whole, and then before tchi if that is enough.
+            const room = cell.width - 0.5 - (cell.width - name.offsetWidth < 1 ? parseFloat(getComputedStyle(name).paddingLeft) * 2 : 0);
+            const all = name.textContent;
+            const widthOf = (text) => {
+              const probe = Object.assign(document.createElement('span'), { textContent: text });
               probe.style.cssText = 'position:absolute;white-space:nowrap';
               name.append(probe);
-              const fits = probe.offsetWidth <= name.parentElement.clientWidth - 1;
+              const { width } = probe.getBoundingClientRect();
               probe.remove();
-              if (fits && lines > first.textContent.split(' ').length) say(name.textContent + ' breaks at a wrong place');
-            }
+              return width;
+            };
+            const places = [];
+            const walk = document.createTreeWalker(name, 4);
+            for (let n = walk.nextNode(); n; n = walk.nextNode()) for (let i = 0; i < n.length; i += 1) { words.setStart(n, i); words.setEnd(n, i + 1); places.push(words.getClientRects()[0]?.top); }
+            const last = all.split(' ').pop();
+            const from = all.length - last.length;
+            const line = (i) => Math.round(places[i]);
+            const whole = widthOf(last) <= room;
+            const head = last.replace(/tchi$/, '');
+            if (whole ? line(from) !== line(all.length - 1) : widthOf(head) <= room && line(from) !== line(from + head.length - 1)) say(all + ' breaks at a wrong place');
+          }
+          for (const box of document.querySelectorAll('.takes, .aside p, .head, .short, .how, .meals li div, .type, .key li span, .diet li')) {
+            const b = box.getBoundingClientRect();
+            const words = document.createRange();
+            words.selectNodeContents(box);
+            const r = words.getBoundingClientRect();
+            if (b.width && (r.left < b.left - 1 || r.right > b.right + 1)) say(box.textContent.trim().slice(0, 30) + ' leaves its box (' + box.className + ')');
           }
           for (const a of document.querySelectorAll('.adult')) if (a.offsetHeight < 44) say('has a low link');
           const box = document.querySelector('.chart').getBoundingClientRect();

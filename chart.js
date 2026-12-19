@@ -30,8 +30,8 @@ const careHeads = () => [
   amount('mistake', '6+'),
 ].map((inside) => `<div class="head" aria-hidden="true">${inside}</div>`).join('');
 
-// A long name goes on in a second line, before tchi if that is enough.
-const longName = (name) => `<b class="name">${safe(name).replace(/tchi$/, '<wbr>tchi')}</b>`;
+// A long name goes on in a second line: its last word as a whole, or else before tchi if that is enough.
+const longName = (name) => `<b class="name">${safe(name).replace(/\S+$/, (word) => `<span class="word">${word.replace(/tchi$/, '<wbr>tchi')}</span>`)}</b>`;
 const who = (character, role, before = '') => `<div class="who2 ${role}">${before}${face(character)}${longName(character.name)}</div>`;
 
 // What an adult needs stands in the head of its column. Words that differ from it stand under the name.
