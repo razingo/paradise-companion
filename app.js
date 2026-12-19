@@ -142,15 +142,21 @@ function show(address) {
   let page = startPage();
   if (v) page = characterId ? lifePage(v, characterId) : versionPage(v);
   document.getElementById('page').innerHTML = page;
-  measureBar();
+  arrangeBar();
 }
 
-// What the keyboard or a jump brings into view stops below the bar.
-function measureBar() {
-  const high = document.querySelector('.top')?.offsetHeight ?? 0;
-  document.documentElement.style.setProperty('--bar', `${high}px`);
+// On a phone the way back stands before the jumps, where there is room after them. It moves in the page itself,
+// so that the keyboard and a screen reader go the way the eye does.
+const narrow = matchMedia('(max-width: 699px)');
+function arrangeBar() {
+  const top = document.querySelector('.top');
+  const jumps = top?.querySelector('.jumps');
+  const back = top?.querySelector('.back');
+  if (jumps && (narrow.matches ? jumps.previousElementSibling : jumps.nextElementSibling) !== back) jumps[narrow.matches ? 'before' : 'after'](back);
+  // What the keyboard or a jump brings into view stops below the bar.
+  document.documentElement.style.setProperty('--bar', `${top?.offsetHeight ?? 0}px`);
 }
-addEventListener('resize', measureBar);
+addEventListener('resize', arrangeBar);
 
 const readOn = new Date(`${TAMA.readOn}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 document.getElementById('bottom').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, its fields and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p>

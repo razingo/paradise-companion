@@ -107,6 +107,9 @@ export async function openBrowser() {
       await until(`a click on ${text}`, async () => (await run('location.href')) !== before);
       await run('new Promise((r) => setTimeout(r, 0))');
     },
+    async tab() {
+      for (const type of ['rawKeyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    },
     text: () => run('document.body.innerText'),
     async picture(full = true) {
       const { data } = await send('Page.captureScreenshot', { captureBeyondViewport: full });

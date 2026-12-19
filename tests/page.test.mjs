@@ -296,7 +296,7 @@ test('a value the wiki does not have is shown as a gap, and a missing picture as
 });
 
 const SIZES = [[320, 568], [390, 844], [844, 390], [820, 1180]];
-const PLACES = ['', '#pink-land', '#neon-planets', '#pink-land/mametchi', '#neon-planets/mimimimitchi'];
+const PLACES = ['', '#pink-land', '#neon-planets', '#pink-land/mametchi', '#neon-planets/mimimimitchi', '#orange-tropics/namakemotchi'];
 
 test('at every size the page fits, also with a wide font, and every button is at least 44 high', async () => {
   for (const [width, height] of SIZES) {
@@ -346,18 +346,29 @@ test('the bar stays on top, and its buttons jump to the fields and to the steps 
   await browser.size(1200);
 });
 
-test('the Tab key goes through the bar from left to right, with a ring that can be seen', async () => {
+test('the Tab key goes through the bar in the order the eye does, with a ring that can be seen', async () => {
+  for (const [width, height] of [...SIZES, [1200, 900]]) {
+    await browser.size(width, height);
+    for (const address of ['#neon-planets', '#pink-land/mametchi']) {
+      await browser.open(page + address);
+      const count = await browser.run(`(() => {
+        const probe = document.querySelector('.top').appendChild(document.createElement('p'));
+        probe.style.color = 'var(--on)';
+        window.on = getComputedStyle(probe).color;
+        probe.remove();
+        return document.querySelectorAll('.top .button').length;
+      })()`);
+      const way = [];
+      for (let i = 0; i < count; i += 1) {
+        await browser.tab();
+        way.push(await browser.run(`(() => { const e = document.activeElement; const r = e.getBoundingClientRect(); return { words: e.innerText, row: Math.round(r.top + r.height / 2), left: r.left, inBar: !!e.closest('.top'), ring: getComputedStyle(e).outlineColor === window.on && getComputedStyle(e).outlineStyle === 'solid' }; })()`));
+      }
+      const where = `${width} ${address} ${JSON.stringify(way)}`;
+      assert.ok(way.every((e) => e.inBar && e.ring), where);
+      assert.deepEqual(way, [...way].sort((a, b) => (Math.abs(a.row - b.row) > 10 ? a.row - b.row : a.left - b.left)), where);
+    }
+  }
   await browser.size(1200);
-  await browser.open(`${page}#neon-planets`);
-  const r = await browser.run(`(() => {
-    const buttons = [...document.querySelectorAll('.top .button')];
-    buttons[0].focus({ focusVisible: true });
-    const probe = document.body.appendChild(document.createElement('p'));
-    probe.style.color = 'var(--on)';
-    return { left: buttons.map((b) => b.getBoundingClientRect().left), ring: getComputedStyle(buttons[0]).outlineColor, on: getComputedStyle(probe).color };
-  })()`);
-  assert.deepEqual(r.left, [...r.left].sort((a, b) => a - b));
-  assert.equal(r.ring, r.on);
 });
 
 test('each field shows its own scene and the kid that grows up there', async () => {
