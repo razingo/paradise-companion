@@ -18,9 +18,6 @@ const TOYS = '<svg class="toys" viewBox="0 0 56 32" aria-hidden="true"><g stroke
 const THREE = '<svg class="cell three" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#33222c" stroke-width="1.5"><circle cx="11" cy="11" r="7" fill="#ffd34d"/><circle cx="22" cy="14" r="7" fill="#7bcf6b"/><circle cx="14" cy="22" r="7" fill="#6dbdf9"/></g></svg>';
 const TREE = '<svg class="tree" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h5M10 5v14M10 5h4M10 12h4M10 19h4" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="4" cy="12" r="3"/><circle cx="17" cy="5" r="3"/><circle cx="17" cy="12" r="3"/><circle cx="17" cy="19" r="3"/></g></svg>';
 
-// The button on the picture of a field.
-const chartButton = (v, f) => `<a class="button to-chart" href="#${v.id}/chart/${placeId(f.name)}" aria-label="Growth chart, ${safe(f.name)}">${TREE}Growth chart</a>`;
-
 // What the wiki says about the adults of a young form, always the same four.
 const CARE = ['0 care mistakes|Fill Hunger and Happy meters 5+ times each', '0-1 care mistakes|If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each', '2-5 care mistakes', '6+ care mistakes'];
 const careHeads = () => [
@@ -34,10 +31,14 @@ const careHeads = () => [
 const longName = (name) => `<b class="name">${safe(name).replace(/\S+$/, (word) => `<span class="word">${word.replace(/tchi$/, '<wbr>tchi')}</span>`)}</b>`;
 const who = (character, role, before = '') => `<div class="who2 ${role}">${before}${face(character)}${longName(character.name)}</div>`;
 
+// There is no room for the word at the picture, so the sign stands alone.
+const mark = (role) => (hunts(role) ? `<span class="mark ${role.toLowerCase()}" role="img" aria-label="${role}">${sign(ROLES[role])}</span>` : '');
+
 // What an adult needs stands in the head of its column. Words that differ from it stand under the name.
-function adultLink(v, adult, care) {
+// Base is the address of the version or the field that its life belongs to.
+function adultLink(base, adult, care) {
   const own = adult.get.join('|') === care ? `<span class="aloud">, ${safe(adult.get.join(', '))}</span>` : `<span class="own">${orGap(adult.get.join(', '))}</span>`;
-  return `<a class="adult" href="#${v.id}/${adult.id}">${face(adult)}${longName(adult.name)}${own}</a>`;
+  return `<a class="adult" href="#${base}/${adult.id}">${face(adult)}${mark(adult.role)}${longName(adult.name)}${own}</a>`;
 }
 
 // Pellets, or what takes their place there.
@@ -52,19 +53,19 @@ function diet(young, place) {
   return `<div class="diet">${typeOf(young)}<ul>${foods.map(line).join('')}${young.foods ? '' : '<li class="words">or equal amounts of different types</li>'}</ul></div>`;
 }
 
-function group(v, f, { young, adults }) {
+function group(base, f, { young, adults }) {
   const lead = young.foods ? icon(young.foods.type) : meal(always(f.name));
   const short = `<span class="short" role="img" aria-label="${young.foods ? `most ${safe(young.foods.type)}` : 'no clear type'}">${lead}</span>`;
-  return `<div class="group">${diet(young, f.name)}${who(young, 'young', short)}${adults.map((a, i) => adultLink(v, a, CARE[i])).join('')}</div>`;
+  return `<div class="group">${diet(young, f.name)}${who(young, 'young', short)}${adults.map((a, i) => adultLink(base, a, CARE[i])).join('')}</div>`;
 }
 
-function special(v) {
+function special(v, base) {
   const { adult, youngs } = v.special;
   const names = youngs.map((y) => y.name.replace(/ Young$/, ''));
   const known = /^Connect an? .+ version with two different versions during the Young Stage$/.test(adult.get[0]);
   const how = known ? `Connect with two different versions while it is ${names.slice(0, -1).join(', ')} or ${names[names.length - 1]} Young` : adult.get.join('. ');
   return `<div class="special"><div class="from">${youngs.map(face).join('')}</div><div class="how"><span class="amount" aria-hidden="true">${TOYS}<b>2</b></span><p>${orGap(how)}</p></div>
-    <a class="adult" href="#${v.id}/${adult.id}">${face(adult)}${longName(adult.name)}<span class="tag">special</span></a></div>`;
+    <a class="adult" href="#${base}/${adult.id}">${face(adult)}${mark(adult.role)}${longName(adult.name)}<span class="tag">special</span></a></div>`;
 }
 
 // Bbmarutchi. Its two ways in short, or the words of the wiki when they are others.
@@ -97,33 +98,39 @@ function meals(v, f, young) {
 
 function key(v, fields) {
   const line = (picture, words) => `<li>${picture}<span>${words}</span></li>`;
+  const there = fields.flatMap((f) => adultsIn(v, f)).map((a) => a.role);
+  const meaning = { Prey: 'Prey. Cannot breed with a predator on one device', Predator: 'Predator. Cannot breed with a prey on one device' };
   return `<h3>What the icons mean</h3><ul>${fields.map((f) => line(icon(f.icon), `One for every 15 minutes the baby spends ${safe(inPlace(f.name))}`)).join('')}${
     line(icon(fields[0].groups.find((g) => g.young.foods).young.foods.type), 'A type of food. 5 points make one icon. Only the newest 4 icons stay, and the type with the most of them counts')}${
     line(icon('hunger'), 'Hunger filled to the top. 5+ means 5 times or more')}${
     line(icon('happiness'), 'Happiness filled to the top. 5+ means 5 times or more')}${
     line(icon('mistake'), 'A care mistake: a call not answered within 15 minutes, counted from the kid stage on')}${
-    fields.includes(v.fields[0]) ? line(TOYS, 'Connect with another version') : ''}</ul>`;
+    fields.includes(v.fields[0]) ? line(TOYS, 'Connect with another version') : ''}${
+    Object.keys(meaning).filter((r) => there.includes(r)).map((r) => line(mark(r), meaning[r])).join('')}</ul>`;
 }
 
 // In All the headline is the field alone, so that the charts next to each other start at one height.
-function fieldChart(v, f, alone) {
+function fieldChart(v, f, alone, base = v.id) {
   const takes = `<div class="takes"><span class="amount" role="img" aria-label="4 ${safe(f.icon)} icons">${icon(f.icon)}<b>4</b></span><span>one for every 15 minutes ${safe(inPlace(f.name))}</span></div>`;
   return `<section class="plant columns"><h2 tabindex="-1">${safe(f.name)}${alone ? ` ${whenOpen(v, f)}` : ''}</h2>
     <div class="chart">
       <div class="early"><div class="backdrop">${scene(f.name)}</div>${v.cannotBreed ? aside(v.cannotBreed) : ''}${who(v.baby, 'baby')}${takes}${who(f.kid, 'kid')}</div>
-      ${careHeads()}${f.groups.map((g) => group(v, f, g)).join('')}${f === v.fields[0] ? special(v) : ''}
+      ${careHeads()}${f.groups.map((g) => group(base, f, g)).join('')}${f === v.fields[0] ? special(v, base) : ''}
     </div>
     <div class="foods"><h3>Foods, their points and how to get them</h3><div class="lists">${f.groups.map((g) => `<div class="meals">${typeOf(g.young)}${meals(v, f, g.young)}</div>`).join('')}</div></div>
     <div class="key">${key(v, [f])}</div></section>`;
 }
 
+// The chart of a field by itself, without a version around it.
+function landChart({ v, f }) {
+  const base = `field/${placeId(f.name)}`;
+  return `${bar('Growth chart', backTo(base, f.name))}${fieldChart(v, f, false, base)}`;
+}
+
 function chartPage(v, id = placeId(v.fields[0].name)) {
-  const back = `<a class="button back" href="#${v.id}">Back to ${safe(v.name)}</a>`;
   const fields = v.fields.filter((f) => id === 'all' || placeId(f.name) === id);
-  if (!fields.length) return `<header class="top"><h1 tabindex="-1">This field is not on ${safe(v.name)}.</h1>${back}</header>`;
-  const tab = (to, picture, words) => `<a class="button tab" id="to-${to}" href="#${v.id}/chart/${to}"${to === id ? ' aria-current="page"' : ''}>${picture}${safe(words)}</a>`;
-  const tabs = v.fields.map((f) => tab(placeId(f.name), icon(f.icon), shortPlace(f.name))).join('') + tab('all', THREE, 'All');
+  if (!fields.length) return notOn(v);
   const charts = fields.map((f) => fieldChart(v, f, id !== 'all')).join('');
-  return `<header class="top"><h1 tabindex="-1">Growth chart</h1><div class="jumps">${tabs}</div>${back}</header>
+  return `${views(v, 'chart', id)}
     ${id === 'all' ? `<div class="charts" role="region" aria-labelledby="to-all">${charts}</div><div class="key together">${key(v, fields)}</div>` : charts}`;
 }

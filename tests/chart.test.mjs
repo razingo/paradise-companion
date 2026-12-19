@@ -45,7 +45,7 @@ const levels = () => browser.run(`(() => {
 test('the chart of the Land Field on Pink Land, read by hand from the wiki', async () => {
   await browser.size(1200);
   await browser.open(`${page}#pink-land/chart/land-field`);
-  assert.deepEqual(await words('h1, h2'), ['Growth chart', 'Land Field start field']);
+  assert.deepEqual(await words('h1, h2'), ['Pink Land', 'Land Field start field']);
   assert.deepEqual(await words('.early .baby, .early .kid, .early .aside'), ['Bbmarutchi 4 hours as a baby with fewer than 4 of each field icon, or a kid that keeps switching fields. Cannot breed', 'Babymarutchi', 'Land Kid']);
   assert.deepEqual(await words('.early .takes'), ['4 one for every 15 minutes in the Land Field']);
   assert.deepEqual(await words('.head'), ['0 5+ 5+', '0-1 at 0: not both 5+', '2-5', '6+']);
@@ -64,6 +64,7 @@ test('the chart of the Land Field on Pink Land, read by hand from the wiki', asy
     'A type of food. 5 points make one icon. Only the newest 4 icons stay, and the type with the most of them counts',
     'Hunger filled to the top. 5+ means 5 times or more', 'Happiness filled to the top. 5+ means 5 times or more',
     'A care mistake: a call not answered within 15 minutes, counted from the kid stage on', 'Connect with another version',
+    'Prey. Cannot breed with a predator on one device', 'Predator. Cannot breed with a prey on one device',
   ]);
 });
 
@@ -179,25 +180,53 @@ test('the four conditions stand over the adults they belong to, on a big screen 
   await browser.size(1200);
 });
 
-test('the button on the picture of a field opens the chart of that field, and the buttons on top lead to the others', async () => {
+test('a version has a list and a growth chart, and both have the same buttons for its fields', async () => {
+  const remembers = await forget();
   await browser.open(`${page}#jade-forest`);
-  const buttons = await browser.run('[...document.querySelectorAll(".field .button")].map((b) => [b.innerText.trim(), b.getAttribute("aria-label"), b.getAttribute("href")])');
-  assert.deepEqual(buttons, [
-    ['Growth chart', 'Growth chart, Forest Field', '#jade-forest/chart/forest-field'],
-    ['Growth chart', 'Growth chart, Land Field', '#jade-forest/chart/land-field'],
-    ['Growth chart', 'Growth chart, Water Field', '#jade-forest/chart/water-field'],
-  ]);
-  await browser.run('scrollTo(0, 600)');
-  await browser.click('Growth chart');
-  assert.deepEqual([await here(), await focused(), await browser.run('scrollY')], ['#jade-forest/chart/forest-field', 'H1', 0]);
-  assert.deepEqual(await words('.top .button'), ['Forest', 'Land', 'Water', 'All', 'Back to Jade Forest']);
+  await remembers();
+  assert.equal(await browser.run('document.querySelectorAll(".to-chart").length'), 0);
+  const state = async () => [await here(), await words('.top .tab'), await words('.top [aria-current=page]'), await words('.views [aria-current=page]'), await words('h1'), (await words('h2')).map((w) => w.replace(/ (start|unlocks) .*/, ''))];
+  const fields = ['Forest Field', 'Land Field', 'Water Field'];
+  const tabs = ['Forest', 'Land', 'Water', 'All'];
+  assert.deepEqual(await state(), ['#jade-forest', tabs, ['All'], ['List'], ['Jade Forest'], [...fields, 'Cannot breed']]);
+  assert.deepEqual(await words('.views a'), ['List', 'Growth chart']);
+  // A field of the list, with its own number.
   await browser.run('scrollTo(0, 500)');
+  await browser.click('Land');
+  assert.deepEqual(await state(), ['#jade-forest/list/land-field', tabs, ['Land'], ['List'], ['Jade Forest'], ['Land Field']]);
+  assert.deepEqual([await focused(), await browser.run('scrollY'), await browser.run('document.querySelectorAll(".card").length')], ['#jade-forest/list/land-field', 0, 16]);
+  assert.deepEqual(await words('.count'), ['16 characters you can breed in the Land Field. A predator and a prey cannot breed with each other on one device.']);
+  // The other view keeps the field.
+  await browser.click('Growth chart');
+  assert.deepEqual(await state(), ['#jade-forest/chart/land-field', tabs, ['Land'], ['Growth chart'], ['Jade Forest'], ['Land Field']]);
+  assert.equal(await browser.run('document.activeElement.innerText.trim()'), 'Growth chart');
   await browser.click('Water');
-  assert.deepEqual([await here(), await focused(), await browser.run('scrollY')], ['#jade-forest/chart/water-field', '#jade-forest/chart/water-field', 0]);
-  assert.deepEqual(await words('[aria-current=page]'), ['Water']);
-  await browser.click('Back to Jade Forest');
-  assert.deepEqual([await here(), await focused()], ['#jade-forest', '#jade-forest/chart/water-field']);
-  assert.equal(await browser.run('scrollY'), 600);
+  assert.deepEqual([await here(), await focused()], ['#jade-forest/chart/water-field', '#jade-forest/chart/water-field']);
+  await browser.click('List');
+  assert.deepEqual(await state(), ['#jade-forest/list/water-field', tabs, ['Water'], ['List'], ['Jade Forest'], ['Water Field']]);
+  await browser.click('All');
+  assert.equal(await here(), '#jade-forest');
+  await browser.click('Growth chart');
+  assert.deepEqual(await state(), ['#jade-forest/chart/all', tabs, ['All'], ['Growth chart'], ['Jade Forest'], fields]);
+  // The special character counts with the field it comes from.
+  await browser.open(`${page}#neon-planets/list/cosmic-planet`);
+  assert.deepEqual(await words('.count'), ['17 characters you can breed on Cosmic Planet. A predator and a prey cannot breed with each other on one device.']);
+  // Addresses without a field.
+  for (const address of ['#jade-forest/list', '#jade-forest/list/', '#jade-forest/list/all']) {
+    await browser.open(page + address);
+    assert.deepEqual((await words('h2')).length, 4, address);
+  }
+});
+
+test('a life opened from one field of the list leads back to it, at the same place', async () => {
+  await browser.size(1200, 700);
+  await browser.open(`${page}#pink-land/list/sky-field`);
+  await browser.run('scrollTo(0, 400)');
+  await browser.click('Peacotchi');
+  assert.deepEqual(await words('.back'), ['Back to Pink Land']);
+  await browser.click('Back to Pink Land');
+  assert.deepEqual([await here(), await browser.run('scrollY'), await focused()], ['#pink-land/list/sky-field', 400, '#pink-land/peacotchi']);
+  await browser.size(1200);
 });
 
 test('a life leads back to the chart it was opened from, at the same place, also after loading it again', async () => {
@@ -214,7 +243,7 @@ test('a life leads back to the chart it was opened from, at the same place, also
     assert.deepEqual([await here(), await browser.run('scrollY'), await focused()], [chart, 400, '#pink-land/peacotchi'], `${width} ${chart}`);
   }
   // From the list it leads to the list again, also after the chart was used, and so it does for somebody who got a link.
-  await browser.click('Back to Pink Land');
+  await browser.click('List');
   await browser.click('Peacotchi');
   assert.deepEqual(await words('.back'), ['Back to Pink Land']);
   await browser.open(`${page}#pink-land/chart/sky-field`);
@@ -235,7 +264,7 @@ test('on a computer All shows the three charts next to each other, all rows at o
         const boxes = [...document.querySelectorAll('.plant')].map((p) => p.getBoundingClientRect());
         return { beside: boxes.every((b, i) => i === 0 || b.left >= boxes[i - 1].right), whole: boxes[0].left >= 0 && boxes[2].right <= document.documentElement.clientWidth, same: new Set(boxes.map((b) => Math.round(b.width))).size,
           foods: [...document.querySelectorAll('.plant')].every((p) => p.querySelector('.foods').getBoundingClientRect().top >= p.querySelector('.chart').getBoundingClientRect().bottom),
-          keys: [...document.querySelectorAll('.key')].filter((k) => k.offsetHeight).length, current: document.querySelector('[aria-current]').innerText, stop: document.querySelector('.charts').hasAttribute('tabindex') };
+          keys: [...document.querySelectorAll('.key')].filter((k) => k.offsetHeight).length, current: document.querySelector('.top [aria-current]').innerText, stop: document.querySelector('.charts').hasAttribute('tabindex') };
       })()`);
       assert.deepEqual(r, { beside: true, whole: true, same: 1, foods: true, keys: 1, current: 'All', stop: false }, `${width} ${version}`);
       assert.equal(new Set(await levels()).size, 1, `${width} ${version}: rows at different heights`);
@@ -305,13 +334,13 @@ test('the foods of a card share its whole height, so that nothing stays empty at
 test('the address of a chart works without a field, and one that is wrong leads somewhere', async () => {
   await browser.open(`${page}#white-glacier/chart`);
   assert.deepEqual(await words('h2'), ['Ice Field start field']);
-  assert.deepEqual(await words('[aria-current]'), ['Ice']);
+  assert.deepEqual(await words('.top [aria-current]'), ['Ice']);
   await browser.open(`${page}#white-glacier/chart/`);
   assert.deepEqual(await words('h2'), ['Ice Field start field']);
   await browser.open(`${page}#pink-land/chart/ice-field`);
-  assert.deepEqual(await words('h1, .button.back'), ['This field is not on Pink Land.', 'Back to Pink Land']);
+  assert.deepEqual(await words('h1, .button.back'), ['Back to Pink Land', 'This field is not on Pink Land.']);
   await browser.open(`${page}#no-such-version/chart/all`);
-  assert.deepEqual(await words('h1'), ['Which Tamagotchi Paradise do you have?']);
+  assert.deepEqual(await words('h1'), ['Paradise Companion']);
 });
 
 test('a screen reader hears words in place of the icons', async () => {
@@ -326,6 +355,9 @@ test('a screen reader hears words in place of the icons', async () => {
     'Meowtchi, 0 care mistakes, Fill Hunger and Happy meters 5+ times each',
     'Pochitchi, 0-1 care mistakes, If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each',
     'Gumax, 2-5 care mistakes', 'Ratchi, 6+ care mistakes']);
+  // The signs on the pictures, in the order of the chart, and the two in the list of icons.
+  assert.deepEqual(await labels('.adult .mark'), ['Predator', 'Prey', 'Predator', 'Prey']);
+  assert.equal(await browser.run('document.querySelectorAll(".key .mark").length'), 2);
   // Everything else that is only a picture is skipped, and the heads with it.
   assert.equal(await browser.run('[...document.querySelectorAll("main img")].filter((i) => i.alt !== "").length'), 0);
   assert.equal(await browser.run('[...document.querySelectorAll("main svg")].filter((s) => s.getAttribute("aria-hidden") !== "true").length'), 0);
@@ -353,7 +385,7 @@ test('every chart fits from 320 wide up, also in a wide font, and every name sta
           if (innerWidth >= 700 && Math.max(...rows) - Math.min(...rows) > 2) say('has more than one row in the bar');
           for (const b of bar.querySelectorAll('.button')) {
             if (b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().right > innerWidth) say('cuts the button ' + b.innerText);
-            if (b.offsetHeight < 44) say('has a low button ' + b.innerText);
+            if (b.offsetHeight < (innerWidth < 700 ? 30 : 44)) say('has a low button ' + b.innerText);
           }
           for (const name of document.querySelectorAll('.adult .name, .young .name, .early .name, .diet .name')) {
             if (!name.offsetWidth) continue;

@@ -176,7 +176,7 @@ test('back on All where all three fit, a turn shows the field of the character y
 test('turning the device on another page, or loading All again after it, keeps the field of All', async () => {
   await browser.stillness(true);
   for (const [from, to] of [[[820, 1180], [1180, 820]], [[390, 844], [844, 390]]]) {
-    for (const leave of ['Back to Pink Land', 'Sky', null]) {
+    for (const leave of ['List', 'Sky', null]) {
       await browser.size(...from);
       const remembers = await forget();
       await browser.open(`${page}#pink-land/chart/all`);

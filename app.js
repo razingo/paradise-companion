@@ -1,4 +1,5 @@
-// Draws the page for the address behind the #: nothing, a version, a version and a character, or a version and its growth chart.
+// Draws the page for the address behind the #. Nothing is the welcome page. A version can have a character, or one of its
+// two views, list and chart, with a field. field/ and a name is the page of a field or planet, which has characters and a chart too.
 const GAP = 'not on the wiki';
 const WIKI = 'https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise';
 
@@ -63,8 +64,23 @@ const SCENES = {
 };
 const drawnScene = (place) => `<svg class="scene" data-place="${safe(place)}" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0H100V100H0Z" fill="${SCENES[place]?.[0] ?? '#bfe9fb'}"/>${SCENES[place]?.[1] ?? ''}</svg>`;
 
-// The bar on top: the name, the way back and a jump to each part.
-const bar = (title, back, jumps) => `<header class="top"><h1 tabindex="-1">${title}</h1><div class="jumps">${jumps.map(([id, text]) => `<button class="button" type="button" data-jump="${id}">${safe(text)}</button>`).join('')}</div>${back}</header>`;
+// The bar on top: the way home, the way back, the name, the buttons of the page and the look.
+const sign = (inside) => `<svg class="sign" viewBox="0 0 24 24" aria-hidden="true">${inside}</svg>`;
+const HOME = `<a class="button home" href="#">${sign('<path d="M12 3 2.5 11.5h3V20h5v-5.5h3V20h5v-8.5h3z" fill="currentColor"/>')}<span class="long">Home</span></a>`;
+const ARROW = sign('<path d="M14.5 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>');
+const backTo = (address, name) => `<a class="button back" href="#${safe(address)}">${ARROW}<span class="long">Back to ${safe(name)}</span></a>`;
+// The lightbulb. showLook() fills it.
+const LAMP = '<div class="lamp"><button class="button" type="button" id="look"></button></div>';
+const bar = (title, back = '', buttons = '') => `<header class="top">${HOME}${back}<h1 tabindex="-1">${title}</h1>${buttons}${LAMP}</header>`;
+
+// A sign for prey and predator, with a shape of its own, so that nobody needs the colour.
+const ROLES = {
+  Prey: '<g fill="currentColor"><ellipse cx="8.3" cy="7" rx="2.7" ry="6"/><ellipse cx="15.7" cy="7" rx="2.7" ry="6"/><circle cx="12" cy="16" r="6.5"/></g>',
+  Neutral: '<circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+  Predator: '<path d="M2 4q10 6 20 0l-1.5 8.5-2.7-3.2L15.5 20 12 11 8.5 20 6.2 9.3 3.5 12.5z" fill="currentColor"/>',
+};
+const roleTag = (role) => `<span class="tag role ${role.toLowerCase()}">${sign(ROLES[role])}${role}</span>`;
+const hunts = (role) => role === 'Prey' || role === 'Predator';
 
 function shortNeeds({ hunger, happiness, sickness }) {
   const minutes = (text) => (text ? text.replace(/^.*every (\d+) minutes$/, '$1 min') : GAP);
@@ -73,14 +89,28 @@ function shortNeeds({ hunger, happiness, sickness }) {
 }
 
 function card(adult, address) {
-  const role = adult.role ? ` <span class="tag">${safe(adult.role)}</span>` : '';
-  const inside = `${face(adult)}<div><b>${safe(adult.name)}</b>${role}${shortNeeds(adult.needs)}${adult.get.length ? adult.get.map((g) => `<p>${safe(g)}</p>`).join('') : `<p>${GAP}</p>`}</div>`;
-  return address ? `<a class="card" href="#${address}">${inside}</a>` : `<div class="card">${inside}</div>`;
+  const role = hunts(adult.role);
+  const inside = `${face(adult)}<div><b>${safe(adult.name)}</b>${role ? ` ${roleTag(adult.role)}` : ''}${shortNeeds(adult.needs)}${adult.get.length ? adult.get.map((g) => `<p>${safe(g)}</p>`).join('') : `<p>${GAP}</p>`}</div>`;
+  const look = `class="card${role ? ` ${adult.role.toLowerCase()}` : ''}" data-kind="${adult.role ?? ''}"`;
+  return address ? `<a ${look} href="#${address}">${inside}</a>` : `<div ${look}>${inside}</div>`;
 }
 
+// Every field and planet once, with the version that starts there. The planets where none starts come last.
+const lands = TAMA.versions.map((v) => ({ v, f: v.fields[0] }));
+for (const v of TAMA.versions) for (const f of v.fields) if (!lands.some((l) => l.f.name === f.name)) lands.push({ v, f });
+const versionsWith = (place) => TAMA.versions.filter((v) => v.fields.some((f) => f.name === place));
+const listOf = (versions) => versions.map((v) => safe(v.name)).join(', ').replace(/, ([^,]*)$/, ' and $1');
+
 function startPage() {
-  return `<h1 tabindex="-1">Which Tamagotchi Paradise do you have?</h1>
-    <nav class="versions">${TAMA.versions.map((v) => `<a class="version" data-version="${v.id}" href="#${v.id}">${scene(v.fields[0].name)}${stars}<i class="dial"></i><b>${safe(v.name)}</b></a>`).join('')}</nav>`;
+  const devices = TAMA.versions.map((v) => `<a class="version" data-version="${v.id}" href="#${v.id}">${scene(v.fields[0].name)}${stars}<i class="dial"></i><b>${safe(v.name)}</b></a>`).join('');
+  const places = lands.map(({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${face(f.kid)}<b>${safe(f.name)}</b></a>`).join('');
+  return `<div class="corner">${LAMP}</div>
+    <header class="hello"><h1 tabindex="-1">Paradise Companion</h1><p>Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.</p>${stars}<div class="crowd">${TAMA.versions.slice(0, 3).map((v) => face(v.fields[0].kid)).join('')}</div></header>
+    <div class="switch"><button class="button" type="button" data-way="device">Your device</button><button class="button" type="button" data-way="place">Fields and planets</button></div>
+    <div class="ways">
+      <section class="door" id="device"><h2>Choose your device</h2><nav class="versions">${devices}</nav></section>
+      <section class="door" id="place"><h2>Check out a field or planet</h2><nav class="lands">${places}</nav></section>
+    </div>`;
 }
 
 const adultsOf = (v) => [...v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)), v.special.adult];
@@ -91,24 +121,58 @@ function whenOpen(v, f) {
   return f === v.fields[0] ? `<span class="tag">start ${kind}</span>` : `<span class="tag later">unlocks as ${safe(v.unlocks)}</span>`;
 }
 
-function versionPage(v) {
-  const cards = (adults) => `<div class="cards">${adults.map((a) => card(a, `${v.id}/${a.id}`)).join('')}</div>`;
-  const fields = v.fields.map((f, i) => {
-    const special = i === 0 ? `<h3>Special character, only on ${safe(v.name)}</h3>${cards([v.special.adult])}` : '';
-    return `<section id="part-${i}"><div class="field"><div class="view">${scene(f.name)}</div>${stars}${face(f.kid)}${chartButton(v, f)}<h2 tabindex="-1">${safe(f.name)} ${whenOpen(v, f)}</h2></div>${f.groups.map((g) => `<h3>From ${safe(g.young.name)}</h3>${cards(g.adults)}`).join('')}${special}</section>`;
-  });
-  const apart = v.cannotBreed
+// The two views of a version, the list and the growth chart. Both have the same buttons for its fields.
+const viewAddress = (v, view, id) => (view === 'list' && id === 'all' ? v.id : `${v.id}/${view}/${id}`);
+function views(v, view, id) {
+  const tab = (to, picture, words) => `<a class="button tab" id="to-${to}" href="#${viewAddress(v, view, to)}"${to === id ? ' aria-current="page"' : ''}>${picture}${safe(words)}</a>`;
+  const tabs = v.fields.map((f) => tab(placeId(f.name), icon(f.icon), shortPlace(f.name))).join('') + tab('all', THREE, 'All');
+  const other = (to, words) => `<a class="button" href="#${viewAddress(v, to, id)}"${to === view ? ' aria-current="page"' : ''}>${words}</a>`;
+  return `${bar(safe(v.name), '', `<div class="jumps">${tabs}</div>`)}<nav class="views" aria-label="View">${other('list', 'List')}${other('chart', `${TREE}Growth chart`)}</nav>`;
+}
+const notOn = (v) => bar(`This field is not on ${safe(v.name)}.`, backTo(v.id, v.name));
+
+// The characters of a field by their young form, and the special one. Base is the address their lives belong to.
+function growing(v, f, base) {
+  const cards = (adults) => `<div class="cards">${adults.map((a) => card(a, `${base}/${a.id}`)).join('')}</div>`;
+  const part = (head, adults) => `<section class="part">${head}${cards(adults)}</section>`;
+  const special = f === v.fields[0] ? part(`<h3>Special character, only on ${safe(v.name)}</h3>`, [v.special.adult]) : '';
+  return `${f.groups.map((g) => part(`<h3 class="from-young">${face(g.young)}<span>From ${safe(g.young.name)}</span></h3>`, g.adults)).join('')}${special}`;
+}
+const adultsIn = (v, f) => [...f.groups.flatMap((g) => g.adults), ...(f === v.fields[0] ? [v.special.adult] : [])];
+const TOGETHER = 'A predator and a prey cannot breed with each other on one device.';
+
+// The list of a version, with all its fields or one of them.
+function versionPage(v, id = 'all') {
+  const some = v.fields.filter((f) => id === 'all' || placeId(f.name) === id);
+  if (!some.length) return notOn(v);
+  const fields = some.map((f) => `<section><div class="field"><div class="view">${scene(f.name)}</div>${stars}${face(f.kid)}<h2 tabindex="-1">${safe(f.name)} ${whenOpen(v, f)}</h2></div>${growing(v, f, v.id)}</section>`);
+  const many = id === 'all' ? `${adultsOf(v).length} characters you can breed` : `${adultsIn(v, some[0]).length} characters you can breed ${safe(inPlace(some[0].name))}`;
+  const apart = v.cannotBreed && id === 'all'
     ? `<section><h2>Cannot breed</h2><p>You can raise this one, but it cannot breed with other adults.</p><div class="cards">${card(v.cannotBreed)}</div></section>`
     : '';
-  return `${bar(safe(v.name), '<a class="button back" href="#">Change</a>', v.fields.map((f, i) => [`part-${i}`, shortPlace(f.name)]))}
-    <p class="count">${adultsOf(v).length} characters you can breed</p>
+  return `${views(v, 'list', id)}
+    <p class="count">${many}. ${TOGETHER}</p>
     ${fields.join('')}
-    <p class="hint">A predator and a prey cannot breed with each other on one device.</p>
     ${apart}`;
 }
 
+// A field or planet by itself. Its characters are the same on every version that has it.
+function fieldPage({ v, f }) {
+  const here = `field/${placeId(f.name)}`;
+  const everyone = adultsIn(v, f);
+  const button = (role, many) => `<button class="button" type="button" data-role="${role}">${role ? sign(ROLES[role]) : ''}<span>${role || 'All'} <b>${many}</b></span></button>`;
+  const on = versionsWith(f.name).map((x) => `<a class="on" data-version="${x.id}" href="#${x.id}">${safe(x.name)}${f.name === x.fields[0].name ? ', start' : ''}</a>`).join(' ');
+  return `${bar(safe(f.name))}
+    <div class="field"><div class="view">${scene(f.name)}</div>${stars}${face(f.kid)}<a class="button to-chart" href="#${here}/chart">${TREE}Growth chart</a></div>
+    <p class="count">${safe(f.name)} is on ${on}</p>
+    <div class="filter" role="group" aria-label="Show">${button('', everyone.length)}${Object.keys(ROLES).map((r) => button(r, everyone.filter((a) => a.role === r).length)).join('')}</div>
+    <p class="count">${TOGETHER}</p>
+    ${growing(v, f, here)}
+    <p class="nobody" role="status"></p>`;
+}
+
 function title(step) {
-  const role = step.role ? ` <span class="tag">${safe(step.role)}</span>` : '';
+  const role = step.role ? ` ${roleTag(step.role)}` : '';
   return `<div class="who">${face(step)}<h3 class="name">${safe(step.name)}${role}</h3></div>`;
 }
 
@@ -116,7 +180,7 @@ function facts(step) {
   return `<h4>Lasts</h4><p>${orGap(step.lasts)}</p>
     <h4>Needs</h4><ul><li>Hunger: ${orGap(step.needs.hunger)}</li><li>Happiness: ${orGap(step.needs.happiness)}</li><li>Sickness: ${orGap(step.needs.sickness)}</li></ul>
     <h4>How to get it</h4>${step.foods ? list(step.get).replace(`majority ${safe(step.foods.type)} icons`, `majority ${safe(step.foods.type)}${icon(step.foods.type)} icons`) : list(step.get)}
-    ${step.note?.length ? `<h4>Note</h4>${list(step.note)}` : ''}`;
+    ${step.role === null ? '<p class="gap">Prey or predator: not on the wiki</p>' : ''}${step.note?.length ? `<h4>Note</h4>${list(step.note)}` : ''}`;
 }
 const form = (step) => `<div class="form">${title(step)}${facts(step)}</div>`;
 
@@ -135,15 +199,33 @@ function feeding(v, young) {
   return `<div class="meals"><p class="type">${young.foods ? icon(young.foods.type) : ''}<span>${words}</span></p>${meals(v, { name: young.field }, young)}</div>`;
 }
 
-// Back leads to the chart when the life was opened from there.
-function lifePage(v, id, chart) {
-  const back = chart ? `<a class="button back" href="#${safe(chart)}">Back to the chart</a>` : `<a class="button back" href="#${v.id}">Back to ${safe(v.name)}</a>`;
+// A note that the wiki does not have on every version with this field says which ones have it.
+function withOwners(place, young) {
+  const on = versionsWith(place);
+  const owners = (n) => on.filter((v) => v.fields.find((f) => f.name === place).groups.some((g) => g.young.id === young.id && g.young.note?.includes(n)));
+  return { ...young, note: young.note?.map((n) => (owners(n).length === on.length ? n : `${n} (${listOf(owners(n))})`)) };
+}
+
+// From is the view it was opened from, and back leads there. Land is the field when that was the page of one.
+function lifePage(v, id, from, land) {
+  const base = land ? `field/${placeId(land.name)}` : v.id;
+  const back = backTo(from ?? base, isChart(from) ? 'the chart' : (land ?? v).name);
   const special = v.special.adult.id === id;
   const places = v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults.map((adult) => ({ adult, youngs: [g.young], kid: f.kid }))));
-  const life = special ? v.special : places.find((p) => p.adult.id === id);
-  if (!life) return `<header class="top"><h1 tabindex="-1">This character is not on ${safe(v.name)}.</h1>${back}</header>`;
+  const found = special ? v.special : places.find((p) => p.adult.id === id && (!land || p.kid === land.kid));
+  if (!found || (special && land && land !== v.fields[0])) return bar(`This character is not ${land ? safe(inPlace(land.name)) : `on ${safe(v.name)}`}.`, back);
+  const life = land && !special ? { ...found, youngs: found.youngs.map((y) => withOwners(land.name, y)) } : found;
+  let same = '';
+  if (land) {
+    const on = versionsWith(land.name);
+    const apart = life.youngs.some((y, i) => y.note?.join() !== found.youngs[i].note?.join());
+    if (special) same = `Only on ${safe(v.name)}.`;
+    else if (on.length === 1) same = `${safe(land.name)} is only on ${safe(v.name)}.`;
+    else same = `The same on ${listOf(on)}${apart ? ', apart from the note on the young form' : ''}.`;
+  }
   const step = (i, stage, inside) => `<section class="step" id="part-${i}"><h2 class="stage" tabindex="-1">${stage}</h2>${inside}</section>`;
-  return `${bar(`The life of ${safe(life.adult.name)}`, back, ['Baby', 'Kid', 'Young', 'Adult'].map((s, i) => [`part-${i}`, s]))}
+  const jumps = ['Baby', 'Kid', 'Young', 'Adult'].map((s, i) => `<button class="button" type="button" data-jump="part-${i}">${s}</button>`).join('');
+  return `${bar(`The life of ${safe(life.adult.name)}`, back, `<div class="jumps stages">${jumps}</div>`)}${same && `<p class="count same">${same}</p>`}
     <div class="steps">
       ${step(0, 'Baby', form(v.baby))}
       ${step(1, 'Kid', form(life.kid))}
@@ -153,21 +235,66 @@ function lifePage(v, id, chart) {
     <section class="foods"><h3>Foods, their points and how to get them</h3><div class="lists">${life.youngs.map((y) => feeding(v, y)).join('')}</div></section>`;
 }
 
+// Base is the version or the field that an address belongs to. Behind it stands a view, or else a character.
+const baseOf = (address) => address.match(/^(field\/)?[^/]*/)[0];
+const isChart = (address) => Boolean(address) && /^\/chart(\/|$)/.test(address.slice(baseOf(address).length));
+const isView = (address) => Boolean(address) && /^(\/(chart|list)(\/|$)|$)/.test(address.slice(baseOf(address).length));
+
 function show(address) {
-  const [versionId, characterId, place] = address.split('/');
-  const v = TAMA.versions.find((x) => x.id === versionId);
+  const [first, second, third] = address.split('/');
+  const land = first === 'field' ? lands.find((l) => placeId(l.f.name) === second) : undefined;
+  const v = land ? land.v : TAMA.versions.find((x) => x.id === first);
   document.body.dataset.version = v ? v.id : '';
   let page = startPage();
-  if (v && characterId === 'chart') page = chartPage(v, place || undefined);
-  else if (v) page = characterId ? lifePage(v, characterId, places[`${address} from`]) : versionPage(v);
+  const from = places[`${address} from`];
+  if (land && third === 'chart') page = landChart(land);
+  else if (land) page = third ? lifePage(v, third, from, land.f) : fieldPage(land);
+  else if (v && second === 'chart') page = chartPage(v, third || undefined);
+  else if (v && second === 'list') page = versionPage(v, third || undefined);
+  else if (v) page = second ? lifePage(v, second, from) : versionPage(v);
   document.getElementById('page').innerHTML = page;
   // First of all, as older Safari keeps the height and tilt a move has when the page is first measured.
   liven();
   // One name on the card of the young forms, before the width is noted: a shorter page can lose its scrollbar.
   showPick(0);
+  showLook();
+  showWay();
+  showRole(places[`${address} role`] ?? '');
   arrangeBar();
   arrangeCharts();
 }
+
+// A phone has room for one of the two ways in. It shows the one used last.
+function showWay() {
+  const way = places.way === 'place' ? 'place' : 'device';
+  document.querySelectorAll('.switch button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === way));
+  document.querySelectorAll('.door').forEach((d) => d.classList.toggle('chosen', d.id === way));
+}
+// The characters of a field that are shown: all, or one kind.
+function showRole(role) {
+  if (!document.querySelector('.filter')) return;
+  document.querySelectorAll('[data-role]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.role === role));
+  for (const part of document.querySelectorAll('.part')) {
+    const cards = [...part.querySelectorAll('.card')];
+    for (const c of cards) c.hidden = Boolean(role) && c.dataset.kind !== role;
+    part.hidden = cards.every((c) => c.hidden);
+  }
+  const none = [...document.querySelectorAll('.part')].every((p) => p.hidden);
+  document.querySelector('.nobody').textContent = none ? `No ${role.toLowerCase()} ${inPlace(document.querySelector('h1').textContent)}.` : '';
+}
+document.addEventListener('click', ({ target }) => {
+  const button = target.closest?.('[data-role], .switch button, .version, .land');
+  if (!button) return;
+  if (button.matches('[data-role]')) {
+    places[`${shown} role`] = button.dataset.role;
+    showRole(button.dataset.role);
+    return;
+  }
+  // A field opened from the welcome page shows all its characters.
+  if (button.matches('.land')) delete places[`${button.getAttribute('href').slice(1)} role`];
+  places.way = button.dataset.way ?? (button.matches('.land') ? 'place' : 'device');
+  if (button.dataset.way) showWay();
+});
 
 // Every star and every character moves in its own time, so that no two go in step.
 const between = (low, high) => low + Math.random() * (high - low);
@@ -190,9 +317,14 @@ function liven() {
 function placeStar(star) {
   const nth = [...star.parentNode.querySelectorAll('.star')].indexOf(star);
   const size = `${between(12, 19)}px`;
+  // On the header of the welcome page they keep to the right of the words.
+  if (star.closest('.hello')) {
+    Object.assign(star.style, { left: `${between(62, 68) + nth * 10}%`, top: `${between(8, 40)}%`, width: size, height: size });
+    return;
+  }
   // On the button of a version they stay above or below the name.
   let top = between(8, 62);
-  if (star.closest('.version')) top = Math.random() < 0.5 ? between(3, 14) : between(64, 72);
+  if (star.closest('.version')) top = Math.random() < 0.5 ? between(1, 8) : between(66, 72);
   Object.assign(star.style, { left: `${between(51, 62) + nth * 12.5}%`, top: `${top}%`, width: size, height: size });
 }
 // A star that has faded out comes back at another place.
@@ -200,17 +332,17 @@ document.addEventListener('animationiteration', ({ target }) => {
   if (target.matches('.star')) placeStar(target);
 });
 
-// On a phone the way back stands before the jumps, where there is room after them. It moves in the page itself,
-// so that the keyboard and a screen reader go the way the eye does.
+// On a phone the lightbulb stands before the buttons of the page, which have a row of their own. Where there is room it comes
+// after them. It moves in the page itself, so that the keyboard and a screen reader go the way the eye does.
 const narrow = matchMedia('(max-width: 699px)');
 function arrangeBar() {
   const top = document.querySelector('.top');
   const jumps = top?.querySelector('.jumps');
-  const back = top?.querySelector('.back');
-  if (jumps && (narrow.matches ? jumps.previousElementSibling : jumps.nextElementSibling) !== back) {
-    const inUse = document.activeElement === back;
-    jumps[narrow.matches ? 'before' : 'after'](back);
-    if (inUse) back.focus({ preventScroll: true });
+  const lamp = top?.querySelector('.lamp');
+  if (jumps && (narrow.matches ? jumps.previousElementSibling : jumps.nextElementSibling) !== lamp) {
+    const inUse = lamp.contains(document.activeElement);
+    jumps[narrow.matches ? 'before' : 'after'](lamp);
+    if (inUse) lamp.firstElementChild.focus({ preventScroll: true });
   }
   // What the keyboard or a jump brings into view stops below the bar.
   document.documentElement.style.setProperty('--bar', `${top?.offsetHeight ?? 0}px`);
@@ -295,27 +427,41 @@ function keepPick() {
 
 const readOn = new Date(`${TAMA.readOn}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 document.getElementById('bottom').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a>, the <a href="${WIKI}/Item_list">item list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p>
-  <p class="links"><a class="button" href="https://github.com/razingo/paradise-companion">Source on GitHub</a><a class="button" href="https://buymeacoffee.com/razingo" title="Buy me a coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm12 1h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 21h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><button class="button" type="button" id="look"></button></p>`;
+  <p class="links"><a class="button" href="https://github.com/razingo/paradise-companion">Source on GitHub</a><a class="button" href="https://buymeacoffee.com/razingo" title="Buy me a coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm12 1h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 21h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></p>`;
 
 // The look follows the device until somebody picks one. The browser remembers the pick, where it allows that.
-const LOOKS = [['', 'Look as the device'], ['light', 'Light look'], ['dark', 'Dark look']];
+const GLASS = 'M12 2.5a6.8 6.8 0 0 0-4 12.3c.7.6 1 1.2 1 2.2h6c0-1 .3-1.6 1-2.2a6.8 6.8 0 0 0-4-12.3z';
+const bulb = (fill, more = '') => sign(`<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${GLASS}" fill="${fill}"/>${more}<path d="M9.5 19.5h5M10.5 22h3"/></g>`);
+const LOOKS = [
+  // Half lit, lit and off.
+  ['', 'Follow device', bulb('none', '<path d="M12 2.5a6.8 6.8 0 0 1 4 12.3c-.7.6-1 1.2-1 2.2h-3z" fill="#fff3a6"/>')],
+  ['light', 'Light look', bulb('#fff3a6', '<path d="M2 3.5l2 1.3M1 10h2.2M22 3.5l-2 1.3M23 10h-2.2"/>')],
+  ['dark', 'Dark look', bulb('none')],
+];
 const darkDevice = matchMedia('(prefers-color-scheme: dark)');
 let look = '';
 try { look = localStorage['paradise-look'] ?? ''; } catch { /* no storage */ }
 // Something that is none of the three looks does not count.
 if (!LOOKS.some(([n]) => n === look)) look = '';
 function showLook() {
-  const [name, words] = LOOKS.find(([n]) => n === look);
+  const [name, words, picture] = LOOKS.find(([n]) => n === look);
   document.documentElement.classList.toggle('dark', name ? name === 'dark' : darkDevice.matches);
-  document.getElementById('look').textContent = words;
+  const button = document.getElementById('look');
+  if (button) button.innerHTML = `<span class="words">${words}</span>${picture}`;
 }
 darkDevice.addEventListener('change', showLook);
-document.getElementById('look').addEventListener('click', () => {
+let telling;
+document.addEventListener('click', ({ target }) => {
+  const button = target.closest?.('#look');
+  if (!button) return;
   [look] = LOOKS[(LOOKS.findIndex(([n]) => n === look) + 1) % LOOKS.length];
   try { localStorage['paradise-look'] = look; } catch { /* no storage */ }
   showLook();
+  // Nothing hovers on a phone, so after a tap the words stay for a moment.
+  button.classList.add('told');
+  clearTimeout(telling);
+  telling = setTimeout(() => button.classList.remove('told'), 2000);
 });
-showLook();
 
 // A picture file that is not there gets the drawing too.
 document.addEventListener('error', ({ target }) => {
@@ -356,18 +502,18 @@ let shown = null;
 function follow() {
   const address = location.hash.slice(1);
   const from = shown;
-  const version = address.split('/')[0];
-  const isChart = (a) => a?.startsWith(`${version}/chart`);
-  const isLife = address.includes('/') && !isChart(address);
+  const isLife = address !== '' && !isView(address);
+  const near = from !== null && baseOf(from) === baseOf(address);
   if (from !== null) {
     remember(from);
-    if (isLife) places[`${address} from`] = isChart(from) ? from : undefined;
+    if (isLife) places[`${address} from`] = near && isView(from) ? from : undefined;
   }
   show(address);
   let link = null;
   if (from !== null) {
-    if (isChart(address) && isChart(from)) link = document.querySelector('.tab[aria-current]');
-    else if (!isLife && from.startsWith(`${version}/`)) link = document.querySelector(`#page a[href="#${CSS.escape(from)}"]`);
+    // To the other view, to another field in the same one, or back from a life.
+    if (near && !isLife && isView(from)) link = document.querySelector(`${isChart(address) === isChart(from) ? '.tab' : '.views a'}[aria-current]`);
+    else if (near && !isLife) link = document.querySelector(`#page a[href="#${CSS.escape(from)}"]`);
     (link || document.querySelector('h1')).focus({ preventScroll: true });
   }
   const land = () => goTo(address, from, isLife, link);
@@ -418,16 +564,19 @@ document.addEventListener('scroll', ({ target }) => {
 document.addEventListener('click', ({ target }) => {
   const pick = target.closest?.('[data-pick]');
   const card = document.querySelector('.swipe');
-  if (pick) card.scrollTo({ left: card.children[pick.dataset.pick].offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (!pick) return;
+  // At once, not past the young form in the middle.
+  showPick(Number(pick.dataset.pick));
+  card.scrollLeft = card.children[pick.dataset.pick].offsetLeft;
 });
 
-// A button of the bar leads to its part, and the keyboard goes on from there. A button to a chart opens it from the start.
+// A button of the bar leads to its part, and the keyboard goes on from there. A button to a view opens it from the start.
 document.addEventListener('click', ({ target }) => {
-  const chart = target.closest?.('.to-chart, .tab')?.getAttribute('href').slice(1);
-  if (chart) {
-    delete places[chart];
-    delete places[`${chart} field`];
-    delete places[`${chart} width`];
+  const view = target.closest?.('.to-chart, .tab, .views a')?.getAttribute('href').slice(1);
+  if (view) {
+    delete places[view];
+    delete places[`${view} field`];
+    delete places[`${view} width`];
   }
   const jump = target.closest?.('[data-jump]');
   if (!jump) return;

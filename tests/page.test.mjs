@@ -31,11 +31,16 @@ const picked = (name) => browser.run(`(async () => {
   throw new Error('The card never came to ${name}');
 })()`);
 
-test('the start asks for the version and offers all seven', async () => {
+test('the welcome page has the name, a welcome and both ways in', async () => {
   await browser.open(page);
   assert.equal(await browser.run('document.title'), 'Paradise Companion');
-  has(await browser.text(), 'Which Tamagotchi Paradise do you have?', 'Pink Land', 'Blue Water', 'Purple Sky',
-    'Jade Forest', 'Orange Tropics', 'White Glacier', 'Neon Planets');
+  assert.equal(await browser.run('document.querySelector("h1").innerText'), 'Paradise Companion');
+  has(await browser.text(), 'Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.');
+  const ways = await browser.run('[...document.querySelectorAll(".door")].map((d) => [d.querySelector("h2").innerText, [...d.querySelectorAll("nav a")].map((a) => a.innerText.trim())])');
+  assert.deepEqual(ways, [
+    ['Choose your device', ['Pink Land', 'Blue Water', 'Purple Sky', 'Jade Forest', 'Orange Tropics', 'White Glacier', 'Neon Planets']],
+    ['Check out a field or planet', ['Land Field', 'Water Field', 'Sky Field', 'Forest Field', 'Tropical Field', 'Ice Field', 'Cosmic Planet', 'New Tamagotchi Planet', 'Tamagotchi Planet']],
+  ]);
 });
 
 test('a click goes from the start to a version, a life and back', async () => {
@@ -46,8 +51,8 @@ test('a click goes from the start to a version, a life and back', async () => {
   has(await browser.text(), 'The life of Mametchi');
   await browser.click('Back to Pink Land');
   has(await browser.text(), '49 characters you can breed');
-  await browser.click('Change');
-  has(await browser.text(), 'Which Tamagotchi Paradise do you have?');
+  await browser.click('Home');
+  has(await browser.text(), 'Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.');
   await browser.run('history.back()');
   await browser.run('new Promise((r) => setTimeout(r, 200))');
   has(await browser.text(), '49 characters you can breed');
@@ -114,14 +119,13 @@ test('the keyboard goes on from the character you came from', async () => {
 test('a version shows its fields in order, its special character and Bbmarutchi apart', async () => {
   await browser.open(`${page}#pink-land`);
   const text = await browser.text();
-  const order = ['Land Field', 'Special character, only on Pink Land', 'Sky Field', 'Water Field', 'Cannot breed'].map((t) => text.indexOf(t));
+  const order = ['A predator and a prey cannot breed with each other on one device.', 'Land Field', 'Special character, only on Pink Land', 'Sky Field', 'Water Field', 'Cannot breed'].map((t) => text.indexOf(t));
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
   assert.ok(order.every((i) => i >= 0), String(order));
   has(text, 'start field', 'unlocks as the planet levels up', 'From Roar Young', 'Chodracotchi',
-    'You can raise this one, but it cannot breed with other adults.',
-    'A predator and a prey cannot breed with each other on one device.');
+    '49 characters you can breed. A predator and a prey cannot breed with each other on one device.',
+    'You can raise this one, but it cannot breed with other adults.');
   hasNot(text, 'Mermarintchi', 'Yayacorntchi', 'start planet');
-  assert.deepEqual(await browser.run('[...document.querySelectorAll("[data-jump]")].map((b) => b.innerText)'), ['Land', 'Sky', 'Water']);
   assert.equal(await browser.run('document.querySelectorAll("a.card").length'), 49);
 });
 
@@ -167,6 +171,19 @@ test('a life shows the four steps with time, needs, foods and how to get there',
   has(steps[3], 'Adult', 'Mametchi', 'Until it dies, breeds or you pick a new egg', 'Drops by one every 60 minutes', '0 care mistakes');
 });
 
+test('a button of a young form shows it at once, without a way past the others', async () => {
+  await browser.size(1200);
+  await browser.open(`${page}#purple-sky/yayacorntchi`);
+  for (const i of [2, 0, 1]) {
+    const r = await browser.run(`(() => {
+      document.querySelectorAll('.pick')[${i}].click();
+      const card = document.querySelector('.swipe');
+      return [card.scrollLeft - card.children[${i}].offsetLeft, document.querySelector('.pick[aria-pressed="true"]').dataset.pick, [...document.querySelectorAll('.step')[2].querySelectorAll('.who')].findIndex((w) => !w.hidden)];
+    })()`);
+    assert.deepEqual(r, [0, String(i), i]);
+  }
+});
+
 test('a special character shows every young form it can come from', async () => {
   await browser.open(`${page}#neon-planets/mimimimitchi`);
   const young = '[...document.querySelectorAll(".step")[2].querySelectorAll("h3")].map((h) => h.innerText)';
@@ -208,10 +225,12 @@ test('the young form without a clear diet says how, and notes and second names a
 test('an address the app does not know still leads somewhere', async () => {
   await browser.open(`${page}#jade-forest/yayacorntchi`);
   has(await browser.text(), 'This character is not on Jade Forest.', 'Back to Jade Forest');
-  await browser.open(`${page}#%zz`);
-  has(await browser.text(), 'Which Tamagotchi Paradise do you have?');
-  await browser.open(`${page}#no-such-version`);
-  has(await browser.text(), 'Which Tamagotchi Paradise do you have?');
+  for (const address of ['#%zz', '#no-such-version', '#field', '#field/no-such-field', '#field/no-such-field/mametchi']) {
+    await browser.open(page + address);
+    has(await browser.text(), 'Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.');
+  }
+  await browser.open(`${page}#pink-land/list/ice-field`);
+  has(await browser.text(), 'This field is not on Pink Land.', 'Back to Pink Land');
 });
 
 test('every life opens, without an error and without the internet', async () => {
@@ -297,7 +316,7 @@ test('a value the wiki does not have is shown as a gap, and a missing picture as
     await browser.open(`${url}#pink-land/meowtchi`);
     const adult = await browser.run('document.querySelectorAll(".step")[3].innerText');
     assert.equal(adult.match(/not on the wiki/g)?.length, 4);
-    assert.equal(await browser.run('document.querySelectorAll(".step")[3].querySelectorAll("svg").length'), 1);
+    assert.equal(await browser.run('document.querySelectorAll(".step")[3].querySelectorAll("svg.face").length'), 1);
     await browser.open(`${url}#pink-land`);
     has(await browser.run('document.querySelector(\'a[href="#pink-land/meowtchi"]\').innerText'), 'Hunger');
     assert.equal(await browser.run('document.querySelector(\'a[href="#pink-land/meowtchi"] .needs\').innerText.match(/not on the wiki/g).length'), 3);
