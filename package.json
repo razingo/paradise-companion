@@ -1,10 +1,12 @@
 {
-  "name": "tama-paradise",
-  "version": "1.0.0",
+  "name": "paradise-companion",
+  "version": "1.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "import": "node scripts/import.mjs",
+    "site": "node scripts/build-site.mjs",
     "test": "node --test --test-timeout=60000 \"tests/*.test.mjs\""
   },
   "engines": { "node": ">=22" }

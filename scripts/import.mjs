@@ -1,5 +1,5 @@
 // Reads the saved wiki copies and writes data.js. With --fetch it gets new copies from the wiki first.
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { readParadise } from './read-wiki.mjs';
 
@@ -15,26 +15,26 @@ async function fetchPage(page) {
   return text;
 }
 
-// "Mametchi_paradise.png" on the wiki is images/mametchi-paradise.png (or .webp, .jpg) here.
+// "Mametchi_paradise.png" on the wiki is images/mametchi-paradise.webp here.
 export const pictureName = (wikiName) =>
-  wikiName.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  `${wikiName.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.webp`;
 
-function choosePictures(value, files) {
-  if (Array.isArray(value)) return value.map((v) => choosePictures(v, files));
+// Names the first picture that is not the wiki's placeholder. The files themselves are not part of the source.
+function choosePictures(value) {
+  if (Array.isArray(value)) return value.map(choosePictures);
   if (!value || typeof value !== 'object') return value;
   const copy = {};
   for (const [key, v] of Object.entries(value)) {
     if (key === 'pictures') {
-      const names = v.filter((n) => n !== 'Placeholder.png').map(pictureName);
-      copy.picture = names.map((n) => files.get(n)).find(Boolean) ?? null;
-    } else copy[key] = choosePictures(v, files);
+      const name = v.find((n) => n !== 'Placeholder.png');
+      copy.picture = name ? pictureName(name) : null;
+    } else copy[key] = choosePictures(v);
   }
   return copy;
 }
 
-export function dataFile({ list, article }, { version, readOn, images }) {
-  const files = new Map(images.map((f) => [f.replace(/\.[^.]+$/, ''), f]));
-  const out = { version, readOn, ...choosePictures(readParadise(list, article), files) };
+export function dataFile({ list, article }, { version, readOn }) {
+  const out = { version, readOn, ...choosePictures(readParadise(list, article)) };
   return `// Written by npm run import. Do not change it by hand.\nwindow.TAMA = ${JSON.stringify(out, null, 1)};\n`;
 }
 
@@ -48,18 +48,18 @@ async function run() {
     texts[name] = fresh ? await fetchPage(page) : readFileSync(new URL(`source/${name}.txt`, root), 'utf8');
   }
   if (fresh) readOn = new Date().toLocaleDateString('sv');
-  const folder = new URL('images/', root);
-  const images = existsSync(folder) ? readdirSync(folder) : [];
   // Everything is read before anything is written, so a page that cannot be read changes nothing.
-  const data = dataFile({ list: texts['character-list'], article: texts.article }, { version, readOn, images });
+  const data = dataFile({ list: texts['character-list'], article: texts.article }, { version, readOn });
   if (fresh) {
     for (const name of Object.keys(pages)) writeFileSync(new URL(`source/${name}.txt`, root), texts[name]);
     writeFileSync(dateFile, `{ "readOn": "${readOn}" }\n`);
   }
   writeFileSync(new URL('data.js', root), data);
 
-  const missing = [...data.matchAll(/"name": "([^"]*)"(?:(?!"name")[^])*?"picture": null/g)].map((m) => m[1]);
-  console.log(`data.js is written. Without a picture: ${[...new Set(missing)].join(', ') || 'none'}.`);
+  const folder = new URL('images/', root);
+  const named = [...new Set([...data.matchAll(/"picture": "([^"]+)"/g)].map((m) => m[1]))];
+  const missing = named.filter((n) => !existsSync(new URL(n, folder)));
+  console.log(`data.js is written. ${existsSync(folder) ? `Missing in images: ${missing.join(', ') || 'none'}.` : 'There is no images folder, so the app shows drawings.'}`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) await run();

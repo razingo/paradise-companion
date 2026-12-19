@@ -75,6 +75,8 @@ export async function openBrowser() {
     requests,
     run,
     size: (width, height = 900) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }),
+    // Asks for less motion, as a device set that way does, or ends that again.
+    stillness: (on) => send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: on ? 'reduce' : '' }] }),
     async open(url) {
       await send('Page.navigate', { url: 'about:blank' });
       await send('Page.navigate', { url });
