@@ -161,10 +161,11 @@ function show(address) {
   if (v && characterId === 'chart') page = chartPage(v, place || undefined);
   else if (v) page = characterId ? lifePage(v, characterId, places[`${address} from`]) : versionPage(v);
   document.getElementById('page').innerHTML = page;
+  // First of all, as older Safari keeps the height and tilt a move has when the page is first measured.
+  liven();
   arrangeBar();
   arrangeCharts();
   showPick(0);
-  liven();
 }
 
 // Every star and every character moves in its own time, so that no two go in step.
@@ -271,18 +272,24 @@ function showFieldAnew() {
 }
 addEventListener('scroll', watchField, true);
 // Turned from one narrow size to another, the field stays whole. A bar of the browser that slides away changes only the height.
-addEventListener('resize', () => {
+function keepWidth() {
   if (width === pageWidth()) return;
   arrangeCharts();
   showField();
-  // The young form in view stays in view.
-  const pressed = document.querySelector('.pick[aria-pressed="true"]');
-  if (pressed) document.querySelector('.swipe').scrollLeft = document.querySelector('.swipe').children[pressed.dataset.pick].offsetLeft;
-});
+  keepPick();
+}
+addEventListener('resize', keepWidth);
 roomy.addEventListener('change', () => {
   arrangeCharts();
   showFieldAnew();
+  keepPick();
 });
+// The young form in view stays in view at a new width.
+function keepPick() {
+  const pressed = document.querySelector('.pick[aria-pressed="true"]');
+  const card = document.querySelector('.swipe');
+  if (pressed) card.scrollLeft = card.children[pressed.dataset.pick].offsetLeft;
+}
 
 const readOn = new Date(`${TAMA.readOn}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 document.getElementById('bottom').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a>, the <a href="${WIKI}/Item_list">item list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p>
@@ -383,7 +390,10 @@ function showPick(i) {
   document.querySelectorAll('.swipe .form').forEach((f, n) => (n === i ? f.removeAttribute('aria-hidden') : f.setAttribute('aria-hidden', 'true')));
 }
 document.addEventListener('scroll', ({ target }) => {
-  if (target.matches?.('.swipe')) showPick(Math.round(target.scrollLeft / target.clientWidth));
+  if (!target.matches?.('.swipe')) return;
+  // A browser can report this before the new width. Then it was no swipe.
+  if (width === pageWidth()) showPick(Math.round(target.scrollLeft / target.clientWidth));
+  else keepWidth();
 }, true);
 document.addEventListener('click', ({ target }) => {
   const pick = target.closest?.('[data-pick]');
