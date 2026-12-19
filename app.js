@@ -6,10 +6,15 @@ const safe = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(
 const orGap = (text) => (text ? safe(text) : GAP);
 const list = (lines) => (lines.length ? `<ul>${lines.map((l) => `<li>${safe(l)}</li>`).join('')}</ul>` : `<p>${GAP}</p>`);
 
-function face(step) {
-  if (step.picture) return `<img class="face" src="images/${encodeURIComponent(step.picture)}" alt="" loading="lazy">`;
-  // No picture: a drawn stand-in, always in the same colour for the same name.
-  const hue = [...step.name].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 360, 7);
+function face({ name, picture }) {
+  return picture
+    ? `<img class="face" src="images/${encodeURIComponent(picture)}" data-name="${safe(name)}" alt="" loading="lazy">`
+    : standIn(name);
+}
+
+// Drawn where a picture is missing, always in the same colour for the same name.
+function standIn(name) {
+  const hue = [...name].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 360, 7);
   const colour = `hsl(${hue} 65% 70%)`;
   return `<svg class="face" viewBox="0 0 60 56" aria-hidden="true"><path d="M12 22 14 4 26 14ZM48 22 46 4 34 14Z" fill="${colour}"/><ellipse cx="30" cy="32" rx="24" ry="21" fill="${colour}"/><circle cx="22" cy="30" r="3"/><circle cx="38" cy="30" r="3"/><path d="M26 39q4 4 8 0" stroke="#000" stroke-width="2" fill="none"/></svg>`;
 }
@@ -27,7 +32,7 @@ function card(adult, address) {
 }
 
 function startPage() {
-  return `<h1>Which Tamagotchi Paradise do you have?</h1>
+  return `<h1 tabindex="-1">Which Tamagotchi Paradise do you have?</h1>
     <nav class="versions">${TAMA.versions.map((v) => `<a class="version" data-version="${v.id}" href="#${v.id}"><b>${safe(v.name)}</b></a>`).join('')}</nav>`;
 }
 
@@ -44,7 +49,7 @@ function versionPage(v) {
   const apart = v.cannotBreed
     ? `<section><h2>Cannot breed</h2><p>You can raise this one, but it cannot breed with other adults.</p><div class="cards">${card(v.cannotBreed)}</div></section>`
     : '';
-  return `<header class="top"><h1>${safe(v.name)}</h1><a class="button" href="#">Change version</a></header>
+  return `<header class="top"><h1 tabindex="-1">${safe(v.name)}</h1><a class="button" href="#">Change version</a></header>
     <p class="count">${adultsOf(v).length} characters you can breed</p>
     ${fields.join('')}
     <p class="hint">A predator and a prey cannot breed with each other on one device.</p>
@@ -72,9 +77,9 @@ function lifePage(v, id) {
   const special = v.special.adult.id === id;
   const places = v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults.map((adult) => ({ adult, youngs: [g.young], kid: f.kid }))));
   const life = special ? v.special : places.find((p) => p.adult.id === id);
-  if (!life) return `<header class="top"><h1>This character is not on ${safe(v.name)}.</h1>${back}</header>`;
+  if (!life) return `<header class="top"><h1 tabindex="-1">This character is not on ${safe(v.name)}.</h1>${back}</header>`;
   const step = (n, stage, inside) => `<section class="step"><p class="stage">${n}. ${stage}</p>${inside}</section>`;
-  return `<header class="top"><h1>The life of ${safe(life.adult.name)}</h1>${back}</header>
+  return `<header class="top"><h1 tabindex="-1">The life of ${safe(life.adult.name)}</h1>${back}</header>
     <div class="steps">
       ${step(1, 'Baby', form(v.baby))}
       ${step(2, 'Kid', form(life.kid))}
@@ -95,14 +100,36 @@ function show(address) {
 const readOn = new Date(`${TAMA.readOn}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 document.getElementById('bottom').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters and their pictures belong to Bandai. This is a fan page. Version ${safe(TAMA.version)}</p>`;
 
-// The version page keeps its place, so that Back leads to the card you came from.
-const places = {};
+// A picture file that is not there gets the drawing too.
+document.addEventListener('error', ({ target }) => {
+  if (target.matches?.('img.face')) target.outerHTML = standIn(target.dataset.name);
+}, true);
+
+// The version page keeps its place, so that Back leads to the card you came from, with the keyboard too.
+// The tab remembers the places while it is open. Without storage the browser does what it can by itself.
+let places = {};
+try {
+  places = JSON.parse(sessionStorage.places ?? '{}');
+  history.scrollRestoration = 'manual';
+} catch { /* no storage */ }
+function keepPlace() {
+  places[shown] = scrollY;
+  try { sessionStorage.places = JSON.stringify(places); } catch { /* no storage */ }
+}
+addEventListener('pagehide', keepPlace);
+document.addEventListener('visibilitychange', keepPlace);
 let shown = null;
 function follow() {
   const address = location.hash.slice(1);
-  if (shown !== null) places[shown] = scrollY;
+  const from = shown;
+  if (from !== null) places[from] = scrollY;
   show(address);
-  scrollTo(0, address.includes('/') ? 0 : places[address] ?? 0);
+  if (from !== null) {
+    const card = from.startsWith(`${address}/`) && document.querySelector(`a.card[href="#${CSS.escape(from)}"]`);
+    (card || document.querySelector('h1')).focus({ preventScroll: true });
+  }
+  // A life opened with a click starts at the top.
+  if (from !== null || history.scrollRestoration === 'manual') scrollTo(0, from !== null && address.includes('/') ? 0 : places[address] ?? 0);
   shown = address;
 }
 addEventListener('hashchange', follow);

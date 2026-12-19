@@ -45,6 +45,55 @@ test('going back to a version returns to the place you left', async () => {
   assert.equal(await browser.run('scrollY'), 0);
   await browser.click('Back to Pink Land');
   assert.equal(await browser.run('scrollY'), 1500);
+  // The same with the buttons of the browser: back to the life, forward to the version, back, forward.
+  for (const [go, y] of [['back', 0], ['forward', 1500], ['back', 0], ['forward', 1500]]) {
+    await browser.run(`new Promise((r) => { addEventListener('hashchange', () => setTimeout(r, 50), { once: true }); history.${go}(); })`);
+    assert.equal(await browser.run('scrollY'), y, go);
+  }
+});
+
+test('loading the page again keeps the place', async () => {
+  for (const address of ['#pink-land', '#pink-land/chodracotchi']) {
+    await browser.size(360);
+    await browser.open(page + address);
+    await browser.run('scrollTo(0, 900)');
+    await browser.reload();
+    assert.equal(await browser.run('scrollY'), 900, address);
+  }
+  await browser.size(1200);
+});
+
+test('the place is kept when the tab is put aside, and when the browser allows no storage', async () => {
+  await browser.open(`${page}#pink-land`);
+  await browser.run('scrollTo(0, 700); document.dispatchEvent(new Event("visibilitychange"))');
+  assert.equal(await browser.run('JSON.parse(sessionStorage.places)["pink-land"]'), 700);
+  const allow = await browser.onEveryPage('Object.defineProperty(window, "sessionStorage", { get() { throw new Error("blocked"); } })');
+  await browser.open(`${page}#blue-water`);
+  await browser.run('scrollTo(0, 1500)');
+  await browser.reload();
+  assert.equal(await browser.run('scrollY'), 1500);
+  await allow();
+});
+
+test('the characters of a group stand two by two where there is room', async () => {
+  const perRow = () => browser.run(`(() => {
+    const tops = [...document.querySelector('.cards').children].map((c) => c.offsetTop);
+    return tops.filter((t) => t === tops[0]).length;
+  })()`);
+  await browser.open(`${page}#pink-land`);
+  assert.equal(await perRow(), 2);
+  await browser.size(360);
+  assert.equal(await perRow(), 1);
+  await browser.size(1200);
+});
+
+test('the keyboard goes on from the character you came from', async () => {
+  const focused = () => browser.run('document.activeElement.getAttribute("href") ?? document.activeElement.tagName');
+  await browser.open(`${page}#pink-land`);
+  await browser.click('Eagletchi');
+  assert.equal(await focused(), 'H1');
+  await browser.click('Back to Pink Land');
+  assert.equal(await focused(), '#pink-land/eagletchi');
 });
 
 test('a version shows its fields in order, its special character and Bbmarutchi apart', async () => {
@@ -147,12 +196,14 @@ test('every character has a picture of its own that really opens', async () => {
       img.src = 'images/' + v.picture;
       await img.decode().catch(() => closed.push(v.name));
     }));
-    const adults = new Map();
-    TAMA.versions.forEach((v) => v.fields.forEach((f) => f.groups.forEach((g) => g.adults.forEach((a) => adults.set(a.id, a.picture)))));
-    return { closed, adults: adults.size, pictures: new Set(adults.values()).size };
+    const owners = {};
+    for (const v of names.values()) (owners[v.picture] ??= new Set()).add(v.name);
+    const shared = Object.entries(owners).filter(([, who]) => who.size > 1).map(([picture]) => picture);
+    return { closed, shared, pictures: Object.keys(owners).length };
   })()`);
   assert.deepEqual(result.closed, []);
-  assert.equal(result.pictures, result.adults);
+  assert.deepEqual(result.shared, []);
+  assert.equal(result.pictures, 176);
   await browser.open(`${page}#neon-planets/mimimimitchi`);
   assert.equal(await browser.run('document.querySelectorAll(".step img.face").length'), 6);
 });
@@ -160,7 +211,9 @@ test('every character has a picture of its own that really opens', async () => {
 test('the bottom of the page names the source, the owner and the version', async () => {
   await browser.open(page);
   const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-  has(await browser.text(), 'Facts from the character list and the Tamagotchi Paradise article on the Tamagotchi Wiki, read on 19 December 2026, CC BY-SA.',
+  const [year, month, day] = JSON.parse(readFileSync(join(root, 'source/read-on.json'), 'utf8')).readOn.split('-').map(Number);
+  const name = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month - 1];
+  has(await browser.text(), `Facts from the character list and the Tamagotchi Paradise article on the Tamagotchi Wiki, read on ${day} ${name} ${year}, CC BY-SA.`,
     'Tamagotchi, its characters and their pictures belong to Bandai. This is a fan page.', `Version ${version}`);
 });
 
@@ -174,6 +227,20 @@ test('nothing is cut off on a phone, and the steps stand below each other there'
   for (const address of ['', '#pink-land', '#neon-planets/mimimimitchi']) {
     await browser.open(page + address);
     assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), address);
+  }
+  for (const width of [320, 360, 619, 620, 900, 1000, 1099, 1100, 1200]) {
+    await browser.size(width);
+    const out = await browser.run(`(() => {
+      const out = new Set();
+      for (const v of TAMA.versions) {
+        for (const a of v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)).concat(v.special.adult)) {
+          show(v.id + '/' + a.id);
+          for (const step of document.querySelectorAll('.step')) if (step.scrollWidth > step.clientWidth) out.add(step.querySelector('h2').innerText);
+        }
+      }
+      return [...out];
+    })()`);
+    assert.deepEqual(out, [], `names run out of their card at ${width}`);
   }
   await browser.size(1200);
 });
@@ -193,6 +260,10 @@ test('a value the wiki does not have is shown as a gap, and a missing picture as
     assert.equal(await browser.run('document.querySelectorAll(".step")[3].querySelectorAll("svg").length'), 1);
     await browser.open(`${url}#pink-land`);
     has(await browser.run('document.querySelector(\'a[href="#pink-land/meowtchi"]\').innerText'), 'Hunger not on the wiki');
+    // The copy has no images folder, so every picture that data.js names is missing here.
+    await browser.open(`${url}#pink-land/mametchi`);
+    await browser.run('new Promise((r) => setTimeout(r, 300))');
+    assert.equal(await browser.run('document.querySelectorAll(".step svg.face").length'), 4);
   } finally {
     rmSync(copy, { recursive: true, force: true });
   }

@@ -80,6 +80,17 @@ export async function openBrowser() {
       await send('Page.navigate', { url });
       await until(url, () => run('document.readyState === "complete" && location.href !== "about:blank"').catch(() => false));
     },
+    // Runs a line before the scripts of every page from now on. Gives back a function that ends this.
+    async onEveryPage(source) {
+      const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source });
+      return () => send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    },
+    async reload() {
+      await run('window.old = true');
+      await send('Page.reload');
+      await until('the page to load again', () => run('!window.old && document.readyState === "complete"').catch(() => false));
+      await run('new Promise((r) => setTimeout(r, 50))');
+    },
     // Clicks the first link or button with this text and waits until the address has changed.
     async click(text) {
       const before = await run('location.href');

@@ -2,8 +2,9 @@
 // The expected values were read by hand from the wiki page, not taken from the program.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { readParadise } from '../scripts/read-wiki.mjs';
+import { dataFile } from '../scripts/import.mjs';
 
 const read = (name) => readFileSync(new URL(`../source/${name}.txt`, import.meta.url), 'utf8');
 const list = read('character-list');
@@ -184,4 +185,36 @@ test('an empty cell becomes a gap, not a guess', () => {
 
 test('a table the import cannot place stops it', () => {
   assert.throws(() => readParadise(list.replace('|Roar Species ', '|Rawr Species '), article), /Rawr/);
+});
+
+test('a wiki page that changed its form stops the import instead of leaving things out', () => {
+  const changed = (from, to) => {
+    const text = list.replaceAll(from, to);
+    assert.notEqual(text, list);
+    return () => readParadise(text, article);
+  };
+  assert.throws(changed('!Needs Rate', '!Needs'), /Needs Rate/);
+  assert.throws(changed('!Predator or Prey?', '!Role'), /Predator or Prey/);
+  assert.throws(changed('!Obtaining', '!How to get'), /Obtaining/);
+  assert.throws(changed("'''Hunger''':", "'''Hunger:'''"), /Hunger/);
+  assert.throws(changed("* '''Sickness''': 30%", "'''Sickness''': 30%"), /Sickness/);
+  assert.throws(changed('* 0 care mistakes', '0 care mistakes'), /0 care mistakes/);
+  assert.throws(changed('Meat: Obtained from', 'Meat: You get it from'), /foods.*Meat/);
+  assert.throws(changed('icons in its Tama Cells\n|\n|-', 'symbols\n|\n|-'), /foods/);
+});
+
+test('a lost lifespan or a lost version stops the import too', () => {
+  assert.throws(() => readParadise(list.replace("'''Kid''': 24-28", "'''Kid Stage''': 24-28"), article), /lifespan.*Kid/i);
+  const reworded = article.replace('[[Manapatchi]] is the special character exclusive to this version', '[[Manapatchi]] is the exclusive special character');
+  assert.notEqual(reworded, article);
+  assert.throws(() => readParadise(list, reworded), /Manapatchi/);
+});
+
+test('data.js holds what the saved wiki copies say', () => {
+  const root = new URL('../', import.meta.url);
+  const json = (f) => JSON.parse(readFileSync(new URL(f, root), 'utf8'));
+  const expected = dataFile({ list, article }, {
+    version: json('package.json').version, readOn: json('source/read-on.json').readOn, images: readdirSync(new URL('images/', root)),
+  });
+  assert.ok(readFileSync(new URL('data.js', root), 'utf8') === expected, 'Run npm run import');
 });
