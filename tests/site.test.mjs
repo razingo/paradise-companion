@@ -68,7 +68,7 @@ test('the website holds the app and its pictures, and nothing else', { skip: pic
   const copy = copyOfProject({ withPictures: true });
   let site;
   try {
-    mkdirSync(join(copy, 'images/.git'));
+    mkdirSync(join(copy, 'images/.git'), { recursive: true });
     writeFileSync(join(copy, 'images/notes.txt'), 'not for the site');
     mkdirSync(join(copy, 'site'));
     writeFileSync(join(copy, 'site/old.txt'), 'left from an earlier build');
