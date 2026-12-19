@@ -157,12 +157,14 @@ test('a special character shows every young form it can come from', async () => 
   assert.deepEqual(await browser.run(young), ['Piko Young', 'Slithr Young', 'Orbit Young']);
   has(await browser.text(), 'It can come from any of these young forms.',
     'Foods that count as Squiggle Ham: Squiggle Ham, Squiggle Sausages, Invader Sandwich');
-  hasNot(await browser.text(), '5 food points');
+  has(await browser.text(), '5 food points add one icon.');
 });
 
 test('the young form without a clear diet says how, and notes and second names are shown', async () => {
   await browser.open(`${page}#purple-sky/gemtchi`);
   has(await browser.text(), 'Feed only meals with no points, such as Pellets, or equal amounts of different types.');
+  await browser.open(`${page}#neon-planets/mametchi`);
+  has(await browser.text(), 'Feed only meals with no points, such as Cereal, or equal amounts of different types.');
   await browser.open(`${page}#purple-sky/horhotchi`);
   has(await browser.text(), 'Flap Young is misnamed as "Chirp Young" on the device');
   await browser.open(`${page}#purple-sky/papillotchi`);
@@ -235,8 +237,8 @@ test('the bottom of the page names the source, the owner and the version', async
   const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
   const [year, month, day] = JSON.parse(readFileSync(join(root, 'source/read-on.json'), 'utf8')).readOn.split('-').map(Number);
   const name = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month - 1];
-  has(await browser.text(), `Facts from the character list and the Tamagotchi Paradise article on the Tamagotchi Wiki, read on ${day} ${name} ${year}, CC BY-SA.`,
-    'Tamagotchi, its characters, its fields and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai.', `Version ${version}`);
+  has(await browser.text(), `Facts from the character list, the item list and the Tamagotchi Paradise article on the Tamagotchi Wiki, read on ${day} ${name} ${year}, CC BY-SA.`,
+    'Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai.', `Version ${version}`);
 });
 
 test('nothing is cut off on a phone, and the steps stand below each other there', async () => {
@@ -270,7 +272,7 @@ test('nothing is cut off on a phone, and the steps stand below each other there'
 test('a value the wiki does not have is shown as a gap, and a missing picture as a drawing', async () => {
   const copy = mkdtempSync(join(tmpdir(), 'tama-gap-'));
   try {
-    for (const f of ['index.html', 'style.css', 'app.js']) cpSync(join(root, f), join(copy, f));
+    for (const f of ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js']) cpSync(join(root, f), join(copy, f));
     const data = readFileSync(join(root, 'data.js'), 'utf8');
     writeFileSync(join(copy, 'data.js'), `${data}
       const a = TAMA.versions[0].fields[0].groups[0].adults[0];
@@ -296,7 +298,7 @@ test('a value the wiki does not have is shown as a gap, and a missing picture as
 });
 
 const SIZES = [[320, 568], [390, 844], [844, 390], [820, 1180]];
-const PLACES = ['', '#pink-land', '#neon-planets', '#pink-land/mametchi', '#neon-planets/mimimimitchi', '#orange-tropics/namakemotchi'];
+const PLACES = ['', '#pink-land', '#neon-planets', '#pink-land/mametchi', '#neon-planets/mimimimitchi', '#orange-tropics/namakemotchi', '#pink-land/chart/land-field', '#neon-planets/chart/all'];
 
 test('at every size the page fits, also with a wide font, and every button is at least 44 high', async () => {
   for (const [width, height] of SIZES) {
@@ -349,7 +351,7 @@ test('the bar stays on top, and its buttons jump to the fields and to the steps 
 test('the Tab key goes through the bar in the order the eye does, with a ring that can be seen', async () => {
   for (const [width, height] of [...SIZES, [1200, 900]]) {
     await browser.size(width, height);
-    for (const address of ['#neon-planets', '#pink-land/mametchi']) {
+    for (const address of ['#neon-planets', '#pink-land/mametchi', '#neon-planets/chart/tamagotchi-planet']) {
       await browser.open(page + address);
       const count = await browser.run(`(() => {
         const probe = document.querySelector('.top').appendChild(document.createElement('p'));
@@ -386,13 +388,18 @@ test('turning the device puts the bar in order again and keeps the keyboard wher
     await turn(844, 390);
     assert.deepEqual(await bar(), { order: ['H1', 'jumps', 'button back'], focus: words });
   }
+  await turn(844, 390);
+  await browser.open(`${page}#pink-land/chart/land-field`);
+  await browser.run("[...document.querySelectorAll('.top .button')].find((b) => b.innerText === 'Sky').focus()");
+  await turn(390, 844);
+  assert.deepEqual(await bar(), { order: ['H1', 'button back', 'jumps'], focus: 'Sky' });
   await browser.size(1200);
 });
 
 test('from 700 wide the bar is one row, also with the longest titles', async () => {
   for (const width of [700, 768, 844, 1200]) {
     await browser.size(width, 390);
-    for (const address of ['#orange-tropics/tropical-potsunentchi', '#white-glacier/namakemotchi', '#neon-planets/mimimimitchi', '#neon-planets']) {
+    for (const address of ['#orange-tropics/tropical-potsunentchi', '#white-glacier/namakemotchi', '#neon-planets/mimimimitchi', '#neon-planets', '#neon-planets/chart/all', '#orange-tropics/chart/ice-field']) {
       await browser.open(page + address);
       const rows = await browser.run(`[...document.querySelectorAll('.top > *')].map((e) => { const r = e.getBoundingClientRect(); return Math.round(r.top + r.height / 2); })`);
       assert.ok(Math.max(...rows) - Math.min(...rows) <= 2, `${width} ${address} ${rows}`);
@@ -417,7 +424,7 @@ test('every step of a life has its stage as a headline, without a number', async
 
 test('the page moves, and holds still where the device asks for less motion', async () => {
   const moving = () => browser.run('document.getAnimations().filter((a) => a.playState === "running").length');
-  for (const address of ['', '#pink-land', '#pink-land/mametchi']) {
+  for (const address of ['', '#pink-land', '#pink-land/mametchi', '#pink-land/chart/land-field']) {
     await browser.open(page + address);
     assert.ok(await moving() > 0, `nothing moves at ${address}`);
     await browser.stillness(true);

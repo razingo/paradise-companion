@@ -1,5 +1,15 @@
 # Changelog
 
+## Version 1.2.0: growth chart
+
+- A growth chart for each field and planet of each version, from the baby to its adults. Open it from the picture of a field, and switch on top to another field or to all three.
+- Pictures show what each step takes: the icons of the field, the type of food, how often hunger and happiness are filled, and the care mistakes.
+- The foods of each type have their pictures and their points, from the item list on the Tamagotchi Wiki.
+- Each food says how to get it: from an Egg Hunt, cooked from three of another food, from the Lab Shop with its price, or from a Lab Tama.
+- A tap on an adult opens its life, and the way back leads to the chart again.
+- A life says on every version that 5 food points add one icon, and names Cereal where it replaces Pellets.
+- Where the pictures are missing, the icons and foods have drawings too.
+
 ## Version 1.1.0: share by link
 
 - The app is called Paradise Companion now.

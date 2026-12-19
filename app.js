@@ -1,4 +1,4 @@
-// Draws the page for the address behind the #: nothing, a version, or a version and a character.
+// Draws the page for the address behind the #: nothing, a version, a version and a character, or a version and its growth chart.
 const GAP = 'not on the wiki';
 const WIKI = 'https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise';
 
@@ -43,7 +43,7 @@ const stars = ['one', 'two', 'three'].map((n) => `<svg class="star ${n}" viewBox
 // The picture of a field or planet. Its file has the name of the place.
 const scene = (place) => (TAMA.drawn
   ? drawnScene(place)
-  : `<img class="scene" src="images/${safe(place.toLowerCase().replaceAll(' ', '-'))}.webp" data-place="${safe(place)}" alt="">`);
+  : `<img class="scene" src="images/${placeId(place)}.webp" data-place="${safe(place)}" alt="">`);
 
 // Drawn where the picture of a place is missing: the sky, the ground, and what stands there.
 const hills = (far, near) => `<path d="M0 62Q25 38 52 58T100 50V100H0Z" fill="${far}"/><path d="M0 80Q35 60 64 76T100 72V100H0Z" fill="${near}"/>`;
@@ -85,31 +85,35 @@ function startPage() {
 
 const adultsOf = (v) => [...v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)), v.special.adult];
 
+// Whether a version starts with this field, or when it unlocks.
+function whenOpen(v, f) {
+  const kind = f.name.endsWith('Planet') ? 'planet' : 'field';
+  return f === v.fields[0] ? `<span class="tag">start ${kind}</span>` : `<span class="tag later">unlocks as ${safe(v.unlocks)}</span>`;
+}
+
 function versionPage(v) {
   const cards = (adults) => `<div class="cards">${adults.map((a) => card(a, `${v.id}/${a.id}`)).join('')}</div>`;
   const fields = v.fields.map((f, i) => {
-    const kind = f.name.endsWith('Planet') ? 'planet' : 'field';
-    const when = i === 0 ? `<span class="tag">start ${kind}</span>` : `<span class="tag later">unlocks as ${safe(v.unlocks)}</span>`;
     const special = i === 0 ? `<h3>Special character, only on ${safe(v.name)}</h3>${cards([v.special.adult])}` : '';
-    return `<section id="part-${i}"><div class="field"><div class="view">${scene(f.name)}</div>${stars}${face(f.kid)}<h2 tabindex="-1">${safe(f.name)} ${when}</h2></div>${f.groups.map((g) => `<h3>From ${safe(g.young.name)}</h3>${cards(g.adults)}`).join('')}${special}</section>`;
+    return `<section id="part-${i}"><div class="field"><div class="view">${scene(f.name)}</div>${stars}${face(f.kid)}${chartButton(v, f)}<h2 tabindex="-1">${safe(f.name)} ${whenOpen(v, f)}</h2></div>${f.groups.map((g) => `<h3>From ${safe(g.young.name)}</h3>${cards(g.adults)}`).join('')}${special}</section>`;
   });
   const apart = v.cannotBreed
     ? `<section><h2>Cannot breed</h2><p>You can raise this one, but it cannot breed with other adults.</p><div class="cards">${card(v.cannotBreed)}</div></section>`
     : '';
-  return `${bar(safe(v.name), '<a class="button back" href="#">Change</a>', v.fields.map((f, i) => [`part-${i}`, f.name.replace(/ (Field|Planet)$/, '')]))}
+  return `${bar(safe(v.name), '<a class="button back" href="#">Change</a>', v.fields.map((f, i) => [`part-${i}`, shortPlace(f.name)]))}
     <p class="count">${adultsOf(v).length} characters you can breed</p>
     ${fields.join('')}
     <p class="hint">A predator and a prey cannot breed with each other on one device.</p>
     ${apart}`;
 }
 
-function form(step, foodPoints) {
+function form(step) {
   let foods = '';
   if (step.foods) {
     const also = step.foods.also ? ` (the wiki also says ${safe(step.foods.also)})` : '';
-    foods = `<p class="foods">Foods that count as ${safe(step.foods.type)}${also}: ${safe(step.foods.list.join(', '))}.${foodPoints ? ' 5 food points add one icon.' : ''}</p>`;
+    foods = `<p class="foods">Foods that count as ${safe(step.foods.type)}${also}: ${safe(step.foods.list.join(', '))}. 5 food points add one icon.</p>`;
   } else if (step.noDiet) {
-    foods = '<p class="foods">Feed only meals with no points, such as Pellets, or equal amounts of different types.</p>';
+    foods = `<p class="foods">Feed only meals with no points, such as ${safe(always(step.field).name)}, or equal amounts of different types.</p>`;
   }
   const role = step.role ? ` <span class="tag">${safe(step.role)}</span>` : '';
   return `<div class="form"><div class="who">${face(step)}<h3 class="name">${safe(step.name)}${role}</h3></div>
@@ -119,8 +123,9 @@ function form(step, foodPoints) {
     ${step.note?.length ? `<h4>Note</h4>${list(step.note)}` : ''}</div>`;
 }
 
-function lifePage(v, id) {
-  const back = `<a class="button back" href="#${v.id}">Back to ${safe(v.name)}</a>`;
+// Back leads to the chart when the life was opened from there.
+function lifePage(v, id, chart) {
+  const back = chart ? `<a class="button back" href="#${safe(chart)}">Back to the chart</a>` : `<a class="button back" href="#${v.id}">Back to ${safe(v.name)}</a>`;
   const special = v.special.adult.id === id;
   const places = v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults.map((adult) => ({ adult, youngs: [g.young], kid: f.kid }))));
   const life = special ? v.special : places.find((p) => p.adult.id === id);
@@ -130,19 +135,21 @@ function lifePage(v, id) {
     <div class="steps">
       ${step(0, 'Baby', form(v.baby))}
       ${step(1, 'Kid', form(life.kid))}
-      ${step(2, 'Young', (special ? '<p>It can come from any of these young forms.</p>' : '') + life.youngs.map((y) => form(y, v.foodPoints)).join(''))}
+      ${step(2, 'Young', (special ? '<p>It can come from any of these young forms.</p>' : '') + life.youngs.map((y) => form(y)).join(''))}
       ${step(3, 'Adult', form(life.adult))}
     </div>`;
 }
 
 function show(address) {
-  const [versionId, characterId] = address.split('/');
+  const [versionId, characterId, place] = address.split('/');
   const v = TAMA.versions.find((x) => x.id === versionId);
   document.body.dataset.version = v ? v.id : '';
   let page = startPage();
-  if (v) page = characterId ? lifePage(v, characterId) : versionPage(v);
+  if (v && characterId === 'chart') page = chartPage(v, place);
+  else if (v) page = characterId ? lifePage(v, characterId, places[`${address} from`]) : versionPage(v);
   document.getElementById('page').innerHTML = page;
   arrangeBar();
+  arrangeCharts();
 }
 
 // On a phone the way back stands before the jumps, where there is room after them. It moves in the page itself,
@@ -162,25 +169,66 @@ function arrangeBar() {
 }
 addEventListener('resize', arrangeBar);
 
+// All three charts stand below each other where there is room for it, otherwise side by side, and a swipe leads to the next.
+const roomy = matchMedia('(min-width: 1000px)');
+let field = 0;
+function arrangeCharts() {
+  const charts = document.querySelector('.charts');
+  if (!charts) return;
+  // The keyboard can move what is wider than the page.
+  if (roomy.matches) charts.removeAttribute('tabindex');
+  else charts.tabIndex = 0;
+  charts.dataset.beside = !roomy.matches;
+}
+function watchField() {
+  const charts = document.querySelector('.charts');
+  // While the device turns, the page scrolls by itself. The field from before counts then.
+  if (!charts || charts.dataset.beside !== String(!roomy.matches)) return;
+  const parts = [...charts.children];
+  const box = charts.getBoundingClientRect();
+  const past = parts.filter((p) => (roomy.matches ? p.getBoundingClientRect().top < innerHeight / 2 : p.getBoundingClientRect().left < box.left + box.width / 2));
+  field = Math.max(0, past.length - 1);
+}
+function showField() {
+  const charts = document.querySelector('.charts');
+  const part = charts?.children[field];
+  if (!part) return;
+  if (roomy.matches) part.scrollIntoView();
+  else charts.scrollLeft += part.getBoundingClientRect().left - charts.firstElementChild.getBoundingClientRect().left - charts.scrollLeft;
+}
+addEventListener('scroll', watchField, true);
+roomy.addEventListener('change', () => {
+  const charts = document.querySelector('.charts');
+  if (!charts) return;
+  arrangeCharts();
+  if (!roomy.matches) charts.scrollIntoView();
+  showField();
+});
+
 const readOn = new Date(`${TAMA.readOn}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-document.getElementById('bottom').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, its fields and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p>
+document.getElementById('bottom').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a>, the <a href="${WIKI}/Item_list">item list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p>
   <p class="links"><a class="button" href="https://github.com/razingo/paradise-companion">Source on GitHub</a><a class="button" href="https://buymeacoffee.com/razingo" title="Buy me a coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm12 1h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 21h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></p>`;
 
 // A picture file that is not there gets the drawing too.
 document.addEventListener('error', ({ target }) => {
   if (target.matches?.('img.face')) target.outerHTML = standIn(target.dataset.name);
   if (target.matches?.('img.scene')) target.outerHTML = drawnScene(target.dataset.place);
+  if (target.matches?.('img.cell, img.meal')) target.outerHTML = drawnArt(target.classList[0], target.dataset.name);
 }, true);
 
-// The version page keeps its place, so that Back leads to the card you came from, with the keyboard too.
+// A version and a chart keep their place, so that Back leads to the character you came from, with the keyboard too.
 // The tab remembers the places while it is open. Without storage the browser does what it can by itself.
 let places = {};
 try {
   places = JSON.parse(sessionStorage.places ?? '{}');
   history.scrollRestoration = 'manual';
 } catch { /* no storage */ }
+function remember(address) {
+  places[address] = scrollY;
+  if (document.querySelector('.charts')) places[`${address} field`] = field;
+}
 function keepPlace() {
-  places[shown] = scrollY;
+  remember(shown);
   try { sessionStorage.places = JSON.stringify(places); } catch { /* no storage */ }
 }
 addEventListener('pagehide', keepPlace);
@@ -189,21 +237,35 @@ let shown = null;
 function follow() {
   const address = location.hash.slice(1);
   const from = shown;
-  if (from !== null) places[from] = scrollY;
+  const version = address.split('/')[0];
+  const isChart = (a) => a?.startsWith(`${version}/chart`);
+  const isLife = address.includes('/') && !isChart(address);
+  if (from !== null) {
+    remember(from);
+    if (isLife) places[`${address} from`] = isChart(from) ? from : undefined;
+  }
   show(address);
   if (from !== null) {
-    const card = from.startsWith(`${address}/`) && document.querySelector(`a.card[href="#${CSS.escape(from)}"]`);
-    (card || document.querySelector('h1')).focus({ preventScroll: true });
+    const link = isChart(address) && isChart(from) ? '.tab[aria-current]'
+      : !isLife && from.startsWith(`${version}/`) && `#page a[href="#${CSS.escape(from)}"]`;
+    ((link && document.querySelector(link)) || document.querySelector('h1')).focus({ preventScroll: true });
   }
   // A life opened with a click starts at the top.
-  if (from !== null || history.scrollRestoration === 'manual') scrollTo(0, from !== null && address.includes('/') ? 0 : places[address] ?? 0);
+  if (from !== null || history.scrollRestoration === 'manual') scrollTo(0, from !== null && isLife ? 0 : places[address] ?? 0);
+  field = places[`${address} field`] ?? 0;
+  if (!roomy.matches) showField();
   shown = address;
 }
 addEventListener('hashchange', follow);
 follow();
 
-// A button of the bar leads to its part, and the keyboard goes on from there.
+// A button of the bar leads to its part, and the keyboard goes on from there. A button to a chart opens it from the start.
 document.addEventListener('click', ({ target }) => {
+  const chart = target.closest?.('.to-chart, .tab')?.getAttribute('href').slice(1);
+  if (chart) {
+    delete places[chart];
+    delete places[`${chart} field`];
+  }
   const jump = target.closest?.('[data-jump]');
   if (!jump) return;
   const part = document.getElementById(jump.dataset.jump);

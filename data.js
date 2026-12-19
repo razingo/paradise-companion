@@ -1,6 +1,6 @@
 // Written by npm run import. Do not change it by hand.
 window.TAMA = {
- "version": "1.1.0",
+ "version": "1.2.0",
  "readOn": "2026-12-19",
  "versions": [
   {
