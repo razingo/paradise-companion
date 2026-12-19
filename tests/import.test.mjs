@@ -9,7 +9,8 @@ import { dataFile, pictureReport } from '../scripts/import.mjs';
 const read = (name) => readFileSync(new URL(`../source/${name}.txt`, import.meta.url), 'utf8');
 const list = read('character-list');
 const article = read('article');
-const data = readParadise(list, article);
+const items = read('item-list');
+const data = readParadise(list, article, items);
 
 const version = (id) => data.versions.find((v) => v.id === id);
 const groups = (v) => v.fields.flatMap((f) => f.groups.map((g) => ({ ...g, field: f })));
@@ -119,8 +120,140 @@ test('foods are found by their icon, also where the wiki uses two names', () => 
   assert.deepEqual(find('white-glacier', 'Konkotchi').young.foods.list, ['Chashu Pork', 'Peking Meat', 'Warm Buns']);
 });
 
-test('only the first three versions say how many points make a food icon', () => {
-  assert.deepEqual(data.versions.filter((v) => v.foodPoints).map((v) => v.id), ['pink-land', 'blue-water', 'purple-sky']);
+// What the growth chart needs on top: icons, foods with their points, and how to get them.
+
+const food = (type, name) => data.foods[type].find((f) => f.name === name);
+
+test('each field has its icon, and each type of food too', () => {
+  assert.deepEqual(data.versions.map((v) => v.fields.map((f) => f.icon)), [
+    ['leaf', 'cloud', 'bubble'],
+    ['bubble', 'leaf', 'cloud'],
+    ['cloud', 'bubble', 'leaf'],
+    ['bamboo', 'leaf', 'bubble'],
+    ['hibiscus', 'snowflake', 'bamboo'],
+    ['snowflake', 'hibiscus', 'bamboo'],
+    ['Cosmic Planet', 'New Tamagotchi Planet', 'Tamagotchi Planet'],
+  ]);
+  // 9 fields, 27 types of food and 3 for care. Neon Planets uses the leaf, the bubble and the cloud again, for foods.
+  assert.equal(Object.keys(data.icons).length, 39);
+  assert.equal(new Set(Object.values(data.icons).map((i) => i.pictures[0])).size, 36);
+  assert.deepEqual(['hunger', 'happiness', 'mistake', 'leaf', 'Land', 'Peking Meat'].map((i) => data.icons[i].pictures[0]), [
+    'HungerCellIcon.png', 'HappyCellIcon.png', 'CareMissCellIcon.png', 'LandFieldCellIcon.png', 'LandFieldCellIcon.png', 'DuckCellIcon.png',
+  ]);
+});
+
+test('every food of every type has its points and its way, the fewest points first', () => {
+  const types = new Map(data.versions.flatMap((v) => groups(v)).filter((g) => g.young.foods).map((g) => [g.young.foods.type, g.young.foods.list]));
+  assert.equal(types.size, 27);
+  assert.deepEqual(Object.keys(data.foods).sort(), [...types.keys()].sort());
+  for (const [type, names] of types) {
+    const foods = data.foods[type];
+    assert.deepEqual(foods.filter((f) => !f.way.lab).map((f) => f.name).sort(), [...names].sort(), type);
+    assert.deepEqual(foods.map((f) => f.points), foods.map((f) => f.points).sort(), type);
+  }
+  assert.equal(Object.values(data.foods).flat().length, 95);
+  const all = [...Object.values(data.foods).flat(), ...data.always];
+  assert.equal(new Set(all.map((f) => f.pictures[0])).size, 87);
+});
+
+test('foods, points and ways read by hand', () => {
+  assert.deepEqual(data.foods.Meat, [
+    { name: 'Small Meat', points: 1, way: { egg: 'Land Field', at: ['volcano'], level: 1 }, pictures: ['03 SmallMeat Paradise sprite.png'] },
+    { name: 'Big Meat', points: 2, way: { egg: 'Land Field', at: ['volcano'], level: 1 }, pictures: ['02 BigMeat Paradise sprite.png'] },
+    { name: 'Steak', points: 4, way: { cook: 'Small Meat', level: 5, price: '600G', shopLevel: 6 }, pictures: ['20 Steak Paradise sprite.png'] },
+  ]);
+  // The fan charts have these two the other way round. The wiki counts.
+  assert.equal(food('Pomegranate', 'Persimmon').points, 2);
+  assert.equal(food('Pomegranate', 'Pomegranate').points, 1);
+  // The wiki names them Carrot, Beet and Northen Seafood on its other page.
+  assert.deepEqual(food('Carrot', 'Carrots').way, { egg: 'Land Field', at: ['spring'], level: 1 });
+  assert.deepEqual(food('Carrot', 'Shredded Carrots').way, { cook: 'Carrots', level: 5, price: '400G', shopLevel: 6 });
+  assert.deepEqual(food('Red Berries', 'Borscht').way, { cook: 'Beets', level: 3, price: '700G', shopLevel: 3 });
+  assert.equal(food('Northern Seafood', 'Northern Seafood').points, 2);
+  // The points of Syrup stand under Honey, and the shop of this food is written small.
+  assert.equal(food('Syrup', 'Flower Syrup').points, 2);
+  assert.deepEqual(food('Plankton', 'Plankton Dumplings').way, { cook: 'Meal Plankton', level: 5, price: '300G', shopLevel: 6 });
+  // The same food counts for another type on Neon Planets, and its way is another one there.
+  assert.deepEqual(food('Land', 'Big Meat').way, { egg: 'New Tamagotchi Planet', at: ['volcano'], level: 4 });
+  assert.deepEqual(food('Fluffy', 'Rice Ball').way, { egg: 'Tamagotchi Planet', at: ['volcano', 'spring'], level: 6 });
+  assert.deepEqual(food('Squiggle Ham', 'Invader Sandwich').way, { cook: 'Squiggle Ham', level: 3, price: '600G', shopLevel: 3 });
+});
+
+test('the foods of the Lab Tamas stand with their type, and Cereal takes the place of Pellets on one planet', () => {
+  const labs = Object.entries(data.foods).flatMap(([type, foods]) => foods.filter((f) => f.way.lab).map((f) => [type, f.name, f.points, f.way]));
+  assert.deepEqual(labs.sort((a, b) => a[1].localeCompare(b[1])), [
+    ['Plankton', "Hors D'oeuvre", 4, { lab: 'Royal Kingdom', opened: 'Fall 2026', price: '300G' }],
+    ['Peking Meat', 'Lion Platter', 4, { lab: 'Savanna Land', opened: 'Summer 2025', price: '440G' }],
+    ['Carrot', 'Meerkat Hot Dog', 4, { lab: 'Savanna Land', opened: 'Summer 2025', price: '300G' }],
+    ['Syrup', 'Poop Toast Set', 4, { lab: 'Poo Park', opened: 'Fall 2025', price: '193G' }],
+    ['Chicken', 'Protein Salad', 4, { lab: 'Tamacho Camp', opened: 'Summer 2026', price: '260G' }],
+  ]);
+  assert.deepEqual(data.always, [
+    { name: 'Pellets', on: null, pictures: ['01 Pellets Paradise sprite.png'] },
+    { name: 'Cereal', on: 'Tamagotchi Planet', pictures: ['Cereal Paradise sprite.png'] },
+  ]);
+});
+
+// A second, much simpler reading of the item list: one block of lines per food, looked at with plain searches.
+test('points, way, price, level and picture of all 95 foods equal the wiki text', () => {
+  const same = (name) => name.toLowerCase().replace('northen', 'northern').replace(/[^a-z]/g, '').replace(/ies?/g, 'y').replace(/s/g, '');
+  const blocks = items.slice(0, items.indexOf('== Tamagotchi Lab Researcher Exclusive')).split('\n|-').filter((b) => /points? to [A-Z].* cell/.test(b));
+  assert.equal(blocks.length, 95);
+  let compared = 0;
+  for (const [type, foods] of Object.entries(data.foods)) {
+    for (const f of foods) {
+      const cells = type === 'Syrup' ? ['Honey'] : [type];
+      const hits = blocks.filter((b) => same(b.trim().split('\n')[0]) === same(f.name) && cells.some((c) => b.replace(/ +/g, ' ').includes(`+${f.points} point${f.points > 1 ? 's' : ''} to ${c} cell`)));
+      assert.equal(hits.length, 1, `${type}, ${f.name}`);
+      const [block] = hits;
+      const w = f.way;
+      const words = w.egg ? [`Egg Hunt`, w.egg, `(${w.at.map((x) => x[0].toUpperCase() + x.slice(1)).join(' & ')})`, `Level ${w.level}`]
+        : w.cook ? [`|${w.price}`, `Level ${w.level} (Cooking)`, `Level ${w.shopLevel} (Lab Shop)`]
+          : [`|${w.price}`, `|${w.lab} - ${w.opened}`];
+      for (const part of [...words, `[[File:${f.pictures[0]}`]) assert.ok(block.includes(part), `${type}, ${f.name}: ${part}`);
+      if (w.cook) assert.equal(same(block.match(/cook with (.+) x3/)[1]), same(w.cook), f.name);
+      compared += 1;
+    }
+  }
+  assert.equal(compared, 95);
+});
+
+test('an item list that changed its form stops the import and names the food', () => {
+  const changed = (from, to) => {
+    const text = items.replace(from, to);
+    assert.notEqual(text, items);
+    return () => readParadise(list, article, text);
+  };
+  assert.throws(changed('+2 points to Meat cell', '+2 for the Meat cell'), /points.*Big Meat/);
+  assert.throws(changed('|Small Meat\n', '|Little Meat\n'), /Small Meat/);
+  assert.throws(changed('|Egg Hunt in the Land Field (Volcano)', '|Dig in the Land Field'), /Big Meat.*Dig in the Land Field/);
+  assert.throws(changed('|Egg Hunt in the Land Field (Volcano)', '|Egg Hunt in the Land Field (Lake)'), /Big Meat.*Lake/);
+  assert.throws(changed('|Egg Hunt in the Land Field (Volcano)\n|Level 1', '|Egg Hunt in the Land Field (Volcano)\n|'), /Big Meat/);
+  assert.throws(changed('|600G\n|Lab Shop', '|N/A\n|Lab Shop'), /Steak/);
+  assert.throws(changed('* Level 5 (Cooking)', '* Level five (Cooking)'), /Steak/);
+  assert.throws(changed('cook with Small Meat x3', 'cook with Tiny Meat x3'), /Steak.*Tiny Meat/);
+  assert.throws(changed('|[[File:02 BigMeat Paradise sprite.png|center]]', '|'), /picture.*Big Meat/);
+  assert.throws(changed('[[File:02 BigMeat Paradise sprite.png', '[[File:Placeholder.png'), /picture.*Big Meat/);
+  assert.throws(changed('|Savanna Land - Summer 2025', '|Savanna Land'), /Lion Platter/);
+  assert.throws(changed('replaces Pellets on Tamagotchi Planet', 'is tasty'), /Cereal|Pellets/);
+  assert.throws(changed('with 5 points needed to obtain a single food cell', 'with points needed'), /points/);
+  assert.throws(changed('!Obtain\n', '!Source\n'), /Obtain/);
+  // A food for a type that no chart has would be left out without a word.
+  assert.throws(changed('+2 points to Meat cell\n|-', '+2 points to Meat cell\n|-\n|Soup\n|[[File:Soup.png|center]]\n|N/A\n|Egg Hunt in the Land Field (Volcano)\n|Level 1\n|None\n| +1 Hunger<br><br>+1 point to Soup cell\n|-'), /Soup/);
+});
+
+test('a young form with more or fewer adults than the chart has room for stops the import', () => {
+  const ratchi = list.slice(list.indexOf('|[[Ratchi]]'), list.indexOf('|-', list.indexOf('|[[Ratchi]]')));
+  assert.throws(() => readParadise(list.replace(ratchi, `${ratchi}|-\n${ratchi.replace('[[Ratchi]]', '[[Newratchi]]')}`), article, items), /Roar Young.*5 adults/);
+  assert.throws(() => readParadise(list.replace(`${ratchi}|-\n`, ''), article, items), /Roar Young.*3 adults/);
+});
+
+test('a lost icon stops the import', () => {
+  const without = (from, to = '') => () => readParadise(list.replaceAll(from, to), article, items);
+  assert.throws(without('[[File:CareMissCellIcon.png]]'), /icon.*mistake/);
+  assert.throws(without('[[File:CareMissCellIcon.png', '[[File:Placeholder.png'), /icon.*mistake/);
+  assert.throws(without('[[File:MeatCellIcon.png', '[[File:Placeholder.png'), /icon.*Meat/);
+  assert.throws(without('4 leaf [[File:LandFieldCellIcon.png]] icons', '4 leaf icons'), /icon.*Land Field/);
 });
 
 test('the special character comes from the three young forms the wiki names', () => {
@@ -177,21 +310,21 @@ test('an empty cell becomes a gap, not a guess', () => {
     '|\n',
   );
   assert.notEqual(cut, list);
-  const gap = readParadise(cut, article).versions[0].fields[0].groups[0].adults[0];
+  const gap = readParadise(cut, article, items).versions[0].fields[0].groups[0].adults[0];
   assert.equal(gap.name, 'Meowtchi');
   assert.deepEqual(gap.needs, { hunger: null, happiness: null, sickness: null });
   assert.deepEqual(gap.get, []);
 });
 
 test('a table the import cannot place stops it', () => {
-  assert.throws(() => readParadise(list.replace('|Roar Species ', '|Rawr Species '), article), /Rawr/);
+  assert.throws(() => readParadise(list.replace('|Roar Species ', '|Rawr Species '), article, items), /Rawr/);
 });
 
 test('a wiki page that changed its form stops the import instead of leaving things out', () => {
   const changed = (from, to) => {
     const text = list.replaceAll(from, to);
     assert.notEqual(text, list);
-    return () => readParadise(text, article);
+    return () => readParadise(text, article, items);
   };
   assert.throws(changed('!Needs Rate', '!Needs'), /Needs Rate/);
   assert.throws(changed('!Predator or Prey?', '!Role'), /Predator or Prey/);
@@ -204,23 +337,23 @@ test('a wiki page that changed its form stops the import instead of leaving thin
 });
 
 test('a lost lifespan or a lost version stops the import too', () => {
-  assert.throws(() => readParadise(list.replace("'''Kid''': 24-28", "'''Kid Stage''': 24-28"), article), /lifespan.*Kid/i);
+  assert.throws(() => readParadise(list.replace("'''Kid''': 24-28", "'''Kid Stage''': 24-28"), article, items), /lifespan.*Kid/i);
   const reworded = article.replace('[[Manapatchi]] is the special character exclusive to this version', '[[Manapatchi]] is the exclusive special character');
   assert.notEqual(reworded, article);
-  assert.throws(() => readParadise(list, reworded), /Manapatchi/);
+  assert.throws(() => readParadise(list, reworded, items), /Manapatchi/);
 });
 
 test('data.js holds what the saved wiki copies say', () => {
   const root = new URL('../', import.meta.url);
   const json = (f) => JSON.parse(readFileSync(new URL(f, root), 'utf8'));
-  const expected = dataFile({ list, article }, {
+  const expected = dataFile({ list, article, items }, {
     version: json('package.json').version, readOn: json('source/read-on.json').readOn,
   });
   assert.ok(readFileSync(new URL('data.js', root), 'utf8') === expected, 'Run npm run import');
 });
 
 test('the names of the pictures come from the wiki text, also in a copy without pictures', () => {
-  const made = dataFile({ list, article }, { version: '9.9.9', readOn: '2026-01-02' });
+  const made = dataFile({ list, article, items }, { version: '9.9.9', readOn: '2026-01-02' });
   const { versions } = JSON.parse(made.slice(made.indexOf('{'), made.lastIndexOf(';')));
   const mametchi = versions[0].fields[0].groups.flatMap((g) => g.adults).find((a) => a.name === 'Mametchi');
   assert.equal(mametchi.picture, 'mametchi-paradise.webp');

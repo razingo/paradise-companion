@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { readParadise } from './read-wiki.mjs';
 
 const root = new URL('../', import.meta.url);
-const pages = { 'character-list': 'Tamagotchi_Paradise/Character_list', article: 'Tamagotchi_Paradise' };
+const pages = { 'character-list': 'Tamagotchi_Paradise/Character_list', 'item-list': 'Tamagotchi_Paradise/Item_list', article: 'Tamagotchi_Paradise' };
 
 async function fetchPage(page) {
   const query = new URLSearchParams({ action: 'parse', page, prop: 'wikitext', format: 'json', formatversion: '2' });
@@ -19,15 +19,15 @@ async function fetchPage(page) {
 export const pictureName = (wikiName) =>
   `${wikiName.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.webp`;
 
-// app.js finds the picture of a field or planet by the same rule.
+// chart.js finds the picture of a field or planet by the same rule, see placeId there.
 export const placePicture = (place) => `${place.toLowerCase().replaceAll(' ', '-')}.webp`;
 
 // What is in data.js without a picture, and which files it names that are not there. Files is null without an images folder.
 export function pictureReport(data, files) {
-  const { versions } = JSON.parse(data.slice(data.indexOf('{'), data.lastIndexOf(';')));
+  const { versions, ...rest } = JSON.parse(data.slice(data.indexOf('{'), data.lastIndexOf(';')));
   const none = new Set();
   const named = new Set(versions.flatMap((v) => v.fields.map((f) => placePicture(f.name))));
-  JSON.stringify(versions, (key, value) => {
+  JSON.stringify({ versions, ...rest }, (key, value) => {
     if (value && typeof value === 'object' && 'picture' in value) (value.picture ? named.add(value.picture) : none.add(value.name));
     return value;
   });
@@ -50,8 +50,8 @@ function choosePictures(value) {
   return copy;
 }
 
-export function dataFile({ list, article }, { version, readOn }) {
-  const out = { version, readOn, ...choosePictures(readParadise(list, article)) };
+export function dataFile({ list, article, items }, { version, readOn }) {
+  const out = { version, readOn, ...choosePictures(readParadise(list, article, items)) };
   return `// Written by npm run import. Do not change it by hand.\nwindow.TAMA = ${JSON.stringify(out, null, 1)};\n`;
 }
 
@@ -66,7 +66,7 @@ async function run() {
   }
   if (fresh) readOn = new Date().toLocaleDateString('sv');
   // Everything is read before anything is written, so a page that cannot be read changes nothing.
-  const data = dataFile({ list: texts['character-list'], article: texts.article }, { version, readOn });
+  const data = dataFile({ list: texts['character-list'], article: texts.article, items: texts['item-list'] }, { version, readOn });
   if (fresh) {
     for (const name of Object.keys(pages)) writeFileSync(new URL(`source/${name}.txt`, root), texts[name]);
     writeFileSync(dateFile, `{ "readOn": "${readOn}" }\n`);

@@ -6,14 +6,14 @@ import { placePicture } from './import.mjs';
 
 const root = new URL('../', import.meta.url);
 const site = new URL('site/', root);
-const FILES = ['index.html', 'style.css', 'app.js', 'data.js', 'icon.svg', 'icon.png'];
+const FILES = ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'data.js', 'icon.svg', 'icon.png'];
 
 async function pictureNames() {
   globalThis.window = {};
   await import(new URL('data.js', root));
   const names = new Set();
   for (const version of window.TAMA.versions) for (const { name } of version.fields) names.add(placePicture(name));
-  JSON.stringify(window.TAMA.versions, (key, value) => {
+  JSON.stringify(window.TAMA, (key, value) => {
     if (key === 'picture' && value) names.add(value);
     return value;
   });

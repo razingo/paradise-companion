@@ -146,27 +146,63 @@ test('a life shows the four steps with time, needs, foods and how to get there',
   assert.equal(steps.length, 4);
   has(steps[0], 'Baby', 'Babymarutchi', '1-4 hours', 'Drops by one every 3 minutes', 'Always hatches from an egg');
   has(steps[1], 'Kid', 'Land Kid', '24-28 hours', 'Decreases by one every 45 minutes', 'Raise Babymarutchi in the Land Field');
-  has(steps[2], 'Young', 'Toddle Young', '24 hours', 'Have majority Carrot icons in its Tama Cells',
-    'Foods that count as Carrot: Carrots, Shredded Carrots, Apples, Apple Pie', '5 food points add one icon');
+  has(steps[2], 'Young', 'Toddle Young', '24 hours', 'Have majority Carrot icons in its Tama Cells');
+  const foods = (await browser.run('document.querySelector(".steps + .foods").innerText')).replace(/\s+/g, ' ');
+  has(foods, 'Foods, their points and how to get them Foods that count as Carrot. 5 food points add one icon.',
+    'Carrots +1 Egg Hunt in the Land Field, at the spring', 'Apples +2 Egg Hunt in the Land Field, at the spring',
+    'Shredded Carrots +4 Cook 3 Carrots, from Planet Level 5 Lab Shop, 400G, from Planet Level 6', 'Apple Pie +4 Cook 3 Apples, from Planet Level 5 Lab Shop, 800G, from Planet Level 6',
+    'Meerkat Hot Dog +4 Only from a Lab Tama: Savanna Land, opened in Summer 2025, 300G');
   has(steps[3], 'Adult', 'Mametchi', 'Until it dies, breeds or you pick a new egg', 'Drops by one every 60 minutes', '0 care mistakes');
 });
+
+// Waits until the card has come to rest on this young form.
+const picked = (name) => browser.run(`(async () => {
+  const card = document.querySelector('.swipe');
+  for (let i = 0, last = -1; i < 100; i += 1) {
+    const there = document.querySelector('.pick[aria-pressed="true"]').innerText.trim() === ${JSON.stringify(name)};
+    if (there && card.scrollLeft === last) return;
+    last = card.scrollLeft;
+    await new Promise((r) => setTimeout(r, 30));
+  }
+  throw new Error('The card never came to ${name}');
+})()`);
 
 test('a special character shows every young form it can come from', async () => {
   await browser.open(`${page}#neon-planets/mimimimitchi`);
   const young = '[...document.querySelectorAll(".step")[2].querySelectorAll("h3")].map((h) => h.innerText)';
   assert.deepEqual(await browser.run(young), ['Piko Young', 'Slithr Young', 'Orbit Young']);
+  await browser.stillness(true);
+  await browser.open(`${page}#neon-planets/mimimimitchi`);
+  const card = () => browser.run(`(() => {
+    const box = document.querySelector('.swipe').getBoundingClientRect();
+    const names = [...document.querySelectorAll('.step')[2].querySelectorAll('h3')].map((h) => h.textContent);
+    const forms = [...document.querySelectorAll('.swipe .form')];
+    return { top: [...document.querySelectorAll('.step')[2].querySelectorAll('.who')].filter((w) => w.offsetHeight).map((w) => w.innerText.trim()),
+      seen: forms.filter((f) => { const r = f.getBoundingClientRect(); return r.left >= box.left - 1 && r.right <= box.right + 1; }).map((f) => names[forms.indexOf(f)]),
+      heard: forms.filter((f) => !f.hasAttribute('aria-hidden')).map((f) => names[forms.indexOf(f)]), pressed: [...document.querySelectorAll('.pick[aria-pressed=true]')].map((p) => p.innerText.trim()) };
+  })()`);
+  assert.deepEqual(await card(), { top: ['Piko Young'], seen: ['Piko Young'], heard: ['Piko Young'], pressed: ['Piko'] });
+  for (const [how, name] of [['document.querySelectorAll(".pick")[2].click()', 'Orbit'], ['document.querySelector(".swipe").scrollLeft = document.querySelector(".swipe").clientWidth', 'Slithr'], ['document.querySelectorAll(".pick")[0].click()', 'Piko']]) {
+    await browser.run(how);
+    await picked(name);
+    assert.deepEqual(await card(), { top: [`${name} Young`], seen: [`${name} Young`], heard: [`${name} Young`], pressed: [name] });
+  }
+  await browser.stillness(false);
   has(await browser.text(), 'It can come from any of these young forms.',
-    'Foods that count as Squiggle Ham: Squiggle Ham, Squiggle Sausages, Invader Sandwich');
-  hasNot(await browser.text(), '5 food points');
+    'Foods that count as Squiggle Ham. 5 food points add one icon.');
+  assert.deepEqual(await browser.run('[...document.querySelectorAll(".steps + .foods .meals")].map((m) => [...m.querySelectorAll("strong")].map((s) => s.innerText).join(", "))'),
+    ['Sparkle Berry, Sparkle Fruit, Stargaze Pie, Zero-Gravity Juice', 'Squiggle Sausages, Squiggle Ham, Invader Sandwich', 'Mobius Donut, Whirly Baumkuchen, Moonsault Donut']);
 });
 
 test('the young form without a clear diet says how, and notes and second names are shown', async () => {
   await browser.open(`${page}#purple-sky/gemtchi`);
   has(await browser.text(), 'Feed only meals with no points, such as Pellets, or equal amounts of different types.');
+  await browser.open(`${page}#neon-planets/mametchi`);
+  has(await browser.text(), 'Feed only meals with no points, such as Cereal, or equal amounts of different types.');
   await browser.open(`${page}#purple-sky/horhotchi`);
   has(await browser.text(), 'Flap Young is misnamed as "Chirp Young" on the device');
   await browser.open(`${page}#purple-sky/papillotchi`);
-  has(await browser.text(), 'Foods that count as Syrup (the wiki also says Honey): Flower Syrup, Honey Syrup, Flower Drops');
+  has(await browser.text(), 'Foods that count as Syrup (the wiki also says Honey). 5 food points add one icon.', 'Honey Syrup', 'Flower Syrup', 'Flower Drops', 'Poop Toast Set');
 });
 
 test('an address the app does not know still leads somewhere', async () => {
@@ -227,7 +263,8 @@ test('every character and every place has a picture of its own that really opens
     assert.deepEqual(await browser.run('Promise.all([...document.querySelectorAll(".field img")].map((i) => { i.loading = "eager"; return i.decode().then(() => 1, () => i.src); }))'), [1, 1, 1, 1, 1, 1], version);
   }
   await browser.open(`${page}#neon-planets/mimimimitchi`);
-  assert.equal(await browser.run('document.querySelectorAll(".step img.face").length'), 6);
+  // Baby, kid, three young forms and the adult, and the young forms once more on their buttons.
+  assert.equal(await browser.run('document.querySelectorAll(".step img.face").length'), 9);
 });
 
 test('the bottom of the page names the source, the owner and the version', async () => {
@@ -235,8 +272,8 @@ test('the bottom of the page names the source, the owner and the version', async
   const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
   const [year, month, day] = JSON.parse(readFileSync(join(root, 'source/read-on.json'), 'utf8')).readOn.split('-').map(Number);
   const name = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month - 1];
-  has(await browser.text(), `Facts from the character list and the Tamagotchi Paradise article on the Tamagotchi Wiki, read on ${day} ${name} ${year}, CC BY-SA.`,
-    'Tamagotchi, its characters, its fields and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai.', `Version ${version}`);
+  has(await browser.text(), `Facts from the character list, the item list and the Tamagotchi Paradise article on the Tamagotchi Wiki, read on ${day} ${name} ${year}, CC BY-SA.`,
+    'Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai.', `Version ${version}`);
 });
 
 test('nothing is cut off on a phone, and the steps stand below each other there', async () => {
@@ -270,7 +307,7 @@ test('nothing is cut off on a phone, and the steps stand below each other there'
 test('a value the wiki does not have is shown as a gap, and a missing picture as a drawing', async () => {
   const copy = mkdtempSync(join(tmpdir(), 'tama-gap-'));
   try {
-    for (const f of ['index.html', 'style.css', 'app.js']) cpSync(join(root, f), join(copy, f));
+    for (const f of ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js']) cpSync(join(root, f), join(copy, f));
     const data = readFileSync(join(root, 'data.js'), 'utf8');
     writeFileSync(join(copy, 'data.js'), `${data}
       const a = TAMA.versions[0].fields[0].groups[0].adults[0];
@@ -296,7 +333,7 @@ test('a value the wiki does not have is shown as a gap, and a missing picture as
 });
 
 const SIZES = [[320, 568], [390, 844], [844, 390], [820, 1180]];
-const PLACES = ['', '#pink-land', '#neon-planets', '#pink-land/mametchi', '#neon-planets/mimimimitchi', '#orange-tropics/namakemotchi'];
+const PLACES = ['', '#pink-land', '#neon-planets', '#pink-land/mametchi', '#neon-planets/mimimimitchi', '#orange-tropics/namakemotchi', '#pink-land/chart/land-field', '#neon-planets/chart/all'];
 
 test('at every size the page fits, also with a wide font, and every button is at least 44 high', async () => {
   for (const [width, height] of SIZES) {
@@ -310,6 +347,7 @@ test('at every size the page fits, also with a wide font, and every button is at
       // Each device brings its own font. This one is about as wide as they get.
       for (const font of ['', 'Verdana, "DejaVu Sans"']) {
         await browser.run(`document.body.style.fontFamily = ${JSON.stringify(font)}`);
+        assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), `${where} is too wide in ${font || 'its own font'}`);
         const cut = await browser.run(`[...document.querySelectorAll('.button, .needs span, .needs b, h1, h2')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.innerText)`);
         assert.deepEqual(cut, [], `words run out of their box at ${where} ${font}`);
       }
@@ -349,7 +387,7 @@ test('the bar stays on top, and its buttons jump to the fields and to the steps 
 test('the Tab key goes through the bar in the order the eye does, with a ring that can be seen', async () => {
   for (const [width, height] of [...SIZES, [1200, 900]]) {
     await browser.size(width, height);
-    for (const address of ['#neon-planets', '#pink-land/mametchi']) {
+    for (const address of ['#neon-planets', '#pink-land/mametchi', '#neon-planets/chart/tamagotchi-planet']) {
       await browser.open(page + address);
       const count = await browser.run(`(() => {
         const probe = document.querySelector('.top').appendChild(document.createElement('p'));
@@ -386,13 +424,18 @@ test('turning the device puts the bar in order again and keeps the keyboard wher
     await turn(844, 390);
     assert.deepEqual(await bar(), { order: ['H1', 'jumps', 'button back'], focus: words });
   }
+  await turn(844, 390);
+  await browser.open(`${page}#pink-land/chart/land-field`);
+  await browser.run("[...document.querySelectorAll('.top .button')].find((b) => b.innerText === 'Sky').focus()");
+  await turn(390, 844);
+  assert.deepEqual(await bar(), { order: ['H1', 'button back', 'jumps'], focus: 'Sky' });
   await browser.size(1200);
 });
 
 test('from 700 wide the bar is one row, also with the longest titles', async () => {
   for (const width of [700, 768, 844, 1200]) {
     await browser.size(width, 390);
-    for (const address of ['#orange-tropics/tropical-potsunentchi', '#white-glacier/namakemotchi', '#neon-planets/mimimimitchi', '#neon-planets']) {
+    for (const address of ['#orange-tropics/tropical-potsunentchi', '#white-glacier/namakemotchi', '#neon-planets/mimimimitchi', '#neon-planets', '#neon-planets/chart/all', '#orange-tropics/chart/ice-field']) {
       await browser.open(page + address);
       const rows = await browser.run(`[...document.querySelectorAll('.top > *')].map((e) => { const r = e.getBoundingClientRect(); return Math.round(r.top + r.height / 2); })`);
       assert.ok(Math.max(...rows) - Math.min(...rows) <= 2, `${width} ${address} ${rows}`);
@@ -410,6 +453,159 @@ test('each field shows its own scene and the kid that grows up there', async () 
   has(fields[0][2], 'Forest Field', 'start field');
 });
 
+test('the stages of a life that stand next to each other are equally high, and the foods stand below them all', async () => {
+  for (const [width, perRow] of [[1200, 4], [820, 2], [390, 1]]) {
+    await browser.size(width);
+    for (const address of ['#pink-land/mametchi', '#neon-planets/mametchi', '#purple-sky/yayacorntchi']) {
+      await browser.open(page + address);
+      const r = await browser.run(`(() => {
+        const boxes = [...document.querySelectorAll('.step')].map((s) => s.getBoundingClientRect());
+        const rows = [];
+        for (const b of boxes) { const row = rows.find((x) => Math.abs(x[0].top - b.top) < 2); if (row) row.push(b); else rows.push([b]); }
+        const foods = document.querySelector('.steps + .foods').getBoundingClientRect();
+        return { perRow: rows[0].length, high: rows.every((row) => row.every((b) => Math.abs(b.height - row[0].height) < 1)), below: boxes.every((b) => b.bottom <= foods.top), wide: document.documentElement.scrollWidth <= innerWidth, inside: document.querySelector('.step .meals, .step .foods') === null };
+      })()`);
+      assert.deepEqual(r, { perRow, high: true, below: true, wide: true, inside: true }, `${width} ${address}`);
+    }
+  }
+  await browser.size(1200);
+});
+
+test('on the card with three young forms the picture and name stand level with the other cards, the buttons below them', async () => {
+  await browser.size(1200);
+  await browser.open(`${page}#purple-sky/yayacorntchi`);
+  for (const i of [0, 1, 2]) {
+    await browser.run(`document.querySelectorAll('.pick')[${i}].click()`);
+    await picked(['Flap', 'Chirp', 'Bumble'][i]);
+    const r = await browser.run(`(() => {
+      const top = (e) => Math.round(e.getBoundingClientRect().top);
+      const who = [...document.querySelectorAll('.step .who')].filter((w) => w.offsetHeight);
+      const card = document.querySelectorAll('.step')[2];
+      return { level: new Set(who.map(top)).size, many: who.length, order: top(who[2]) < top(card.querySelector('.picks')) && top(card.querySelector('.picks')) < top(card.querySelector('.swipe')), name: who[2].innerText.trim() };
+    })()`);
+    assert.deepEqual(r, { level: 1, many: 4, order: true, name: ['Flap Young', 'Chirp Young', 'Bumble Young'][i] });
+  }
+});
+
+test('the facts of all three young forms start at the same height, right below the buttons', async () => {
+  for (const width of [390, 1200]) {
+    await browser.size(width);
+    for (const address of ['purple-sky/yayacorntchi', 'neon-planets/mimimimitchi']) {
+      await browser.open(`${page}#${address}`);
+      const gaps = await browser.run(`(() => { const below = document.querySelector('.picks').getBoundingClientRect().bottom;
+        return [...document.querySelectorAll('.swipe .form')].map((f) => Math.round(f.querySelector('h4').getBoundingClientRect().top - below)); })()`);
+      assert.equal(new Set(gaps).size, 1, `${address} at ${width}: ${gaps}`);
+    }
+  }
+});
+
+test('the young form you picked stays in view when the device is turned', async () => {
+  for (const [from, to] of [[[390, 844], [844, 390]], [[320, 568], [568, 320]], [[844, 390], [390, 844]]]) {
+    await browser.size(...from);
+    await browser.open(`${page}#purple-sky/yayacorntchi`);
+    // Older iPhones do not go back to a form by themselves.
+    await browser.run('document.querySelector(".swipe").style.scrollSnapType = "none"; document.querySelectorAll(".pick")[2].click()');
+    await picked('Bumble');
+    await browser.size(...to);
+    const r = await browser.run(`new Promise((r) => setTimeout(() => { const s = document.querySelector('.swipe');
+      r([Math.round(s.scrollLeft - s.children[2].offsetLeft), document.querySelector('.pick[aria-pressed="true"]').innerText.trim()]); }, 150))`);
+    assert.deepEqual(r, [0, 'Bumble'], `${from} to ${to}`);
+  }
+});
+
+test('the first click on a young form counts at every height of the window', async () => {
+  await browser.size(1200, 800);
+  await browser.open(`${page}#purple-sky/yayacorntchi`);
+  const whole = await browser.run('document.documentElement.scrollHeight');
+  // Around the height of the page the scrollbar comes and goes.
+  for (let height = whole - 60; height <= whole + 200; height += 20) {
+    await browser.size(1200, height);
+    await browser.open(`${page}#purple-sky/yayacorntchi`);
+    await browser.run('document.querySelectorAll(".pick")[2].click()');
+    await picked('Bumble').catch(() => assert.fail(`the first click is lost at 1200 x ${height}`));
+  }
+  await browser.size(1200, 800);
+});
+
+test('the picked young form also stays when the browser reports the new width last', async () => {
+  // The swipe and the change between narrow and wide are reported first here, the new width after them.
+  const late = await browser.onEveryPage(`addEventListener('resize', (e) => {
+    if (!e.isTrusted) return;
+    e.stopImmediatePropagation();
+    setTimeout(() => { document.querySelector('.swipe')?.dispatchEvent(new Event('scroll')); dispatchEvent(new Event('resize')); }, 60);
+  })`);
+  try {
+    for (const [from, to] of [[[320, 568], [568, 320]], [[1180, 820], [820, 1180]], [[820, 1180], [1180, 820]]]) {
+      await browser.size(...from);
+      await browser.run('new Promise((r) => setTimeout(r, 150))');
+      await browser.open(`${page}#purple-sky/yayacorntchi`);
+      await browser.run('document.querySelector(".swipe").style.scrollSnapType = "none"; document.querySelectorAll(".pick")[2].click()');
+      await picked('Bumble');
+      await browser.size(...to);
+      const r = await browser.run(`new Promise((r) => setTimeout(() => { const s = document.querySelector('.swipe');
+        r([Math.round(s.scrollLeft - s.children[2].offsetLeft), document.querySelector('.pick[aria-pressed="true"]').innerText.trim()]); }, 250))`);
+      assert.deepEqual(r, [0, 'Bumble'], `${from} to ${to}`);
+    }
+  } finally {
+    await late();
+  }
+});
+
+test('the ring of the keyboard on a field picture is dark in the dark look too', async () => {
+  await browser.open(`${page}#white-glacier`);
+  const ring = () => browser.run('(() => { document.querySelector(".to-chart").focus({ focusVisible: true }); return getComputedStyle(document.querySelector(".to-chart")).outlineColor; })()');
+  const light = await ring();
+  await browser.dark(true);
+  await browser.open(`${page}#white-glacier`);
+  assert.equal(await browser.run('document.documentElement.classList.contains("dark")'), true);
+  assert.equal(await ring(), light);
+  await browser.dark(false);
+});
+
+test('a look that another page has saved does not count', async () => {
+  const other = await browser.onEveryPage('localStorage.setItem("look", "compact"); localStorage.setItem("paradise-look", "compact");');
+  await browser.open(page);
+  await browser.run('document.getElementById("look").click()');
+  assert.equal(await browser.run('document.getElementById("look").innerText.trim()'), 'Light look');
+  await other();
+  await browser.run('localStorage.clear()');
+});
+
+test('the button at the bottom changes the look, and the app remembers it', async () => {
+  const look = () => browser.run(`({ words: document.getElementById('look').innerText.trim(), dark: document.documentElement.classList.contains('dark'), paper: getComputedStyle(document.body).getPropertyValue('--card').trim() !== '#fff' })`);
+  const press = () => browser.run('document.getElementById("look").click()');
+  await browser.dark(false);
+  const forgets = await browser.onEveryPage('if (!sessionStorage.clean) { localStorage.removeItem("paradise-look"); sessionStorage.clean = 1; }');
+  await browser.open(page);
+  await forgets();
+  assert.deepEqual(await look(), { words: 'Look as the device', dark: false, paper: false });
+  // It follows the device at once, also while the page is open.
+  await browser.dark(true);
+  // The browser tells the page with its next frame.
+  await browser.run('new Promise((r, no) => { const wait = (n) => (document.documentElement.classList.contains("dark") ? r() : n ? requestAnimationFrame(() => wait(n - 1)) : no(new Error("The look stayed light"))); wait(120); })');
+  assert.deepEqual(await look(), { words: 'Look as the device', dark: true, paper: true });
+  await press();
+  assert.deepEqual(await look(), { words: 'Light look', dark: false, paper: false });
+  await browser.reload();
+  assert.deepEqual(await look(), { words: 'Light look', dark: false, paper: false });
+  await browser.dark(false);
+  await press();
+  assert.deepEqual(await look(), { words: 'Dark look', dark: true, paper: true });
+  await browser.open(`${page}#pink-land/chart/all`);
+  assert.deepEqual(await look(), { words: 'Dark look', dark: true, paper: true });
+  await press();
+  assert.deepEqual(await look(), { words: 'Look as the device', dark: false, paper: false });
+  await browser.reload();
+  assert.deepEqual(await look(), { words: 'Look as the device', dark: false, paper: false });
+  // Without storage it works as long as the page is open.
+  const allow = await browser.onEveryPage('Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } })');
+  await browser.open(page);
+  await press();
+  await press();
+  assert.deepEqual(await look(), { words: 'Dark look', dark: true, paper: true });
+  await allow();
+});
+
 test('every step of a life has its stage as a headline, without a number', async () => {
   await browser.open(`${page}#pink-land/mametchi`);
   assert.deepEqual(await browser.run('[...document.querySelectorAll(".step h2")].map((h) => h.innerText)'), ['Baby', 'Kid', 'Young', 'Adult']);
@@ -417,7 +613,7 @@ test('every step of a life has its stage as a headline, without a number', async
 
 test('the page moves, and holds still where the device asks for less motion', async () => {
   const moving = () => browser.run('document.getAnimations().filter((a) => a.playState === "running").length');
-  for (const address of ['', '#pink-land', '#pink-land/mametchi']) {
+  for (const address of ['', '#pink-land', '#pink-land/mametchi', '#pink-land/chart/land-field']) {
     await browser.open(page + address);
     assert.ok(await moving() > 0, `nothing moves at ${address}`);
     await browser.stillness(true);
@@ -427,25 +623,132 @@ test('the page moves, and holds still where the device asks for less motion', as
   }
 });
 
-test('words stand out enough from their background in every version', async () => {
-  await browser.open(page);
-  const weak = await browser.run(`(() => {
-    const channel = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-    const light = (hex) => [1, 3, 5].map((i) => channel(parseInt(hex.slice(i, i + 2), 16) / 255)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
-    const ratio = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-    const out = [];
-    for (const v of TAMA.versions) {
-      document.body.dataset.version = v.id;
-      const c = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
-      for (const [words, on] of [['--on', '--shell'], ['--on', '--light'], ['--strong', '--tint'], ['--quiet', '--tint'], ['--ink', '--tint']]) {
-        const r = ratio(c(words), c(on));
-        if (!(r >= 4.5)) out.push([v.name, words, on, r].join(' '));
-      }
-      if (!(ratio('#ffffff', c('--strong')) >= 4.5)) out.push(v.name + ' white on --strong');
-    }
-    return out;
+test('every character bobs and every star twinkles in its own time', async () => {
+  const times = (what) => browser.run(`[...document.querySelectorAll('${what}')].map((e) => { const s = getComputedStyle(e); return s.animationDuration + ' ' + s.animationDelay; })`);
+  for (const [address, what, least] of [['', '.star', 21], ['#pink-land', '.face', 12], ['#pink-land/mametchi', '.face', 4], ['#pink-land/chart/all', '.face', 12]]) {
+    await browser.open(page + address);
+    const first = await times(what);
+    assert.ok(first.length >= least, `${first.length} at ${address}`);
+    assert.equal(new Set(first).size, first.length, `some move in step at ${address}`);
+    // No one waits before the first move.
+    assert.ok(first.every((t) => Number.parseFloat(t.split(' ')[1]) <= 0), address);
+    await browser.reload();
+    assert.notDeepEqual(await times(what), first, `the same again at ${address}`);
+  }
+  // The drawing for a picture that is not there goes on with the move of the picture.
+  await browser.open(`${page}#pink-land`);
+  const before = await times('.face');
+  await browser.run(`(async () => {
+    for (const i of document.querySelectorAll('img.face')) { i.loading = 'eager'; i.src = 'images/not-there.png'; }
+    for (let n = 0; n < 200 && document.querySelector('img.face'); n += 1) await new Promise((r) => setTimeout(r, 20));
   })()`);
-  assert.deepEqual(weak, []);
+  assert.equal(await browser.run('document.querySelectorAll("svg.face").length'), before.length);
+  assert.deepEqual(await times('.face'), before);
+});
+
+test('a star comes back at another place after each twinkle, stays on its button and keeps off the name', async () => {
+  for (const [width, font] of [[390, ''], [1200, ''], [1200, 'Verdana, "DejaVu Sans"']]) {
+    await browser.size(width);
+    await browser.open(page);
+    await browser.run(`document.body.style.fontFamily = ${JSON.stringify(font)}`);
+    const r = await browser.run(`(async () => {
+      const stars = [...document.querySelectorAll('.star')];
+      const place = (s) => s.style.left + ' ' + s.style.top;
+      const inside = () => stars.every((s) => { const b = s.closest('.version'); const c = getComputedStyle(s);
+        return parseFloat(c.left) >= b.clientWidth / 2 && parseFloat(c.left) + parseFloat(c.width) <= b.clientWidth && parseFloat(c.top) >= 0 && parseFloat(c.top) + parseFloat(c.height) <= b.clientHeight; });
+      const frame = () => new Promise((r) => requestAnimationFrame(r));
+      // The browser reports a twinkle as over only when the star has started and was drawn before.
+      await Promise.all(stars.map((s) => s.getAnimations()[0].ready));
+      await frame();
+      await frame();
+      const onName = () => stars.some((s) => { const b = s.closest('.version'); const n = b.querySelector('b'); const c = getComputedStyle(s);
+        return parseFloat(c.left) < n.offsetLeft + n.offsetWidth && parseFloat(c.top) < n.offsetTop + n.offsetHeight - 4 && parseFloat(c.top) + parseFloat(c.height) > n.offsetTop + 4; });
+      let off = !onName();
+      let allIn = inside();
+      let moved = 0;
+      let seen = 0;
+      for (let n = 0; n < 5; n += 1) {
+        const before = stars.map(place);
+        // Straight to the end of the twinkle.
+        for (const s of stars) {
+          const [a] = s.getAnimations();
+          const { delay, duration } = a.effect.getTiming();
+          a.currentTime = delay + duration * (Math.floor((a.currentTime - delay) / duration) + 1) - 1;
+        }
+        seen = Math.max(seen, ...stars.map((s) => Number(getComputedStyle(s).opacity)));
+        for (let i = 0; i < 60 && stars.some((s, k) => place(s) === before[k]); i += 1) await frame();
+        moved += stars.filter((s, i) => place(s) !== before[i]).length;
+        allIn = allIn && inside();
+        off = off && !onName();
+      }
+      return { many: stars.length, moved, allIn, off, seen: seen < 0.05 };
+    })()`);
+    assert.deepEqual(r, { many: 21, moved: 105, allIn: true, off: true, seen: true });
+  }
+});
+
+// How far two colours stand apart, from 1 to 21. Words need 4.5.
+const CONTRAST = `
+  const numbers = (c) => c.match(/[\\d.]+/g).map(Number);
+  const channel = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const light = ([r, g, b]) => [r, g, b].map((v) => channel(v / 255)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const over = (top, below) => { const [r, g, b, a = 1] = top; return [r, g, b].map((v, i) => v * a + below[i] * (1 - a)); };
+  const probe = document.body.appendChild(document.createElement('i'));
+  const colour = (value) => { probe.style.color = value; return numbers(getComputedStyle(probe).color); };`;
+
+test('words stand out enough from their background in every version, in the light and in the dark look', async () => {
+  for (const dark of [false, true]) {
+    await browser.dark(dark);
+    await browser.open(page);
+    const weak = await browser.run(`(() => {
+      ${CONTRAST}
+      const out = [];
+      for (const v of [...TAMA.versions, { id: '', name: 'start' }]) {
+        document.body.dataset.version = v.id;
+        for (const [words, on] of [['--on', '--shell'], ['--on', '--light'], ['--strong', '--tint'], ['--strong', '--card'], ['--quiet', '--tint'], ['--quiet', '--card'], ['--ink', '--tint'], ['--ink', '--card'], ['--on-strong', '--strong']]) {
+          const r = ratio(colour('var(' + words + ')'), colour('var(' + on + ')'));
+          if (!(r >= 4.5)) out.push([v.name, words, on, r.toFixed(2)].join(' '));
+        }
+      }
+      return out;
+    })()`);
+    assert.deepEqual(weak, [], dark ? 'dark' : 'light');
+    if (dark) assert.ok(await browser.run(`(() => { ${CONTRAST} return light(colour('var(--card)')) < 0.1 && light(colour('var(--ink)')) > 0.7; })()`), 'the dark look is not dark');
+  }
+  await browser.dark(false);
+});
+
+test('every button has a colour of the toy, and its words can be read, also in the dark look', async () => {
+  for (const dark of [false, true]) {
+    await browser.dark(dark);
+    for (const address of ['chart/all', '', 'special']) {
+      await browser.open(page);
+      const weak = await browser.run(`(() => {
+        ${CONTRAST}
+        const out = [];
+        for (const v of TAMA.versions) {
+          show(${JSON.stringify(address)} === 'special' ? v.id + '/' + v.special.adult.id : v.id + (${JSON.stringify(address)} && '/' + ${JSON.stringify(address)}));
+          const buttons = [...document.querySelectorAll('.button, .pick')];
+          if (buttons.length < 5) out.push(v.name + ' has few buttons');
+          for (const b of buttons) {
+            const s = getComputedStyle(b);
+            const now = b.matches('[aria-current], [aria-pressed="true"]');
+            const ground = numbers(s.backgroundColor);
+            // The shine is lightest at the upper edge.
+            const shine = s.backgroundImage === 'none' ? [0, 0, 0, 0] : numbers(s.backgroundImage.match(/rgba?\\([^)]*\\)/)[0]);
+            const r = Math.min(ratio(numbers(s.color), ground), ratio(numbers(s.color), over(shine, ground)));
+            if (!(r >= 4.5)) out.push([v.name, b.innerText.trim(), r.toFixed(2)].join(' '));
+            if (light(ground) > 0.85) out.push(v.name + ' ' + b.innerText.trim() + ' is white');
+            if (now === (String(ground) === String(colour('var(--cap)')))) out.push(v.name + ' ' + b.innerText.trim() + ' looks like ' + (now ? 'the others' : 'the one in use'));
+          }
+        }
+        return [...new Set(out)];
+      })()`);
+      assert.deepEqual(weak, [], `${dark ? 'dark' : 'light'} ${address}`);
+    }
+  }
+  await browser.dark(false);
 });
 
 test('a drawing is always the same for one name, and no two in a version come close', async () => {
@@ -470,6 +773,8 @@ test('the bottom leads to the source and to the coffee page, and loads nothing f
   assert.deepEqual(links, [
     ['https://github.com/razingo/paradise-companion', 'Source on GitHub', null, ''],
     ['https://buymeacoffee.com/razingo', '', 'Buy me a coffee', 'Buy me a coffee'],
+    // The button for the look leads nowhere.
+    [null, 'Look as the device', null, ''],
   ]);
   assert.deepEqual(browser.requests.filter((u) => !/^(file|data|about):/.test(u)), []);
 });

@@ -11,7 +11,7 @@ import { openBrowser } from './browser.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
-const PAGE = ['app.js', 'data.js', 'icon.png', 'icon.svg', 'index.html', 'style.css'];
+const PAGE = ['app.js', 'chart.js', 'data.js', 'drawings.js', 'icon.png', 'icon.svg', 'index.html', 'style.css'];
 
 // Builds in a copy of its own, so that the tests never touch the site folder of the project.
 function copyOfProject({ withPictures }) {
@@ -43,17 +43,19 @@ let browser;
 before(async () => { browser = await openBrowser(); });
 after(async () => { await browser?.close(); });
 
-// Looks at the start and at every version, and waits for every picture on them.
+const CHARTS = ['pink-land', 'blue-water', 'purple-sky', 'jade-forest', 'orange-tropics', 'white-glacier', 'neon-planets'].map((v) => `#${v}/chart/all`);
+
+// Looks at the start, at versions, a life and every growth chart, and waits for every picture on them.
 async function lookAround(site) {
   browser.errors.length = 0;
   browser.requests.length = 0;
   const seen = { faces: 0, drawings: 0 };
-  for (const address of ['', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi']) {
+  for (const address of ['', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', ...CHARTS]) {
     await browser.open(site.url + address);
     const found = await browser.run(`(async () => {
       const pictures = [...document.querySelectorAll('main img')];
       await Promise.all(pictures.map((i) => { i.loading = 'eager'; return i.decode(); }));
-      return { faces: pictures.length, drawings: document.querySelectorAll('svg.face, svg.scene').length };
+      return { faces: pictures.length, drawings: document.querySelectorAll('svg.face, svg.scene, svg.cell:not(.three), svg.meal').length };
     })()`);
     seen.faces += found.faces;
     seen.drawings += found.drawings;
@@ -76,7 +78,8 @@ test('the website holds the app and its pictures, and nothing else', { skip: pic
     assert.equal(done.status, 0, done.stderr);
     assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, 'images'].sort());
     const names = readdirSync(join(copy, 'site/images'));
-    assert.equal(names.length, 176 + 9);
+    // Characters, places, icons and foods.
+    assert.equal(names.length, 176 + 9 + 36 + 87);
     assert.ok(names.every((n) => n.endsWith('.webp')));
     site = await serve(join(copy, 'site'));
     const seen = await lookAround(site);
