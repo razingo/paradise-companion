@@ -218,6 +218,18 @@ test('a version has a list and a growth chart, and both have the same buttons fo
   }
 });
 
+test('a life still leads back to the chart after Home and the button Back of the browser', async () => {
+  await browser.size(1200, 700);
+  for (const from of ['#pink-land/chart/sky-field', '#pink-land/list/sky-field', '#field/sky-field/chart']) {
+    await browser.open(page + from);
+    await browser.click('Peacotchi');
+    await browser.click('Home');
+    await browser.run('new Promise((r) => { addEventListener("hashchange", () => setTimeout(r, 50), { once: true }); history.back(); })');
+    assert.equal(await browser.run('document.querySelector(".back").getAttribute("href")'), from);
+  }
+  await browser.size(1200);
+});
+
 test('a life opened from one field of the list leads back to it, at the same place', async () => {
   await browser.size(1200, 700);
   await browser.open(`${page}#pink-land/list/sky-field`);
@@ -293,12 +305,15 @@ test('the chart opens on iPhones of some years ago too', async () => {
   // Safari has Array.at and String.at since iOS 15.4.
   const back = await browser.onEveryPage('delete Array.prototype.at; delete String.prototype.at;');
   browser.errors.length = 0;
-  for (const address of ['pink-land/chart/land-field', 'neon-planets/chart/all', 'pink-land', 'pink-land/mametchi']) {
+  for (const address of ['', 'field/land-field', 'field/land-field/gumax', 'field/land-field/chart', 'pink-land/list/sky-field', 'pink-land/chart/land-field', 'neon-planets/chart/all', 'pink-land', 'pink-land/mametchi']) {
     await browser.open(`${page}#${address}`);
     assert.ok((await browser.run('document.querySelector("h1")?.innerText ?? ""')).length > 5, address);
   }
   await back();
   assert.deepEqual(browser.errors.filter((e) => !pictures || !/ERR_FILE_NOT_FOUND/.test(e)), []);
+  // A rule with a selector that the browser does not know counts for none of its selectors. Safari knows this one since 15.4.
+  const mixed = [...readFileSync(join(root, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{/g)].map((m) => m[1].trim().split(',')).filter((s) => s.some((x) => x.includes(':focus-visible')) && s.some((x) => !x.includes(':focus-visible')));
+  assert.deepEqual(mixed, []);
   // These came to Safari in 15.4 too.
   assert.ok(!/:has\(|overflow-wrap: anywhere/.test(readFileSync(join(root, 'style.css'), 'utf8')));
 });
@@ -374,7 +389,7 @@ test('every chart fits from 320 wide up, also in a wide font, and every name sta
     const bad = await browser.run(`(async () => {
       const bad = [];
       for (const font of ['', 'Verdana, "DejaVu Sans"']) {
-        document.body.style.fontFamily = font;
+        { const s = new CSSStyleSheet(); s.replaceSync(font ? '* { font-family: ' + font + ' !important; }' : ''); document.adoptedStyleSheets = [s]; }
         for (const address of ${JSON.stringify([...CHARTS, ...ALL])}) {
           show(address);
           const say = (what) => bad.push([address, font, what].join(' '));
@@ -431,7 +446,7 @@ test('every chart fits from 320 wide up, also in a wide font, and every name sta
           for (const e of document.querySelectorAll('.plant *, .key *')) if ([...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12) say(e.className + ' has small words');
         }
       }
-      document.body.style.fontFamily = '';
+      document.adoptedStyleSheets = [];
       return [...new Set(bad)];
     })()`);
     assert.deepEqual(bad.slice(0, 12), [], `${width}x${height}, ${bad.length} in all`);

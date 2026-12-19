@@ -41,7 +41,7 @@ test('each field and planet shows all its characters, the versions that have it 
     assert.deepEqual([...on].sort(), versions.map((v, i) => (i === 0 && special ? `${v}, start` : v)).sort(), name);
     assert.deepEqual(await words('.filter button'), [`All ${all}`, `Prey ${prey}`, `Neutral ${neutral}`, `Predator ${predator}`], name);
     assert.equal((await cards()).length, all, name);
-    assert.deepEqual((await words('h3')).filter((h) => h.startsWith('Special')), special ? [`Special character, only on ${versions[0]}`] : [], name);
+    assert.deepEqual((await words('.part h2')).filter((h) => h.startsWith('Special')), special ? [`Special character, only on ${versions[0]}`] : [], name);
     if (special) assert.ok((await cards()).includes(special), name);
     // The kind on the card is the one in the saved copy of the wiki, and its sign has a shape and a word.
     for (const [role, many] of [['Prey', prey], ['Neutral', neutral], ['Predator', predator]]) {
@@ -111,6 +111,18 @@ test('a pick stays after a visit to a life, and a field opened from the welcome 
   await browser.size(1200);
 });
 
+test('the keyboard goes to the headline when the filter hides the character it came from', async () => {
+  const go = (way) => browser.run(`new Promise((r) => { addEventListener('hashchange', () => setTimeout(r, 50), { once: true }); history.${way}(); })`);
+  await browser.size(1200);
+  await browser.open(`${page}#field/land-field`);
+  await browser.click('Gumax');
+  await go('back');
+  await pick('Prey');
+  await go('forward');
+  await browser.click('Back to Land Field');
+  assert.deepEqual([await cards(), await browser.run('document.activeElement.tagName')], [['Ratchi', 'Potsunentchi'], 'H1']);
+});
+
 test('a life opened from a field says on which versions it is the same', async () => {
   const line = async (address) => { await browser.open(`${page}#field/${address}`); return (await words('.same'))[0]; };
   assert.equal(await line('land-field/gumax'), 'The same on Pink Land, Blue Water, Purple Sky and Jade Forest.');
@@ -161,6 +173,7 @@ test('a field has its growth chart without a version around it, and lives lead b
   assert.deepEqual([await here(), await browser.run('scrollY')], ['#field/sky-field/chart', 300]);
   await browser.click('Back to Sky Field');
   assert.equal(await here(), '#field/sky-field');
+  assert.equal(await browser.run('document.activeElement.innerText.trim()'), 'Growth chart');
 });
 
 test('every life of every field opens from there, without an error', async () => {
@@ -182,8 +195,8 @@ test('every life of every field opens from there, without an error', async () =>
 test('each young form stands with its picture beside its name, in the list and on the page of a field', async () => {
   for (const address of ['#pink-land', '#field/land-field']) {
     await browser.open(page + address);
-    const r = await browser.run(`[...document.querySelectorAll('.from-young')].slice(0, 4).map((h) => { const [p, w] = [h.querySelector('.face'), h.querySelector('span')].map((e) => e.getBoundingClientRect()); return [h.innerText.trim(), h.querySelector('.face').dataset.name, p.right <= w.left, h.querySelector('.face').offsetHeight ?? p.height]; })`);
-    assert.deepEqual(r.map((x) => x.slice(0, 3)), [['From Roar Young', 'Roar Young', true], ['From Toddle Young', 'Toddle Young', true], ['From Lick Young', 'Lick Young', true], ['From Sprout Young', 'Sprout Young', true]], address);
+    const r = await browser.run(`[...document.querySelectorAll('.from-young')].slice(0, 4).map((h) => { const [p, w] = [h.querySelector('.face'), h.querySelector('span')].map((e) => e.getBoundingClientRect()); return [h.innerText.trim(), h.querySelector('.face').dataset.name, p.right <= w.left, parseFloat(getComputedStyle(h.querySelector('.face')).height)]; })`);
+    assert.deepEqual(r, ['Roar Young', 'Toddle Young', 'Lick Young', 'Sprout Young'].map((name) => [`From ${name}`, name, true, 48]), address);
   }
 });
 
@@ -209,6 +222,14 @@ test('on a phone two buttons switch between the ways in, and the one used last i
   await browser.size(1200);
   assert.deepEqual([await seen(), await words('.switch button')], [[true, true], []]);
   assert.ok(await browser.run('(([a, b]) => a.right <= b.left && Math.abs(a.top - b.top) < 1)([...document.querySelectorAll(".door")].map((d) => d.getBoundingClientRect()))'));
+});
+
+test('no level of the headlines is left out, on any kind of page', async () => {
+  for (const address of ['', '#field/land-field', '#field/land-field/gumax', '#field/land-field/chart', '#pink-land', '#pink-land/list/sky-field', '#pink-land/chart/all', '#pink-land/mametchi']) {
+    await browser.open(page + address);
+    const levels = await browser.run('[...document.querySelectorAll("h1, h2, h3, h4")].map((h) => Number(h.tagName[1]))');
+    assert.ok(levels[0] === 1 && levels.every((l, i) => i === 0 || l <= levels[i - 1] + 1), `${address}: ${levels}`);
+  }
 });
 
 test('a field has the colours of the version that starts there', async () => {

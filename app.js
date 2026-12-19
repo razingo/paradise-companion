@@ -132,11 +132,12 @@ function views(v, view, id) {
 const notOn = (v) => bar(`This field is not on ${safe(v.name)}.`, backTo(v.id, v.name));
 
 // The characters of a field by their young form, and the special one. Base is the address their lives belong to.
-function growing(v, f, base) {
+// H is the level of the headlines: on the page of a field no other one stands above them.
+function growing(v, f, base, h = 'h3') {
   const cards = (adults) => `<div class="cards">${adults.map((a) => card(a, `${base}/${a.id}`)).join('')}</div>`;
   const part = (head, adults) => `<section class="part">${head}${cards(adults)}</section>`;
-  const special = f === v.fields[0] ? part(`<h3>Special character, only on ${safe(v.name)}</h3>`, [v.special.adult]) : '';
-  return `${f.groups.map((g) => part(`<h3 class="from-young">${face(g.young)}<span>From ${safe(g.young.name)}</span></h3>`, g.adults)).join('')}${special}`;
+  const special = f === v.fields[0] ? part(`<${h}>Special character, only on ${safe(v.name)}</${h}>`, [v.special.adult]) : '';
+  return `${f.groups.map((g) => part(`<${h} class="from-young">${face(g.young)}<span>From ${safe(g.young.name)}</span></${h}>`, g.adults)).join('')}${special}`;
 }
 const adultsIn = (v, f) => [...f.groups.flatMap((g) => g.adults), ...(f === v.fields[0] ? [v.special.adult] : [])];
 const TOGETHER = 'A predator and a prey cannot breed with each other on one device.';
@@ -167,7 +168,7 @@ function fieldPage({ v, f }) {
     <p class="count">${safe(f.name)} is on ${on}</p>
     <div class="filter" role="group" aria-label="Show">${button('', everyone.length)}${Object.keys(ROLES).map((r) => button(r, everyone.filter((a) => a.role === r).length)).join('')}</div>
     <p class="count">${TOGETHER}</p>
-    ${growing(v, f, here)}
+    ${growing(v, f, here, 'h2')}
     <p class="nobody" role="status"></p>`;
 }
 
@@ -264,8 +265,8 @@ function show(address) {
   arrangeCharts();
 }
 
-// What comes into view pops up, see style.css. That covers a new page, and what a button shows on this one.
-const popUp = (on) => document.getElementById('page').classList.toggle('fresh', on);
+// What comes into view pops up, see style.css: all of a new page, or only what a button shows on this one.
+const popUp = (kind) => { document.getElementById('page').className = kind; };
 
 // A phone has room for one of the two ways in. It shows the one used last.
 function showWay() {
@@ -290,7 +291,7 @@ document.addEventListener('click', ({ target }) => {
   if (!button) return;
   if (button.matches('[data-role]')) {
     places[`${shown} role`] = button.dataset.role;
-    popUp(true);
+    popUp('sifted');
     showRole(button.dataset.role);
     return;
   }
@@ -298,7 +299,7 @@ document.addEventListener('click', ({ target }) => {
   if (button.matches('.land')) delete places[`${button.getAttribute('href').slice(1)} role`];
   places.way = button.dataset.way ?? (button.matches('.land') ? 'place' : 'device');
   if (button.dataset.way) {
-    popUp(true);
+    popUp('sifted');
     showWay();
   }
 });
@@ -518,21 +519,24 @@ function follow() {
   const near = from !== null && baseOf(from) === baseOf(address);
   if (from !== null) {
     remember(from);
-    if (isLife) places[`${address} from`] = near && isView(from) ? from : undefined;
+    // Only a view leads to a life. With the buttons of the browser one can come from anywhere, and the view from before counts.
+    if (isLife && near && isView(from)) places[`${address} from`] = from;
   }
-  popUp(false);
+  popUp('');
   show(address);
   let link = null;
   if (from !== null) {
     // To the other view, to another field in the same one, or back from a life.
-    if (near && !isLife && isView(from)) link = document.querySelector(`${isChart(address) === isChart(from) ? '.tab' : '.views a'}[aria-current]`);
+    if (near && !isLife && isView(from)) link = document.querySelector(`${isChart(address) === isChart(from) ? '.tab' : '.views a'}[aria-current]`) ?? document.querySelector('.to-chart');
     else if (near && !isLife) link = document.querySelector(`#page a[href="#${CSS.escape(from)}"]`);
+    // The filter of a field may hide the character one comes back from.
+    if (link?.closest('[hidden]')) link = null;
     (link || document.querySelector('h1')).focus({ preventScroll: true });
   }
   const land = () => goTo(address, from, isLife, link);
   land();
   // The first page is simply there. One that pops up is measured and put in its place before it starts to move.
-  if (from !== null) popUp(true);
+  if (from !== null) popUp('fresh');
   if (from === null) {
     letters.then(() => {
       arrangeBar();

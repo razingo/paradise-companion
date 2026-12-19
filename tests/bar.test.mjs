@@ -12,6 +12,9 @@ let browser;
 before(async () => { browser = await openBrowser(); });
 after(async () => { await browser?.close(); });
 
+// What a device without our letters shows, in a font about as wide as they get. It has to reach the headlines and buttons too.
+const wide = (font) => browser.run(`(() => { const s = new CSSStyleSheet(); s.replaceSync(${JSON.stringify(font ? `* { font-family: ${font} !important; }` : '')}); document.adoptedStyleSheets = [s]; arrangeBar(); arrangeCharts(); })()`);
+
 const SIZES = [[320, 568], [390, 844], [844, 390], [820, 1180]];
 const PLACES = ['', '#field/land-field', '#field/new-tamagotchi-planet', '#field/ice-field/hobohorntchi', '#field/ice-field/chart', '#pink-land', '#neon-planets', '#pink-land/mametchi', '#neon-planets/mimimimitchi', '#orange-tropics/namakemotchi', '#pink-land/chart/land-field', '#neon-planets/chart/all'];
 
@@ -43,7 +46,7 @@ test('nothing is cut off on a phone, and the steps stand below each other there'
   await browser.size(1200);
 });
 
-test('at every size the page fits, also with a wide font, and every button is high enough', async () => {
+test('at every size the page fits, also with a wide font, and every button is big enough', async () => {
   for (const [width, height] of SIZES) {
     await browser.size(width, height);
     for (const address of PLACES) {
@@ -51,11 +54,10 @@ test('at every size the page fits, also with a wide font, and every button is hi
       const where = `${width}x${height} ${address}`;
       assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), `${where} is too wide`);
       // The buttons of the bar are a third smaller on a phone.
-      const small = await browser.run(`[...document.querySelectorAll('button, .button, .version, .land, a.card')].filter((e) => e.offsetHeight && e.offsetHeight < (innerWidth < 700 && e.closest('.top') ? 30 : 44)).map((e) => e.innerText)`);
+      const small = await browser.run(`[...document.querySelectorAll('button, .button, .version, .land, a.card')].filter((e) => e.offsetHeight && Math.min(e.offsetHeight, e.offsetWidth) < (innerWidth < 700 && e.closest('.top') ? 30 : 44)).map((e) => e.innerText)`);
       assert.deepEqual(small, [], where);
-      // Each device brings its own font. This one is about as wide as they get.
       for (const font of ['', 'Verdana, "DejaVu Sans"']) {
-        await browser.run(`document.body.style.fontFamily = ${JSON.stringify(font)}`);
+        await wide(font);
         assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), `${where} is too wide in ${font || 'its own font'}`);
         const cut = await browser.run(`[...document.querySelectorAll('.button, .needs span, .needs b, h1, h2')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.innerText)`);
         assert.deepEqual(cut, [], `words run out of their box at ${where} ${font}`);
@@ -101,6 +103,27 @@ test('the buttons to the steps of a life are there only where the four cards do 
       assert.equal(await browser.run('[...document.querySelectorAll("[data-jump]")].filter((b) => b.offsetHeight).length'), there ? 4 : 0, `${width} ${address}`);
     }
   }
+});
+
+test('on the welcome page nothing covers the words of the header or much of a kid, at any width', async () => {
+  await browser.stillness(true);
+  for (const width of [320, 360, 390, 430, 600, 699, 700, 744, 768, 820, 850, 900, 1024, 1200, 1600]) {
+    await browser.size(width, 900);
+    await browser.open(page);
+    await browser.run('document.querySelector("[data-way=place]").click()');
+    const r = await browser.run(`(() => {
+      const box = (e) => e.getBoundingClientRect();
+      const meet = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+      const lines = [...document.querySelectorAll('.hello h1, .hello p')].flatMap((e) => { const range = document.createRange(); range.selectNodeContents(e); return [...range.getClientRects()]; });
+      const things = [...document.querySelectorAll('.crowd .face, .lamp')].filter((e) => box(e).width).map(box);
+      const hidden = [...document.querySelectorAll('.land')].map((l) => [l.innerText, meet(box(l.querySelector('.face')), box(l.querySelector('b'))) / (box(l.querySelector('.face')).width * box(l.querySelector('.face')).height)]);
+      return { covered: lines.some((l) => things.some((t) => meet(l, t) > 4)), hidden: hidden.filter(([, part]) => part > 0.16).map(([name]) => name) };
+    })()`);
+    assert.deepEqual(r, { covered: false, hidden: [] }, `${width}`);
+  }
+  await browser.run('document.querySelector("[data-way=device]").click()');
+  await browser.stillness(false);
+  await browser.size(1200);
 });
 
 test('every page but the welcome page leads home, and the way back says where it goes', async () => {

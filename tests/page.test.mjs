@@ -293,6 +293,8 @@ test('headlines, buttons and names have one font and the text another, also open
     return { head: ['h1', 'h2', 'h3', '.button'].map(font), text: ['body', '.card b', '.card p', '.needs b'].map(font), loaded: [...document.fonts].every((f) => f.status === 'loaded') };
   })`);
   assert.deepEqual(used, { head: Array(4).fill('Pixelify Sans'), text: Array(4).fill('MPLUS Rounded 1c'), loaded: true });
+  await browser.open(page);
+  assert.deepEqual(await browser.run(`['.version b', '.land b'].map((s) => getComputedStyle(document.querySelector(s)).fontFamily.split(',')[0].replaceAll('"', ''))`), ['Pixelify Sans', 'Pixelify Sans']);
 });
 
 test('the bottom of the page names the source, the owner and the version', async () => {

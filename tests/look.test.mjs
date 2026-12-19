@@ -183,6 +183,14 @@ test('the filter and the two ways in pop up what they show, and the look changes
   await browser.size(1200);
 });
 
+test('the filter moves the cards and not the picture of the field, also on the first page of a visit', async () => {
+  await browser.open(`${page}#field/land-field`);
+  await browser.run('document.querySelector("[data-role=Prey]").click()');
+  assert.deepEqual([(await pops('.field')).many, (await pops('.card')).many > 0], [0, true]);
+  await browser.run('document.querySelector("[data-role=Neutral]").click()');
+  assert.deepEqual([(await pops('.field')).many, (await pops('.card')).many], [0, 13]);
+});
+
 test('with less motion nothing pops up and nothing changes slowly', async () => {
   await browser.stillness(true);
   await browser.open(page);
@@ -245,7 +253,7 @@ test('a star comes back at another place after each twinkle, stays on its button
     await browser.size(width);
     await browser.open(page);
     // A phone shows the devices only when they were used last.
-    await browser.run(`document.querySelector('[data-way="device"]').click(); document.body.style.fontFamily = ${JSON.stringify(font)}`);
+    await browser.run(`document.querySelector('[data-way="device"]').click(); (() => { const s = new CSSStyleSheet(); s.replaceSync(${JSON.stringify(font ? `* { font-family: ${font} !important; }` : '')}); document.adoptedStyleSheets = [s]; })()`);
     const r = await browser.run(`(async () => {
       const stars = [...document.querySelectorAll('.version .star')];
       const place = (s) => s.style.left + ' ' + s.style.top;
