@@ -1,4 +1,4 @@
-// Turns the wiki text of the character list and of the Tamagotchi Paradise article into the data of the app.
+// Turns the wiki text of the character list, the item list and the Tamagotchi Paradise article into the data of the app.
 // An empty cell becomes null or an empty list, a gap. Text that cannot be read or placed stops the import.
 
 const fileKey = (name) => name.trim().replace(/_/g, ' ');
@@ -94,6 +94,108 @@ function readFoods(text) {
   return foods;
 }
 
+// The icons in the Tama Cell for care. The text on the adult stage names them once, for all versions.
+function readCareIcons(list) {
+  const find = (name, words) => {
+    const file = list.match(new RegExp(`${words} \\[\\[File:([^\\]|]+)`))?.[1];
+    if (!file) throw new Error(`Cannot find the icon for ${name}`);
+    return [name, { pictures: [fileKey(file)] }];
+  };
+  return Object.fromEntries([find('hunger', 'represented by rice ball'), find('happiness', 'and sun'), find('mistake', 'represented by scribbles')]);
+}
+
+// The character list and the item list do not always write a food the same way: Carrots and Carrot, Cookies and Cookie.
+const foodKey = (name) => name.toLowerCase().replace('northen', 'northern').replace(/[^a-z ]/g, '').split(/ +/).map((w) => w.replace(/(ies|ie)$/, 'y').replace(/s$/, '')).join('');
+
+// How a food is obtained: from an Egg Hunt, or cooked from three of another food and also sold.
+function readWay(row, name) {
+  const text = plain(row.Obtain);
+  const levels = row['Unlock Requirement'];
+  const egg = text.match(/^Egg Hunt (?:in|on) the (.+) \((.+)\)$/);
+  const level = Number(plain(levels).match(/^Level (\d+)$/)?.[1]);
+  const at = egg?.[2].toLowerCase().split(' & ') ?? [];
+  if (egg && level && at.every((place) => ['volcano', 'spring'].includes(place))) return { egg: egg[1], at, level };
+  const cook = text.match(/^Lab Shop or cook with (.+) x3$/i);
+  const cooking = Number(levels.match(/Level (\d+) \(Cooking\)/)?.[1]);
+  const shopLevel = Number(levels.match(/Level (\d+) \(Lab Shop\)/)?.[1]);
+  const price = plain(row.Cost);
+  if (cook && cooking && shopLevel && /^\d+G$/.test(price)) return { cook: cook[1], level: cooking, price, shopLevel };
+  throw new Error(`Cannot read how to get ${name}: ${text}, ${price}, ${plain(levels)}`);
+}
+
+function readLabWay(row, name) {
+  const area = plain(row.Availability).match(/^(.+) - (.+ \d{4})$/);
+  const price = plain(row.Cost);
+  if (!area || !/^\d+G$/.test(price)) throw new Error(`Cannot read how to get ${name}: ${plain(row.Availability)}, ${price}`);
+  return { lab: area[1], opened: area[2], price };
+}
+
+// The meals of the item list: those that give points to a type of food, and the ones that are always there and give none.
+function readItems(items) {
+  const meals = (title, columns) => {
+    const part = sections(items, 2).find((s) => s.title === title);
+    const food = part && sections(part.text, 3).find((s) => s.title === 'Food');
+    if (!food) throw new Error(`The item list has no part ${title} with foods`);
+    return table(food.text, columns).map((row) => ({ row, name: plain(row.Name).replaceAll('☀', ' '), text: food.text }));
+  };
+  const base = meals('Base Device', ['Name', 'Sprite', 'Cost', 'Obtain', 'Unlock Requirement', 'Effect']);
+  const lab = meals('Lab Tama Exclusive', ['Name', 'Sprite', 'Cost', 'Availability', 'Effect']);
+  if (!/with 5 points needed to obtain a single food cell/.test(base[0].text)) throw new Error('The item list does not say any more that 5 points make a food icon');
+
+  const pictures = ({ row, name }) => {
+    const files = filesIn(row.Sprite);
+    if (!files.length) throw new Error(`The item list has no picture for ${name}`);
+    return files;
+  };
+  const withPoints = (meal, way) => {
+    const points = plain(meal.row.Effect).match(/\+(\d+) points? to (.+) cell$/);
+    return points && { name: meal.name, points: Number(points[1]), way: way(meal.row, meal.name), pictures: pictures(meal), type: points[2] };
+  };
+  const always = [];
+  const foods = [];
+  for (const meal of base) {
+    const food = withPoints(meal, readWay);
+    const effect = plain(meal.row.Effect);
+    const instead = effect.match(/replaces Pellets on (.+)$/)?.[1];
+    if (food) foods.push(food);
+    else if (meal.name === 'Pellets' || instead) always.push({ name: meal.name, on: instead ?? null, pictures: pictures(meal) });
+    // The milk is for the baby only.
+    else if (meal.name !== 'Milk') throw new Error(`Cannot read the points of ${meal.name}: ${effect}`);
+  }
+  if (!always.some((m) => !m.on)) throw new Error('The item list has no Pellets');
+  for (const meal of lab) {
+    const food = withPoints(meal, readLabWay);
+    if (!food) throw new Error(`Cannot read the points of ${meal.name}: ${plain(meal.row.Effect)}`);
+    foods.push(food);
+  }
+  return { foods, always };
+}
+
+// Puts the foods of the item list to the types of the character list, under the names the character list uses.
+function placeFoods(types, meals) {
+  const left = new Set(meals);
+  const placed = {};
+  for (const { type, also, list } of types) {
+    const mine = meals.filter((m) => m.type === type || m.type === also);
+    const own = list.map((name) => {
+      const found = mine.filter((m) => !m.way.lab && foodKey(m.name) === foodKey(name));
+      if (found.length !== 1) throw new Error(`The item list has ${found.length} lines for the food ${name} of the type ${type}`);
+      left.delete(found[0]);
+      return { ...found[0], name };
+    });
+    for (const { name, way } of own.filter((m) => m.way.cook)) {
+      const from = own.find((m) => foodKey(m.name) === foodKey(way.cook));
+      if (!from) throw new Error(`Cannot find what ${name} is cooked from: ${way.cook}`);
+      way.cook = from.name;
+    }
+    const lab = mine.filter((m) => m.way.lab);
+    for (const m of lab) left.delete(m);
+    placed[type] = [...own, ...lab].map(({ name, points, way, pictures }) => ({ name, points, way, pictures })).sort((a, b) => a.points - b.points);
+  }
+  if (left.size) throw new Error(`No type of food on the character list for ${[...left].map((m) => `${m.name} (${m.type})`).join(', ')}`);
+  return placed;
+}
+
 function readLifespans(list) {
   const general = sections(list, 2).find((s) => s.title === 'General Overview');
   const lines = bullets(sections(general.text, 3).find((s) => s.title === 'Lifespan').text).map(plain);
@@ -127,7 +229,7 @@ function readVersions(article) {
   return versions;
 }
 
-function readGame(section, lasts, foods) {
+function readGame(section, lasts, foods, icons) {
   const stage = Object.fromEntries(sections(section.text, 3).map((s) => [s.title.split(' ')[0], s.text]));
   // Later games keep the foods of earlier ones; an icon used again gets its new meaning.
   for (const [icon, food] of readFoods(stage.Young)) foods.set(icon, food);
@@ -144,15 +246,26 @@ function readGame(section, lasts, foods) {
     };
   };
 
+  const setIcon = (name, file, where) => {
+    if (!file || (icons[name] && icons[name].pictures[0] !== file)) throw new Error(`Cannot find the icon for ${name || where}`);
+    icons[name] = { pictures: [file] };
+  };
   const babyRow = table(stage.Baby, COLUMNS)[0];
   const baby = step(babyRow, lasts.baby, stage.Baby);
-  const kids = table(stage.Kid, COLUMNS).map((row) => step(row, lasts.kid, stage.Kid));
+  const kidIcons = new Map();
+  const kids = table(stage.Kid, COLUMNS).map((row) => {
+    const kid = step(row, lasts.kid, stage.Kid);
+    const [, icon, file] = row.Obtaining.match(/there are 4 ([^[]+?) \[\[File:([^\]|]+)/) ?? [];
+    kidIcons.set(kid, { icon, file: file && fileKey(file) });
+    return kid;
+  });
   const youngs = table(stage.Young, [...COLUMNS, 'Field Sprite', 'Species', 'Notes']).map((row) => {
     const icon = filesIn(row.Obtaining).find((f) => foods.has(f));
     const asked = plain(row.Obtaining).match(/Have majority (.+?) icons/)?.[1];
     const food = icon && foods.get(icon);
     const noDiet = /diet is indeterminate/.test(row.Obtaining);
     if (row.Obtaining.trim() && !noDiet && !(food && asked)) throw new Error(`Cannot find the foods of ${plain(row.Character)}`);
+    if (food) setIcon(asked, icon);
     return {
       ...step(row, lasts.young, stage.Young),
       field: plain(row.heading),
@@ -181,6 +294,8 @@ function readGame(section, lasts, foods) {
     const own = youngs.filter((y) => y.field === part.title);
     const kid = kids.find((k) => own.some((y) => y.get.some((g) => g.includes(k.name))));
     if (!kid || own.length === 0) throw new Error(`No kid or young form found for ${part.title}`);
+    const { icon, file } = kidIcons.get(kid);
+    setIcon(icon, file, part.title);
     const groups = own.map((young) => ({ young, adults: [] }));
     for (const row of rows) {
       const species = plain(row.heading).replace(/ Species$/, '');
@@ -195,17 +310,18 @@ function readGame(section, lasts, foods) {
       if (!group) throw new Error(`No young form of the ${species} species in ${part.title}`);
       group.adults.push(adultStep(row));
     }
-    fields.set(part.title, { name: part.title, kid, groups });
+    fields.set(part.title, { name: part.title, icon, kid, groups });
   }
-  return { baby, fields, specials, cannotBreed, foodPoints: /5 points adding one food icon/.test(stage.Young) };
+  return { baby, fields, specials, cannotBreed };
 }
 
-export function readParadise(list, article) {
+export function readParadise(list, article, items) {
   const lasts = readLifespans(list);
   const foods = new Map();
+  const icons = readCareIcons(list);
   const games = sections(list, 2)
     .filter((s) => / Versions?$/.test(s.title))
-    .map((s) => readGame(s, lasts, foods));
+    .map((s) => readGame(s, lasts, foods, icons));
   const named = readVersions(article);
   for (const name of games.flatMap((g) => [...g.specials.keys()])) {
     if (!named.some((v) => v.special === name)) throw new Error(`The article names no version for ${name}`);
@@ -221,12 +337,13 @@ export function readParadise(list, article) {
       id: v.id,
       name: v.name,
       unlocks: v.unlocks,
-      foodPoints: game.foodPoints,
       baby: game.baby,
       fields,
       special: game.specials.get(v.special),
       cannotBreed: game.cannotBreed,
     };
   });
-  return { versions };
+  const types = versions.flatMap((v) => v.fields.flatMap((f) => f.groups.map((g) => g.young.foods))).filter(Boolean);
+  const meals = readItems(items);
+  return { versions, icons, foods: placeFoods(types.filter((t, i) => types.findIndex((x) => x.type === t.type) === i), meals.foods), always: meals.always };
 }

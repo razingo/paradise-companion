@@ -1,0 +1,3862 @@
+The following is a list of items obtainable on the [[Tamagotchi Paradise]].
+
+For more information on how to level up the [[New Tamagotchi Planet]] and what each level unlocks, see [[Tamagotchi Paradise/Unlocks and Missions]].
+
+For a list of shop codes and which items they unlock, see [[Tamagotchi Paradise/List of Codes]].
+
+== General Overview ==
+
+=== Lab Shop Selection ===
+Like the Tama Mall on the [[Tamagotchi Uni]], the Lab Shop has an item selection that is split between 5 groups that cycle out each day. Unlike the Uni, however, there is no overlap of items, meaning each group has a wholly unique selection from one another. The group present is dependent on the current set date, rather than the time changing from 11:59 PM to 12:00 AM.
+
+==== Outside Toys ====
+{| class="wikitable"
+!Day Groups
+!Land, Water and Sky Ver.
+!Jade Ver.
+!Tropics and Glacier Ver.
+!Neon Planets Ver.
+|-
+|Group 1
+|
+* Trampoline
+* Ball Pit (Lv.3)
+* Boxing Ring
+* Exercise Wheel
+* Hurdle
+* Punching Bag
+* Punching Machine
+|
+* Trampoline
+* Ball Pit (Lv.3)
+* Boxing Ring
+* Exercise Wheel
+* Hurdle
+* Punching Bag
+* Punching Machine
+* Ramen Bowl
+|
+* Trampoline
+* Ball Pit (Lv.3)
+* Boxing Ring
+* Exercise Wheel
+* Punching Bag
+* Ramen Bowl
+* Ball
+* Swinging Vines
+* Skateboard
+|
+* Trampoline
+* Ball Pit (Lv.3)
+* Boxing Ring
+* Exercise Wheel
+* Punching Bag
+* Ramen Bowl
+* Ball
+* Swinging Vines
+* Skateboard
+* Zero-Gravity Machine
+* Cryogenic Chamber
+|-
+|Group 2
+|
+* Pool
+* Mat
+* Balance Ball
+* Parasol
+* Swim Ring
+* Blanket
+* Cat Toy
+|
+* Pool
+* Mat
+* Balance Ball
+* Parasol
+* Swim Ring
+* Blanket
+* Cat Toy
+* Bridge
+|
+* Blanket
+* Bridge
+* Stage
+* Banana Tree
+* Campfire
+* Tropical Pool
+* Tropical Parasol
+* Flamingo Swim Ring
+|
+* Blanket
+* Bridge
+* Stage
+* Banana Tree
+* Campfire
+* Tropical Pool
+* Tropical Parasol
+* Flamingo Swim Ring
+* Lovelin Tour Bus
+* Melodic Violin
+* New Tamagotchi Planet Globe
+|-
+|Group 3
+|
+* Big House
+* Ferris Wheel (Lv.3)
+* Big Cushion
+* Rocking Horse
+* Balloons
+* Mirror
+* Plush
+|
+* Big House
+* Ferris Wheel (Lv.3)
+* Big Cushion
+* Rocking Horse
+* Balloons
+* Mirror
+* Plush
+* Gong
+|
+* Rocking Horse
+* Balloons
+* Plush
+* Gong
+* Ice Skating Rink
+* Ice Castle
+* Icy Ferris Wheel (Lv.3)
+* Big Bed
+|
+* Rocking Horse
+* Balloons
+* Plush
+* Gong
+* Ice Skating Rink
+* Ice Castle
+* Icy Ferris Wheel (Lv.3)
+* Big Bed
+* Tama Train Set
+* Telescope
+* Balloon Planets
+|-
+|Group 4
+|
+* Sandbox
+* Jungle Gym
+* Pot
+* Hanging Tire
+* Tree Stump
+* Flower Pot
+* Safety Cones
+|
+* Sandbox
+* Jungle Gym
+* Pot
+* Hanging Tire
+* Tree Stump
+* Flower Pot
+* Safety Cones
+* Bamboo Steamer
+|
+* Sandbox
+* Jungle Gym
+* Hanging Tire
+* Tree Stump
+* Safety Cones
+* Bamboo Steamer
+* Snowman Kit
+* Shaved Ice Object
+|
+* Sandbox
+* Jungle Gym
+* Hanging Tire
+* Tree Stump
+* Safety Cones
+* Bamboo Steamer
+* Snowman Kit
+* Shaved Ice Object
+* Patchi Hot Spring
+* Oyajitchi Food Stand
+|-
+|Group 5
+|
+* Hot Spring
+* Merry-Go-Round (Lv.3)
+* Drum
+* Cushion
+* Straw House
+* Aquarium
+* Hammock
+|
+* Hot Spring
+* Merry-Go-Round (Lv.3)
+* Drum
+* Cushion
+* Straw House
+* Aquarium
+* Hammock
+* Lotus Cushion
+|
+* Hot Spring
+* Straw House
+* Hammock
+* Lotus Cushion
+* Igloo
+* Icy Hole
+* Tropical Merry-Go-Round (Lv.3)
+* Chilly Drum
+|
+* Hot Spring
+* Straw House
+* Hammock
+* Lotus Cushion
+* Igloo
+* Icy Hole
+* Tropical Merry-Go-Round (Lv.3)
+* Chilly Drum
+* Viking Boat
+* Planetarium
+* Mini Settlement
+|}
+
+==== Deco Items ====
+{| class="wikitable"
+!Day Groups
+!Land, Water and Sky Ver.
+!Jade Ver.
+!Tropics and Glacier Ver.
+!Neon Planets Ver.
+|-
+|Group 1
+|
+* Shell Hat (Lv.8)
+* Party Hat
+* Gymnast Ribbon
+* Bow
+* Pillow
+* Nightcap
+|
+* Shell Hat (Lv.8)
+* Party Hat
+* Gymnast Ribbon
+* Bow
+* Pillow
+* Nightcap
+* Fox Mask
+|
+* Shell Hat (Lv.8)
+* Party Hat
+* Gymnast Ribbon
+* Bow
+* Pillow
+* Nightcap
+* Fox Mask
+* Coconut Juice
+* Fruit Basket
+|
+* Shell Hat (Lv.8)
+* Party Hat
+* Gymnast Ribbon
+* Bow
+* Pillow
+* Nightcap
+* Fox Mask
+* Coconut Juice
+* Fruit Basket
+* Astronaut Helmet
+* Planetary Belt
+* Royal Pallet
+|-
+|Group 2
+|
+* Witch Hat
+* Jewel Headband (Lv.8)
+* Shirotama Plush
+* Water Gun
+* Apple Hat
+* Eggshell Hat
+|
+* Witch Hat
+* Jewel Headband (Lv.8)
+* Shirotama Plush
+* Water Gun
+* Apple Hat
+* Eggshell Hat
+* Lion Dance Hat
+|
+* Witch Hat
+* Jewel Headband (Lv.8)
+* Shirotama Plush
+* Water Gun
+* Apple Hat
+* Eggshell Hat
+* Lion Dance Hat
+* Glove
+* Fluffy Hat
+|
+* Witch Hat
+* Jewel Headband (Lv.8)
+* Shirotama Plush
+* Water Gun
+* Apple Hat
+* Eggshell Hat
+* Lion Dance Hat
+* Glove
+* Fluffy Hat
+* Tama School Headband
+* Whirly Glasses
+* Telelin Plush
+|-
+|Group 3
+|
+* Unicorn Headband
+* Hat
+* Stick
+* Tiara (Lv.9)
+* Non La Hat
+* Guitar
+|
+* Unicorn Headband
+* Hat
+* Stick
+* Tiara (Lv.9)
+* Non La Hat
+* Guitar
+* Nice Fan
+|
+* Unicorn Headband
+* Hat
+* Stick
+* Tiara (Lv.9)
+* Non La Hat
+* Guitar
+* Nice Fan
+* Hibiscus
+* Ukulele & Lei
+* Splendid Sleigh
+|
+* Unicorn Headband
+* Hat
+* Stick
+* Tiara (Lv.9)
+* Non La Hat
+* Guitar
+* Nice Fan
+* Hibiscus
+* Ukulele & Lei
+* Splendid Sleigh
+* Tamamori Hat
+* Tama Friend Balloons
+|-
+|Group 4
+|
+* Bouquet
+* Knit Hat
+* Heart Sunglasses
+* Crown (Lv.10)
+* Rococo Hat (Lv.6)
+* Shampoo Hat
+|
+* Bouquet
+* Knit Hat
+* Heart Sunglasses
+* Crown (Lv.10)
+* Rococo Hat (Lv.6)
+* Shampoo Hat
+* Daruma Suit
+* Gotchi Coin
+|
+* Bouquet
+* Knit Hat
+* Heart Sunglasses
+* Crown (Lv.10)
+* Rococo Hat (Lv.6)
+* Shampoo Hat
+* Daruma Suit
+* Gotchi Coin
+* Fiery Stick
+* Penguin Beak
+|
+* Bouquet
+* Knit Hat
+* Heart Sunglasses
+* Crown (Lv.10)
+* Rococo Hat (Lv.6)
+* Shampoo Hat
+* Daruma Suit
+* Gotchi Coin
+* Fiery Stick
+* Penguin Beak
+* Solar Glasses
+* Satellite Dish Headband
+|-
+|Group 5
+|
+* Santa Hat
+* Paper Fan
+* Cap
+* Four-Leaf Clover
+* Ribbon Hat (Lv.7)
+* Sweat
+|
+* Santa Hat
+* Paper Fan
+* Cap
+* Four-Leaf Clover
+* Ribbon Hat (Lv.7)
+* Sweat
+* Lute
+|
+* Santa Hat
+* Paper Fan
+* Cap
+* Four-Leaf Clover
+* Ribbon Hat (Lv.7)
+* Sweat
+* Lute
+* Snorkel Set
+* Earmuffs
+* Snowman Plush
+|
+* Santa Hat
+* Paper Fan
+* Cap
+* Four-Leaf Clover
+* Ribbon Hat (Lv.7)
+* Sweat
+* Lute
+* Snorkel Set
+* Earmuffs
+* Snowman Plush
+* Milky Way Celestial Robe
+* Plasma Barrier
+|}
+
+== Base Device ==
+===Food===
+Normal meals are labeled as "Food", while cooked meals are labelled as "Meals". Cooking is a feature that is unlocked at a certain Planet Level, and all cooked meals become available to purchase in the Lab Shop at a later Planet Level. Liked foods add an additional +1 happiness, while disliked foods decreases happiness by -1.
+
+Note that food with certain attributes for influencing growth will increase a hidden point value a certain amount per consumption, with 5 points needed to obtain a single food cell of that type.
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Obtain
+!Unlock Requirement
+!Like/Dislike Group
+!Effect
+|-
+! colspan="7" |All Versions
+|-
+|Milk
+|[[File:00 BabyMilk Paradise sprite.png|center]]
+|N/A
+|Default (Baby-stage only)
+|N/A
+|N/A
+| +1 Hunger
+|-
+|Pellets
+|[[File:01 Pellets Paradise sprite.png|center]]
+|N/A
+|Default (Kid-stage onwards)
+|N/A
+|All Adults (Dislike)
+| +1 Hunger
+|-
+! colspan="7" |Land, Water, Sky and Jade Versions
+|-
+|Big Meat
+|[[File:02 BigMeat Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Land Field (Volcano)
+|Level 1
+|Meat Affinity
+| +1 Hunger<br><br>+2 points to Meat cell
+|-
+|Small Meat
+|[[File:03 SmallMeat Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Land Field (Volcano)
+|Level 1
+|Meat Affinity
+| +1 Hunger<br><br>+1 point to Meat cell
+|-
+|Apple
+|[[File:04 Apple Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Land Field (Spring)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+2 points to Carrot cell
+|-
+|Carrot
+|[[File:05 Carrot Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Land Field (Spring)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+1 point to Carrot cell
+|-
+|Meal Bugs
+|[[File:06 MealBugs Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Land Field (Volcano & Spring)
+|Level 1
+|Bugs Affinity
+| +1 Hunger<br><br>+2 points to Worm cell
+|-
+|Meal Worms
+|[[File:07 MealWorms Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Land Field (Volcano & Spring)
+|Level 1
+|Bugs Affinity
+| +1 Hunger<br><br>+1 point to Worm cell
+|-
+|Seafood
+|[[File:08 Seafood Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Water Field (Volcano)
+|Level 1
+|Seafood Affinity
+| +1 Hunger<br><br>+2 points to Seafood cell
+|-
+|Shellfish
+|[[File:09 Shellfish Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Water Field (Volcano)
+|Level 1
+|Seafood Affinity
+| +1 Hunger<br><br>+1 point to Seafood cell
+|-
+|Green Seaweed
+|[[File:10 GreenSeaweed Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Water Field (Spring)
+|Level 1
+|Seaweed Affinity
+| +1 Hunger<br><br>+2 points to Seaweed cell
+|-
+|Red Seaweed
+|[[File:11 RedSeaweed Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Water Field (Spring)
+|Level 1
+|Seaweed Affinity
+| +1 Hunger<br><br>+1 point to Seaweed cell
+|-
+|Meal Shrimp
+|[[File:12 MealShrimp Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Water Field (Volcano & Spring)
+|Level 1
+|Plankton Affinity
+| +1 Hunger<br><br>+2 points to Plankton cell
+|-
+|Meal Plankton
+|[[File:13 MealPlankton Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Water Field (Volcano & Spring)
+|Level 1
+|Plankton Affinity
+| +1 Hunger<br><br>+1 point to Plankton cell
+|-
+|Steak
+|[[File:20 Steak Paradise sprite.png|center]]
+|600G
+|Lab Shop or cook with Small Meat x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Meat Affinity
+| +6 Hunger<br><br>+4 points to Meat cell
+|-
+|Apple Pie
+|[[File:21 ApplePie Paradise sprite.png|center]]
+|800G
+|Lab Shop or cook with Apple x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Carrot cell
+|-
+|Shredded Carrot
+|[[File:22 ShreddedCarrots Paradise sprite.png|center]]
+|400G
+|Lab Shop or cook with Carrot x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Carrot cell
+|-
+|Bug Cookie
+|[[File:23 BugCookie Paradise sprite.png|center]]
+|500G
+|Lab Shop or cook with Meal Worms x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Bugs Affinity
+| +6 Hunger<br><br>+4 points to Worm cell
+|-
+|Fried Fish
+|[[File:24 FriedFish Paradise sprite.png|center]]
+|800G
+|Lab Shop or cook with Seafood x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Seafood Affinity
+| +6 Hunger<br><br>+4 points to Seafood cell
+|-
+|Grilled Shellfish
+|[[File:25 GrilledShellfish Paradise sprite.png|center]]
+|600G
+|Lab Shop or cook with Shellfish x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Seafood Affinity
+| +6 Hunger<br><br>+4 points to Seafood cell
+|-
+|Seaweed Salad
+|[[File:26 SeaweedSalad Paradise sprite.png|center]]
+|400G
+|Lab Shop or cook with Red Seaweed x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Seaweed Affinity
+| +6 Hunger<br><br>+4 points to Seaweed cell
+|-
+|Plankton Dumplings
+|[[File:27 PlanktonDumplings Paradise sprite.png|center]]
+|300G
+|Lab shop or cook with Meal Plankton x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Plankton Affinity
+| +6 Hunger<br><br>+4 points to Plankton cell
+|-
+! colspan="7" |Land, Water and Sky Versions
+|-
+|Whole Chicken
+|[[File:14 WholeChicken Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Sky Field (Volcano)
+|Level 1
+|Meat Affinity
+| +1 Hunger<br><br>+2 points to Chicken cell
+|-
+|Piece of Chicken
+|[[File:15 PieceOfChicken Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Sky Field (Volcano)
+|Level 1
+|Meat Affinity
+| +1 Hunger<br><br>+1 point to Chicken cell
+|-
+|Flower Syrup
+|[[File:16 FlowerSyrup Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Sky Field (Volcano & Spring)
+|Level 1
+|Sweets Affinity
+| +1 Hunger<br><br>+2 points to Honey cell
+|-
+|Honey Syrup
+|[[File:17 HoneySyrup Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Sky Field (Volcano & Spring)
+|Level 1
+|Sweets Affinity
+| +1 Hunger<br><br>+1 point to Honey cell
+|-
+|Cherries
+|[[File:18 Cherries Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Sky Field (Spring)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+2 points to Corn cell
+|-
+|Corn
+|[[File:19 Corn Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Sky Field (Spring)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+1 point to Corn cell
+|-
+|Chicken Steak
+|[[File:28 ChickenSteak Paradise sprite.png|center]]
+|800G
+|Lab Shop or cook with Piece of Chicken x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Meat Affinity
+| +6 Hunger<br><br>+4 points to Chicken cell
+|-
+|Flower Drops
+|[[File:29 FlowerDrops Paradise sprite.png|center]]
+|400G
+|Lab Shop or cook with Honey Syrup x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Sweets Affinity
+| +6 Hunger<br><br>+4 points to Honey cell
+|-
+|Cherry Pie
+|[[File:30 CherryPie Paradise sprite.png|center]]
+|600G
+|Lab Shop or cook with Cherries x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Corn cell
+|-
+|Corn Flakes
+|[[File:31 CornFlakes Paradise sprite.png|center]]
+|500G
+|Lab Shop or cook with Corn x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Corn cell
+|-
+! colspan="7" |Jade, Tropics and Glacier Versions
+|-
+|Chashu Pork
+|[[File:ChashuPork Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Forest Field (Volcano)
+|Level 1
+|Meat Affinity
+| +1 Hunger<br><br>+2 points to Peking Meat cell
+|-
+|Peking Meat
+|[[File:PekingMeat Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Forest Field (Volcano)
+|Level 1
+|Meat Affinity
+| +1 Hunger<br><br>+1 point to Peking Meat cell
+|-
+|Bamboo Grass
+|[[File:BambooGrass Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Forest Field (Spring)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+2 points to Bamboo Grass cell
+|-
+|Sesame Leaves
+|[[File:SesameLeaves Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Forest Field (Spring)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+1 point to Bamboo Grass cell
+|-
+|Persimmon
+|[[File:Persimmon Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Forest Field (Volcano & Spring)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+2 points to Pomegranate cell
+|-
+|Pomegranate
+|[[File:Pomegranate Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Forest Field (Volcano & Spring)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+1 point to Pomegranate cell
+|-
+|Warm Buns
+|[[File:WarmBuns Paradise sprite.png|center]]
+|800G
+|Lab Shop or cook with Chashu Pork x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Meat Affinity
+| +6 Hunger<br><br>+4 points to Peking Meat cell
+|-
+|Bamboo Leaf Rice Cake
+|[[File:BambooLeafRiceCake Paradise sprite.png|center]]
+|400G
+|Lab Shop or cook with Bamboo Grass x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Bamboo Grass cell
+|-
+|Sesame Pancake
+|[[File:SesamePancake Paradise sprite.png|center]]
+|600G
+|Lab Shop or cook with Sesame Leaves x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Bamboo Grass cell
+|-
+|Che Thai
+|[[File:CheThai Paradise sprite.png|center]]
+|500G
+|Lab Shop or cook with Pomegranate x3
+|
+* Level 5 (Cooking)
+* Level 6 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Pomegranate cell
+|-
+! colspan="7" |Tropics and Glacier Versions
+|-
+|Tropical Steak
+|[[File:TropicalSteak Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Tropical Field (Volcano)
+|Level 1
+|Meat Affinity
+| +1 Hunger<br><br>+2 points to Tropical  Meat cell
+|-
+|Tropical Patty
+|[[File:TropicalPatty Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Tropical Field (Volcano)
+|Level 1
+|Meat Affinity
+| +1 Hunger<br><br>+1 point to Tropical Meat cell
+|-
+|Tropical Fruits
+|[[File:TropicalFruits Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Tropical Field (Spring)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+2 points to Banana cell
+|-
+|Banana
+|[[File:Banana Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Tropical Field (Spring)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+1 point to Banana cell
+|-
+|Butterfly Snacks
+|[[File:ButterflySnacks Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Tropical Field (Volcano & Spring)
+|Level 1
+|Bugs Affinity
+| +1 Hunger<br><br>+2 points to Butterflies cell
+|-
+|Meal Critters
+|[[File:MealCritters Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Tropical Field (Volcano & Spring)
+|Level 1
+|Bugs Affinity
+| +1 Hunger<br><br>+1 point to Butterflies cell
+|-
+|Frozen Meat
+|[[File:FrozenMeat Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Ice Field (Volcano)
+|Level 1
+|Meat Affinity
+| +1 Hunger<br><br>+2 points to Frozen Meat cell
+|-
+|Canned Meat
+|[[File:CannedMeat Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Ice Field (Volcano)
+|Level 1
+|Meat Affinity
+| +1 Hunger<br><br>+1 point to Frozen Meat cell
+|-
+|Northen Seafood
+|[[File:NorthernSeafood Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Ice Field (Spring)
+|Level 1
+|Seafood Affinity
+| +1 Hunger<br><br>+2 points to Northern Seafood cell
+|-
+|Salmon Roe
+|[[File:SalmonRoe Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Ice Field (Spring)
+|Level 1
+|Seafood Affinity
+| +1 Hunger<br><br>+1 point to Northern Seafood cell
+|-
+|Beet
+|[[File:Beet Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Ice Field (Volcano & Spring)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+2 points to Red Berries cell
+|-
+|Red Berries
+|[[File:RedBerries Paradise sprite.png|center]]
+|N/A
+|Egg Hunt in the Ice Field (Volcano & Spring)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+1 point to Red Berries cell
+|-
+|Hawaiian Burger
+|[[File:HawaiianBurger Paradise sprite.png|center]]
+|800G
+|Lab Shop or cook with Tropical Patty x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Meat Affinity
+| +6 Hunger<br><br>+4 points to Tropical  Meat cell
+|-
+|Fruit Jelly
+|[[File:FruitJelly Paradise sprite.png|center]]
+|600G
+|Lab Shop or cook with Tropical Fruits x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Banana cell
+|-
+|Banana on a Stick
+|[[File:BananaOnAStick Paradise sprite.png|center]]
+|400G
+|Lab Shop or cook with Banana x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Banana cell
+|-
+|Butterfly Salad
+|[[File:ButterflySalad Paradise sprite.png|center]]
+|500G
+|Lab Shop or cook with Butterfly Snacks x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Bugs Affinity
+| +6 Hunger<br><br>+4 points to Butterflies cell
+|-
+|Beef Stroganoff
+|[[File:BeefStroganoff Paradise sprite.png|center]]
+|800G
+|Lab Shop or cook with Frozen Meat x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Meat Affinity
+| +6 Hunger<br><br>+4 points to Frozen Meat cell
+|-
+|Blinis
+|[[File:Blinis Paradise sprite.png|center]]
+|600G
+|Lab Shop or cook with Salmon Roe x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Seafood Affinity
+| +6 Hunger<br><br>+4 points to Northern Seafood cell
+|-
+|Borscht
+|[[File:Borscht Paradise sprite.png|center]]
+|700G
+|Lab Shop or cook with Beet x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Red Berries cell
+|-
+|Hot Tea with Jam
+|[[File:HotTeaWithJam Paradise sprite.png|center]]
+|500G
+|Lab Shop or cook with Red Berries x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Red Berries cell
+|-
+! colspan="7" |Neon Planets Version
+|-
+|Sparkle Fruit
+|[[File:SparkleFruit Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the Cosmic Planet (Volcano)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+2 points to Sparkle Fruit cell
+|-
+|Sparkle Berry
+|[[File:SparkleBerry Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the Cosmic Planet (Volcano)
+|Level 1
+|Greens Affinity
+| +1 Hunger<br><br>+1 point to Sparkle Fruit cell
+|-
+|Squiggle Ham
+|[[File:SquiggleHam Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the Cosmic Planet (Spring)
+|Level 1
+|Meat Affinity
+| +1 Hunger<br><br>+2 points to Squiggle Ham cell
+|-
+|Squiggle Sausages
+|[[File:SquiggleSausages Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the Cosmic Planet (Spring)
+|Level 1
+|Meat Affinity
+| +1 Hunger<br><br>+1 point to Squiggle Ham cell
+|-
+|Whirly Baumkuchen
+|[[File:WhirlyBaumkuchen Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the Cosmic Planet (Volcano & Spring)
+|Level 1
+|Sweets Affinity
+| +1 Hunger<br><br>+2 points to Mobius Donut cell
+|-
+|Mobius Donut
+|[[File:MobiusDonut Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the Cosmic Planet (Volcano & Spring)
+|Level 1
+|Sweets Affinity
+| +1 Hunger<br><br>+1 point to Mobius Donut cell
+|-
+|Big Meat
+|[[File:02 BigMeat Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the New Tamagotchi Planet (Volcano)
+|Level 4
+|Meat Affinity
+| +1 Hunger<br><br>+2 points to Land cell
+|-
+|Carrot
+|[[File:05 Carrot Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the New Tamagotchi Planet (Volcano)
+|Level 4
+|Greens Affinity
+| +1 Hunger<br><br>+1 point to Land cell
+|-
+|Seafood
+|[[File:08 Seafood Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the New Tamagotchi Planet (Spring)
+|Level 4
+|Seafood Affinity
+| +1 Hunger<br><br>+2 points to Water cell
+|-
+|Shellfish
+|[[File:09 Shellfish Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the New Tamagotchi Planet (Spring)
+|Level 4
+|Seafood Affinity
+| +1 Hunger<br><br>+1 point to Water cell
+|-
+|Whole Chicken
+|[[File:14 WholeChicken Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the New Tamagotchi Planet (Volcano & Spring)
+|Level 4
+|Meat Affinity
+| +1 Hunger<br><br>+2 points to Sky cell
+|-
+|Corn
+|[[File:19 Corn Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the New Tamagotchi Planet (Volcano & Spring)
+|Level 4
+|Greens Affinity
+| +1 Hunger<br><br>+1 point to Sky cell
+|-
+|Cereal
+|[[File:Cereal Paradise sprite.png|center]]
+|N/A
+|Default (Kid-stage onwards)
+|Level 6
+|All Adults (Dislike)
+| +1 Hunger, replaces Pellets on Tamagotchi Planet
+|-
+|Matsutake
+|[[File:Matsutake Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the Tamagotchi Planet (Volcano)
+|Level 6
+|Greens Affinity
+| +1 Hunger<br><br>+2 points to Curl cell
+|-
+|Strawberry
+|[[File:Strawberry Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the Tamagotchi Planet (Volcano)
+|Level 6
+|Greens Affinity
+| +1 Hunger<br><br>+1 point to Curl cell
+|-
+|TamaDonuts
+|[[File:TamaDonuts Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the Tamagotchi Planet (Spring)
+|Level 6
+|Sweets Affinity
+| +1 Hunger<br><br>+2 points to Sparkl cell
+|-
+|Tomato
+|[[File:Tomato Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the Tamagotchi Planet (Spring)
+|Level 6
+|Greens Affinity
+| +1 Hunger<br><br>+1 point to Sparkl cell
+|-
+|Rice Ball
+|[[File:RiceBall Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the Tamagotchi Planet (Volcano & Spring)
+|Level 6
+|Greens Affinity
+| +1 Hunger<br><br>+2 points to Fluffy cell
+|-
+|Long Roll
+|[[File:LongRoll Paradise sprite.png|center]]
+|N/A
+|Egg Hunt on the Tamagotchi Planet (Volcano & Spring)
+|Level 6
+|Greens Affinity
+| +1 Hunger<br><br>+1 point to Fluffy cell
+|-
+|Stargaze Pie
+|[[File:StargazePie Paradise sprite.png|center]]
+|800G
+|Lab Shop or cook with Sparkle Fruit x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Sparkle Fruit cell
+|-
+|Zero-Gravity Juice
+|[[File:ZeroGravityJuice Paradise sprite.png|center]]
+|700G
+|Lab Shop or cook with Sparkle Berry x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Sparkle Fruit cell
+|-
+|Invader Sandwich
+|[[File:InvaderSandwich Paradise sprite.png|center]]
+|600G
+|Lab Shop or cook with Squiggle Ham x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Meat Affinity
+| +6 Hunger<br><br>+4 points to Squiggle Ham cell
+|-
+|Moonsault Donut
+|[[File:MoonwalkDonut Paradise sprite.png|center]]
+|500G
+|Lab Shop or cook with Mobius Donut x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Sweets Affinity
+| +6 Hunger<br><br>+4 points to Mobius Donut cell
+|-
+|Shredded Carrot
+|[[File:22 ShreddedCarrots Paradise sprite.png|center]]
+|400G
+|Lab Shop or cook with Carrot x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Land cell
+|-
+|Fried Fish
+|[[File:24 FriedFish Paradise sprite.png|center]]
+|800G
+|Lab Shop or cook with Seafood x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Seafood Affinity
+| +6 Hunger<br><br>+4 points to Water cell
+|-
+|Grilled Shellfish
+|[[File:25 GrilledShellfish Paradise sprite.png|center]]
+|600G
+|Lab Shop or cook with Shellfish x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Seafood Affinity
+| +6 Hunger<br><br>+4 points to Water cell
+|-
+|Corn Flakes
+|[[File:31 CornFlakes Paradise sprite.png|center]]
+|500G
+|Lab Shop or cook with Corn x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Sky cell
+|-
+|Strawberry Tart
+|[[File:StrawberryTart Paradise sprite.png|center]]
+|800G
+|Lab Shop or cook with Strawberry x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Curl cell
+|-
+|Spaghetti
+|[[File:Spaghetti Paradise sprite.png|center]]
+|700G
+|Lab Shop or cook with Tomato x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Sparkl cell
+|-
+|Rice Ball Lunch
+|[[File:RiceBallLunch Paradise sprite.png|center]]
+|600G
+|Lab Shop or cook with Rice Ball x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Fluffy cell
+|-
+|Sandwich Roll
+|[[File:SandwichRoll Paradise sprite.png|center]]
+|500G
+|Lab Shop or cook with Long Roll x3
+|
+* Level 3 (Cooking)
+* Level 3 (Lab Shop)
+|Greens Affinity
+| +6 Hunger<br><br>+4 points to Fluffy cell
+|}
+
+=== Snacks ===
+Most Snacks found in the Lab Shop have unique effects and require later Planet Levels to unlock.
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Obtain
+!Unlock Requirement
+!Effect
+|-
+! colspan="6" |All Versions
+|-
+|Jelly Stick
+|[[File:55 JellyStick Paradise sprite.png|center]]
+|N/A
+|Default
+|N/A
+| +1 Happy
+|-
+|Be Red Juice
+|[[File:56 BeRedJuice Paradise sprite.png|center]]
+|5000G
+|Lab Shop
+|
+* Level 8 (Land, Water, Sky and Jade Ver.)
+* Level 5 (Tropics and Glacier Ver.)
+| +1 Happy, dyes the Tamagotchi red
+|-
+|Be Blue Juice
+|[[File:57 BeBlueJuice Paradise sprite.png|center]]
+|5000G
+|Lab Shop
+|
+* Level 8 (Land, Water, Sky and Jade Ver.)
+* Level 5 (Tropics and Glacier Ver.)
+| +1 Happy, dyes the Tamagotchi blue
+|-
+|Be Pink Juice
+|[[File:59 BePinkJuice Paradise sprite.png|center]]
+|5000G
+|Lab Shop
+|
+* Level 9 (Land, Water, Sky and Jade Ver.)
+* Level 6 (Tropics and Glacier Ver.)
+| +1 Happy, dyes the Tamagotchi light pink
+|-
+|Be Sky Blue Juice
+|[[File:60 BeSkyBlueJuice Paradise sprite.png|center]]
+|5000G
+|Lab Shop
+|
+* Level 9 (Land, Water, Sky and Jade Ver.)
+* Level 6 (Tropics and Glacier Ver.)
+| +1 Happy, dyes the Tamagotchi sky blue
+|-
+|Be Purple Juice
+|[[File:61 BePurpleJuice Paradise sprite.png|center]]
+|5000G
+|Lab Shop
+|
+* Level 9 (Land, Water, Sky and Jade Ver.)
+* Level 6 (Tropics and Glacier Ver.)
+| +1 Happy, dyes the Tamagotchi lavender
+|-
+|Be Vivid Juice
+|[[File:62 BeVividJuice Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|
+* Level 6 (Land, Water, Sky and Jade Ver.)
+* Level 3 (Tropics and Glacier Ver.)
+| +1 Happy, dyes the Tamagotchi a random vivid color
+|-
+|Be Pastel Juice
+|[[File:63 BePastelJuice Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|
+* Level 6 (Land, Water, Sky and Jade Ver.)
+* Level 3 (Tropics and Glacier Ver.)
+| +1 Happy, dyes the Tamagotchi a random pastel color
+|-
+|Happy Pancakes
+|[[File:64 HappyPancakes Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|
+* Level 7 (Land, Water, Sky and Jade Ver.)
+* Level 4 (Tropics and Glacier Ver.)
+| +20 Happy, slows down the Tamagotchi's happiness loss for a certain amount of time
+|-
+|Love-Love Ice Cream
+|[[File:65 LoveLoveIceCream Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|
+* Level 6 (Land, Water, Sky and Jade Ver.)
+* Level 3 (Tropics and Glacier Ver.)
+| +5 Happy, guarantees a successful breeding attempt (except for predator/prey pairings)
+|-
+|Cheerful Popcorn
+|[[File:66 CheerfulPopcorn Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|
+* Level 7 (Land, Water, Sky and Jade Ver.)
+* Level 4 (Tropics and Glacier Ver.)
+| +5 Happy, provides a vitamin in the Tama Cells which prevents the Tamagotchi from getting sick after a care mistake for a certain amount of time
+|-
+|Large Soft Serve
+|[[File:67 LargeSoftServe Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|
+* Level 8 (Land, Water, Sky and Jade Ver.)
+* Level 5 (Tropics and Glacier Ver.)
+| +5 Happy, causes the Tamagotchi to leave behind a large [[poo]] and fills up biofuel machine by a lot
+|-
+|Sleepy Herbal Tea
+|[[File:68 SleepyHerbalTea Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|
+* Level 8 (Land, Water, Sky and Jade Ver.)
+* Level 5 (Tropics and Glacier Ver.)
+| +20 Happy, causes the Tamagotchi to take a nap
+|-
+|Dancing Cotton Candy
+|[[File:70 DancingCottonCandy Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|
+* Level 9 (Land, Water, Sky and Jade Ver.)
+* Level 6 (Tropics and Glacier Ver.)
+| +5 Happy, causes the Tamagotchi to dance
+|-
+|Sparkling Drink
+|[[File:71 SparklingDrink Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|
+* Level 9 (Land, Water, Sky and Jade Ver.)
+* Level 6 (Tropics and Glacier Ver.)
+| +5 Happy, causes a sparkle effect to appear around the Tamagotchi for a certain amount of time
+|-
+! colspan="6" |Land, Water and Sky Versions
+|-
+|Be Green Juice
+|[[File:58 BeGreenJuice Paradise sprite.png|center]]
+|5000G
+|Lab Shop
+|Level 8
+| +1 Happy, dyes the Tamagotchi green
+|-
+|Random Jelly
+|[[File:69 RandomJelly Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|Level 6
+|Provides a random effect from Happy Pancakes, Love-Love Ice Cream or Cheerful Popcorn
+|-
+! colspan="6" |Jade, Tropics, Glacier and Planets Versions
+|-
+|Be Dark Green Juice
+|[[File:BeDarkGreenJuice Paradise sprite.png|center]]
+|5000G
+|Lab Shop
+|
+* Level 8 (Jade Ver.)
+* Level 5 (Tropics and Glacier Ver.)
+| +1 Happy, dyes the Tamagotchi green
+|-
+|Random Boba
+|[[File:RandomBoba Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|
+* Level 6 (Jade Ver.)
+* Level 3 (Tropics and Glacier Ver.)
+| Provides a random effect from Happy Pancakes, Love-Love Ice Cream or Cheerful Popcorn
+|-
+! colspan="6" |Tropics, Glacier and Planets Versions
+|-
+|Golden Peach
+|[[File:GoldenPeach Paradise sprite.png|center]]
+|N/A
+|Additional reward when completing a perfect Egg Hunt (9 Eggs)
+|Level 1
+| +20 Happy, reduces care mistake count by one
+|-
+|Sunsun Orange
+|[[File:SunsunOrange Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|Level 5
+| +1 Happy, dyes the Tamagotchi orange
+|-
+|White Slushy
+|[[File:WhiteSlushy Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|Level 5
+| +1 Happy, dyes the Tamagotchi white
+|-
+! colspan="6" |Neon Planets Version
+|-
+|Andromeda Cotton Candy
+|[[File:AndromedaCottonCandy Paradise sprite.png|center]]
+|3000G
+|Lab Shop
+|Level 5
+| +1 Happy, dyes the Tamagotchi indigo
+|-
+|Round Candy
+|[[File:RoundCandy Paradise sprite.png|center]]
+|N/A
+|Default
+|Level 6
+| +1 Happy, replaces Jelly Stick on Tamagotchi Planet
+|}
+
+=== Outside Toys ===
+These items act as toys or furniture that can be placed outdoors, with Tamagotchis able to interact with them in Field View. There are four spots to place them in each field, with small toys taking up one spot and large toys taking up two. Most can be purchased in the Lab Shop, with different ones available in the daily rotation.
+
+Note that while outside toys exclusive to the Land, Water, Sky and Jade versions cannot be purchased on the Tropics, Glacier and Planets versions, most can be gifted from the former versions to the latter ones by Connection.
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Size
+!Obtain
+!Day Group
+!Notes
+|-
+! colspan="7" |All Versions
+|-
+|Trampoline
+|[[File:Trampoline Paradise sprite.png|center]]
+|1500G
+|Large
+|Lab Shop
+|Group 1
+|
+|-
+|Sandbox
+|[[File:Sandbox Paradise sprite.png|center]]
+|1400G
+|Large
+|Lab Shop
+|Group 4
+|
+|-
+|Jungle Gym
+|[[File:JungleGym Paradise sprite.png|center]]
+|1600G
+|Large
+|Lab Shop
+|Group 4
+|
+|-
+|Hot Spring
+|[[File:HotSpring Paradise sprite.png|center]]
+|1126G
+|Large
+|Lab Shop
+|Group 5
+|
+|-
+|Ball Pit
+|[[File:BallPit Paradise sprite.png|center]]
+|1400G
+|Large
+|Lab Shop
+|Group 1
+|
+* Appears in Lab Shop from Planet/Galaxy Level 3 onwards
+|-
+|Boxing Ring
+|[[File:BoxingRing Paradise sprite.png|center]]
+|2600G
+|Large
+|Lab Shop
+|Group 1
+|
+|-
+|Exercise Wheel
+|[[File:ExerciseWheel Paradise sprite.png|center]]
+|1200G
+|Small
+|Lab Shop
+|Group 1
+|
+|-
+|Punching Bag
+|[[File:PunchingBag Paradise sprite.png|center]]
+|1000G
+|Small
+|Lab Shop
+|Group 1
+|
+|-
+|Rocking Horse
+|[[File:RockingHorse Paradise sprite.png|center]]
+|400G
+|Small
+|Lab Shop
+|Group 3
+|
+|-
+|Balloons
+|[[File:Balloons Paradise sprite.png|center]]
+|800G
+|Small
+|Lab Shop
+|Group 3
+|
+|-
+|Straw House
+|[[File:StrawHouse Paradise sprite.png|center]]
+|500G
+|Small
+|Lab Shop
+|Group 5
+|
+|-
+|Blanket
+|[[File:Blanket Paradise sprite.png|center]]
+|200G
+|Small
+|Lab Shop
+|Group 2
+|
+|-
+|Hanging Tire
+|[[File:HangingTire Paradise sprite.png|center]]
+|900G
+|Small
+|Lab Shop
+|Group 4
+|
+|-
+|Hammock
+|[[File:Hammock Paradise sprite.png|center]]
+|800G
+|Small
+|Lab Shop
+|Group 5
+|
+|-
+|Tree Stump
+|[[File:TreeStump Paradise sprite.png|center]]
+|300G
+|Small
+|Lab Shop
+|Group 4
+|
+|-
+|Plush
+|[[File:Plush Paradise sprite.png|center]]
+|500G
+|Small
+|Lab Shop
+|Group 3
+|
+|-
+|Safety Cones
+|[[File:SafetyCones Paradise sprite.png|center]]
+|880G
+|Small
+|Lab Shop
+|Group 4
+|
+|-
+! colspan="7" |Land, Water, Sky and Jade Versions
+|-
+|Box
+|[[File:Box Paradise sprite.png|center]]
+|N/A
+|Small
+|Default
+|N/A
+|
+* Cannot be gifted
+|-
+|Pool
+|[[File:Pool Paradise sprite.png|center]]
+|1300G
+|Large
+|Lab Shop
+|Group 2
+|
+|-
+|Big House
+|[[File:BigHouse Paradise sprite.png|center]]
+|2000G
+|Large
+|Lab Shop
+|Group 3
+|
+|-
+|Ferris Wheel
+|[[File:FerrisWheel Paradise sprite.png|center]]
+|2000G
+|Large
+|Lab Shop
+|Group 3
+|
+* Appears in Lab Shop from Planet Level 3 onwards
+|-
+|Mat
+|[[File:Mat Paradise sprite.png|center]]
+|1000G
+|Large
+|Lab Shop
+|Group 2
+|
+|-
+|Merry-Go-Round
+|[[File:MerryGoRound Paradise sprite.png|center]]
+|2000G
+|Large
+|Lab Shop
+|Group 5
+|
+* Appears in Lab Shop from Planet Level 3 onwards
+|-
+|Big Cushion
+|[[File:BigCushion Paradise sprite.png|center]]
+|1300G
+|Large
+|Lab Shop
+|Group 3
+|
+|-
+|Drum
+|[[File:Drum Paradise sprite.png|center]]
+|600G
+|Small
+|Lab Shop
+|Group 5
+|
+|-
+|Hurdle
+|[[File:Hurdle Paradise sprite.png|center]]
+|800G
+|Small
+|Lab Shop
+|Group 1
+|
+|-
+|Balance Ball
+|[[File:BalanceBall Paradise sprite.png|center]]
+|200G
+|Small
+|Lab Shop
+|Group 2
+|
+|-
+|Pot
+|[[File:Pot Paradise sprite.png|center]]
+|2000G
+|Small
+|Lab Shop
+|Group 4
+|
+|-
+|Parasol
+|[[File:Parasol Paradise sprite.png|center]]
+|700G
+|Small
+|Lab Shop
+|Group 2
+|
+|-
+|Swim Ring
+|[[File:SwimRing Paradise sprite.png|center]]
+|500G
+|Small
+|Lab Shop
+|Group 2
+|
+|-
+|Cushion
+|[[File:Cushion Paradise sprite.png|center]]
+|600G
+|Small
+|Lab Shop
+|Group 5
+|
+|-
+|Aquarium
+|[[File:Aquarium Paradise sprite.png|center]]
+|500G
+|Small
+|Lab Shop
+|Group 5
+|
+|-
+|Cat Toy
+|[[File:CatToy Paradise sprite.png|center]]
+|220G
+|Small
+|Lab Shop
+|Group 2
+|
+|-
+|Punching Machine
+|[[File:PunchingMachine Paradise sprite.png|center]]
+|390G
+|Small
+|Lab Shop
+|Group 1
+|
+|-
+|Mirror
+|[[File:Mirror Paradise sprite.png|center]]
+|360G
+|Small
+|Lab Shop
+|Group 3
+|
+|-
+|Flower Pot
+|[[File:FlowerPot Paradise sprite.png|center]]
+|700G
+|Small
+|Lab Shop
+|Group 4
+|
+|-
+! colspan="7" |Jade, Tropics, Glacier and Planets Versions
+|-
+|Bridge
+|[[File:Bridge Paradise sprite.png|center]]
+|2000G
+|Large
+|Lab Shop
+|Group 2
+|
+|-
+|Bamboo Steamer
+|[[File:BambooSteamer Paradise sprite.png|center]]
+|1600G
+|Large
+|Lab Shop
+|Group 4
+|
+|-
+|Lotus Cushion
+|[[File:LotusCushion Paradise sprite.png|center]]
+|500G
+|Small
+|Lab Shop
+|Group 5
+|
+|-
+|Gong
+|[[File:Gong Paradise sprite.png|center]]
+|600G
+|Small
+|Lab Shop
+|Group 3
+|
+|-
+|Ramen Bowl
+|[[File:RamenBowl Paradise sprite.png|center]]
+|300G
+|Small
+|Lab Shop
+|Group 1
+|
+|-
+! colspan="7" |Tropics, Glacier and Planets Versions
+|-
+|Nice Box
+|[[File:NiceBox Paradise sprite.png|center]]
+|N/A
+|Small
+|Default
+|N/A
+|
+* Cannot be gifted
+|-
+|Stage
+|[[File:TropicalStage Paradise sprite.png|center]]
+|2000G
+|Large
+|Lab Shop
+|Group 2
+|
+|-
+|Ball
+|[[File:BallCourt Paradise sprite.png|center]]
+|1800G
+|Large
+|Lab Shop
+|Group 1
+|
+|-
+|Banana Tree
+|[[File:BananaTree Paradise sprite.png|center]]
+|877G
+|Small
+|Lab Shop
+|Group 2
+|
+|-
+|Campfire
+|[[File:Campfire Paradise sprite.png|center]]
+|550G
+|Small
+|Lab Shop
+|Group 2
+|
+|-
+|Swinging Vines
+|[[File:SwingingVines Paradise sprite.png|center]]
+|1300G
+|Small
+|Lab Shop
+|Group 1
+|
+|-
+|Igloo
+|[[File:Igloo Paradise sprite.png|center]]
+|1100G
+|Large
+|Lab Shop
+|Group 5
+|
+|-
+|Ice Skating Rink
+|[[File:IceSkatingRink Paradise sprite.png|center]]
+|2000G
+|Large
+|Lab Shop
+|Group 3
+|
+|-
+|Snowman Kit
+|[[File:SnowmanKit Paradise sprite.png|center]]
+|1400G
+|Small
+|Lab Shop
+|Group 4
+|
+|-
+|Skateboard
+|[[File:Skateboard Paradise sprite.png|center]]
+|1080G
+|Small
+|Lab Shop
+|Group 1
+|
+|-
+|Icy Hole
+|[[File:IcyHole Paradise sprite.png|center]]
+|2140G
+|Small
+|Lab Shop
+|Group 5
+|
+|-
+|Tropical Pool
+|[[File:TropicalPool Paradise sprite.png|center]]
+|2060G
+|Large
+|Lab Shop
+|Group 2
+|
+|-
+|Ice Castle
+|[[File:IceCastle Paradise sprite.png|center]]
+|4600G
+|Large
+|Lab Shop
+|Group 3
+|
+|-
+|Icy Ferris Wheel
+|[[File:IcyFerrisWheel Paradise sprite.png|center]]
+|2000G
+|Large
+|Lab Shop
+|Group 3
+|
+* Appears in Lab Shop from Planet/Galaxy Level 3 onwards
+|-
+|Tropical Merry-Go-Round
+|[[File:TropicalMerryGoRound Paradise sprite.png|center]]
+|2000G
+|Large
+|Lab Shop
+|Group 5
+|
+* Appears in Lab Shop from Planet/Galaxy Level 3 onwards
+|-
+|Big Bed
+|[[File:BigBed Paradise sprite.png|center]]
+|1300G
+|Large
+|Lab Shop
+|Group 3
+|
+|-
+|Chilly Drum
+|[[File:ChillyDrum Paradise sprite.png|center]]
+|500G
+|Small
+|Lab Shop
+|Group 5
+|
+|-
+|Tropical Parasol
+|[[File:TropicalParasol Paradise sprite.png|center]]
+|700G
+|Small
+|Lab Shop
+|Group 2
+|
+|-
+|Flamingo Swim Ring
+|[[File:FlamingoSwimRing Paradise sprite.png|center]]
+|600G
+|Small
+|Lab Shop
+|Group 2
+|
+|-
+|Shaved Ice Object
+|[[File:ShavedIceObject Paradise sprite.png|center]]
+|800G
+|Small
+|Lab Shop
+|Group 4
+|
+|-
+! colspan="7" |Neon Planets Version
+|-
+|Lovelin Tour Bus
+|[[File:LovelinTourBus Paradise sprite.png|center]]
+|910G
+|Large
+|Lab Shop
+|Group 2
+|
+|-
+|Patchi Hot Spring
+|[[File:PatchiHotSpring Paradise sprite.png|center]]
+|2600G
+|Large
+|Lab Shop
+|Group 4
+|
+|-
+|Viking Boat
+|[[File:VikingBoat Paradise sprite.png|center]]
+|1800G
+|Large
+|Lab Shop
+|Group 5
+|
+|-
+|Oyajitchi Food Stand
+|[[File:OyajitchiFoodStand Paradise sprite.png|center]]
+|840G
+|Small
+|Lab Shop
+|Group 4
+|
+|-
+|Tama Train Set
+|[[File:TamaTrainSet Paradise sprite.png|center]]
+|2000G
+|Large
+|Lab Shop
+|Group 3
+|
+|-
+|Melodic Violin
+|[[File:MelodicViolin Paradise sprite.png|center]]
+|1200G
+|Small
+|Lab Shop
+|Group 2
+|
+|-
+|Telescope
+|[[File:Telescope Paradise sprite.png|center]]
+|600G
+|Small
+|Lab Shop
+|Group 3
+|
+|-
+|Planetarium
+|[[File:Planetarium Paradise sprite.png|center]]
+|700G
+|Small
+|Lab Shop
+|Group 5
+|
+|-
+|Mini Settlement
+|[[File:MiniSettlement Paradise sprite.png|center]]
+|900G
+|Small
+|Lab Shop
+|Group 5
+|
+|-
+|Zero-Gravity Machine
+|[[File:ZeroGravityMachine Paradise sprite.png|center]]
+|1100G
+|Small
+|Lab Shop
+|Group 1
+|
+|-
+|Balloon Planets
+|[[File:BalloonPlanets Paradise sprite.png|center]]
+|200G
+|Small
+|Lab Shop
+|Group 3
+|
+|-
+|New Tamagotchi Planet Globe
+|[[File:NewTamagotchiPlanetGlobe Paradise sprite.png|center]]
+|300G
+|Small
+|Lab Shop
+|Group 2
+|
+|-
+|Cryogenic Chamber
+|[[File:CryogenicChamber Paradise sprite.png|center]]
+|800G
+|Small
+|Lab Shop
+|Group 1
+|
+|}
+
+=== Deco Items ===
+Unlike previous devices, accessories are not worn by the user's Tamagotchi; rather, these accessories can be used to decorate the [[New Tamagotchi Planet]]. Some will attract certain NPCs to visit the user's planet.
+
+==== Lab Shop ====
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Type
+!Day Group
+!Level Requirement
+|-
+! colspan="6" |All Versions
+|-
+|Shell Hat
+|[[File:ShellHat_Paradise_sprite.png|center]]
+|700G
+|Head
+|Group 1
+|Level 8
+|-
+|Bouquet
+|[[File:Bouquet_Paradise_sprite.png|center]]
+|400G
+|Body
+|Group 4
+|Level 0
+|-
+|Party Hat
+|[[File:PartyHat_Paradise_sprite.png|center]]
+|300G
+|Head
+|Group 1
+|Level 0
+|-
+|Witch Hat
+|[[File:WitchHat_Paradise_sprite.png|center]]
+|500G
+|Head
+|Group 2
+|Level 0
+|-
+|Unicorn Headband
+|[[File:UnicornHeadband_Paradise_sprite.png|center]]
+|700G
+|Head
+|Group 3
+|Level 0
+|-
+|Gymnast Ribbon
+|[[File:GymnastRibbon_Paradise_sprite.png|center]]
+|300G
+|Body
+|Group 1
+|Level 0
+|-
+|Santa Hat
+|[[File:SantaHat_Paradise_sprite.png|center]]
+|1200G
+|Head
+|Group 5
+|Level 0
+|-
+|Paper Fan
+|[[File:PaperFan_Paradise_sprite.png|center]]
+|200G
+|Body
+|Group 5
+|Level 0
+|-
+|Bow
+|[[File:Bow_Paradise_sprite.png|center]]
+|500G
+|Head
+|Group 1
+|Level 0
+|-
+|Cap
+|[[File:Cap_Paradise_sprite.png|center]]
+|300G
+|Head
+|Group 5
+|Level 0
+|-
+|Hat
+|[[File:Hat_Paradise_sprite.png|center]]
+|700G
+|Head
+|Group 3
+|Level 0
+|-
+|Four-Leaf Clover
+|[[File:ONluckyclover.png|center]]
+|400G
+|Body
+|Group 5
+|Level 0
+|-
+|Jewel Headband
+|[[File:JewelHeadband_Paradise_sprite.png|center]]
+|1000
+|Head
+|Group 2
+|Level 8
+|-
+|Knit Hat
+|[[File:KnitHat_Paradise_sprite.png|center]]
+|600G
+|Head
+|Group 4
+|Level 0
+|-
+|Stick
+|[[File:Stick_Paradise_sprite.png|center]]
+|300G
+|Body
+|Group 3
+|Level 0
+|-
+|Tiara
+|[[File:Tiara_Paradise_sprite.png|center]]
+|1100G
+|Head
+|Group 3
+|Level 9
+|-
+|Shirotama Plush
+|[[File:ShirotamaPlush_Paradise_sprite.png|center]]
+|400G
+|Body
+|Group 2
+|Level 0
+|-
+|Water Gun
+|[[File:WaterGun_Paradise_sprite.png|center]]
+|300G
+|Body
+|Group 2
+|Level 0
+|-
+|Heart Sunglasses
+|[[File:HeartSunglasses_Paradise_sprite.png|center]]
+|500G
+|Face
+|Group 4
+|Level 0
+|-
+|Apple Hat
+|[[File:AppleHat_Paradise_sprite.png|center]]
+|400G
+|Head
+|Group 2
+|Level 0
+|-
+|Ribbon Hat
+|[[File:RibbonHat_Paradise_sprite.png|center]]
+|900G
+|Head
+|Group 5
+|Level 7
+|-
+|Pillow
+|[[File:Pillow_Paradise_sprite.png|center]]
+|400G
+|Body
+|Group 1
+|Level 0
+|-
+|Nightcap
+|[[File:Nightcap_Paradise_sprite.png|center]]
+|400G
+|Head
+|Group 1
+|Level 0
+|-
+|Crown
+|[[File:Crown_Paradise_sprite.png|center]]
+|1500G
+|Head
+|Group 4
+|Level 10
+|-
+|Sweat
+|[[File:Sweat_Paradise_sprite.png|center]]
+|100G
+|Face
+|Group 5
+|Level 0
+|-
+|Eggshell Hat
+|[[File:EggshellHat_Paradise_sprite.png|center]]
+|200G
+|Head
+|Group 2
+|Level 0
+|-
+|Non La Hat
+|[[File:NonLaHat_Paradise_sprite.png|center]]
+|500G
+|Head
+|Group 3
+|Level 0
+|-
+|Rococo Hat
+|[[File:RococoHat_Paradise_sprite.png|center]]
+|900G
+|Head
+|Group 4
+|Level 6
+|-
+|Shampoo Hat
+|[[File:ShampooHat_Paradise_sprite.png|center]]
+|300G
+|Head
+|Group 4
+|Level 0
+|-
+|Guitar
+|[[File:Guitar_Paradise_sprite.png|center]]
+|600G
+|Body
+|Group 3
+|Level 0
+|-
+! colspan="6" |Jade, Tropics, Glacier and Planets Versions
+|-
+|Nice Fan
+|[[File:NiceFan_Paradise_sprite.png|center]]
+|330G
+|Body
+|Group 3
+|Level 0
+|-
+|Lion Dance Hat
+|[[File:LionDanceHat_Paradise_sprite.png|center]]
+|440G
+|Head
+|Group 2
+|Level 0
+|-
+|Fox Mask
+|[[File:FoxMask_Paradise_sprite.png|center]]
+|1050G
+|Face
+|Group 1
+|Level 0
+|-
+|Lute
+|[[File:Lute_Paradise_sprite.png|center]]
+|880G
+|Body
+|Group 5
+|Level 0
+|-
+|Daruma Suit
+|[[File:DarumaSuit_Paradise_sprite.png|center]]
+|780G
+|Head
+|Group 4
+|Level 0
+|-
+|Gotchi Coin
+|[[File:GotchiCoin_Paradise_sprite.png|center]]
+|500G
+|Body
+|Group 4
+|Level 0
+|-
+! colspan="6" |Tropics, Glacier and Planets Versions
+|-
+|Coconut Juice
+|[[File:CoconutMilkPix.png|center]]
+|300G
+|Body
+|Group 1
+|Level 0
+|-
+|Fiery Stick
+|[[File:FieryStick_Paradise_sprite.png|center]]
+|300G
+|Body
+|Group 4
+|Level 0
+|-
+|Fruit Basket
+|[[File:FruitBasket_Paradise_sprite.png|center]]
+|1100G
+|Head
+|Group 1
+|Level 0
+|-
+|Hibiscus
+|[[File:Hibiscus_Accessory_Paradise_sprite.png|center]]
+|400G
+|Head
+|Group 3
+|Level 0
+|-
+|Snorkel Set
+|[[File:SnorkelSet_Paradise_sprite.png|center]]
+|600G
+|Face
+|Group 5
+|Level 0
+|-
+|Ukulele & Lei
+|[[File:Ukulele&Lei_Paradise_sprite.png|center]]
+|800G
+|Body
+|Group 3
+|Level 0
+|-
+|Glove
+|[[File:Glove_Paradise_sprite.png|center]]
+|310G
+|Body
+|Group 2
+|Level 0
+|-
+|Fluffy Hat
+|[[File:FluffyHat_Paradise_sprite.png|center]]
+|900G
+|Head
+|Group 2
+|Level 0
+|-
+|Earmuffs
+|[[File:Earmuffs_Paradise_sprite.png|center]]
+|500G
+|Head
+|Group 5
+|Level 0
+|-
+|Snowman Plush
+|[[File:SnowmanPlush_Paradise_sprite.png|center]]
+|800G
+|Body
+|Group 5
+|Level 0
+|-
+|Penguin Beak
+|[[File:PenguinBeak_Paradise_sprite.png|center]]
+|100G
+|Face
+|Group 4
+|Level 0
+|-
+|Splendid Sleigh
+|[[File:SplendidSleigh_Paradise_sprite.png|center]]
+|1200G
+|Body
+|Group 3
+|Level 0
+|-
+! colspan="6" |Neon Planets Version
+|-
+|Astronaut Helmet
+|[[File:AstronautHelmet Paradise sprite.png|center]]
+|1200G
+|Head
+|Group 1
+|Level 0
+|-
+|Planetary Belt
+|[[File:PlanetaryBelt Paradise sprite.png|center]]
+|900G
+|Body
+|Group 1
+|Level 0
+|-
+|Solar Glasses
+|[[File:SolarGlasses Paradise sprite.png|center]]
+|800G
+|Face
+|Group 4
+|Level 0
+|-
+|Satellite Dish Headband
+|[[File:SatelliteDishHeadband Paradise sprite.png|center]]
+|800G
+|Head
+|Group 4
+|Level 0
+|-
+|Milky Way Celestial Robe
+|[[File:MilkyWayCelestialRobe Paradise sprite.png|center]]
+|1100G
+|Head
+|Group 5
+|Level 0
+|-
+|Plasma Barrier
+|[[File:PlasmaBarrier Paradise sprite.png|center]]
+|1000G
+|Body
+|Group 5
+|Level 0
+|-
+|Tama School Headband
+|[[File:TamaSchoolHeadband Paradise sprite.png|center]]
+|1000G
+|Head
+|Group 2
+|Level 0
+|-
+|Whirly Glasses
+|[[File:WhirlyGlasses Paradise sprite.png|center]]
+|500G
+|Face
+|Group 2
+|Level 0
+|-
+|Tamamori Hat
+|[[File:TamamoriHat Paradise sprite.png|center]]
+|1000G
+|Head
+|Group 3
+|Level 0
+|-
+|Royal Pallet
+|[[File:RoyalPallet Paradise sprite.png|center]]
+|600G
+|Body
+|Group 1
+|Level 0
+|-
+|Telelin Plush
+|[[File:TelelinPlush Paradise sprite.png|center]]
+|300G
+|Body
+|Group 2
+|Level 0
+|-
+|Tama Friend Balloons
+|[[File:TamaFriendBalloons Paradise sprite.png|center]]
+|400G
+|Body
+|Group 3
+|Level 0
+|}
+
+==== Space Travel ====
+{| class="wikitable"
+!Name
+!Sprite
+!Type
+!Obtain
+!Effect
+|-
+! colspan="5" |All Versions
+|-
+|Crepe Hat
+|[[File:CrepeHat Paradise sprite.png|center]]
+|Head
+| rowspan="2" |Gift when visiting Sweet Planet
+| rowspan="2" |Attracts [[Donutchi]] or [[Hotcaketchi]] to the planet if both are worn together
+|-
+|Fruit Balloons
+|[[File:FruitBalloon Paradise sprite.png|center]]
+|Body
+|-
+|Bento Beret
+|[[File:BentoBeret Paradise sprite.png|center]]
+|Head
+| rowspan="2" |Gift when visiting Foodie Planet
+| rowspan="2" |Attracts [[Happyburgertchi]] or [[Pizalinatchi]] to the planet if both are worn together
+|-
+|Large Rice Paddle
+|[[File:BigRiceScoop Paradise sprite.png|center]]
+|Body
+|-
+|Accordion
+|[[File:Accordion Paradise sprite.png|center]]
+|Body
+| rowspan="2" |Gift when visiting Music Planet
+| rowspan="2" |Attracts [[Pianitchi]] or [[Smartotchi]] to the planet if both are worn together
+|-
+|Keyboard Ribbon
+|[[File:KeyboardBow Paradise sprite.png|center]]
+|Head
+|-
+! colspan="5" |Land, Water, Sky, Jade, Tropics and Glacier Versions
+|-
+|Turban
+|[[File:HeadTowel Paradise sprite.png|center]]
+|Head
+| rowspan="2" |Gift when visiting Relax Planet
+| rowspan="2" |Attracts [[Beartchi]] or [[Onsenmoguratchi]] to the planet if both are worn together
+|-
+|Hot Spring Set
+|[[File:OnsenSet Paradise sprite.png|center]]
+|Body
+|-
+! colspan="5" |Land, Water, Sky and Jade Versions
+|-
+|Artist Beret
+|[[File:ArtistBeret Paradise sprite.png|center]]
+|Head
+| rowspan="2" |Gift when visiting Art Planet
+| rowspan="2" |Attracts [[Crayontchi]] or [[Paintotchi]] to the planet if both are worn together
+|-
+|Palette
+|[[File:Palette Paradise sprite.png|center]]
+|Body
+|-
+|Light Bulb Headband
+|[[File:ElectricBand Paradise sprite.png|center]]
+|Head
+| rowspan="2" |Gift when visiting Eco Planet
+| rowspan="2" |Attracts [[Hatsudentchi]] or [[Eco-usatchi Triplets|Zerousatchi]] to the planet if both are worn together
+|-
+|Watering Can
+|[[File:WateringCan Paradise sprite.png|center]]
+|Body
+|-
+! colspan="5" |Land, Water and Sky Versions
+|-
+|Scroll
+|[[File:Scroll Paradise sprite.png|center]]
+|Face
+| rowspan="2" |Gift when visiting Ninja Planet
+| rowspan="2" |Attracts [[Gozarutchi]] or [[Bushinosuketchi]] to the planet if both are worn together
+|-
+|Shuriken
+|[[File:Shuriken Paradise sprite.png|center]]
+|Body
+|-
+! colspan="5" |Jade, Tropics, Glacier and Planets Versions
+|-
+|Snow Flake Tiara
+|[[File:SnowFlakeTiara Paradise sprite.png|center]]
+|Head
+| rowspan="2" |Gift when visiting Ice Planet
+| rowspan="2" |Attracts [[Nonopotchi]] or [[Yukipatchi]] to the planet if both are worn together
+|-
+|Snow Flake Wand
+|[[File:SnowFlakeWand Paradise sprite.png|center]]
+|Body
+|-
+! colspan="5" |Tropics, Glacier and Planets Versions
+|-
+|Ascension Hat
+|[[File:AscensionHat Paradise sprite.png|center]]
+|Head
+| rowspan="2" |Gift when visiting Angel Planet
+| rowspan="2" |Attracts [[Chestnut Angel]] or [[Chubby Angel]] to the planet if both are worn together
+|-
+|Holy Bell
+|[[File:HolyBell Paradise sprite.png|center]]
+|Body
+|-
+|Monster Horns
+|[[File:MonsterHorns Paradise sprite.png|center]]
+|Head
+| rowspan="2" |Gift when visiting Monster Planet
+| rowspan="2" |Attracts [[Deviltchi]] or [[Bird Deviltchi]] to the planet if both are worn together
+|-
+|Trident
+|[[File:Trident Paradise sprite.png|center]]
+|Body
+|-
+! colspan="5" |Neon Planets Version
+|-
+|Heartthrob Eyewear
+|[[File:HeartthrobEyewear Paradise sprite.png|center]]
+|Face
+| rowspan="2" |Gift when visiting Spacy Land
+| rowspan="2" |Attracts [[Spacytchi]] and [[Himespetchi]] to the planet if both are worn together
+|-
+|Aka & Pipo Plush
+|[[File:Aka&PipoPlush Paradise sprite.png|center]]
+|Body
+|}
+
+==Shop Code Exclusive==
+These items are exclusive to shop codes, given by inputting an 8-digit numerical code into the Paradise. Once the code is used, the item is available to purchase from the Lab Shop. Despite requiring codes to unlock the ability to purchase them, most shop code items can be gifted to compatible versions through Connection.
+
+=== Food ===
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Obtain
+!Effect
+|-
+! colspan="5" |All Versions
+|-
+|Curry Rice
+|[[File:CurryRice Paradise sprite.png|center]]
+|600G
+|Marumiya x Tamagotchi Curry shop code
+| +2 Hunger
+|-
+|Tacos
+|[[File:53 Tacos Paradise sprite.png|center]]
+|500G
+|Tamagotchi Paradise digital manual shop code
+| +2 Hunger
+|-
+! colspan="5" |Neon Planets Version
+|-
+|Nanachiki
+|[[File:Nanachiki_Paradise_sprite.png|center]]
+|250G
+|7/11 collaboration shop code
+| +2 Hunger
+|}
+
+===Snacks===
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Obtain
+!Like
+!Effect
+|-
+! colspan="6" |All Versions
+|-
+|Bolo
+|[[File:73 Bolo Paradise sprite.png|center]]
+|150G
+|Tamagotchi Bolo shop code
+|All Adults
+| +10 Happy, +1 extra if liked
+|-
+|Yukinoyado
+|[[File:74 Yukinoyado Paradise sprite.png|center]]
+|300G
+|Sangokigen X Tamagotchi collab shop code
+|All Adults
+| +10 Happy, +1 extra if liked
+|-
+|Pari Pari Bar
+|[[File:75 PariPariBar Paradise sprite.png|center]]
+|250G
+|Pari Pari Bar collab shop code
+|All Adults
+| +10 Happy, +1 extra if liked
+|-
+|Chocolate
+|[[File:Chocolate Paradise sprite.png|center]]
+|100G
+|Tirol Chocolate x Tamagotchi collab shop code
+|All Adults
+| +10 Happy, +1 extra if liked
+|-
+|Ice Cream
+|[[File:IceCream Paradise sprite.png|center]]
+|200G
+|Tamagotchi! Data Carddass Wave 3 shop code
+|All Adults
+| +10 Happy, +1 extra if liked
+|-
+|Soft Serve
+|[[File:SoftServe Paradise sprite.png|center]]
+|200G
+|Tamagotchi Paradise website shop code (June 2026)
+|All Adults
+| +10 Happy, +1 extra if liked
+|-
+|Gummies
+|[[File:Gummies Paradise sprite.png|center]]
+|100G
+|Tamagotchi Gummies shop code
+|All Adults
+| +10 Happy, +1 extra if liked
+|-
+|Soda Candies
+|[[File:SodaCandies Paradise sprite.png|center]]
+|100G
+|My Lab Tamagotchi packaging shop code
+|All Adults
+| +10 Happy, +1 extra if liked
+|-
+|Crepe
+|[[File:Crepe Paradise sprite.png|center]]
+|200G
+|Screen Protector & Cleaning Cloth shop code
+|All Adults
+| +10 Happy, +1 extra if liked
+|-
+|Galette
+|[[File:Galette Paradise sprite.png|center]]
+|200G
+|[[Tamagotchi! Data Carddass]] Wave 2 shop code
+|All Adults
+| +10 Happy, +1 extra if liked
+|-
+! colspan="6" |Tropics, Glacier and Planets Versions
+|-
+|Soft Serve
+|[[File:MixedSoftServe Paradise sprite.png|center]]
+|150G
+|Meiji Uzumaki Soft x Tamagotchi collab shop code
+|All Adults
+| +10 Happy, +1 extra if liked
+|-
+! colspan="6" |Neon Planets Version
+|-
+|Gummies
+|[[File:LemonGummies_Paradise_sprite.png|center]]
+|100G
+|Included in Tamagotchi Gummies packaging (same code as older versions)
+|All Adults
+| +10 Happy, +1 extra if liked
+|}
+
+===Deco Items===
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Type
+!Obtain
+!Notes
+|-
+! colspan="6" |All Versions
+|-
+|Meowtchi Plush
+|[[File:MeowtchiPlush Paradise sprite.png|center]]
+|200G
+|Body
+|[[Tamagotchi Party]] (Roblox) Pink Land billboard shop code
+|
+|-
+|Irukatchi Plush
+|[[File:IrukatchiPlush Paradise sprite.png|center]]
+|200G
+|Body
+|Tamagotchi Party (Roblox) Blue Water billboard shop code
+|
+|-
+|Horhotchi Plush
+|[[File:HorhotchiPlush Paradise sprite.png|center]]
+|200G
+|Body
+|Tamagotchi Party (Roblox) Purple Sky billboard shop code
+|
+|-
+|Mametchi Plush
+|[[File:MametchiPlush Paradise sprite.png|center]]
+|200G
+|Body
+|Purunui Super Large Mametchi plush shop code
+|
+|-
+|Kuchipatchi Plush
+|[[File:KuchipatchiPlush Paradise sprite.png|center]]
+|200G
+|Body
+|Tamagotchi Paradise Nui Plush Pins shop code
+|
+|-
+|Babymarutchi Plush
+|[[File:MarutchiPlush Paradise sprite.png|center]]
+|300G
+|Body
+|Purunui Big Mametchi and Mimitchi plush shop code
+|
+* Erroneously named "Babymarutchi Plush" in English, despite the Japanese name ({{Ja|まるっちぬい|Marutchi Nui}}) and a stronger resemblance to [[Marutchi]]
+|-
+|JINS Glasses
+|[[File:JinsGlasses Paradise sprite.png|center]]
+|500G
+|Face
+|Tamagotchi x JINS Eyeglasses collab shop code
+|
+|-
+|Tama Backpack
+|[[File:TamaBackpack Paradise sprite.png|center]]
+|300G
+|Body
+|Tamagotchi Adventure Companion Backpack shop code
+|
+|-
+|Tama Pouch
+|[[File:TamaPouch Paradise sprite.png|center]]
+|300G
+|Body
+|Tamagotchi Paradise Character Carrying Pouch shop code
+|
+|-
+|Handy Rocket
+|[[File:HandyRocket Paradise sprite.png|center]]
+|400G
+|Body
+|Tamagotchi x Ichiban Kuji ~12 Constellations~ shop code
+|
+|-
+|Cell Phone
+|[[File:CellPhone Paradise sprite.png|center]]
+|200G
+|Body
+|[[Tamagotchi! Data Carddass]] Wave 1 shop code
+|
+|-
+|Lovely Ribbon
+|[[File:PrettyBow Paradise sprite.png|center]]
+|400G
+|Head
+|Pink Lanyard shop code
+|
+|-
+|Planet Ring
+|[[File:PlanetRing Paradise sprite.png|center]]
+|400G
+|Body
+|Blue Lanyard shop code
+|
+|-
+|Meowtchi Headband
+|[[File:MeowtchiHeadband Paradise sprite.png|center]]
+|200G
+|Head
+|Pink Land Paradise shop code
+|
+|-
+|Irukatchi Hat
+|[[File:IrukatchiHat Paradise sprite.png|center]]
+|200G
+|Head
+|Blue Water Paradise shop code
+|
+|-
+|Horhotchi Wing
+|[[File:HorhotchiWing Paradise sprite.png|center]]
+|200G
+|Body
+|Purple Sky Paradise shop code
+|
+|-
+|Shooting Star
+|[[File:ShootingStarHeadband Paradise sprite.png|center]]
+|770G
+|Head
+|Tamagotchi Paradise website shop code (July 2025/2026)
+|
+|-
+|Horns Headband
+|[[File:HornsHeadband Paradise sprite.png|center]]
+|280G
+|Head
+|Tamagotchi Paradise website shop code (October 2025)
+|
+|-
+|Mushroom Hat
+|[[File:MushroomHat Paradise sprite.png|center]]
+|560G
+|Head
+|Tamagotchi Paradise website shop code (September 2025)
+|
+|-
+|Rice Cakes
+|[[File:RiceCakes Paradise sprite.png|center]]
+|330G
+|Body
+|Tamagotchi Paradise website shop code (March 2026)
+|
+|-
+|Mt. Fuji Hat
+|[[File:MtFujiHat Paradise sprite.png|center]]
+|3776G
+|Head
+|Tamagotchi Paradise website shop code (May 2026)
+|
+|-
+|Plum Blossom Ornament
+|[[File:PlumBlossomOrnament Paradise sprite.png|center]]
+|330G
+|Head
+|Tamagotchi Paradise website shop code (February 2026)
+|
+|-
+|Balloons
+|[[File:Balloons PlanetDeco Paradise sprite.png|center]]
+|300G
+|Body
+|Tamagotchi Paradise website shop code (January 2026)
+|
+|-
+|Candy Cane
+|[[File:CandyCane Paradise sprite.png|center]]
+|400G
+|Body
+|Tamagotchi Paradise website shop code (November 2025)
+|
+|-
+|Leaf Crown
+|[[File:LeafCrown Paradise sprite.png|center]]
+|550G
+|Head
+|Tamagotchi Paradise website shop code (August 2025/2026)
+|
+|-
+|Rabbit Hat
+|[[File:BunnyHat Paradise sprite.png|center]]
+|800G
+|Head
+|Tamagotchi Paradise website shop code (April 2026)
+|
+|-
+|Lantern
+|[[File:Lantern Paradise sprite.png|center]]
+|500G
+|Body
+|Tamagotchi Party (Roblox) Jade Forest billboard shop code
+|
+|-
+|Tama Chinese Hat
+|[[File:TamaChineseHat Paradise sprite.png|center]]
+|600G
+|Head
+|Jade Forest Paradise shop code
+|
+|-
+|White Chocolate Mascot
+|[[File:WhiteChocolatePlush Paradise sprite.png|center]]
+|460G
+|Head
+|Tamagotchi Choco Box shop code
+|
+|-
+! colspan="6" |Land, Water, Sky and Jade Versions
+|-
+|Academic Cap
+|[[File:AcademicCap Paradise sprite.png|center]]
+|1200G
+|Head
+|Tamagotchi Paradise Official Guidebook shop code
+|
+* Uses the same shop code as the Tropics and Glacier version
+* Can be gifted to any version
+|-
+! colspan="6" |Tropics, Glacier and Planets Versions
+|-
+|Colorful Wing
+|[[File:ColorfulWing Paradise sprite.png|center]]
+|300G
+|Body
+|Orange Tropics Paradise shop code
+|
+* Does not work on Land, Water, Sky or Jade versions
+|-
+|Sleepy Friend Headband
+|[[File:SleepyFriendHeadband Paradise sprite.png|center]]
+|300G
+|Head
+|White Glacier Paradise shop code
+|
+* Does not work on Land, Water, Sky or Jade versions
+|-
+|MegRhythm
+|[[File:MegRhythm Paradise sprite.png|center]]
+|260G
+|Face
+|MegRhythm Steam Eyemask shop code
+|
+* Does not work on Land, Water, Sky or Jade versions
+|-
+|Academic Cap
+|[[File:AcademicCap Pink Paradise sprite.png|center]]
+|1200G
+|Head
+|Tamagotchi Paradise: Neon Planets - Perfect Guide book shop code
+|
+* Uses the same shop code as the Land, Water, Sky and Jade versions
+|-
+|Book
+|[[File:Book_Deco_Paradise_sprite.png|center]]
+|360G
+|Body
+|Tamagotchi 30th Anniversary Book shop code
+|
+* Uses the same shop code as the Book outside toy on the Land, Water, Sky and Jade versions
+|-
+! colspan="6" |Neon Planets Version
+|-
+|Cosmitchi Headband
+|[[File:CosmitchiHeadband_Paradise_sprite.png|center]]
+|400G
+|Head
+|Neon Planets Paradise shop code
+|
+* Does not work on Land, Water, Sky, Jade, Tropics or Glacier versions
+|}
+
+===Outside Toys===
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Size
+!Obtain
+!Notes
+|-
+! colspan="6" |All Versions
+|-
+|Tamaverse Object
+|[[File:TamaverseObject Paradise sprite.png|center]]
+|1123G
+|Large
+|Shop Code obtained from Tamagotchi Lab DLC for [[Tamagotchi Uni]]
+|
+|-
+|Swing
+|[[File:Swing Paradise sprite.png|center]]
+|1800G
+|Large
+|Shop code posted on social media alongside a [[Tamagotchi Official Shorts]] animation
+|
+|-
+|Jack-in-the-Box
+|[[File:Paradise SurpriseBox.png|center]]
+|200G
+|Small
+|Tamagotchi Paradise Ichiban Kuji code
+|
+|-
+|Tamagotchi Plushes
+|[[File:TamagotchiPlushes Paradise sprite.png|center]]
+|400G
+|Small
+|Tamagotchi Paradise Mascot keychain plush code
+|
+|-
+|Christmas Tree
+|[[File:ChristmasTree Paradise sprite.png|center]]
+|1224G
+|Small
+|Tamagotchi Paradise website shop code (December 2025)
+|
+|-
+|Bathtub
+|[[File:Bathtub Paradise sprite.png|center]]
+|260G
+|Small
+|Tamagotchi Paradise Character bath bomb code
+|
+|-
+|Magazine
+|[[File:Magazine_Paradise_sprite.png|center]]
+|290G
+|Small
+|September/October 2025 issue of ''{{Wp|Pucchigumi}}'' manga magazine code
+|
+|-
+|Pen
+|[[File:Pen_Paradise_sprite.png|center]]
+|300G
+|Small
+|September/October 2025 issue of ''[https://sho.jp/sho1/82254 Shōgaku Ichinensei]'' children's magazine code
+|
+|-
+|Pouch
+|[[File:Pouch Paradise sprite.png|center]]
+|400G
+|Small
+|8X4 x Tamagotchi collaboration shop code
+|
+|-
+|T-Shirt
+|[[File:TShirt Paradise sprite.png|center]]
+|300G
+|Small
+|Orange Tropics, White Glacier, and Neon Planets premium set shop code
+|
+|-
+|Standing Mic
+|[[File:StandingMic Paradise sprite.png|center]]
+|380G
+|Small
+|Shop code on Aikatsu! card included with Neon Planets pre-orders from Amazon JP
+|
+|-
+|Gashapon Machine
+|[[File:Paradise_GashaponMachine.png|center]]
+|700G
+|Small
+|Tamagotchi Hasamundesu Deluxe Collection gachapon code
+|
+|-
+|Prince Tamahiko's UFO
+|[[File:PrinceTamahikoUFO Paradise sprite.png|center]]
+|400G
+|Small
+|Shop Code posted on [[Tamagotchi Plaza]] social media
+|
+|-
+|Umahiko Outside Toy
+|[[File:UmahikoOutsideToy Paradise sprite.png|center]]
+|300G
+|Small
+|Shop Code posted on Tamagotchi Plaza social media
+|
+|-
+! colspan="6" |Land, Water, Sky and Jade Versions
+|-
+|Book
+|[[File:Book Paradise sprite.png|center]]
+|360G
+|Small
+|Tamagotchi 30th Anniversary Book shop code
+|
+* Uses the same shop code as the Book deco item on the Tropics and Glacier versions
+* Can be gifted to any version
+|-
+! colspan="6" |Tropical, Glacier and Planets Versions
+|-
+|BUB
+|[[File:Bub Paradise sprite.png|center]]
+|820G
+|Small
+|Kao BUB bath salts shop code
+|
+*Does not work on Land, Water, Sky or Jade versions
+|}
+
+== Lab Tama Exclusive ==
+These items are obtained by connecting to [https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise#Lab_Tama Lab Tamas] in stores. Like previous [[Deka Tamagotchi|Deka Tamas]], content is added somewhat seasonally; prior content is not immediately replaced, and Lab Tamas can have up to two areas at a time—with the older of the two being replaced when a new one is added. Start and end dates for each area can be found on the [[Tama Field#Lab Tama Fields|Tama Fields]] page. It is not yet known if areas that have been replaced will return at some point.
+
+=== Food ===
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Availability
+!Like/Dislike Group
+!Effect
+|-
+|Lion Platter
+|[[File:Paradise LionPlatter.png|center]]
+|440G
+|Savanna Land - Summer 2025
+|Meat Affinity
+| +2 Hunger<br>+4 points to Peking Meat cell
+|-
+|Meerkat Hot Dog
+|[[File:Paradise MeerkatHotDog.png|center]]
+|300G
+|Savanna Land - Summer 2025
+|Greens Affinity
+| +2 Hunger<br>+4 points to Carrot cell
+|-
+|Poop☀Toast Set
+|[[File:Paradise PoopToastSet.png|center]]
+|193G
+|Poo Park - Fall 2025
+|Bugs Affinity
+| +2 Hunger<br>+4 points to Honey cell
+|-
+|Protein Salad
+|[[File:Paradise ProteinSalad.png|center]]
+|260G
+|Tamacho Camp - Summer 2026
+|Meat Affinity
+| +2 Hunger<br>+4 points to Chicken cell
+|-
+|Hors D'oeuvre
+|[[File:HorsDoeuvre Paradise sprite.png|center]]
+|300G
+|Royal Kingdom - Fall 2026
+|Seafood Affinity
+| +2 Hunger<br>+4 points to Plankton cell
+|}
+=== Snacks ===
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Availability
+!Effect
+|-
+|Poop♡Parfait
+|[[File:Paradise PoopParfait.png|center]]
+|93G
+|Poo Park - Fall 2025
+| +10 Happy
+|-
+|Wallaby Mochi
+|[[File:WallabyMochi Paradise sprite.png|center]]
+|100G
+|Pacific Island - Spring 2026
+| +10 Happy
+|-
+|Kakapo Shaved Ice
+|[[File:KakapoShavedIce Paradise sprite.png|center]]
+|150G
+|Pacific Island - Spring 2026
+| +10 Happy
+|-
+|Macho Matcha Snack
+|[[File:Paradise MachoMatchaSnack.png|center]]
+|88G
+|Tamacho Camp - Summer 2026
+| +10 Happy
+|-
+|High-Grade Melon
+|[[File:HighGradeMelon Paradise sprite.png|center]]
+|300G
+|Royal Kingdom - Fall 2026
+| +20 Happy
+|}
+=== Deco Items ===
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Type
+!Availability
+!Notes
+|-
+! colspan="6" |Seasonal
+|-
+|Pith Hat
+|[[File:Paradise PithHat.png|center]]
+|900G
+|Head
+|S Rank in '''Savanna Snap''' Minigame - Summer 2025
+|
+|-
+|Binoculars
+|[[File:Paradise Binoculars.png|center]]
+|900G
+|Face
+|A Rank in '''Savanna Snap''' Minigame - Summer 2025
+|
+|-
+|Canteen
+|[[File:Paradise Canteen.png|center]]
+|900G
+|Body
+|B Rank in '''Savanna Snap''' Minigame - Summer 2025
+|
+* Name is always displayed in Japanese in the "Shop" and "Deco Planet" menus due to an oversight
+|-
+|Rainbow Poop Hat
+|[[File:RainbowPoopHat Paradise sprite.png|center]]
+|930G
+|Head
+|S Rank in '''Poo Roadblock''' Minigame - Fall 2025
+|
+|-
+|Poop Glasses
+|[[File:Paradise PooGlasses.png|center]]
+|930G
+|Face
+|A Rank in '''Poo Roadblock''' Minigame - Fall 2025
+|
+|-
+|Toilet Balloon
+|[[File:ToiletBalloon Paradise sprite.png|center]]
+|930G
+|Body
+|B Rank in '''Poo Roadblock''' Minigame - Fall 2025
+|
+|-
+|Koala Headband
+|[[File:KoalaHeadband Paradise sprite.png|center]]
+|900G
+|Head
+|S Rank in '''Shiro Shearing''' Minigame - Spring 2026
+|
+|-
+|Clownfish Glasses
+|[[File:ClownfishGlasses Paradise sprite.png|center]]
+|900G
+|Face
+|A Rank in '''Shiro Shearing''' Minigame - Spring 2026
+|
+|-
+|Kangaroo Pocket Plush
+|[[File:KangarooPocketPlush Paradise sprite.png|center]]
+|900G
+|Body
+|B Rank in '''Shiro Shearing''' Minigame - Spring 2026
+|
+|-
+|Strong Arm
+|[[File:Paradise StrongArm.png|center]]
+|666G
+|Body
+|S Rank in '''Pull It!''' Minigame - Summer 2026
+|
+|-
+|Bright Smile
+|[[File:Paradise BrightSmile.png|center]]
+|444G
+|Face
+|A Rank in '''Pull It!''' Minigame - Summer 2026
+|
+|-
+|Sporty Bandanna
+|[[File:Paradise SportyBandana.png|center]]
+|222G
+|Head
+|B Rank in '''Pull It!''' Minigame - Summer 2026
+|
+|-
+|Party Tiara
+|[[File:PartyTiara Paradise sprite.png|center]]
+|1123G
+|Head
+|S Rank in '''Dance Party''' Minigame - Fall 2026
+|
+|-
+|Royal Cape
+|[[File:RoyalCape Paradise sprite.png|center]]
+|1123G
+|Body
+|A Rank in '''Dance Party''' Minigame - Fall 2026
+|
+|-
+|Impressive Beard
+|[[File:ImpressiveBeard Paradise sprite.png|center]]
+|1123G
+|Face
+|B Rank in '''Dance Party''' Minigame - Fall 2026
+|
+|-
+! colspan="6" |Location Exclusive
+|-
+|Milk Bottle
+|[[File:MilkBottle Paradise sprite.png|center]]
+|200G
+|Body
+|Raku Spa locations participating in Raku Spa X Tamagotchi collab
+|
+|-
+|Awatan Plush
+|[[File:Paradise AwatanNuigurumi.png|center]]
+|416G
+|Body
+|Tamagotchi collab event at Enosui Aquarium
+|
+|-
+|Tropical Mametchi Visor
+|[[File:Paradise_TropicalMametchiVisor.png|center]]
+|711G
+|Head
+|World Tamagotchi Tour stops
+|
+|-
+|Clay Figure
+|[[File:DoguMemetchi.png|center]]
+|1010G
+|Body
+|Super Tamagotchi Festival event at MAGNET by SHIBUYA109 in Tokyo, Japan
+|
+|-
+|Sander Headband
+|[[File:Paradise SanderHeadband.png|center]]
+|1016G
+|Head
+|Tamagotchi collab event at Lotte World Aquarium
+|
+|}
+=== Outside Toys ===
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Size
+!Availability
+|-
+! colspan="5" |Seasonal
+|-
+|Baobab
+|[[File:Paradise BaobabTree.png|center]]
+|800G
+|Small
+|Savanna Land - Summer 2025
+|-
+|Oasis
+|[[File:Paradise Oasis.png|center]]
+|1840G
+|Large
+|Savanna Land - Summer 2025
+|-
+|Safari Car
+|[[File:Paradise SafariCar.png|center]]
+|1380G
+|Small
+|Savanna Land - Summer 2025
+|-
+|Bouncy Bird
+|[[File:Paradise BouncyBird.png|center]]
+|450G
+|Small
+|Poo Park - Fall 2025
+|-
+|Neon Poops
+|[[File:Paradise NeonPoops.png|center]]
+|931G
+|Large
+|Poo Park - Fall 2025
+|-
+|Toilet Piano
+|[[File:Paradise ToiletPiano.png|center]]
+|1010G
+|Small
+|Poo Park - Fall 2025
+|-
+|Coral Lamp
+|[[File:CoralLamp Paradise sprite.png|center]]
+|350G
+|Small
+|Pacific Island - Spring 2026
+|-
+|Wave Pool
+|[[File:WavePool Paradise sprite.png|center]]
+|1770G
+|Small
+|Pacific Island - Spring 2026
+|-
+|Didgeridoo
+|[[File:Didgeridoo Paradise sprite.png|center]]
+|1900G
+|Large
+|Pacific Island - Spring 2026
+|-
+|Barbell Rack
+|[[File:Paradise BarbellRack.png|center]]
+|460G
+|Small
+|Tamacho Camp - Summer 2026
+|-
+|Bodybuilding Stage
+|[[File:Paradise BodybuildingStage.png|center]]
+|610G
+|Small
+|Tamacho Camp - Summer 2026
+|-
+|Treadmill
+|[[File:Paradise Treadmill.png|center]]
+|1460G
+|Large
+|Tamacho Camp - Summer 2026
+|-
+|Royal Dance Stage
+|[[File:RoyalDanceStage Paradise sprite.png|center]]
+|1123G
+|Large
+|Royal Kingdom - Fall 2026
+|-
+|Princess Bed
+|[[File:PrincessBed Paradise sprite.png|center]]
+|1123G
+|Small
+|Royal Kingdom - Fall 2026
+|-
+|Luxury Bath
+|[[File:LuxuryBath Paradise sprite.png|center]]
+|1123G
+|Small
+|Royal Kingdom - Fall 2026
+|-
+! colspan="5" |Raise a Big Tama
+|-
+|Flower Stand
+|[[File:Paradise FlowerStand.png|center]]
+|300G
+|Small
+|Have Land Metafoamtchi active
+|-
+|Water Gun
+|[[File:Paradise WaterGun.png|center]]
+|200G
+|Small
+|Have Water Metafoamtchi active
+|-
+|Mini Mountain
+|[[File:Paradise MiniMountain.png|center]]
+|2230G
+|Large
+|Have Sky Metafoamtchi active
+|-
+|Bell
+|[[File:Paradise Bell.png|center]]
+|500G
+|Small
+|Have Forest Metafoamtchi active
+|-
+|Rafflesia Cushion
+|[[File:Paradise RafflesiaCushion.png|center]]
+|400G
+|Small
+|Have Tropical Metafoamtchi active
+|-
+|Barrel Sauna
+|[[File:Paradise BarrelSauna.png|center]]
+|1126G
+|Large
+|Have Frozen Metafoamtchi active
+|-
+|Spaceship
+|[[File:Spaceship Paradise sprite.png|center]]
+|2001G
+|Large
+|Have Cosmic★ Metafoamtchi active
+|-
+|Tamagotchi Planet Globe
+|[[File:TamagotchiPlanetGlobe Paradise sprite.png|center]]
+|600G
+|Small
+|Have Tama★ Metafoamtchi active
+|-
+! colspan="5" |Location Exclusive
+|-
+|Sauna
+|[[File:Paradise SaunaHouse.png|center]]
+|596G
+|Large
+|Raku Spa locations participating in Raku Spa X Tamagotchi collab
+|-
+|Patrol Car
+|[[File:Paradise PatrolCar.png|center|100x100px]]
+|990G
+|Large
+|Japanese rest stops participating in NEXCO X Tamagotchi collab
+|-
+|Illumination
+|[[File:Paradise Illumination.png|center]]
+|1155G
+|Large
+|Tamagotchi Illumination event at Sagamiko Resort
+|-
+|Generator
+|[[File:Paradise Generator.png|center]]
+|1123G
+|Large
+|[[Tamagotchi Factory]] store in Tokyo, Japan
+|-
+|Exhibit Logo
+|[[File:Paradise ExhibitionLogo.png|center]]
+|1996G
+|Large
+|Great Tamagotchi Exhibition at Roppongi Musuem
+|-
+|Enosui Show Stadium
+|[[File:Paradise EnosuiShowStadium.png|center]]
+|1957G
+|Large
+|Tamagotchi collab event at Enosui Aquarium
+|-
+|Display Case
+|[[File:ExhibitionStand Paradise sprite.png|center]]
+|888G
+|Small
+|Super Tamagotchi Festival event at MAGNET by SHIBUYA109 in Tokyo, Japan
+|-
+|The Ocean
+|[[File:Paradise TheOcean.png|center]]
+|2014G
+|Large
+|Tamagotchi collab event at Lotte World Aquarium
+|}
+[[Category:Item lists]]
+
+=== "Raise a Big Tama" Exclusive ===
+
+==== Food ====
+{| class="wikitable"
+!Name
+!Sprite
+!Availability
+!Effect
+|-
+|Earthly Salad
+|[[File:EarthlySalad Paradise sprite.png|center|64x64px]]
+|Raise a Big Tama - Food
+| +1 point to [[File:LeafIcon Paradise large sprite.png|40x40px]] for Metafoamtchi
+|-
+|Poseidon's Catch
+|[[File:PoseidonsCatch Paradise sprite.png|center|64x64px]]
+|Raise a Big Tama - Food
+| +1 point to [[File:BubbleIcon Paradise large sprite.png|40x40px]] for Metafoamtchi
+|-
+|Heavenly Donut
+|[[File:HeavenlyDonut Paradise sprite.png|center|64x64px]]
+|Raise a Big Tama - Food
+| +1 point to [[File:CloudIcon Paradise large sprite.png|40x40px]] for Metafoamtchi
+|-
+|Giant Peach Bun
+|[[File:GiantPeachBun Paradise sprite.png|center|64x64px]]
+|Raise a Big Tama - Food
+| +1 point to [[File:BambooIcon Paradise large sprite.png|40x40px]] for Metafoamtchi
+|-
+|Durian Delight
+|[[File:DurianDelight Paradise sprite.png|center|64x64px]]
+|Raise a Big Tama - Food
+| +1 point to [[File:HibiscusIcon Paradise large sprite.png|42x42px]] for Metafoamtchi
+|-
+|Ice Cream Mounds
+|[[File:IceCreamMounds Paradise sprite.png|center|64x64px]]
+|Raise a Big Tama - Food
+| +1 point to [[File:SnowflakeIcon Paradise large sprite.png|41x41px]] for Metafoamtchi
+|-
+|Cosmixed Nuts
+|[[File:CosmixedNuts BigTama Paradise sprite.png|center|66x66px]]
+|Raise a Big Tama - Food
+| +1 point to [[File:Cosmic Cell Icon BigTama Paradise.png|53x53px]] for Metafoamtchi
+|-
+|Tama Friend Cake
+|[[File:TamaFriendCake BigTama Paradise sprite.png|center|60x60px]]
+|Raise a Big Tama - Food
+| +1 point to [[File:Tama Cell Icon BigTama Paradise.png|40x40px]] for Metafoamtchi
+|}
+
+==== Items ====
+{| class="wikitable"
+!Name
+!Sprite
+!Availability
+!Effect
+|-
+|Magic Water Can
+|[[File:MagicWaterCan Big Paradise sprite.png|center|30x30px]]
+|Raise a Big Tama - Play
+| +2 points to [[File:LeafIcon Paradise large sprite.png|40x40px]] for Metafoamtchi, +3 if Land Tama
+|-
+|Swim Ring
+|[[File:SwimRing Big Paradise sprite.png|center|50x50px]]
+|Raise a Big Tama - Play
+| +2 points to [[File:BubbleIcon Paradise large sprite.png|40x40px]] for Metafoamtchi, +3 if Water Tama
+|-
+|Balloon
+|[[File:Balloon Big Paradise sprite.png|center|47x47px]]
+|Raise a Big Tama - Play
+| +2 points to [[File:CloudIcon Paradise large sprite.png|40x40px]] for Metafoamtchi, +3 if Sky Tama
+|-
+|Flying Cloud
+|[[File:FlyingCloud Big Paradise sprite.png|center|56x56px]]
+|Raise a Big Tama - Play
+| +2 points to [[File:BambooIcon Paradise large sprite.png|40x40px]] for Metafoamtchi, +3 if Forest Tama
+|-
+|Fire Torch
+|[[File:FireTorch Big Paradise sprite.png|center|34x34px]]
+|Raise a Big Tama - Play
+| +2 points to [[File:HibiscusIcon Paradise large sprite.png|42x42px]] for Metafoamtchi, +3 if Tropical Tama
+|-
+|Sled
+|[[File:Sled Big Paradise sprite.png|center|125x125px]]
+|Raise a Big Tama - Play
+| +2 points to [[File:SnowflakeIcon Paradise large sprite.png|41x41px]] for Metafoamtchi, +3 if Ice Tama
+|-
+|DIY Rocket
+|[[File:DIYRocket BigTama Paradise sprite.png|center|90x90px]]
+|Raise a Big Tama - Play
+| +2 points to [[File:Cosmic Cell Icon BigTama Paradise.png|53x53px]] for Metafoamtchi, +3 if Cosmic★ Tama
+|-
+|Tama Depa Model
+|[[File:TamaDepaModel BigTama Paradise sprite.png|center|79x79px]]
+|Raise a Big Tama - Play
+| +2 points to [[File:Tama Cell Icon BigTama Paradise.png|40x40px]] for Metafoamtchi, +3 if Tama★ Tama
+|}
+== Tamagotchi Lab Researcher Exclusive ==
+These items are obtained by visiting a participating store and connecting the user's Paradise device to a staff member's own Paradise device. A staff member's device will randomly carry up to four items, with the selection refreshing every time the screen is allowed to idle and turn off.
+
+=== Outside Toys ===
+{| class="wikitable"
+!Name
+!Sprite
+!Cost
+!Size
+!Availability
+|-
+|Angel Cradle
+|[[File:Paradise AngelCradle.png|center]]
+|2080G
+|Large
+|Summer 2025
+|-
+|Angel Carousel
+|[[File:Paradise AngelMerryGoRound.png|center]]
+|2000G
+|Large
+|Summer 2025
+|-
+|Angel Cloud
+|[[File:Paradise AngelCloud.png|center]]
+|800G
+|Small
+|Summer 2025
+|-
+|Angel Plush
+|[[File:Paradise AngelPlush.png|center]]
+|1040G
+|Small
+|Summer 2025
+|-
+|Flower Ferris Wheel
+|[[File:Paradise RoseMerryGoRound.png|center]]
+|1870G
+|Large
+|Summer 2025
+|-
+|Rose Bath
+|[[File:Paradise RoseBath.png|center]]
+|1860G
+|Large
+|Summer 2025
+|-
+|Sunflower Drum
+|[[File:Paradise SunflowerSeat.png|center]]
+|780G
+|Small
+|Summer 2025
+|-
+|Dandelion Fluff
+|[[File:Paradise Dandelion.png|center]]
+|340G
+|Small
+|Summer 2025
+|-
+|Coral House
+|[[File:Paradise CoralHouse.png|center]]
+|3500G
+|Large
+|Summer 2025
+|-
+|Tama Submarine
+|[[File:Paradise TamaSubmarine.png|center]]
+|1300G
+|Large
+|Summer 2025
+|-
+|Shell Cushion
+|[[File:Paradise ShellCushion.png|center]]
+|600G
+|Small
+|Summer 2025
+|-
+|Octopus Pot
+|[[File:Paradise Pot.png|center]]
+|880G
+|Small
+|Summer 2025
+|}
+== References ==
+<references />
+[[Category:Tamagotchi Paradise]]

@@ -7,7 +7,6 @@ window.TAMA = {
    "id": "pink-land",
    "name": "Pink Land",
    "unlocks": "the planet levels up",
-   "foodPoints": true,
    "baby": {
     "id": "babymarutchi",
     "name": "Babymarutchi",
@@ -27,6 +26,7 @@ window.TAMA = {
    "fields": [
     {
      "name": "Land Field",
+     "icon": "leaf",
      "kid": {
       "id": "land-kid",
       "name": "Land Kid",
@@ -421,6 +421,7 @@ window.TAMA = {
     },
     {
      "name": "Sky Field",
+     "icon": "cloud",
      "kid": {
       "id": "sky-kid",
       "name": "Sky Kid",
@@ -819,6 +820,7 @@ window.TAMA = {
     },
     {
      "name": "Water Field",
+     "icon": "bubble",
      "kid": {
       "id": "water-kid",
       "name": "Water Kid",
@@ -1357,7 +1359,6 @@ window.TAMA = {
    "id": "blue-water",
    "name": "Blue Water",
    "unlocks": "the planet levels up",
-   "foodPoints": true,
    "baby": {
     "id": "babymarutchi",
     "name": "Babymarutchi",
@@ -1377,6 +1378,7 @@ window.TAMA = {
    "fields": [
     {
      "name": "Water Field",
+     "icon": "bubble",
      "kid": {
       "id": "water-kid",
       "name": "Water Kid",
@@ -1771,6 +1773,7 @@ window.TAMA = {
     },
     {
      "name": "Land Field",
+     "icon": "leaf",
      "kid": {
       "id": "land-kid",
       "name": "Land Kid",
@@ -2165,6 +2168,7 @@ window.TAMA = {
     },
     {
      "name": "Sky Field",
+     "icon": "cloud",
      "kid": {
       "id": "sky-kid",
       "name": "Sky Kid",
@@ -2707,7 +2711,6 @@ window.TAMA = {
    "id": "purple-sky",
    "name": "Purple Sky",
    "unlocks": "the planet levels up",
-   "foodPoints": true,
    "baby": {
     "id": "babymarutchi",
     "name": "Babymarutchi",
@@ -2727,6 +2730,7 @@ window.TAMA = {
    "fields": [
     {
      "name": "Sky Field",
+     "icon": "cloud",
      "kid": {
       "id": "sky-kid",
       "name": "Sky Kid",
@@ -3125,6 +3129,7 @@ window.TAMA = {
     },
     {
      "name": "Water Field",
+     "icon": "bubble",
      "kid": {
       "id": "water-kid",
       "name": "Water Kid",
@@ -3519,6 +3524,7 @@ window.TAMA = {
     },
     {
      "name": "Land Field",
+     "icon": "leaf",
      "kid": {
       "id": "land-kid",
       "name": "Land Kid",
@@ -4061,7 +4067,6 @@ window.TAMA = {
    "id": "jade-forest",
    "name": "Jade Forest",
    "unlocks": "the planet levels up",
-   "foodPoints": false,
    "baby": {
     "id": "babymarutchi",
     "name": "Babymarutchi",
@@ -4081,6 +4086,7 @@ window.TAMA = {
    "fields": [
     {
      "name": "Forest Field",
+     "icon": "bamboo",
      "kid": {
       "id": "forest-kid",
       "name": "Forest Kid",
@@ -4475,6 +4481,7 @@ window.TAMA = {
     },
     {
      "name": "Land Field",
+     "icon": "leaf",
      "kid": {
       "id": "land-kid",
       "name": "Land Kid",
@@ -4867,6 +4874,7 @@ window.TAMA = {
     },
     {
      "name": "Water Field",
+     "icon": "bubble",
      "kid": {
       "id": "water-kid",
       "name": "Water Kid",
@@ -5403,7 +5411,6 @@ window.TAMA = {
    "id": "orange-tropics",
    "name": "Orange Tropics",
    "unlocks": "the planet levels up",
-   "foodPoints": false,
    "baby": {
     "id": "babymarutchi",
     "name": "Babymarutchi",
@@ -5423,6 +5430,7 @@ window.TAMA = {
    "fields": [
     {
      "name": "Tropical Field",
+     "icon": "hibiscus",
      "kid": {
       "id": "tropical-kid",
       "name": "Tropical Kid",
@@ -5817,6 +5825,7 @@ window.TAMA = {
     },
     {
      "name": "Ice Field",
+     "icon": "snowflake",
      "kid": {
       "id": "frozen-kid",
       "name": "Frozen Kid",
@@ -6211,6 +6220,7 @@ window.TAMA = {
     },
     {
      "name": "Forest Field",
+     "icon": "bamboo",
      "kid": {
       "id": "forest-kid",
       "name": "Forest Kid",
@@ -6747,7 +6757,6 @@ window.TAMA = {
    "id": "white-glacier",
    "name": "White Glacier",
    "unlocks": "the planet levels up",
-   "foodPoints": false,
    "baby": {
     "id": "babymarutchi",
     "name": "Babymarutchi",
@@ -6767,6 +6776,7 @@ window.TAMA = {
    "fields": [
     {
      "name": "Ice Field",
+     "icon": "snowflake",
      "kid": {
       "id": "frozen-kid",
       "name": "Frozen Kid",
@@ -7161,6 +7171,7 @@ window.TAMA = {
     },
     {
      "name": "Tropical Field",
+     "icon": "hibiscus",
      "kid": {
       "id": "tropical-kid",
       "name": "Tropical Kid",
@@ -7555,6 +7566,7 @@ window.TAMA = {
     },
     {
      "name": "Forest Field",
+     "icon": "bamboo",
      "kid": {
       "id": "forest-kid",
       "name": "Forest Kid",
@@ -8091,7 +8103,6 @@ window.TAMA = {
    "id": "neon-planets",
    "name": "Neon Planets",
    "unlocks": "the Tama Galaxy levels up",
-   "foodPoints": false,
    "baby": {
     "id": "babymarutchi",
     "name": "Babymarutchi",
@@ -8111,6 +8122,7 @@ window.TAMA = {
    "fields": [
     {
      "name": "Cosmic Planet",
+     "icon": "Cosmic Planet",
      "kid": {
       "id": "galaxy-kid",
       "name": "Galaxy Kid",
@@ -8505,6 +8517,7 @@ window.TAMA = {
     },
     {
      "name": "New Tamagotchi Planet",
+     "icon": "New Tamagotchi Planet",
      "kid": {
       "id": "newtama-kid",
       "name": "Newtama Kid",
@@ -8897,6 +8910,7 @@ window.TAMA = {
     },
     {
      "name": "Tamagotchi Planet",
+     "icon": "Tamagotchi Planet",
      "kid": {
       "id": "marutchi",
       "name": "Marutchi",
@@ -9412,6 +9426,1305 @@ window.TAMA = {
     ]
    },
    "cannotBreed": null
+  }
+ ],
+ "icons": {
+  "hunger": {
+   "picture": "hungercellicon.webp"
+  },
+  "happiness": {
+   "picture": "happycellicon.webp"
+  },
+  "mistake": {
+   "picture": "caremisscellicon.webp"
+  },
+  "Meat": {
+   "picture": "meatcellicon.webp"
+  },
+  "Carrot": {
+   "picture": "carrotcellicon.webp"
+  },
+  "Worm": {
+   "picture": "mealwormcellicon.webp"
+  },
+  "Seafood": {
+   "picture": "seafoodcellicon.webp"
+  },
+  "Seaweed": {
+   "picture": "seaweedcellicon.webp"
+  },
+  "Plankton": {
+   "picture": "planktoncellicon.webp"
+  },
+  "Chicken": {
+   "picture": "chickencellicon.webp"
+  },
+  "Corn": {
+   "picture": "corncellicon.webp"
+  },
+  "Syrup": {
+   "picture": "syrupcellicon.webp"
+  },
+  "leaf": {
+   "picture": "landfieldcellicon.webp"
+  },
+  "bubble": {
+   "picture": "waterfieldcellicon.webp"
+  },
+  "cloud": {
+   "picture": "skyfieldcellicon.webp"
+  },
+  "Peking Meat": {
+   "picture": "duckcellicon.webp"
+  },
+  "Bamboo Grass": {
+   "picture": "bamboograsscellicon.webp"
+  },
+  "Pomegranate": {
+   "picture": "pomegranatecellicon.webp"
+  },
+  "bamboo": {
+   "picture": "forestfieldcellicon.webp"
+  },
+  "Tropical Meat": {
+   "picture": "tropicalmeat-cell-icon-paradise-sprite.webp"
+  },
+  "Banana": {
+   "picture": "banana-cell-icon-paradise-sprite.webp"
+  },
+  "Butterflies": {
+   "picture": "butterflies-cell-icon-paradise-sprite.webp"
+  },
+  "Frozen Meat": {
+   "picture": "frozenmeat-cell-icon-paradise-sprite.webp"
+  },
+  "Northern Seafood": {
+   "picture": "northernseafood-cell-icon-paradise-sprite.webp"
+  },
+  "Red Berries": {
+   "picture": "redberries-cell-icon-paradise-sprite.webp"
+  },
+  "hibiscus": {
+   "picture": "tropicalfield-cell-icon-paradise-sprite.webp"
+  },
+  "snowflake": {
+   "picture": "icefield-cell-icon-paradise-sprite.webp"
+  },
+  "Sparkle Fruit": {
+   "picture": "pikopiko-cell-icon.webp"
+  },
+  "Squiggle Ham": {
+   "picture": "slithr-cell-icon.webp"
+  },
+  "Mobius Donut": {
+   "picture": "orbit-cell-icon.webp"
+  },
+  "Land": {
+   "picture": "landfieldcellicon.webp"
+  },
+  "Water": {
+   "picture": "waterfieldcellicon.webp"
+  },
+  "Sky": {
+   "picture": "skyfieldcellicon.webp"
+  },
+  "Curl": {
+   "picture": "curl-cell-icon.webp"
+  },
+  "Sparkl": {
+   "picture": "sparkl-cell-icon.webp"
+  },
+  "Fluffy": {
+   "picture": "fluffy-cell-icon.webp"
+  },
+  "Cosmic Planet": {
+   "picture": "cosmic-cell-icon.webp"
+  },
+  "New Tamagotchi Planet": {
+   "picture": "newtama-cell-icon.webp"
+  },
+  "Tamagotchi Planet": {
+   "picture": "tamatown-cell-icon.webp"
+  }
+ },
+ "foods": {
+  "Meat": [
+   {
+    "name": "Small Meat",
+    "points": 1,
+    "way": {
+     "egg": "Land Field",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "03-smallmeat-paradise-sprite.webp"
+   },
+   {
+    "name": "Big Meat",
+    "points": 2,
+    "way": {
+     "egg": "Land Field",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "02-bigmeat-paradise-sprite.webp"
+   },
+   {
+    "name": "Steak",
+    "points": 4,
+    "way": {
+     "cook": "Small Meat",
+     "level": 5,
+     "price": "600G",
+     "shopLevel": 6
+    },
+    "picture": "20-steak-paradise-sprite.webp"
+   }
+  ],
+  "Carrot": [
+   {
+    "name": "Carrots",
+    "points": 1,
+    "way": {
+     "egg": "Land Field",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "05-carrot-paradise-sprite.webp"
+   },
+   {
+    "name": "Apples",
+    "points": 2,
+    "way": {
+     "egg": "Land Field",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "04-apple-paradise-sprite.webp"
+   },
+   {
+    "name": "Shredded Carrots",
+    "points": 4,
+    "way": {
+     "cook": "Carrots",
+     "level": 5,
+     "price": "400G",
+     "shopLevel": 6
+    },
+    "picture": "22-shreddedcarrots-paradise-sprite.webp"
+   },
+   {
+    "name": "Apple Pie",
+    "points": 4,
+    "way": {
+     "cook": "Apples",
+     "level": 5,
+     "price": "800G",
+     "shopLevel": 6
+    },
+    "picture": "21-applepie-paradise-sprite.webp"
+   },
+   {
+    "name": "Meerkat Hot Dog",
+    "points": 4,
+    "way": {
+     "lab": "Savanna Land",
+     "opened": "Summer 2025",
+     "price": "300G"
+    },
+    "picture": "paradise-meerkathotdog.webp"
+   }
+  ],
+  "Worm": [
+   {
+    "name": "Meal Worms",
+    "points": 1,
+    "way": {
+     "egg": "Land Field",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "07-mealworms-paradise-sprite.webp"
+   },
+   {
+    "name": "Meal Bugs",
+    "points": 2,
+    "way": {
+     "egg": "Land Field",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "06-mealbugs-paradise-sprite.webp"
+   },
+   {
+    "name": "Bug Cookies",
+    "points": 4,
+    "way": {
+     "cook": "Meal Worms",
+     "level": 5,
+     "price": "500G",
+     "shopLevel": 6
+    },
+    "picture": "23-bugcookie-paradise-sprite.webp"
+   }
+  ],
+  "Chicken": [
+   {
+    "name": "Piece of Chicken",
+    "points": 1,
+    "way": {
+     "egg": "Sky Field",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "15-pieceofchicken-paradise-sprite.webp"
+   },
+   {
+    "name": "Whole Chicken",
+    "points": 2,
+    "way": {
+     "egg": "Sky Field",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "14-wholechicken-paradise-sprite.webp"
+   },
+   {
+    "name": "Chicken Steak",
+    "points": 4,
+    "way": {
+     "cook": "Piece of Chicken",
+     "level": 5,
+     "price": "800G",
+     "shopLevel": 6
+    },
+    "picture": "28-chickensteak-paradise-sprite.webp"
+   },
+   {
+    "name": "Protein Salad",
+    "points": 4,
+    "way": {
+     "lab": "Tamacho Camp",
+     "opened": "Summer 2026",
+     "price": "260G"
+    },
+    "picture": "paradise-proteinsalad.webp"
+   }
+  ],
+  "Corn": [
+   {
+    "name": "Corn",
+    "points": 1,
+    "way": {
+     "egg": "Sky Field",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "19-corn-paradise-sprite.webp"
+   },
+   {
+    "name": "Cherries",
+    "points": 2,
+    "way": {
+     "egg": "Sky Field",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "18-cherries-paradise-sprite.webp"
+   },
+   {
+    "name": "Corn Flakes",
+    "points": 4,
+    "way": {
+     "cook": "Corn",
+     "level": 5,
+     "price": "500G",
+     "shopLevel": 6
+    },
+    "picture": "31-cornflakes-paradise-sprite.webp"
+   },
+   {
+    "name": "Cherry Pie",
+    "points": 4,
+    "way": {
+     "cook": "Cherries",
+     "level": 5,
+     "price": "600G",
+     "shopLevel": 6
+    },
+    "picture": "30-cherrypie-paradise-sprite.webp"
+   }
+  ],
+  "Syrup": [
+   {
+    "name": "Honey Syrup",
+    "points": 1,
+    "way": {
+     "egg": "Sky Field",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "17-honeysyrup-paradise-sprite.webp"
+   },
+   {
+    "name": "Flower Syrup",
+    "points": 2,
+    "way": {
+     "egg": "Sky Field",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "16-flowersyrup-paradise-sprite.webp"
+   },
+   {
+    "name": "Flower Drops",
+    "points": 4,
+    "way": {
+     "cook": "Honey Syrup",
+     "level": 5,
+     "price": "400G",
+     "shopLevel": 6
+    },
+    "picture": "29-flowerdrops-paradise-sprite.webp"
+   },
+   {
+    "name": "Poop Toast Set",
+    "points": 4,
+    "way": {
+     "lab": "Poo Park",
+     "opened": "Fall 2025",
+     "price": "193G"
+    },
+    "picture": "paradise-pooptoastset.webp"
+   }
+  ],
+  "Seafood": [
+   {
+    "name": "Shellfish",
+    "points": 1,
+    "way": {
+     "egg": "Water Field",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "09-shellfish-paradise-sprite.webp"
+   },
+   {
+    "name": "Seafood",
+    "points": 2,
+    "way": {
+     "egg": "Water Field",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "08-seafood-paradise-sprite.webp"
+   },
+   {
+    "name": "Fried Fish",
+    "points": 4,
+    "way": {
+     "cook": "Seafood",
+     "level": 5,
+     "price": "800G",
+     "shopLevel": 6
+    },
+    "picture": "24-friedfish-paradise-sprite.webp"
+   },
+   {
+    "name": "Grilled Shellfish",
+    "points": 4,
+    "way": {
+     "cook": "Shellfish",
+     "level": 5,
+     "price": "600G",
+     "shopLevel": 6
+    },
+    "picture": "25-grilledshellfish-paradise-sprite.webp"
+   }
+  ],
+  "Seaweed": [
+   {
+    "name": "Red Seaweed",
+    "points": 1,
+    "way": {
+     "egg": "Water Field",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "11-redseaweed-paradise-sprite.webp"
+   },
+   {
+    "name": "Green Seaweed",
+    "points": 2,
+    "way": {
+     "egg": "Water Field",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "10-greenseaweed-paradise-sprite.webp"
+   },
+   {
+    "name": "Seaweed Salad",
+    "points": 4,
+    "way": {
+     "cook": "Red Seaweed",
+     "level": 5,
+     "price": "400G",
+     "shopLevel": 6
+    },
+    "picture": "26-seaweedsalad-paradise-sprite.webp"
+   }
+  ],
+  "Plankton": [
+   {
+    "name": "Meal Plankton",
+    "points": 1,
+    "way": {
+     "egg": "Water Field",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "13-mealplankton-paradise-sprite.webp"
+   },
+   {
+    "name": "Meal Shrimp",
+    "points": 2,
+    "way": {
+     "egg": "Water Field",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "12-mealshrimp-paradise-sprite.webp"
+   },
+   {
+    "name": "Plankton Dumplings",
+    "points": 4,
+    "way": {
+     "cook": "Meal Plankton",
+     "level": 5,
+     "price": "300G",
+     "shopLevel": 6
+    },
+    "picture": "27-planktondumplings-paradise-sprite.webp"
+   },
+   {
+    "name": "Hors D'oeuvre",
+    "points": 4,
+    "way": {
+     "lab": "Royal Kingdom",
+     "opened": "Fall 2026",
+     "price": "300G"
+    },
+    "picture": "horsdoeuvre-paradise-sprite.webp"
+   }
+  ],
+  "Peking Meat": [
+   {
+    "name": "Peking Meat",
+    "points": 1,
+    "way": {
+     "egg": "Forest Field",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "pekingmeat-paradise-sprite.webp"
+   },
+   {
+    "name": "Chashu Pork",
+    "points": 2,
+    "way": {
+     "egg": "Forest Field",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "chashupork-paradise-sprite.webp"
+   },
+   {
+    "name": "Warm Buns",
+    "points": 4,
+    "way": {
+     "cook": "Chashu Pork",
+     "level": 5,
+     "price": "800G",
+     "shopLevel": 6
+    },
+    "picture": "warmbuns-paradise-sprite.webp"
+   },
+   {
+    "name": "Lion Platter",
+    "points": 4,
+    "way": {
+     "lab": "Savanna Land",
+     "opened": "Summer 2025",
+     "price": "440G"
+    },
+    "picture": "paradise-lionplatter.webp"
+   }
+  ],
+  "Bamboo Grass": [
+   {
+    "name": "Sesame Leaves",
+    "points": 1,
+    "way": {
+     "egg": "Forest Field",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "sesameleaves-paradise-sprite.webp"
+   },
+   {
+    "name": "Bamboo Grass",
+    "points": 2,
+    "way": {
+     "egg": "Forest Field",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "bamboograss-paradise-sprite.webp"
+   },
+   {
+    "name": "Bamboo Leaf Rice Cake",
+    "points": 4,
+    "way": {
+     "cook": "Bamboo Grass",
+     "level": 5,
+     "price": "400G",
+     "shopLevel": 6
+    },
+    "picture": "bambooleafricecake-paradise-sprite.webp"
+   },
+   {
+    "name": "Sesame Pancake",
+    "points": 4,
+    "way": {
+     "cook": "Sesame Leaves",
+     "level": 5,
+     "price": "600G",
+     "shopLevel": 6
+    },
+    "picture": "sesamepancake-paradise-sprite.webp"
+   }
+  ],
+  "Pomegranate": [
+   {
+    "name": "Pomegranate",
+    "points": 1,
+    "way": {
+     "egg": "Forest Field",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "pomegranate-paradise-sprite.webp"
+   },
+   {
+    "name": "Persimmon",
+    "points": 2,
+    "way": {
+     "egg": "Forest Field",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "persimmon-paradise-sprite.webp"
+   },
+   {
+    "name": "Che Thai",
+    "points": 4,
+    "way": {
+     "cook": "Pomegranate",
+     "level": 5,
+     "price": "500G",
+     "shopLevel": 6
+    },
+    "picture": "chethai-paradise-sprite.webp"
+   }
+  ],
+  "Tropical Meat": [
+   {
+    "name": "Tropical Patty",
+    "points": 1,
+    "way": {
+     "egg": "Tropical Field",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "tropicalpatty-paradise-sprite.webp"
+   },
+   {
+    "name": "Tropical Steak",
+    "points": 2,
+    "way": {
+     "egg": "Tropical Field",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "tropicalsteak-paradise-sprite.webp"
+   },
+   {
+    "name": "Hawaiian Burger",
+    "points": 4,
+    "way": {
+     "cook": "Tropical Patty",
+     "level": 3,
+     "price": "800G",
+     "shopLevel": 3
+    },
+    "picture": "hawaiianburger-paradise-sprite.webp"
+   }
+  ],
+  "Banana": [
+   {
+    "name": "Bananas",
+    "points": 1,
+    "way": {
+     "egg": "Tropical Field",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "banana-paradise-sprite.webp"
+   },
+   {
+    "name": "Tropical Fruits",
+    "points": 2,
+    "way": {
+     "egg": "Tropical Field",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "tropicalfruits-paradise-sprite.webp"
+   },
+   {
+    "name": "Fruit Jelly",
+    "points": 4,
+    "way": {
+     "cook": "Tropical Fruits",
+     "level": 3,
+     "price": "600G",
+     "shopLevel": 3
+    },
+    "picture": "fruitjelly-paradise-sprite.webp"
+   },
+   {
+    "name": "Banana on a Stick",
+    "points": 4,
+    "way": {
+     "cook": "Bananas",
+     "level": 3,
+     "price": "400G",
+     "shopLevel": 3
+    },
+    "picture": "bananaonastick-paradise-sprite.webp"
+   }
+  ],
+  "Butterflies": [
+   {
+    "name": "Meal Critters",
+    "points": 1,
+    "way": {
+     "egg": "Tropical Field",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "mealcritters-paradise-sprite.webp"
+   },
+   {
+    "name": "Butterfly Snacks",
+    "points": 2,
+    "way": {
+     "egg": "Tropical Field",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "butterflysnacks-paradise-sprite.webp"
+   },
+   {
+    "name": "Butterfly Salad",
+    "points": 4,
+    "way": {
+     "cook": "Butterfly Snacks",
+     "level": 3,
+     "price": "500G",
+     "shopLevel": 3
+    },
+    "picture": "butterflysalad-paradise-sprite.webp"
+   }
+  ],
+  "Frozen Meat": [
+   {
+    "name": "Canned Meat",
+    "points": 1,
+    "way": {
+     "egg": "Ice Field",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "cannedmeat-paradise-sprite.webp"
+   },
+   {
+    "name": "Frozen Meat",
+    "points": 2,
+    "way": {
+     "egg": "Ice Field",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "frozenmeat-paradise-sprite.webp"
+   },
+   {
+    "name": "Beef Stroganoff",
+    "points": 4,
+    "way": {
+     "cook": "Frozen Meat",
+     "level": 3,
+     "price": "800G",
+     "shopLevel": 3
+    },
+    "picture": "beefstroganoff-paradise-sprite.webp"
+   }
+  ],
+  "Northern Seafood": [
+   {
+    "name": "Salmon Roe",
+    "points": 1,
+    "way": {
+     "egg": "Ice Field",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "salmonroe-paradise-sprite.webp"
+   },
+   {
+    "name": "Northern Seafood",
+    "points": 2,
+    "way": {
+     "egg": "Ice Field",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "northernseafood-paradise-sprite.webp"
+   },
+   {
+    "name": "Blinis",
+    "points": 4,
+    "way": {
+     "cook": "Salmon Roe",
+     "level": 3,
+     "price": "600G",
+     "shopLevel": 3
+    },
+    "picture": "blinis-paradise-sprite.webp"
+   }
+  ],
+  "Red Berries": [
+   {
+    "name": "Red Berries",
+    "points": 1,
+    "way": {
+     "egg": "Ice Field",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "redberries-paradise-sprite.webp"
+   },
+   {
+    "name": "Beets",
+    "points": 2,
+    "way": {
+     "egg": "Ice Field",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "beet-paradise-sprite.webp"
+   },
+   {
+    "name": "Borscht",
+    "points": 4,
+    "way": {
+     "cook": "Beets",
+     "level": 3,
+     "price": "700G",
+     "shopLevel": 3
+    },
+    "picture": "borscht-paradise-sprite.webp"
+   },
+   {
+    "name": "Hot Tea with Jam",
+    "points": 4,
+    "way": {
+     "cook": "Red Berries",
+     "level": 3,
+     "price": "500G",
+     "shopLevel": 3
+    },
+    "picture": "hotteawithjam-paradise-sprite.webp"
+   }
+  ],
+  "Sparkle Fruit": [
+   {
+    "name": "Sparkle Berry",
+    "points": 1,
+    "way": {
+     "egg": "Cosmic Planet",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "sparkleberry-paradise-sprite.webp"
+   },
+   {
+    "name": "Sparkle Fruit",
+    "points": 2,
+    "way": {
+     "egg": "Cosmic Planet",
+     "at": [
+      "volcano"
+     ],
+     "level": 1
+    },
+    "picture": "sparklefruit-paradise-sprite.webp"
+   },
+   {
+    "name": "Stargaze Pie",
+    "points": 4,
+    "way": {
+     "cook": "Sparkle Fruit",
+     "level": 3,
+     "price": "800G",
+     "shopLevel": 3
+    },
+    "picture": "stargazepie-paradise-sprite.webp"
+   },
+   {
+    "name": "Zero-Gravity Juice",
+    "points": 4,
+    "way": {
+     "cook": "Sparkle Berry",
+     "level": 3,
+     "price": "700G",
+     "shopLevel": 3
+    },
+    "picture": "zerogravityjuice-paradise-sprite.webp"
+   }
+  ],
+  "Squiggle Ham": [
+   {
+    "name": "Squiggle Sausages",
+    "points": 1,
+    "way": {
+     "egg": "Cosmic Planet",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "squigglesausages-paradise-sprite.webp"
+   },
+   {
+    "name": "Squiggle Ham",
+    "points": 2,
+    "way": {
+     "egg": "Cosmic Planet",
+     "at": [
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "squiggleham-paradise-sprite.webp"
+   },
+   {
+    "name": "Invader Sandwich",
+    "points": 4,
+    "way": {
+     "cook": "Squiggle Ham",
+     "level": 3,
+     "price": "600G",
+     "shopLevel": 3
+    },
+    "picture": "invadersandwich-paradise-sprite.webp"
+   }
+  ],
+  "Mobius Donut": [
+   {
+    "name": "Mobius Donut",
+    "points": 1,
+    "way": {
+     "egg": "Cosmic Planet",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "mobiusdonut-paradise-sprite.webp"
+   },
+   {
+    "name": "Whirly Baumkuchen",
+    "points": 2,
+    "way": {
+     "egg": "Cosmic Planet",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 1
+    },
+    "picture": "whirlybaumkuchen-paradise-sprite.webp"
+   },
+   {
+    "name": "Moonsault Donut",
+    "points": 4,
+    "way": {
+     "cook": "Mobius Donut",
+     "level": 3,
+     "price": "500G",
+     "shopLevel": 3
+    },
+    "picture": "moonwalkdonut-paradise-sprite.webp"
+   }
+  ],
+  "Land": [
+   {
+    "name": "Carrot",
+    "points": 1,
+    "way": {
+     "egg": "New Tamagotchi Planet",
+     "at": [
+      "volcano"
+     ],
+     "level": 4
+    },
+    "picture": "05-carrot-paradise-sprite.webp"
+   },
+   {
+    "name": "Big Meat",
+    "points": 2,
+    "way": {
+     "egg": "New Tamagotchi Planet",
+     "at": [
+      "volcano"
+     ],
+     "level": 4
+    },
+    "picture": "02-bigmeat-paradise-sprite.webp"
+   },
+   {
+    "name": "Shredded Carrots",
+    "points": 4,
+    "way": {
+     "cook": "Carrot",
+     "level": 3,
+     "price": "400G",
+     "shopLevel": 3
+    },
+    "picture": "22-shreddedcarrots-paradise-sprite.webp"
+   }
+  ],
+  "Water": [
+   {
+    "name": "Shellfish",
+    "points": 1,
+    "way": {
+     "egg": "New Tamagotchi Planet",
+     "at": [
+      "spring"
+     ],
+     "level": 4
+    },
+    "picture": "09-shellfish-paradise-sprite.webp"
+   },
+   {
+    "name": "Seafood",
+    "points": 2,
+    "way": {
+     "egg": "New Tamagotchi Planet",
+     "at": [
+      "spring"
+     ],
+     "level": 4
+    },
+    "picture": "08-seafood-paradise-sprite.webp"
+   },
+   {
+    "name": "Fried Fish",
+    "points": 4,
+    "way": {
+     "cook": "Seafood",
+     "level": 3,
+     "price": "800G",
+     "shopLevel": 3
+    },
+    "picture": "24-friedfish-paradise-sprite.webp"
+   },
+   {
+    "name": "Grilled Shellfish",
+    "points": 4,
+    "way": {
+     "cook": "Shellfish",
+     "level": 3,
+     "price": "600G",
+     "shopLevel": 3
+    },
+    "picture": "25-grilledshellfish-paradise-sprite.webp"
+   }
+  ],
+  "Sky": [
+   {
+    "name": "Corn",
+    "points": 1,
+    "way": {
+     "egg": "New Tamagotchi Planet",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 4
+    },
+    "picture": "19-corn-paradise-sprite.webp"
+   },
+   {
+    "name": "Whole Chicken",
+    "points": 2,
+    "way": {
+     "egg": "New Tamagotchi Planet",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 4
+    },
+    "picture": "14-wholechicken-paradise-sprite.webp"
+   },
+   {
+    "name": "Corn Flakes",
+    "points": 4,
+    "way": {
+     "cook": "Corn",
+     "level": 3,
+     "price": "500G",
+     "shopLevel": 3
+    },
+    "picture": "31-cornflakes-paradise-sprite.webp"
+   }
+  ],
+  "Curl": [
+   {
+    "name": "Strawberry",
+    "points": 1,
+    "way": {
+     "egg": "Tamagotchi Planet",
+     "at": [
+      "volcano"
+     ],
+     "level": 6
+    },
+    "picture": "strawberry-paradise-sprite.webp"
+   },
+   {
+    "name": "Matsutake",
+    "points": 2,
+    "way": {
+     "egg": "Tamagotchi Planet",
+     "at": [
+      "volcano"
+     ],
+     "level": 6
+    },
+    "picture": "matsutake-paradise-sprite.webp"
+   },
+   {
+    "name": "Strawberry Tart",
+    "points": 4,
+    "way": {
+     "cook": "Strawberry",
+     "level": 3,
+     "price": "800G",
+     "shopLevel": 3
+    },
+    "picture": "strawberrytart-paradise-sprite.webp"
+   }
+  ],
+  "Sparkl": [
+   {
+    "name": "Tomato",
+    "points": 1,
+    "way": {
+     "egg": "Tamagotchi Planet",
+     "at": [
+      "spring"
+     ],
+     "level": 6
+    },
+    "picture": "tomato-paradise-sprite.webp"
+   },
+   {
+    "name": "TamaDonuts",
+    "points": 2,
+    "way": {
+     "egg": "Tamagotchi Planet",
+     "at": [
+      "spring"
+     ],
+     "level": 6
+    },
+    "picture": "tamadonuts-paradise-sprite.webp"
+   },
+   {
+    "name": "Spaghetti",
+    "points": 4,
+    "way": {
+     "cook": "Tomato",
+     "level": 3,
+     "price": "700G",
+     "shopLevel": 3
+    },
+    "picture": "spaghetti-paradise-sprite.webp"
+   }
+  ],
+  "Fluffy": [
+   {
+    "name": "Long Roll",
+    "points": 1,
+    "way": {
+     "egg": "Tamagotchi Planet",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 6
+    },
+    "picture": "longroll-paradise-sprite.webp"
+   },
+   {
+    "name": "Rice Ball",
+    "points": 2,
+    "way": {
+     "egg": "Tamagotchi Planet",
+     "at": [
+      "volcano",
+      "spring"
+     ],
+     "level": 6
+    },
+    "picture": "riceball-paradise-sprite.webp"
+   },
+   {
+    "name": "Rice Ball Lunch",
+    "points": 4,
+    "way": {
+     "cook": "Rice Ball",
+     "level": 3,
+     "price": "600G",
+     "shopLevel": 3
+    },
+    "picture": "riceballlunch-paradise-sprite.webp"
+   },
+   {
+    "name": "Sandwich Roll",
+    "points": 4,
+    "way": {
+     "cook": "Long Roll",
+     "level": 3,
+     "price": "500G",
+     "shopLevel": 3
+    },
+    "picture": "sandwichroll-paradise-sprite.webp"
+   }
+  ]
+ },
+ "always": [
+  {
+   "name": "Pellets",
+   "on": null,
+   "picture": "01-pellets-paradise-sprite.webp"
+  },
+  {
+   "name": "Cereal",
+   "on": "Tamagotchi Planet",
+   "picture": "cereal-paradise-sprite.webp"
   }
  ]
 };
