@@ -64,6 +64,8 @@ export async function openBrowser() {
     socket.send(JSON.stringify({ id: last, method, params }));
   });
   for (const part of ['Page', 'Runtime', 'Log', 'Network']) await send(`${part}.enable`);
+  // A hidden page counts as the one in use, so that what has the focus looks like it.
+  await send('Emulation.setFocusEmulationEnabled', { enabled: true });
 
   const run = async (expression) => {
     const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
@@ -75,6 +77,8 @@ export async function openBrowser() {
     requests,
     run,
     size: (width, height = 900) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }),
+    // Asks for less motion, as a device set that way does, or ends that again.
+    stillness: (on) => send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: on ? 'reduce' : '' }] }),
     async open(url) {
       await send('Page.navigate', { url: 'about:blank' });
       await send('Page.navigate', { url });
@@ -102,6 +106,9 @@ export async function openBrowser() {
       })()`);
       await until(`a click on ${text}`, async () => (await run('location.href')) !== before);
       await run('new Promise((r) => setTimeout(r, 0))');
+    },
+    async tab() {
+      for (const type of ['rawKeyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
     },
     text: () => run('document.body.innerText'),
     async picture(full = true) {

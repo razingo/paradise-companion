@@ -1,0 +1,153 @@
+// The finished website: which files it has, and how it behaves at an address like the real one.
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { openBrowser } from './browser.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
+const PAGE = ['app.js', 'data.js', 'icon.png', 'icon.svg', 'index.html', 'style.css'];
+
+// Builds in a copy of its own, so that the tests never touch the site folder of the project.
+function copyOfProject({ withPictures }) {
+  const copy = mkdtempSync(join(tmpdir(), 'tama-site-'));
+  for (const f of [...PAGE, 'package.json', 'scripts', 'source', 'tests', 'README.md']) cpSync(join(root, f), join(copy, f), { recursive: true });
+  if (withPictures) cpSync(join(root, 'images'), join(copy, 'images'), { recursive: true });
+  return copy;
+}
+const build = (copy, ...options) => spawnSync(process.execPath, [join(copy, 'scripts/build-site.mjs'), ...options], { encoding: 'utf8' });
+const remove = (copy) => rmSync(copy, { recursive: true, force: true });
+
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp' };
+async function serve(folder) {
+  const failed = [];
+  const server = createServer((request, response) => {
+    const path = new URL(request.url, 'http://x').pathname.replace('/paradise-companion/', '/').replace(/\/$/, '/index.html');
+    const file = join(folder, decodeURIComponent(path));
+    if (!request.url.startsWith('/paradise-companion/') || !existsSync(file)) {
+      failed.push(request.url);
+      response.writeHead(404).end();
+    } else response.writeHead(200, { 'content-type': types[extname(file)] }).end(readFileSync(file));
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const { port } = server.address();
+  return { url: `http://127.0.0.1:${port}/paradise-companion/`, failed, stop: () => { server.closeAllConnections(); server.close(); } };
+}
+
+let browser;
+before(async () => { browser = await openBrowser(); });
+after(async () => { await browser?.close(); });
+
+// Looks at the start and at every version, and waits for every picture on them.
+async function lookAround(site) {
+  browser.errors.length = 0;
+  browser.requests.length = 0;
+  const seen = { faces: 0, drawings: 0 };
+  for (const address of ['', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi']) {
+    await browser.open(site.url + address);
+    const found = await browser.run(`(async () => {
+      const pictures = [...document.querySelectorAll('main img')];
+      await Promise.all(pictures.map((i) => { i.loading = 'eager'; return i.decode(); }));
+      return { faces: pictures.length, drawings: document.querySelectorAll('svg.face, svg.scene').length };
+    })()`);
+    seen.faces += found.faces;
+    seen.drawings += found.drawings;
+  }
+  assert.deepEqual(browser.errors, []);
+  assert.deepEqual(site.failed.filter((u) => !u.endsWith('favicon.ico')), []);
+  assert.deepEqual(browser.requests.filter((u) => !u.startsWith(site.url) && !/^(about|data):/.test(u)), []);
+  return seen;
+}
+
+test('the website holds the app and its pictures, and nothing else', { skip: pictures }, async () => {
+  const copy = copyOfProject({ withPictures: true });
+  let site;
+  try {
+    mkdirSync(join(copy, 'images/.git'), { recursive: true });
+    writeFileSync(join(copy, 'images/notes.txt'), 'not for the site');
+    mkdirSync(join(copy, 'site'));
+    writeFileSync(join(copy, 'site/old.txt'), 'left from an earlier build');
+    const done = build(copy);
+    assert.equal(done.status, 0, done.stderr);
+    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, 'images'].sort());
+    const names = readdirSync(join(copy, 'site/images'));
+    assert.equal(names.length, 176 + 9);
+    assert.ok(names.every((n) => n.endsWith('.webp')));
+    site = await serve(join(copy, 'site'));
+    const seen = await lookAround(site);
+    assert.ok(seen.faces > 200);
+    assert.equal(seen.drawings, 0);
+  } finally { site?.stop(); remove(copy); }
+});
+
+test('the website can be made with drawings only', async () => {
+  const copy = copyOfProject({ withPictures: false });
+  let site;
+  try {
+    const done = build(copy, '--drawn');
+    assert.equal(done.status, 0, done.stderr);
+    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), PAGE);
+    site = await serve(join(copy, 'site'));
+    const seen = await lookAround(site);
+    assert.equal(seen.faces, 0);
+    assert.ok(seen.drawings > 200);
+  } finally { site?.stop(); remove(copy); }
+});
+
+test('a missing picture or a misspelled option stops the build and leaves no website', () => {
+  const copy = copyOfProject({ withPictures: false });
+  try {
+    for (const [options, words] of [[[], /mametchi-paradise\.webp/], [['--draw'], /--draw/]]) {
+      mkdirSync(join(copy, 'site'), { recursive: true });
+      const done = build(copy, ...options);
+      assert.notEqual(done.status, 0);
+      assert.match(done.stderr, words);
+      assert.ok(!existsSync(join(copy, 'site')));
+    }
+  } finally { remove(copy); }
+});
+
+test('the page runs and loads nothing from elsewhere, and asks search engines to stay away', async () => {
+  const copy = copyOfProject({ withPictures: false });
+  let site;
+  try {
+    build(copy, '--drawn');
+    site = await serve(join(copy, 'site'));
+    await browser.open(site.url);
+    const stopped = await browser.run(`(async () => {
+      const stopped = [];
+      document.addEventListener('securitypolicyviolation', (e) => stopped.push(e.effectiveDirective));
+      const add = (tag, set) => document.body.append(Object.assign(document.createElement(tag), set));
+      add('script', { textContent: 'window.foreign = 1' });
+      add('script', { src: 'https://example.invalid/a.js' });
+      add('img', { src: 'https://example.invalid/a.png' });
+      add('iframe', { src: 'https://example.invalid/' });
+      await fetch('https://example.invalid/').catch(() => {});
+      await new Promise((r) => setTimeout(r, 100));
+      return { stopped: stopped.sort(), foreign: window.foreign ?? null };
+    })()`);
+    assert.deepEqual(stopped, { stopped: ['connect-src', 'frame-src', 'img-src', 'script-src-elem', 'script-src-elem'], foreign: null });
+    assert.match(await browser.run('document.querySelector("meta[name=robots]").content'), /noindex/);
+    assert.equal(await browser.run('document.querySelector("meta[name=referrer]").content'), 'no-referrer');
+  } finally { site?.stop(); remove(copy); }
+});
+
+test('the Home Screen gets a name and an icon of 180 points', () => {
+  const html = readFileSync(join(root, 'index.html'), 'utf8');
+  assert.match(html, /apple-mobile-web-app-title" content="Paradise Companion"/);
+  assert.match(html, /rel="apple-touch-icon" href="icon\.png"/);
+  const icon = readFileSync(join(root, 'icon.png'));
+  assert.deepEqual([icon.readUInt32BE(16), icon.readUInt32BE(20)], [180, 180]);
+});
+
+const git = existsSync(join(root, '.git')) ? false : 'this copy has no git';
+test('the source holds no picture but the icon', { skip: git }, () => {
+  const files = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
+  assert.deepEqual(files.filter((f) => /\.(webp|png|jpe?g|gif|avif|bmp|ico|svg)$/i.test(f) || f.startsWith('images')), ['icon.png', 'icon.svg']);
+  assert.equal(execFileSync('git', ['check-ignore', 'images/x.webp', 'site/x'], { cwd: root, encoding: 'utf8' }).trim().split('\n').length, 2);
+});

@@ -2,9 +2,9 @@
 // The expected values were read by hand from the wiki page, not taken from the program.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { readParadise } from '../scripts/read-wiki.mjs';
-import { dataFile } from '../scripts/import.mjs';
+import { dataFile, pictureReport } from '../scripts/import.mjs';
 
 const read = (name) => readFileSync(new URL(`../source/${name}.txt`, import.meta.url), 'utf8');
 const list = read('character-list');
@@ -214,7 +214,24 @@ test('data.js holds what the saved wiki copies say', () => {
   const root = new URL('../', import.meta.url);
   const json = (f) => JSON.parse(readFileSync(new URL(f, root), 'utf8'));
   const expected = dataFile({ list, article }, {
-    version: json('package.json').version, readOn: json('source/read-on.json').readOn, images: readdirSync(new URL('images/', root)),
+    version: json('package.json').version, readOn: json('source/read-on.json').readOn,
   });
   assert.ok(readFileSync(new URL('data.js', root), 'utf8') === expected, 'Run npm run import');
+});
+
+test('the names of the pictures come from the wiki text, also in a copy without pictures', () => {
+  const made = dataFile({ list, article }, { version: '9.9.9', readOn: '2026-01-02' });
+  const { versions } = JSON.parse(made.slice(made.indexOf('{'), made.lastIndexOf(';')));
+  const mametchi = versions[0].fields[0].groups.flatMap((g) => g.adults).find((a) => a.name === 'Mametchi');
+  assert.equal(mametchi.picture, 'mametchi-paradise.webp');
+  // The wiki has only a placeholder as its drawing, so its picture from the toy's screen is named.
+  assert.equal(versions[6].special.adult.picture, 'mimimimitchi-paradise-sprite.webp');
+  assert.ok(!made.includes('"picture": null'));
+});
+
+test('the import names the characters without a picture, and the files that are missing', () => {
+  const data = (picture) => `window.TAMA = ${JSON.stringify({ versions: [{ fields: [{ name: 'Land Field' }], baby: { name: 'Madeuptchi', picture } }] }, null, 1)};\n`;
+  assert.equal(pictureReport(data('a.webp'), ['a.webp', 'land-field.webp']), 'Characters without a picture on the wiki: none. Missing in images: none.');
+  assert.equal(pictureReport(data(null), []), 'Characters without a picture on the wiki: Madeuptchi. Missing in images: land-field.webp.');
+  assert.equal(pictureReport(data('a.webp'), null), 'Characters without a picture on the wiki: none. There is no images folder, so the app shows drawings.');
 });
