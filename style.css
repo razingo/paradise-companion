@@ -301,6 +301,7 @@ ul { padding-left: 20px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .version:hover, a.card:hover, .button:active, .pick:active, .version:active, a.card:active { transform: none; } }
 @media (max-width: 359px) { .card { padding: 12px 10px; gap: 8px; } .card .face { width: 56px; height: 56px; } .needs { gap: 4px; } .needs span { font-size: 11px; } .top h1 { font-size: 17px; } .back { max-width: 124px; } }
 @media (max-width: 699px) { .field .face { width: 76px; height: 76px; right: 12px; bottom: 52px; } .field { height: 164px; } }
+@media (max-width: 374px) { .jumps .button { padding: 4px 1px; } }
 @media (max-width: 389px) { .jumps .tab + .tab { margin-left: -3px; } .jumps .tab { padding: 4px 1px; } }
 @media (max-width: 374px) { .jumps .tab { font-size: 12px; } }
 @media (max-width: 359px) { .early { padding: 10px 4px; gap: 4px; } .early .name { padding: 2px 4px; } .takes { margin: 0 2px; padding: 4px 1px; } }

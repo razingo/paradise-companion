@@ -347,6 +347,7 @@ test('at every size the page fits, also with a wide font, and every button is at
       // Each device brings its own font. This one is about as wide as they get.
       for (const font of ['', 'Verdana, "DejaVu Sans"']) {
         await browser.run(`document.body.style.fontFamily = ${JSON.stringify(font)}`);
+        assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), `${where} is too wide in ${font || 'its own font'}`);
         const cut = await browser.run(`[...document.querySelectorAll('.button, .needs span, .needs b, h1, h2')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.innerText)`);
         assert.deepEqual(cut, [], `words run out of their box at ${where} ${font}`);
       }
@@ -596,12 +597,22 @@ test('every character bobs and every star twinkles in its own time', async () =>
     await browser.reload();
     assert.notDeepEqual(await times(what), first, `the same again at ${address}`);
   }
+  // The drawing for a picture that is not there goes on with the move of the picture.
+  await browser.open(`${page}#pink-land`);
+  const before = await times('.face');
+  await browser.run(`(async () => {
+    for (const i of document.querySelectorAll('img.face')) { i.loading = 'eager'; i.src = 'images/not-there.png'; }
+    for (let n = 0; n < 200 && document.querySelector('img.face'); n += 1) await new Promise((r) => setTimeout(r, 20));
+  })()`);
+  assert.equal(await browser.run('document.querySelectorAll("svg.face").length'), before.length);
+  assert.deepEqual(await times('.face'), before);
 });
 
 test('a star comes back at another place after each twinkle, stays on its button and keeps off the name', async () => {
-  for (const width of [390, 1200]) {
+  for (const [width, font] of [[390, ''], [1200, ''], [1200, 'Verdana, "DejaVu Sans"']]) {
     await browser.size(width);
     await browser.open(page);
+    await browser.run(`document.body.style.fontFamily = ${JSON.stringify(font)}`);
     const r = await browser.run(`(async () => {
       const stars = [...document.querySelectorAll('.star')];
       const place = (s) => s.style.left + ' ' + s.style.top;

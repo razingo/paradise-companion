@@ -188,8 +188,9 @@ function liven() {
 function placeStar(star) {
   const nth = [...star.parentNode.querySelectorAll('.star')].indexOf(star);
   const size = `${between(12, 19)}px`;
-  // The first two can reach the name on the button, so they stay above or below it.
-  const top = nth === 2 ? between(8, 62) : Math.random() < 0.5 ? between(3, 14) : between(64, 72);
+  // On the button of a version they stay above or below the name.
+  let top = between(8, 62);
+  if (star.closest('.version')) top = Math.random() < 0.5 ? between(3, 14) : between(64, 72);
   Object.assign(star.style, { left: `${between(51, 62) + nth * 12.5}%`, top: `${top}%`, width: size, height: size });
 }
 // A star that has faded out comes back at another place.
@@ -309,7 +310,12 @@ showLook();
 
 // A picture file that is not there gets the drawing too.
 document.addEventListener('error', ({ target }) => {
-  if (target.matches?.('img.face')) target.outerHTML = standIn(target.dataset.name);
+  if (target.matches?.('img.face')) {
+    target.insertAdjacentHTML('afterend', standIn(target.dataset.name));
+    // It goes on with the move of the picture.
+    target.nextElementSibling.style.cssText = target.style.cssText;
+    target.remove();
+  }
   if (target.matches?.('img.scene')) target.outerHTML = drawnScene(target.dataset.place);
   if (target.matches?.('img.cell, img.meal')) target.outerHTML = drawnArt(target.classList[0], target.dataset.name);
 }, true);
