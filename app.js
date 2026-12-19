@@ -101,11 +101,18 @@ for (const v of TAMA.versions) for (const f of v.fields) if (!lands.some((l) => 
 const versionsWith = (place) => TAMA.versions.filter((v) => v.fields.some((f) => f.name === place));
 const listOf = (versions) => versions.map((v) => safe(v.name)).join(', ').replace(/, ([^,]*)$/, ' and $1');
 
+// Another field each time, and three of the characters that grow up there.
+const anyOf = (list, many) => list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, many).map(([, x]) => x);
+function crowd() {
+  const [{ v, f }] = anyOf(lands, 1);
+  return `<div class="behind">${scene(f.name)}</div><div class="crowd">${anyOf(adultsIn(v, f), 3).map(face).join('')}</div>`;
+}
+
 function startPage() {
   const devices = TAMA.versions.map((v) => `<a class="version" data-version="${v.id}" href="#${v.id}">${scene(v.fields[0].name)}${stars}<i class="dial"></i><b>${safe(v.name)}</b></a>`).join('');
   const places = lands.map(({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${face(f.kid)}<b>${safe(f.name)}</b></a>`).join('');
   return `<div class="corner">${LAMP}</div>
-    <header class="hello"><h1 tabindex="-1">Paradise Companion</h1><p>Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.</p>${stars}<div class="crowd">${TAMA.versions.slice(0, 3).map((v) => face(v.fields[0].kid)).join('')}</div></header>
+    <header class="hello"><h1 tabindex="-1">Paradise Companion</h1><p>Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.</p>${crowd()}${stars}</header>
     <div class="switch"><button class="button" type="button" data-way="device">Your device</button><button class="button" type="button" data-way="place">Fields and planets</button></div>
     <div class="ways">
       <section class="door" id="device"><h2>Choose your device</h2><nav class="versions">${devices}</nav></section>
@@ -173,7 +180,7 @@ function fieldPage({ v, f }) {
 }
 
 function title(step) {
-  const role = step.role ? ` ${roleTag(step.role)}` : '';
+  const role = hunts(step.role) ? ` ${roleTag(step.role)}` : '';
   return `<div class="who">${face(step)}<h3 class="name">${safe(step.name)}${role}</h3></div>`;
 }
 
@@ -470,7 +477,7 @@ document.addEventListener('click', ({ target }) => {
   clearTimeout(turning);
   turning = setTimeout(() => document.documentElement.classList.remove('turning'), 350);
   showLook();
-  // Nothing hovers on a phone, so after a tap the words stay for a moment.
+  // Nothing hovers on a tablet, so after a tap the words stay for a moment. A phone has no room for them.
   button.classList.add('told');
   clearTimeout(telling);
   telling = setTimeout(() => button.classList.remove('told'), 2000);
@@ -507,7 +514,7 @@ function keepPlace() {
 addEventListener('pagehide', keepPlace);
 document.addEventListener('visibilitychange', keepPlace);
 // The letters come a moment after the first page and change how high and wide things are.
-const letters = Promise.all(['400 16px "Pixelify Sans"', '400 16px "MPLUS Rounded 1c"', '700 16px "MPLUS Rounded 1c"'].map((f) => document.fonts.load(f))).catch(() => {});
+const letters = Promise.all(['600 16px "Fredoka"', '400 16px "Pixelify Sans"', '400 16px "MPLUS Rounded 1c"', '700 16px "MPLUS Rounded 1c"'].map((f) => document.fonts.load(f))).catch(() => {});
 // From the first touch on, nothing moves the page under the reader.
 let touched = false;
 for (const kind of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(kind, () => { touched = true; }, { once: true, passive: true });

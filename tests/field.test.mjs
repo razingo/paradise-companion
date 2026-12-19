@@ -128,7 +128,8 @@ test('a life opened from a field says on which versions it is the same', async (
   assert.equal(await line('land-field/gumax'), 'The same on Pink Land, Blue Water, Purple Sky and Jade Forest.');
   assert.deepEqual(await words('.step .role'), ['Predator']);
   assert.equal(await line('land-field/chodracotchi'), 'Only on Pink Land.');
-  assert.deepEqual(await words('.step .role'), ['Neutral']);
+  // Only prey and predators are named on a life.
+  assert.deepEqual(await words('.step .role'), []);
   assert.equal(await line('cosmic-planet/mimimimitchi'), 'Only on Neon Planets.');
   assert.equal(await line('cosmic-planet/cosmitchi'), 'Cosmic Planet is only on Neon Planets.');
   // One note of the wiki does not stand on every version.

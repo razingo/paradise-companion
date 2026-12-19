@@ -67,6 +67,22 @@ test('at every size the page fits, also with a wide font, and every button is bi
   await browser.size(1200);
 });
 
+test('no words are there for a screen reader alone, apart from those that are meant to be', async () => {
+  for (const [width, height] of [...SIZES, [1200, 900]]) {
+    await browser.size(width, height);
+    for (const address of PLACES) {
+      await browser.open(page + address);
+      // The words of the house, the arrow, the lightbulb and the icons, and what a button has put away.
+      const lost = await browser.run(`[...document.querySelectorAll('main *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && !e.closest('.long, .lamp, .aloud, .diet, .together, .key, .stages, .door:not(.chosen), .switch, [hidden]')
+        && (() => { const range = document.createRange(); range.selectNodeContents(e); const words = range.getBoundingClientRect(); const box = e.getBoundingClientRect(); return getComputedStyle(e).overflowX === 'hidden' && box.width < words.width - 1 || box.width < 2; })()).map((e) => e.className + ' ' + e.textContent.trim().slice(0, 40))`);
+      assert.deepEqual([...new Set(lost)], [], `${width} ${address}`);
+    }
+  }
+  // The same for the foods on the lines of a chart, which only a computer shows.
+  await browser.open(`${page}#pink-land/chart/land-field`);
+  assert.ok(await browser.run('[...document.querySelectorAll(".diet li.words, .meals li.words")].every((e) => e.offsetWidth > 100) && document.querySelectorAll("li.words").length === 2'));
+});
+
 test('the bar stays on top, and its buttons jump to the steps of a life', async () => {
   for (const [width, height] of SIZES) {
     await browser.size(width, height);

@@ -113,7 +113,7 @@ test('the page moves, and holds still where the device asks for less motion', as
   }
 });
 
-test('the lightbulb stays in the top right corner, has a picture for each look and says its words', async () => {
+test('the lightbulb stays in the top right corner, has a picture for each look and says its words where there is room', async () => {
   await browser.stillness(true);
   for (const width of [1200, 390]) {
     await browser.size(width, 700);
@@ -129,11 +129,12 @@ test('the lightbulb stays in the top right corner, has a picture for each look a
       // The keyboard opens it, to the left and over whatever stands there.
       await browser.run('document.querySelector("#look").focus({ focusVisible: true })');
       const open = await at();
-      assert.ok(open.wide > 100 && Math.abs(open.right - start.right) < 1 && open.mine, `${where} ${JSON.stringify(open)}`);
+      assert.ok((width < 700 ? open.wide === start.wide : open.wide > 100) && Math.abs(open.right - start.right) < 1 && open.mine, `${where} ${JSON.stringify(open)}`);
       await browser.run('document.activeElement.blur()');
-      // After a tap it says what it is for a moment.
+      // After a click it says what it is for a moment. On a phone the words would cover the headline, so only a screen reader has them.
       await browser.run('document.querySelector("#look").click()');
-      assert.ok((await at()).wide > 80, where);
+      assert.ok(width < 700 ? (await at()).wide === start.wide : (await at()).wide > 80, where);
+      assert.ok(['Follow device', 'Light look', 'Dark look'].includes(await browser.run('document.querySelector("#look").innerText.trim()')), where);
     }
   }
   const pictures = await browser.run(`[1, 2, 3].map(() => { document.querySelector('#look').click(); return document.querySelector('#look svg').innerHTML; })`);

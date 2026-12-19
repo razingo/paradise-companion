@@ -286,15 +286,52 @@ test('every character and every place has a picture of its own that really opens
   assert.equal(await browser.run('document.querySelectorAll(".step img.face").length'), 9);
 });
 
+test('the welcome page shows another field each time, and three of its characters before it', async () => {
+  await browser.size(1200);
+  const seen = [];
+  for (let i = 0; i < 14; i += 1) {
+    await browser.open(page);
+    seen.push(await browser.run(`(() => {
+      const place = document.querySelector('.behind .scene').dataset.place;
+      const names = [...document.querySelectorAll('.crowd .face')].map((f) => f.dataset.name);
+      const there = lands.find((l) => l.f.name === place);
+      return { place, names, live: names.every((n) => adultsIn(there.v, there.f).some((a) => a.name === n)), apart: new Set(names).size };
+    })()`));
+  }
+  assert.ok(seen.every((s) => s.live && s.apart === 3), JSON.stringify(seen));
+  assert.ok(new Set(seen.map((s) => s.place)).size >= 3, 'the field stays the same');
+  assert.ok(new Set(seen.map((s) => s.names.join())).size >= 10, 'the characters stay the same');
+  // Home from another page too.
+  await browser.open(`${page}#pink-land`);
+  await browser.click('Home');
+  assert.equal(await browser.run('document.querySelectorAll(".crowd .face").length'), 3);
+});
+
 test('headlines, buttons and names have one font and the text another, also opened from the folder', async () => {
   await browser.open(`${page}#pink-land`);
   const used = await browser.run(`document.fonts.ready.then(() => {
     const font = (s) => getComputedStyle(document.querySelector(s)).fontFamily.split(',')[0].replaceAll('"', '');
     return { head: ['h1', 'h2', 'h3', '.button'].map(font), text: ['body', '.card b', '.card p', '.needs b'].map(font), loaded: [...document.fonts].every((f) => f.status === 'loaded') };
   })`);
-  assert.deepEqual(used, { head: Array(4).fill('Pixelify Sans'), text: Array(4).fill('MPLUS Rounded 1c'), loaded: true });
+  assert.deepEqual(used, { head: Array(4).fill('Fredoka'), text: Array(4).fill('MPLUS Rounded 1c'), loaded: true });
   await browser.open(page);
-  assert.deepEqual(await browser.run(`['.version b', '.land b'].map((s) => getComputedStyle(document.querySelector(s)).fontFamily.split(',')[0].replaceAll('"', ''))`), ['Pixelify Sans', 'Pixelify Sans']);
+  // Only the name of the app has the pixels of the toy's screen.
+  assert.deepEqual(await browser.run(`['h1', '.door h2', '.version b', '.land b', '.switch .button'].map((s) => getComputedStyle(document.querySelector(s)).fontFamily.split(',')[0].replaceAll('"', ''))`), ['Pixelify Sans', 'Fredoka', 'Fredoka', 'Fredoka', 'Fredoka']);
+});
+
+test('the pictures of the characters have dots enough for a phone, and a field shows its own dots', { skip: pictures }, async () => {
+  await browser.open(`${page}#pink-land`);
+  const r = await browser.run(`(async () => {
+    const names = new Set();
+    JSON.stringify(TAMA.versions, (key, v) => { if (v?.needs && v.picture) names.add(v.picture); return v; });
+    const sizes = await Promise.all([...names].map(async (n) => { const i = new Image(); i.src = 'images/' + n; await i.decode(); return Math.max(i.naturalWidth, i.naturalHeight); }));
+    return { many: names.size, smallest: Math.min(...sizes), field: getComputedStyle(document.querySelector('.field .scene')).imageRendering };
+  })()`);
+  assert.deepEqual(r, { many: 176, smallest: 180, field: 'pixelated' });
+  // Behind the characters of the welcome page it is enlarged only on a screen with more dots.
+  const behind = async (dots) => { await browser.size(1200, 900, dots); await browser.open(page); return browser.run('getComputedStyle(document.querySelector(".behind .scene")).imageRendering'); };
+  assert.deepEqual([await behind(1), await behind(2)], ['auto', 'pixelated']);
+  await browser.size(1200);
 });
 
 test('the bottom of the page names the source, the owner and the version', async () => {

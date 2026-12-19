@@ -12,8 +12,8 @@ import { openBrowser } from './browser.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
 const PAGE = ['app.js', 'chart.js', 'data.js', 'drawings.js', 'icon.png', 'icon.svg', 'index.html', 'style.css'];
-const FONTS = ['mplus-rounded-1c-400.woff2', 'mplus-rounded-1c-700.woff2', 'mplus-rounded-1c-license.txt', 'pixelify-sans-license.txt', 'pixelify-sans.woff2'];
-const LETTERS = ['MPLUS Rounded 1c 400', 'MPLUS Rounded 1c 700', 'Pixelify Sans 400 700'];
+const FONTS = ['fredoka-license.txt', 'fredoka.woff2', 'mplus-rounded-1c-400.woff2', 'mplus-rounded-1c-700.woff2', 'mplus-rounded-1c-license.txt', 'pixelify-sans-license.txt', 'pixelify-sans.woff2'];
+const LETTERS = ['Fredoka 300 700', 'MPLUS Rounded 1c 400', 'MPLUS Rounded 1c 700', 'Pixelify Sans 400 700'];
 
 // Builds in a copy of its own, so that the tests never touch the site folder of the project.
 function copyOfProject({ withPictures }) {
@@ -156,7 +156,7 @@ test('the website brings its letters, and each with its licence', async () => {
     site = await serve(join(copy, 'site'));
     await browser.open(`${site.url}#pink-land`);
     assert.deepEqual(await browser.run('document.fonts.ready.then(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replaceAll(\'"\', "") + " " + f.weight).sort())'), LETTERS);
-    for (const name of FONTS.filter((f) => f.endsWith('.txt'))) assert.match(readFileSync(join(copy, 'site/fonts', name), 'utf8'), /^Copyright 20\d\d The (Pixelify Sans|Rounded M\+) Project Authors[\s\S]+SIL OPEN FONT LICENSE Version 1\.1/);
+    for (const name of FONTS.filter((f) => f.endsWith('.txt'))) assert.match(readFileSync(join(copy, 'site/fonts', name), 'utf8'), /^Copyright 20\d\d The (Fredoka|Pixelify Sans|Rounded M\+) Project Authors[\s\S]+SIL OPEN FONT LICENSE Version 1\.1/);
   } finally { site?.stop(); remove(copy); }
 });
 

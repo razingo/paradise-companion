@@ -101,7 +101,8 @@ export async function openBrowser() {
     errors,
     requests,
     run,
-    size: (width, height = 900) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }),
+    // Dots is how many dots of the screen one point has, 2 or 3 on a phone.
+    size: (width, height = 900, dots = 1) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dots, mobile: false }),
     // Asks for less motion or for dark colours, as a device set that way does, or ends that again.
     stillness: (on) => media('prefers-reduced-motion', on ? 'reduce' : ''),
     dark: (on) => media('prefers-color-scheme', on ? 'dark' : 'light'),

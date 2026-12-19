@@ -12,7 +12,7 @@ The facts come from the [character list](https://tamagotchi.fandom.com/wiki/Tama
 
 Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. The pictures on the site were saved from the same wiki. They are not part of this project and not under that licence. Without them the app shows drawings of its own.
 
-The code is under the MIT licence, see `LICENSE`. The letters are Pixelify Sans and M PLUS Rounded 1c, both under the SIL Open Font License. They are in `fonts`, each with its licence.
+The code is under the MIT licence, see `LICENSE`. The letters are Fredoka, M PLUS Rounded 1c and Pixelify Sans, all under the SIL Open Font License. They are in `fonts`, each with its licence.
 
 ## Changing it
 
