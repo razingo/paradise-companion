@@ -319,19 +319,18 @@ test('headlines, buttons and names have one font and the text another, also open
   assert.deepEqual(await browser.run(`['h1', '.door h2', '.version b', '.land b', '.switch .button'].map((s) => getComputedStyle(document.querySelector(s)).fontFamily.split(',')[0].replaceAll('"', ''))`), ['Pixelify Sans', 'Fredoka', 'Fredoka', 'Fredoka', 'Fredoka']);
 });
 
-test('the pictures of the characters have dots enough for a phone, and a field shows its own dots', { skip: pictures }, async () => {
+test('the pictures of the characters and the fields have dots enough, so that nothing has to be drawn in steps', { skip: pictures }, async () => {
   await browser.open(`${page}#pink-land`);
   const r = await browser.run(`(async () => {
     const names = new Set();
     JSON.stringify(TAMA.versions, (key, v) => { if (v?.needs && v.picture) names.add(v.picture); return v; });
-    const sizes = await Promise.all([...names].map(async (n) => { const i = new Image(); i.src = 'images/' + n; await i.decode(); return Math.max(i.naturalWidth, i.naturalHeight); }));
-    return { many: names.size, smallest: Math.min(...sizes), field: getComputedStyle(document.querySelector('.field .scene')).imageRendering };
+    const side = async (n) => { const i = new Image(); i.src = 'images/' + n; await i.decode(); return Math.max(i.naturalWidth, i.naturalHeight); };
+    const sizes = await Promise.all([...names].map(side));
+    const fields = await Promise.all(lands.map((l) => side(placeId(l.f.name) + '.webp')));
+    return { many: names.size, smallest: Math.min(...sizes), fields: [fields.length, Math.min(...fields)], field: getComputedStyle(document.querySelector('.field .scene')).imageRendering, late: [...document.querySelectorAll('img.scene')].every((i) => i.loading === 'lazy') };
   })()`);
-  assert.deepEqual(r, { many: 176, smallest: 180, field: 'pixelated' });
-  // Behind the characters of the welcome page it is enlarged only on a screen with more dots.
-  const behind = async (dots) => { await browser.size(1200, 900, dots); await browser.open(page); return browser.run('getComputedStyle(document.querySelector(".behind .scene")).imageRendering'); };
-  assert.deepEqual([await behind(1), await behind(2)], ['auto', 'pixelated']);
-  await browser.size(1200);
+  // A field that drifts with "pixelated" jumps from dot to dot. Its sharp dots are in the file.
+  assert.deepEqual(r, { many: 176, smallest: 180, fields: [9, 1536], field: 'auto', late: true });
 });
 
 test('the bottom of the page names the source, the owner and the version', async () => {
@@ -341,6 +340,34 @@ test('the bottom of the page names the source, the owner and the version', async
   const name = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month - 1];
   has(await browser.text(), `Facts from the character list, the item list and the Tamagotchi Paradise article on the Tamagotchi Wiki, read on ${day} ${name} ${year}, CC BY-SA.`,
     'Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai.', `Version ${version}`);
+});
+
+test('nothing is cut off on a phone, and the steps stand below each other there', async () => {
+  const tops = () => browser.run('[...document.querySelectorAll(".step")].map((s) => Math.round(s.getBoundingClientRect().top))');
+  await browser.size(1200);
+  await browser.open(`${page}#pink-land/mametchi`);
+  assert.equal(new Set(await tops()).size, 1);
+  await browser.size(360);
+  assert.equal(new Set(await tops()).size, 4);
+  for (const address of ['', '#pink-land', '#neon-planets/mimimimitchi']) {
+    await browser.open(page + address);
+    assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), address);
+  }
+  for (const width of [320, 360, 619, 620, 900, 1000, 1099, 1100, 1200]) {
+    await browser.size(width);
+    const out = await browser.run(`(() => {
+      const out = new Set();
+      for (const v of TAMA.versions) {
+        for (const a of v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)).concat(v.special.adult)) {
+          show(v.id + '/' + a.id);
+          for (const step of document.querySelectorAll('.step')) if (step.scrollWidth > step.clientWidth) out.add(step.querySelector('h3').innerText);
+        }
+      }
+      return [...out];
+    })()`);
+    assert.deepEqual(out, [], `names run out of their card at ${width}`);
+  }
+  await browser.size(1200);
 });
 
 test('a value the wiki does not have is shown as a gap, and a missing picture as a drawing', async () => {

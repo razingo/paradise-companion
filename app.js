@@ -44,7 +44,7 @@ const stars = `<svg class="star" viewBox="0 0 20 20" aria-hidden="true">${STAR}<
 // The picture of a field or planet. Its file has the name of the place.
 const scene = (place) => (TAMA.drawn
   ? drawnScene(place)
-  : `<img class="scene" src="images/${placeId(place)}.webp" data-place="${safe(place)}" alt="">`);
+  : `<img class="scene" src="images/${placeId(place)}.webp" data-place="${safe(place)}" alt="" loading="lazy">`);
 
 // Drawn where the picture of a place is missing: the sky, the ground, and what stands there.
 const hills = (far, near) => `<path d="M0 62Q25 38 52 58T100 50V100H0Z" fill="${far}"/><path d="M0 80Q35 60 64 76T100 72V100H0Z" fill="${near}"/>`;
@@ -363,6 +363,14 @@ function arrangeBar() {
   document.documentElement.style.setProperty('--bar', `${top?.offsetHeight ?? 0}px`);
 }
 addEventListener('resize', arrangeBar);
+// The lightbulb belongs into the corner of the window. It leaves the bar where there is room for it beside the page,
+// and with more room its words open there too.
+function placeLamp() {
+  const beside = (pageWidth() - document.querySelector('.top, .hello').offsetWidth) / 2;
+  document.body.classList.toggle('lamp-out', beside >= 60);
+  document.body.classList.toggle('lamp-wide', beside >= 190);
+}
+addEventListener('resize', placeLamp);
 
 // All three charts stand next to each other. Where there is no room for that, a swipe leads to the next.
 const roomy = matchMedia('(min-width: 1000px)');
@@ -380,6 +388,7 @@ function arrangeCharts() {
   }
   // All three use the whole width of the window.
   document.body.classList.toggle('broad', Boolean(charts));
+  placeLamp();
   if (!charts) return;
   // The keyboard can move what is wider than the page.
   if (roomy.matches) charts.removeAttribute('tabindex');
@@ -477,7 +486,7 @@ document.addEventListener('click', ({ target }) => {
   clearTimeout(turning);
   turning = setTimeout(() => document.documentElement.classList.remove('turning'), 350);
   showLook();
-  // Nothing hovers on a tablet, so after a tap the words stay for a moment. A phone has no room for them.
+  // Nothing hovers on a tablet, so after a tap the words stay for a moment. On a phone only a screen reader has them.
   button.classList.add('told');
   clearTimeout(telling);
   telling = setTimeout(() => button.classList.remove('told'), 2000);

@@ -314,6 +314,8 @@ test('the chart opens on iPhones of some years ago too', async () => {
   // A rule with a selector that the browser does not know counts for none of its selectors. Safari knows this one since 15.4.
   const mixed = [...readFileSync(join(root, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{/g)].map((m) => m[1].trim().split(',')).filter((s) => s.some((x) => x.includes(':focus-visible')) && s.some((x) => !x.includes(':focus-visible')));
   assert.deepEqual(mixed, []);
+  // Safari knows this one since 14.1.
+  assert.ok(!/[;{\s]inset:/.test(readFileSync(join(root, 'style.css'), 'utf8')));
   // These came to Safari in 15.4 too.
   assert.ok(!/:has\(|overflow-wrap: anywhere/.test(readFileSync(join(root, 'style.css'), 'utf8')));
 });

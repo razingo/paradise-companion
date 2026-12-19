@@ -38,13 +38,18 @@ ul { padding-left: 20px; }
 .top .jumps { display: flex; gap: 8px; flex: 0 1 auto; }
 .sign { width: 22px; height: 22px; flex: none; }
 .home, .back { gap: 6px; padding: 4px 10px; }
-/* The lightbulb keeps its place. Its words open to the left, over what stands there. */
+/* The lightbulb. Its words show below it, or, where there is room beside the page, it stands there and opens to the left.
+   app.js says which. So they never cover a button. */
 .lamp { position: relative; z-index: 1; width: 44px; height: 44px; }
 .lamp .button { position: absolute; right: 0; top: 0; height: 100%; padding: 4px 9px; white-space: nowrap; }
-.lamp .words { max-width: 0; overflow: hidden; transition: max-width .25s, margin .25s; }
-.lamp .told .words { max-width: 9em; margin-right: 8px; }
+.lamp-out .lamp { position: fixed; z-index: 3; right: max(16px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top)); }
+.lamp .words { position: absolute; right: 0; top: calc(100% + 12px); padding: 5px 12px; background: var(--bar-strong); color: #fff; border-radius: 12px; box-shadow: 0 3px 8px #0005; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.lamp .told .words { opacity: 1; }
 /* By itself: a browser that does not know :focus-visible drops the whole rule. */
-.lamp .button:focus-visible .words { max-width: 9em; margin-right: 8px; }
+.lamp .button:focus-visible .words { opacity: 1; }
+.lamp-wide .lamp .words { position: static; max-width: 0; overflow: hidden; padding: 0; background: none; color: inherit; box-shadow: none; transition: max-width .25s, margin .25s, opacity 0s .25s; }
+.lamp-wide .lamp .told .words { max-width: 9em; margin-right: 8px; transition-delay: 0s; }
+.lamp-wide .lamp .button:focus-visible .words { max-width: 9em; margin-right: 8px; transition-delay: 0s; }
 .jumps .button { flex: 1 1 0; padding: 4px 12px; }
 .count { padding: 12px 4px 0; }
 .tag { display: inline-block; background: var(--strong); color: var(--on-strong); font-size: 13px; font-weight: 600; border-radius: 10px; padding: 1px 9px; vertical-align: middle; }
@@ -61,7 +66,6 @@ ul { padding-left: 20px; }
 .hello h1, .hello p { position: relative; z-index: 1; }
 .behind { position: absolute; right: 0; top: 0; bottom: 0; width: 46%; -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); }
 .behind .scene { width: 100%; height: 100%; object-position: 50% 46%; }
-@media (-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 1.5dppx) { .behind .scene { image-rendering: pixelated; } }
 .crowd .face { width: 84px; height: 84px; filter: drop-shadow(0 4px 3px #0004); }
 .crowd { position: absolute; right: 70px; bottom: 6px; display: flex; gap: 6px; }
 .switch { display: none; gap: 8px; margin-top: 14px; }
@@ -83,9 +87,8 @@ ul { padding-left: 20px; }
 .star { position: absolute; width: 14px; height: 14px; color: #fff; filter: drop-shadow(0 0 2px #0003); animation: twinkle 2.4s ease-in-out infinite; pointer-events: none; }
 
 .field { position: relative; display: flex; align-items: flex-end; height: 150px; margin: 24px 0 6px; }
-.view { position: absolute; inset: 0; overflow: hidden; border-radius: 26px; -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
-/* The fields are drawings made of dots. Where one is enlarged, its dots stay sharp. */
-.field .scene { image-rendering: pixelated; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; animation: drift 16s ease-in-out infinite alternate; }
+.view { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; border-radius: 26px; -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
+.field .scene { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; animation: drift 16s ease-in-out infinite alternate; }
 .field h2 { position: relative; background: var(--chip); border-radius: 18px; box-shadow: 0 3px 0 var(--edge); padding: 6px 14px; }
 .field .face { position: absolute; right: 18px; bottom: 6px; width: 84px; height: 84px; filter: drop-shadow(0 4px 3px #0003); }
 
@@ -168,7 +171,7 @@ ul { padding-left: 20px; }
 .own { max-width: 100%; }
 .early { position: relative; grid-column: 1 / 5; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); justify-items: center; align-items: center; gap: 8px; padding: 10px; border-radius: 18px; overflow: hidden; }
 .early > :not(.backdrop) { position: relative; }
-.backdrop { position: absolute; inset: 0; opacity: .6; }
+.backdrop { position: absolute; left: 0; right: 0; top: 0; bottom: 0; opacity: .6; }
 .backdrop .scene { display: block; width: 100%; height: 100%; }
 .early .name, .takes, .aside p { background: var(--chip); border-radius: 10px; padding: 2px 8px; }
 .baby { grid-area: 1 / 1; }
@@ -362,13 +365,14 @@ ul { padding-left: 20px; }
 .fresh .version, .fresh .land, .fresh .card, .fresh .field, .sifted .version, .sifted .land, .sifted .card { animation: pop .34s ease-out; }
 .fresh .step, .fresh .plant { animation: pop-large .34s ease-out; transform-origin: 50% 0; }
 .turning body, .turning h2, .turning h3, .turning h4, .turning p, .turning li, .turning b, .turning .card, .turning .step, .turning .meals, .turning .chart, .turning .needs span { transition: background-color .3s, color .3s; }
-@media (hover: hover) { .version:hover, .land:hover, a.card:hover { transform: translateY(-2px); } .button:hover { text-decoration: underline; } .lamp .button:hover { text-decoration: none; } .lamp .button:hover .words { max-width: 9em; margin-right: 8px; } }
+@media (hover: hover) { .version:hover, .land:hover, a.card:hover { transform: translateY(-2px); } .button:hover { text-decoration: underline; } .lamp .button:hover { text-decoration: none; } .lamp .button:hover .words { opacity: 1; } .lamp-wide .lamp .button:hover .words { max-width: 9em; margin-right: 8px; transition-delay: 0s; } }
 /* Home and the way back are pictures with words where there is room, else the words are there for a screen reader. */
 @media (max-width: 1099px) { .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 /* All four steps of a life stand next to each other there. */
 @media (min-width: 1100px) { .top .stages { display: none; } }
 @media (min-width: 700px) { .top { flex-wrap: nowrap; } .field { height: 220px; } .field .face { width: 110px; height: 110px; } }
-@media (min-width: 700px) and (max-width: 899px) { .top h1 { font-size: 20px; } }
+/* The words of the lightbulb have the room to the right of the two views. */
+@media (min-width: 700px) and (max-width: 899px) { .views { max-width: 480px; margin-left: 0; } .top h1 { font-size: 20px; } }
 /* The longest name of a planet takes two lines and leaves the kid its room. */
 @media (max-width: 899px) { .land b { font-size: 15px; } }
 @media (max-width: 1099px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -378,8 +382,8 @@ ul { padding-left: 20px; }
   .ways { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
   .switch { display: flex; }
   .door:not(.chosen), .crowd, .behind, .hello .star { display: none; }
-  /* The words of the lightbulb would cover the headline. They are only for a screen reader here. */
-  .lamp .words { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); margin: 0 !important; }
+  /* There is no room for the words of the lightbulb. They are only for a screen reader here. */
+  .lamp .words { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
   .hello p { max-width: none; }
   .hello { min-height: 0; padding: max(16px, calc(env(safe-area-inset-top) + 8px)) 16px 14px; }
   .top .button { position: relative; min-width: 30px; min-height: 30px; padding: 2px 6px; font-size: 13px; border-radius: 11px; box-shadow: 0 2px 0 var(--cap-edge); }

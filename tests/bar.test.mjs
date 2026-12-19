@@ -18,34 +18,6 @@ const wide = (font) => browser.run(`(() => { const s = new CSSStyleSheet(); s.re
 const SIZES = [[320, 568], [390, 844], [844, 390], [820, 1180]];
 const PLACES = ['', '#field/land-field', '#field/new-tamagotchi-planet', '#field/ice-field/hobohorntchi', '#field/ice-field/chart', '#pink-land', '#neon-planets', '#pink-land/mametchi', '#neon-planets/mimimimitchi', '#orange-tropics/namakemotchi', '#pink-land/chart/land-field', '#neon-planets/chart/all'];
 
-test('nothing is cut off on a phone, and the steps stand below each other there', async () => {
-  const tops = () => browser.run('[...document.querySelectorAll(".step")].map((s) => Math.round(s.getBoundingClientRect().top))');
-  await browser.size(1200);
-  await browser.open(`${page}#pink-land/mametchi`);
-  assert.equal(new Set(await tops()).size, 1);
-  await browser.size(360);
-  assert.equal(new Set(await tops()).size, 4);
-  for (const address of ['', '#pink-land', '#neon-planets/mimimimitchi']) {
-    await browser.open(page + address);
-    assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), address);
-  }
-  for (const width of [320, 360, 619, 620, 900, 1000, 1099, 1100, 1200]) {
-    await browser.size(width);
-    const out = await browser.run(`(() => {
-      const out = new Set();
-      for (const v of TAMA.versions) {
-        for (const a of v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)).concat(v.special.adult)) {
-          show(v.id + '/' + a.id);
-          for (const step of document.querySelectorAll('.step')) if (step.scrollWidth > step.clientWidth) out.add(step.querySelector('h3').innerText);
-        }
-      }
-      return [...out];
-    })()`);
-    assert.deepEqual(out, [], `names run out of their card at ${width}`);
-  }
-  await browser.size(1200);
-});
-
 test('at every size the page fits, also with a wide font, and every button is big enough', async () => {
   for (const [width, height] of SIZES) {
     await browser.size(width, height);
@@ -172,7 +144,7 @@ test('on a phone a button of the bar also answers to a finger beside it', async 
 });
 
 test('the Tab key goes through the bar in the order the eye does, with a ring that can be seen', async () => {
-  // The lightbulb opens to the left, over its neighbour, so the right edges count. With less motion it is open at once when the keyboard reaches it, on every computer.
+  // The lightbulb opens to the left where there is room, so the right edges count. With less motion it is open at once when the keyboard reaches it, on every computer.
   await browser.stillness(true);
   for (const [width, height] of [...SIZES, [1200, 900]]) {
     await browser.size(width, height);

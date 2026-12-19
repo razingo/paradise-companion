@@ -113,36 +113,101 @@ test('the page moves, and holds still where the device asks for less motion', as
   }
 });
 
-test('the lightbulb stays in the top right corner, has a picture for each look and says its words where there is room', async () => {
+test('the lightbulb stays in the top right corner of the window, has a picture for each look and never covers a button or a headline', async () => {
   await browser.stillness(true);
-  for (const width of [1200, 390]) {
-    await browser.size(width, 700);
-    for (const address of ['', '#pink-land', '#field/land-field', '#pink-land/mametchi', '#pink-land/chart/all', '#pink-land/nobody']) {
-      await browser.open(page + address);
+  for (const address of ['', '#pink-land', '#field/land-field', '#pink-land/mametchi', '#pink-land/chart/all', '#neon-planets/chart/all', '#pink-land/nobody']) {
+    await browser.size(2400, 700);
+    await browser.open(page + address);
+    // The window gets narrower on the open page.
+    for (const width of [2200, 1920, 1536, 1440, 1300, 1200, 900, 899, 820, 744, 700, 390]) {
+      await browser.size(width, 700);
+      await browser.run('new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)))');
       const where = `${width} ${address}`;
-      const at = () => browser.run(`(() => { const r = document.querySelector('#look').getBoundingClientRect(); const hit = document.elementFromPoint(r.right - 8, r.top + r.height / 2); return { top: r.top, right: document.documentElement.clientWidth - r.right, wide: r.width, mine: !!hit?.closest('#look') }; })()`);
+      const at = () => browser.run(`(() => {
+        // Of a headline only its letters count, not the empty end of its line.
+        const box = (e) => { if (!e.matches('h1, p')) return e.getBoundingClientRect(); const words = document.createRange(); words.selectNodeContents(e); return words.getBoundingClientRect(); };
+        const look = document.querySelector('#look');
+        const [r, w] = [box(look), box(look.querySelector('.words'))];
+        const hit = document.elementFromPoint(r.right - 8, r.top + r.height / 2);
+        const meet = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+        const seen = w.width > 60 && Number(getComputedStyle(look.querySelector('.words')).opacity) === 1 && w.left >= 0 && w.right <= document.documentElement.clientWidth;
+        const others = [...document.querySelectorAll('.top .button, .top h1, .views .button, .hello h1, .hello p, .switch .button')].filter((e) => e !== look && e.offsetWidth);
+        return { top: r.top, right: document.documentElement.clientWidth - r.right, wide: r.width, mine: !!hit?.closest('#look'), words: seen, covers: others.filter((e) => meet(box(e), r) || (seen && meet(box(e), w))).map((e) => e.innerText) };
+      })()`);
+      await browser.run('document.querySelector("#look").classList.remove("told"); document.activeElement.blur(); scrollTo(0, 0)');
       const start = await at();
-      assert.ok(start.top >= 0 && start.top < 24 && start.right < 40 && start.wide < 50 && start.mine, `${where} ${JSON.stringify(start)}`);
-      await browser.run('scrollTo(0, 900)');
-      assert.deepEqual(await at(), { ...start, top: (await at()).top }, where);
+      const beside = await browser.run('(document.documentElement.clientWidth - document.querySelector(".top, .hello").offsetWidth) / 2');
+      assert.ok(start.top >= 0 && start.top < 24 && start.wide < 50 && start.mine && !start.words, `${where} ${JSON.stringify(start)}`);
+      // In the corner of the window itself where there is room beside the page, else in the corner of the bar.
+      assert.ok(start.right <= (beside >= 60 ? 16 : beside + 16) + 1, `${where} ${JSON.stringify(start)} ${beside}`);
+      assert.deepEqual(start.covers, [], where);
+      // At the top of the page, where most buttons stand, and further down.
+      await browser.run('document.querySelector("#look").focus({ focusVisible: true })');
+      assert.deepEqual([(await at()).words, (await at()).covers], [width >= 700, []], where);
+      await browser.run('document.activeElement.blur(); scrollTo(0, 900)');
       assert.ok((await at()).top < 24 && (await at()).mine, where);
-      // The keyboard opens it, to the left and over whatever stands there.
+      assert.equal((await at()).right, start.right, where);
+      // The keyboard shows its words, and so does a click for a moment. On a phone only a screen reader has them.
       await browser.run('document.querySelector("#look").focus({ focusVisible: true })');
       const open = await at();
-      assert.ok((width < 700 ? open.wide === start.wide : open.wide > 100) && Math.abs(open.right - start.right) < 1 && open.mine, `${where} ${JSON.stringify(open)}`);
+      assert.deepEqual([open.words, open.covers, Math.abs(open.right - start.right) < 1], [width >= 700, [], true], where);
       await browser.run('document.activeElement.blur()');
-      // After a click it says what it is for a moment. On a phone the words would cover the headline, so only a screen reader has them.
+      assert.equal((await at()).words, false, where);
       await browser.run('document.querySelector("#look").click()');
-      assert.ok(width < 700 ? (await at()).wide === start.wide : (await at()).wide > 80, where);
+      assert.deepEqual([(await at()).words, (await at()).covers], [width >= 700, []], where);
       assert.ok(['Follow device', 'Light look', 'Dark look'].includes(await browser.run('document.querySelector("#look").innerText.trim()')), where);
     }
   }
   const pictures = await browser.run(`[1, 2, 3].map(() => { document.querySelector('#look').click(); return document.querySelector('#look svg').innerHTML; })`);
   assert.equal(new Set(pictures).size, 3);
-  await browser.run('localStorage.clear(); new Promise((r) => setTimeout(r, 2300))');
-  assert.ok(await browser.run('document.querySelector("#look").offsetWidth') < 50, 'the words stay open');
-  await browser.stillness(false);
+  // The words go again by themselves.
   await browser.size(1200);
+  await browser.open(page);
+  await browser.run('document.querySelector("#look").click()');
+  assert.equal(await browser.run('document.querySelector("#look").classList.contains("told")'), true);
+  await browser.run('localStorage.clear(); new Promise((r) => setTimeout(r, 2300))');
+  assert.equal(await browser.run('document.querySelector("#look").classList.contains("told")'), false);
+  await browser.stillness(false);
+});
+
+test('the words of the lightbulb do not flash up when it changes its place', async () => {
+  const flash = (act) => browser.run(`(async () => {
+    const seen = () => { const w = document.querySelector('#look .words'); return Number(getComputedStyle(w).opacity) > 0.05 && w.offsetWidth > 20; };
+    let many = 0;
+    ${act};
+    for (let i = 0; i < 25; i += 1) { await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 4))); if (seen()) many += 1; }
+    return many;
+  })()`);
+  await browser.size(1700, 800);
+  await browser.open(`${page}#pink-land`);
+  assert.equal(await flash('document.body.classList.remove("lamp-wide")'), 0);
+  await browser.open(`${page}#pink-land`);
+  assert.equal(await flash('[...document.querySelectorAll(".views a")][1].click()'), 0);
+  // When it closes beside the page, the words go together with the room for them.
+  await browser.open(`${page}#pink-land`);
+  const closing = await browser.run(`(async () => {
+    const look = document.querySelector('#look'); const w = look.querySelector('.words'); const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    look.classList.add('told'); await wait(400); const open = look.offsetWidth; look.classList.remove('told');
+    let empty = 0; for (let i = 0; i < 12; i += 1) { await wait(15); if (look.offsetWidth > 80 && Number(getComputedStyle(w).opacity) < 0.5) empty += 1; }
+    await wait(400); return { open: open > 120, empty, shut: look.offsetWidth < 50 };
+  })()`);
+  assert.deepEqual(closing, { open: true, empty: 0, shut: true });
+  await browser.size(1200);
+});
+
+test('the lightbulb finds its corner again when the window changes or All needs the whole width', async () => {
+  const right = () => browser.run('document.documentElement.clientWidth - document.querySelector("#look").getBoundingClientRect().right');
+  await browser.size(1600, 800);
+  await browser.open(`${page}#pink-land`);
+  assert.equal(await right(), 16);
+  await browser.size(1200, 800);
+  await browser.run('new Promise((r) => setTimeout(r, 100))');
+  assert.ok(await right() > 16 && await right() < 40);
+  await browser.size(1600, 800);
+  await browser.run('new Promise((r) => setTimeout(r, 100))');
+  assert.equal(await right(), 16);
+  await browser.click('Growth chart');
+  assert.ok(await browser.run('(() => { const [a, b] = [document.querySelector("#to-all"), document.querySelector("#look")].map((e) => e.getBoundingClientRect()); return a.right <= b.left; })()'));
 });
 
 test('a page you go to pops up, the first one does not, and nothing has to wait for it', async () => {
