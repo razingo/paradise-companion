@@ -24,18 +24,34 @@ async function until(what, check) {
   throw new Error(`Waited ten seconds for ${what}`);
 }
 
-export async function openBrowser() {
-  const program = places.find((p) => p && existsSync(p));
-  if (!program) throw new Error('No Chrome or Edge found. Set BROWSER_PATH to one.');
+// Four files start their browsers at the same moment, and a small machine that has just been switched on is slow with that.
+// A browser that does not come is closed, so that it holds nobody up, and another one is tried.
+async function start(program, tries = 3) {
   const profile = mkdtempSync(join(tmpdir(), 'tama-test-'));
   const child = spawn(program, [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
     '--no-first-run', '--no-default-browser-check', '--disable-extensions', 'about:blank',
   ], { stdio: 'ignore' });
-  const ended = new Promise((r) => child.once('exit', r));
-
+  let gone = false;
+  const ended = new Promise((r) => { child.once('exit', r); child.once('error', r); }).then(() => { gone = true; });
   const portFile = join(profile, 'DevToolsActivePort');
-  const port = await until('the browser to start', () => existsSync(portFile) && readFileSync(portFile, 'utf8').split('\n')[0]);
+  const latest = Date.now() + 30000;
+  while (!gone && Date.now() < latest) {
+    const port = existsSync(portFile) && readFileSync(portFile, 'utf8').split('\n')[0];
+    if (port) return { port, profile, ended };
+    await new Promise((r) => setTimeout(r, 25));
+  }
+  child.kill();
+  await ended;
+  rmSync(profile, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  if (tries > 1) return start(program, tries - 1);
+  throw new Error('The browser did not start, three times');
+}
+
+export async function openBrowser() {
+  const program = places.find((p) => p && existsSync(p));
+  if (!program) throw new Error('No Chrome or Edge found. Set BROWSER_PATH to one.');
+  const { port, profile, ended } = await start(program);
   const target = await until('a tab', async () => {
     const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
     return list.find((t) => t.type === 'page');
