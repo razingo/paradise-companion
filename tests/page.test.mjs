@@ -513,6 +513,20 @@ test('the young form you picked stays in view when the device is turned', async 
   }
 });
 
+test('the first click on a young form counts at every height of the window', async () => {
+  await browser.size(1200, 800);
+  await browser.open(`${page}#purple-sky/yayacorntchi`);
+  const whole = await browser.run('document.documentElement.scrollHeight');
+  // Around the height of the page the scrollbar comes and goes.
+  for (let height = whole - 60; height <= whole + 200; height += 20) {
+    await browser.size(1200, height);
+    await browser.open(`${page}#purple-sky/yayacorntchi`);
+    await browser.run('document.querySelectorAll(".pick")[2].click()');
+    await picked('Bumble').catch(() => assert.fail(`the first click is lost at 1200 x ${height}`));
+  }
+  await browser.size(1200, 800);
+});
+
 test('the picked young form also stays when the browser reports the new width last', async () => {
   // The swipe and the change between narrow and wide are reported first here, the new width after them.
   const late = await browser.onEveryPage(`addEventListener('resize', (e) => {
@@ -520,18 +534,21 @@ test('the picked young form also stays when the browser reports the new width la
     e.stopImmediatePropagation();
     setTimeout(() => { document.querySelector('.swipe')?.dispatchEvent(new Event('scroll')); dispatchEvent(new Event('resize')); }, 60);
   })`);
-  for (const [from, to] of [[[320, 568], [568, 320]], [[1180, 820], [820, 1180]], [[820, 1180], [1180, 820]]]) {
-    await browser.size(...from);
-    await browser.run('new Promise((r) => setTimeout(r, 150))');
-    await browser.open(`${page}#purple-sky/yayacorntchi`);
-    await browser.run('document.querySelector(".swipe").style.scrollSnapType = "none"; document.querySelectorAll(".pick")[2].click()');
-    await picked('Bumble');
-    await browser.size(...to);
-    const r = await browser.run(`new Promise((r) => setTimeout(() => { const s = document.querySelector('.swipe');
-      r([Math.round(s.scrollLeft - s.children[2].offsetLeft), document.querySelector('.pick[aria-pressed="true"]').innerText.trim()]); }, 250))`);
-    assert.deepEqual(r, [0, 'Bumble'], `${from} to ${to}`);
+  try {
+    for (const [from, to] of [[[320, 568], [568, 320]], [[1180, 820], [820, 1180]], [[820, 1180], [1180, 820]]]) {
+      await browser.size(...from);
+      await browser.run('new Promise((r) => setTimeout(r, 150))');
+      await browser.open(`${page}#purple-sky/yayacorntchi`);
+      await browser.run('document.querySelector(".swipe").style.scrollSnapType = "none"; document.querySelectorAll(".pick")[2].click()');
+      await picked('Bumble');
+      await browser.size(...to);
+      const r = await browser.run(`new Promise((r) => setTimeout(() => { const s = document.querySelector('.swipe');
+        r([Math.round(s.scrollLeft - s.children[2].offsetLeft), document.querySelector('.pick[aria-pressed="true"]').innerText.trim()]); }, 250))`);
+      assert.deepEqual(r, [0, 'Bumble'], `${from} to ${to}`);
+    }
+  } finally {
+    await late();
   }
-  await late();
 });
 
 test('the ring of the keyboard on a field picture is dark in the dark look too', async () => {

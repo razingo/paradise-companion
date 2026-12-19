@@ -163,9 +163,10 @@ function show(address) {
   document.getElementById('page').innerHTML = page;
   // First of all, as older Safari keeps the height and tilt a move has when the page is first measured.
   liven();
+  // One name on the card of the young forms, before the width is noted: a shorter page can lose its scrollbar.
+  showPick(0);
   arrangeBar();
   arrangeCharts();
-  showPick(0);
 }
 
 // Every star and every character moves in its own time, so that no two go in step.
