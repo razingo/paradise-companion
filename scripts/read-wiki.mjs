@@ -2,6 +2,7 @@
 // An empty cell becomes null or an empty list, a gap. Text that cannot be read or placed stops the import.
 
 const fileKey = (name) => name.trim().replace(/_/g, ' ');
+const PLACEHOLDER = 'Placeholder.png';
 const filesIn = (text) => [...text.matchAll(/\[\[File:([^\]|]+)/g)].map((m) => fileKey(m[1]));
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -98,7 +99,7 @@ function readFoods(text) {
 function readCareIcons(list) {
   const find = (name, words) => {
     const file = list.match(new RegExp(`${words} \\[\\[File:([^\\]|]+)`))?.[1];
-    if (!file) throw new Error(`Cannot find the icon for ${name}`);
+    if (!file || fileKey(file) === PLACEHOLDER) throw new Error(`Cannot find the icon for ${name}`);
     return [name, { pictures: [fileKey(file)] }];
   };
   return Object.fromEntries([find('hunger', 'represented by rice ball'), find('happiness', 'and sun'), find('mistake', 'represented by scribbles')]);
@@ -143,7 +144,7 @@ function readItems(items) {
   if (!/with 5 points needed to obtain a single food cell/.test(base[0].text)) throw new Error('The item list does not say any more that 5 points make a food icon');
 
   const pictures = ({ row, name }) => {
-    const files = filesIn(row.Sprite);
+    const files = filesIn(row.Sprite).filter((file) => file !== PLACEHOLDER);
     if (!files.length) throw new Error(`The item list has no picture for ${name}`);
     return files;
   };
@@ -247,7 +248,7 @@ function readGame(section, lasts, foods, icons) {
   };
 
   const setIcon = (name, file, where) => {
-    if (!file || (icons[name] && icons[name].pictures[0] !== file)) throw new Error(`Cannot find the icon for ${name || where}`);
+    if (!file || file === PLACEHOLDER || (icons[name] && icons[name].pictures[0] !== file)) throw new Error(`Cannot find the icon for ${name || where}`);
     icons[name] = { pictures: [file] };
   };
   const babyRow = table(stage.Baby, COLUMNS)[0];
@@ -310,6 +311,9 @@ function readGame(section, lasts, foods, icons) {
       if (!group) throw new Error(`No young form of the ${species} species in ${part.title}`);
       group.adults.push(adultStep(row));
     }
+    // The chart has room for four conditions, one for each adult.
+    const odd = groups.find((g) => g.adults.length !== 4);
+    if (odd) throw new Error(`${odd.young.name} in ${part.title} has ${odd.adults.length} adults, not 4`);
     fields.set(part.title, { name: part.title, icon, kid, groups });
   }
   return { baby, fields, specials, cannotBreed };

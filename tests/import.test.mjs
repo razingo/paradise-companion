@@ -233,6 +233,7 @@ test('an item list that changed its form stops the import and names the food', (
   assert.throws(changed('* Level 5 (Cooking)', '* Level five (Cooking)'), /Steak/);
   assert.throws(changed('cook with Small Meat x3', 'cook with Tiny Meat x3'), /Steak.*Tiny Meat/);
   assert.throws(changed('|[[File:02 BigMeat Paradise sprite.png|center]]', '|'), /picture.*Big Meat/);
+  assert.throws(changed('[[File:02 BigMeat Paradise sprite.png', '[[File:Placeholder.png'), /picture.*Big Meat/);
   assert.throws(changed('|Savanna Land - Summer 2025', '|Savanna Land'), /Lion Platter/);
   assert.throws(changed('replaces Pellets on Tamagotchi Planet', 'is tasty'), /Cereal|Pellets/);
   assert.throws(changed('with 5 points needed to obtain a single food cell', 'with points needed'), /points/);
@@ -241,9 +242,17 @@ test('an item list that changed its form stops the import and names the food', (
   assert.throws(changed('+2 points to Meat cell\n|-', '+2 points to Meat cell\n|-\n|Soup\n|[[File:Soup.png|center]]\n|N/A\n|Egg Hunt in the Land Field (Volcano)\n|Level 1\n|None\n| +1 Hunger<br><br>+1 point to Soup cell\n|-'), /Soup/);
 });
 
+test('a young form with more or fewer adults than the chart has room for stops the import', () => {
+  const ratchi = list.slice(list.indexOf('|[[Ratchi]]'), list.indexOf('|-', list.indexOf('|[[Ratchi]]')));
+  assert.throws(() => readParadise(list.replace(ratchi, `${ratchi}|-\n${ratchi.replace('[[Ratchi]]', '[[Newratchi]]')}`), article, items), /Roar Young.*5 adults/);
+  assert.throws(() => readParadise(list.replace(`${ratchi}|-\n`, ''), article, items), /Roar Young.*3 adults/);
+});
+
 test('a lost icon stops the import', () => {
   const without = (from, to = '') => () => readParadise(list.replaceAll(from, to), article, items);
   assert.throws(without('[[File:CareMissCellIcon.png]]'), /icon.*mistake/);
+  assert.throws(without('[[File:CareMissCellIcon.png', '[[File:Placeholder.png'), /icon.*mistake/);
+  assert.throws(without('[[File:MeatCellIcon.png', '[[File:Placeholder.png'), /icon.*Meat/);
   assert.throws(without('4 leaf [[File:LandFieldCellIcon.png]] icons', '4 leaf icons'), /icon.*Land Field/);
 });
 

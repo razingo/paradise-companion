@@ -145,7 +145,7 @@ function show(address) {
   const v = TAMA.versions.find((x) => x.id === versionId);
   document.body.dataset.version = v ? v.id : '';
   let page = startPage();
-  if (v && characterId === 'chart') page = chartPage(v, place);
+  if (v && characterId === 'chart') page = chartPage(v, place || undefined);
   else if (v) page = characterId ? lifePage(v, characterId, places[`${address} from`]) : versionPage(v);
   document.getElementById('page').innerHTML = page;
   arrangeBar();
@@ -171,8 +171,12 @@ addEventListener('resize', arrangeBar);
 
 // All three charts stand below each other where there is room for it, otherwise side by side, and a swipe leads to the next.
 const roomy = matchMedia('(min-width: 1000px)');
+// Safari makes innerWidth smaller while somebody zooms with two fingers. The page keeps its width.
+const pageWidth = () => document.documentElement.clientWidth;
 let field = 0;
+let width = 0;
 function arrangeCharts() {
+  width = pageWidth();
   const charts = document.querySelector('.charts');
   if (!charts) return;
   // The keyboard can move what is wider than the page.
@@ -183,7 +187,7 @@ function arrangeCharts() {
 function watchField() {
   const charts = document.querySelector('.charts');
   // While the device turns, the page scrolls by itself. The field from before counts then.
-  if (!charts || charts.dataset.beside !== String(!roomy.matches)) return;
+  if (!charts || width !== pageWidth() || charts.dataset.beside !== String(!roomy.matches)) return;
   const parts = [...charts.children];
   const box = charts.getBoundingClientRect();
   const past = parts.filter((p) => (roomy.matches ? p.getBoundingClientRect().top < innerHeight / 2 : p.getBoundingClientRect().left < box.left + box.width / 2));
@@ -196,13 +200,21 @@ function showField() {
   if (roomy.matches) part.scrollIntoView();
   else charts.scrollLeft += part.getBoundingClientRect().left - charts.firstElementChild.getBoundingClientRect().left - charts.scrollLeft;
 }
-addEventListener('scroll', watchField, true);
-roomy.addEventListener('change', () => {
-  const charts = document.querySelector('.charts');
-  if (!charts) return;
-  arrangeCharts();
-  if (!roomy.matches) charts.scrollIntoView();
+// After a turn the page is another one, so the field is shown from its top.
+function showFieldAnew() {
+  if (!roomy.matches) document.querySelector('.charts')?.scrollIntoView();
   showField();
+}
+addEventListener('scroll', watchField, true);
+// Turned from one narrow size to another, the field stays whole. A bar of the browser that slides away changes only the height.
+addEventListener('resize', () => {
+  if (width === pageWidth()) return;
+  width = pageWidth();
+  if (!roomy.matches && document.querySelector('.charts')?.dataset.beside === 'true') showField();
+});
+roomy.addEventListener('change', () => {
+  arrangeCharts();
+  showFieldAnew();
 });
 
 const readOn = new Date(`${TAMA.readOn}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -225,6 +237,7 @@ try {
 } catch { /* no storage */ }
 function remember(address) {
   places[address] = scrollY;
+  places[`${address} width`] = width;
   if (document.querySelector('.charts')) places[`${address} field`] = field;
 }
 function keepPlace() {
@@ -245,15 +258,23 @@ function follow() {
     if (isLife) places[`${address} from`] = isChart(from) ? from : undefined;
   }
   show(address);
+  let link = null;
   if (from !== null) {
-    const link = isChart(address) && isChart(from) ? '.tab[aria-current]'
-      : !isLife && from.startsWith(`${version}/`) && `#page a[href="#${CSS.escape(from)}"]`;
-    ((link && document.querySelector(link)) || document.querySelector('h1')).focus({ preventScroll: true });
+    if (isChart(address) && isChart(from)) link = document.querySelector('.tab[aria-current]');
+    else if (!isLife && from.startsWith(`${version}/`)) link = document.querySelector(`#page a[href="#${CSS.escape(from)}"]`);
+    (link || document.querySelector('h1')).focus({ preventScroll: true });
   }
   // A life opened with a click starts at the top.
   if (from !== null || history.scrollRestoration === 'manual') scrollTo(0, from !== null && isLife ? 0 : places[address] ?? 0);
   field = places[`${address} field`] ?? 0;
-  if (!roomy.matches) showField();
+  const before = places[`${address} width`];
+  if (!before || before === width) {
+    if (!roomy.matches) showField();
+  } else {
+    // The device was turned in between, and the place is another one now: the character you came from, or the field.
+    showFieldAnew();
+    if (link?.matches('.adult')) link.scrollIntoView({ block: 'center', inline: 'nearest' });
+  }
   shown = address;
 }
 addEventListener('hashchange', follow);
@@ -265,6 +286,7 @@ document.addEventListener('click', ({ target }) => {
   if (chart) {
     delete places[chart];
     delete places[`${chart} field`];
+    delete places[`${chart} width`];
   }
   const jump = target.closest?.('[data-jump]');
   if (!jump) return;

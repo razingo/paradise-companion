@@ -62,7 +62,7 @@ function special(v) {
   const { adult, youngs } = v.special;
   const names = youngs.map((y) => y.name.replace(/ Young$/, ''));
   const known = /^Connect an? .+ version with two different versions during the Young Stage$/.test(adult.get[0]);
-  const how = known ? `Connect with two different versions while it is ${names.slice(0, -1).join(', ')} or ${names.at(-1)} Young` : adult.get.join('. ');
+  const how = known ? `Connect with two different versions while it is ${names.slice(0, -1).join(', ')} or ${names[names.length - 1]} Young` : adult.get.join('. ');
   return `<div class="special"><div class="from">${youngs.map(face).join('')}</div><div class="how"><span class="amount" aria-hidden="true">${TOYS}<b>2</b></span><p>${orGap(how)}</p></div>
     <a class="adult" href="#${v.id}/${adult.id}">${face(adult)}${longName(adult.name)}<span class="tag">special</span></a></div>`;
 }
@@ -86,12 +86,12 @@ function wayTo(v, { way }, foods) {
 }
 
 function meals(v, f, young) {
-  const row = (food, way) => `<li>${meal(food)}<div><strong>${safe(food.name)}</strong>${way}</div>${points(food.points ?? 0)}</li>`;
+  const row = (food, way) => `<li>${meal(food)}<strong>${safe(food.name)}</strong>${points(food.points ?? 0)}<div>${way}</div></li>`;
   const plain = always(f.name);
   const foods = young.foods && TAMA.foods[young.foods.type];
   const rows = foods
     ? foods.map((food) => row(food, wayTo(v, food, foods))).join('')
-    : `${row(plain, `<p>You always have ${plain.name.endsWith('s') ? 'them' : 'it'}, from the kid stage on</p>`)}<li>or equal amounts of different types</li>`;
+    : `${row(plain, `<p>You always have ${plain.name.endsWith('s') ? 'them' : 'it'}, from the kid stage on</p>`)}<li class="words">or equal amounts of different types</li>`;
   return `<div class="meals">${typeOf(young)}<ul>${rows}</ul></div>`;
 }
 
@@ -120,9 +120,9 @@ function chartPage(v, id = placeId(v.fields[0].name)) {
   const back = `<a class="button back" href="#${v.id}">Back to ${safe(v.name)}</a>`;
   const fields = v.fields.filter((f) => id === 'all' || placeId(f.name) === id);
   if (!fields.length) return `<header class="top"><h1 tabindex="-1">This field is not on ${safe(v.name)}.</h1>${back}</header>`;
-  const tab = (to, picture, words) => `<a class="button tab" href="#${v.id}/chart/${to}"${to === id ? ' aria-current="page"' : ''}>${picture}${safe(words)}</a>`;
+  const tab = (to, picture, words) => `<a class="button tab" id="to-${to}" href="#${v.id}/chart/${to}"${to === id ? ' aria-current="page"' : ''}>${picture}${safe(words)}</a>`;
   const tabs = v.fields.map((f) => tab(placeId(f.name), icon(f.icon), shortPlace(f.name))).join('') + tab('all', THREE, 'All');
   const charts = fields.map((f) => fieldChart(v, f)).join('');
   return `<header class="top"><h1 tabindex="-1">Growth chart</h1><div class="jumps">${tabs}</div>${back}</header>
-    ${id === 'all' ? `<div class="charts" role="region" aria-label="All">${charts}</div><div class="key together">${key(v, fields)}</div>` : charts}`;
+    ${id === 'all' ? `<div class="charts" role="region" aria-labelledby="to-all">${charts}</div><div class="key together">${key(v, fields)}</div>` : charts}`;
 }

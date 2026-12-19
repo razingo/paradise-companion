@@ -60,15 +60,15 @@ test('the chart of the Land Field on Pink Land, read by hand from the wiki', asy
 test('the list of foods says for each one how to get it', async () => {
   await browser.open(`${page}#pink-land/chart/land-field`);
   assert.deepEqual(await words('.lists'), [[
-    'most Meat Small Meat Egg Hunt in the Land Field, at the volcano +1 Big Meat Egg Hunt in the Land Field, at the volcano +2',
-    'Steak Cook 3 Small Meat, from Planet Level 5 Lab Shop, 600G, from Planet Level 6 +4',
-    'most Carrot Carrots Egg Hunt in the Land Field, at the spring +1 Apples Egg Hunt in the Land Field, at the spring +2',
-    'Shredded Carrots Cook 3 Carrots, from Planet Level 5 Lab Shop, 400G, from Planet Level 6 +4',
-    'Apple Pie Cook 3 Apples, from Planet Level 5 Lab Shop, 800G, from Planet Level 6 +4',
-    'Meerkat Hot Dog Only from a Lab Tama: Savanna Land, opened in Summer 2025, 300G +4',
-    'most Worm Meal Worms Egg Hunt in the Land Field, at the volcano or spring +1 Meal Bugs Egg Hunt in the Land Field, at the volcano or spring +2',
-    'Bug Cookies Cook 3 Meal Worms, from Planet Level 5 Lab Shop, 500G, from Planet Level 6 +4',
-    'No clear type Pellets You always have them, from the kid stage on 0 or equal amounts of different types',
+    'most Meat Small Meat +1 Egg Hunt in the Land Field, at the volcano Big Meat +2 Egg Hunt in the Land Field, at the volcano',
+    'Steak +4 Cook 3 Small Meat, from Planet Level 5 Lab Shop, 600G, from Planet Level 6',
+    'most Carrot Carrots +1 Egg Hunt in the Land Field, at the spring Apples +2 Egg Hunt in the Land Field, at the spring',
+    'Shredded Carrots +4 Cook 3 Carrots, from Planet Level 5 Lab Shop, 400G, from Planet Level 6',
+    'Apple Pie +4 Cook 3 Apples, from Planet Level 5 Lab Shop, 800G, from Planet Level 6',
+    'Meerkat Hot Dog +4 Only from a Lab Tama: Savanna Land, opened in Summer 2025, 300G',
+    'most Worm Meal Worms +1 Egg Hunt in the Land Field, at the volcano or spring Meal Bugs +2 Egg Hunt in the Land Field, at the volcano or spring',
+    'Bug Cookies +4 Cook 3 Meal Worms, from Planet Level 5 Lab Shop, 500G, from Planet Level 6',
+    'No clear type Pellets 0 You always have them, from the kid stage on or equal amounts of different types',
   ].join(' ')]);
   assert.deepEqual(await words('.foods h3'), ['Foods, their points and how to get them']);
 });
@@ -79,9 +79,9 @@ test('Neon Planets speaks of planets and of the Galaxy Level, and has Cereal on 
   assert.deepEqual(await words('.early .takes'), ['4 one for every 15 minutes on Tamagotchi Planet']);
   assert.equal(await browser.run('document.querySelectorAll(".aside, .special").length'), 0);
   const list = (await words('.lists'))[0];
-  for (const part of ['Strawberry Egg Hunt on Tamagotchi Planet, at the volcano, from Galaxy Level 6 +1',
-    'Spaghetti Cook 3 Tomato, from Galaxy Level 3 Lab Shop, 700G, from Galaxy Level 3 +4',
-    'Cereal You always have it, from the kid stage on 0']) assert.ok(list.includes(part), part);
+  for (const part of ['Strawberry +1 Egg Hunt on Tamagotchi Planet, at the volcano, from Galaxy Level 6',
+    'Spaghetti +4 Cook 3 Tomato, from Galaxy Level 3 Lab Shop, 700G, from Galaxy Level 3',
+    'Cereal 0 You always have it, from the kid stage on']) assert.ok(list.includes(part), part);
   assert.ok(!/Pellets|Planet Level/.test(await browser.text()));
   await browser.open(`${page}#neon-planets/chart/cosmic-planet`);
   assert.deepEqual(await words('h2'), ['Cosmic Planet start planet']);
@@ -99,7 +99,7 @@ test('every food on every chart has the points and the way the item list says', 
     await browser.open(`${page}#${address}`);
     const rows = await browser.run(`[...document.querySelectorAll('.meals')].flatMap((m) => [...m.querySelectorAll('li .points')].map((p) => {
       const li = p.closest('li');
-      return { type: m.querySelector('.type b').innerText, name: li.querySelector('strong').innerText, points: p.innerText, way: li.querySelector('div').innerText.replace(/\\s+/g, ' ') };
+      return { type: m.querySelector('.type b').innerText, name: li.querySelector('strong').innerText, points: p.innerText, way: li.querySelector('strong').innerText + ' ' + li.querySelector('div').innerText.replace(/\\s+/g, ' ') };
     }))`);
     const short = await browser.run(`[...document.querySelectorAll('.diet li .points')].map((p) => p.closest('li').querySelector('.name').innerText + ' ' + p.innerText)`);
     assert.deepEqual(short, rows.map((r) => `${r.name} ${r.points}`), address);
@@ -253,7 +253,7 @@ test('on a phone All puts the charts side by side, and swiping goes from one to 
       const box = document.querySelector('.charts');
       const boxes = [...document.querySelectorAll('.plant')].map((p) => p.getBoundingClientRect());
       return { level: new Set(boxes.map((b) => b.top)).size, beside: boxes[1].left >= boxes[0].right, peeks: boxes[1].left < innerWidth - 8, whole: boxes[0].left >= 0 && boxes[0].right <= innerWidth,
-        wide: document.documentElement.scrollWidth <= innerWidth, keys: [...document.querySelectorAll('.key')].filter((k) => k.offsetHeight).length, snap: getComputedStyle(box).scrollSnapType, stop: box.tabIndex, name: box.getAttribute('aria-label') };
+        wide: document.documentElement.scrollWidth <= innerWidth, keys: [...document.querySelectorAll('.key')].filter((k) => k.offsetHeight).length, snap: getComputedStyle(box).scrollSnapType, stop: box.tabIndex, name: document.getElementById(box.getAttribute('aria-labelledby'))?.innerText };
     })()`);
     assert.deepEqual(r, { level: 1, beside: true, peeks: true, whole: true, wide: true, keys: 3, snap: 'x mandatory', stop: 0, name: 'All' }, `${width}`);
     for (const i of [1, 2, 0]) {
@@ -294,10 +294,151 @@ test('turning the device changes the chart and keeps the field in view', async (
   await browser.size(1200);
 });
 
+test('turning the device while a life is open, then going back, shows the character you came from', async () => {
+  await browser.stillness(true);
+  const there = (id) => browser.run(`(() => { const r = document.querySelector('a.adult[href$="/${id}"]').getBoundingClientRect(); return r.top >= document.querySelector('.top').offsetHeight && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; })()`);
+  for (const [chart, field, from, to] of [['all', 2, [820, 1180], [1180, 820]], ['all', 2, [1180, 820], [820, 1180]], ['water-field', 0, [820, 1180], [1180, 820]],
+    ['water-field', 0, [390, 844], [844, 390]], ['all', 2, [390, 844], [844, 390]], ['all', 2, [1366, 1024], [1024, 1366]]]) {
+    await browser.size(...from);
+    const remembers = await forget();
+    await browser.open(`${page}#pink-land/chart/${chart}`);
+    await remembers();
+    await browser.run(`document.querySelectorAll('.plant')[${field}].scrollIntoView()`);
+    await settle();
+    await browser.run('document.querySelector(\'a.adult[href$="/ankotchi"]\').click()');
+    await settle();
+    await browser.size(...to);
+    await settle();
+    await browser.click('Back to the chart');
+    await settle();
+    assert.equal(await inView(), field, `${chart} from ${from} to ${to}`);
+    assert.ok(await there('ankotchi'), `${chart} from ${from} to ${to}: the character is not in view`);
+  }
+  await browser.stillness(false);
+  await browser.size(1200);
+});
+
+test('a phone that is turned shows the same field whole, also when the browser does not snap by itself', async () => {
+  await browser.stillness(true);
+  await browser.size(390, 844);
+  const remembers = await forget();
+  await browser.open(`${page}#jade-forest/chart/all`);
+  await remembers();
+  await browser.run('document.querySelector(".charts").style.scrollSnapType = "none"; document.querySelector(".charts").scrollLeft = document.querySelectorAll(".plant")[1].offsetLeft - 16');
+  await settle();
+  for (const [width, height] of [[844, 390], [390, 844]]) {
+    await browser.size(width, height);
+    await settle();
+    const { left, right } = await browser.run('(({ left, right }) => ({ left, right: innerWidth - right }))(document.querySelectorAll(".plant")[1].getBoundingClientRect())');
+    assert.ok(left >= 0 && left < 30 && right >= 0, `${width}: ${left} ${right}`);
+  }
+  await browser.stillness(false);
+  await browser.size(1200);
+});
+
+test('turning the device on another page, or loading All again after it, keeps the field of All', async () => {
+  await browser.stillness(true);
+  for (const [from, to] of [[[820, 1180], [1180, 820]], [[1180, 820], [820, 1180]], [[390, 844], [844, 390]]]) {
+    for (const leave of ['Back to Pink Land', 'Sky', null]) {
+      await browser.size(...from);
+      const remembers = await forget();
+      await browser.open(`${page}#pink-land/chart/all`);
+      await remembers();
+      await browser.run('document.querySelectorAll(".plant")[2].scrollIntoView()');
+      await settle();
+      if (leave) {
+        await browser.click(leave);
+        await browser.size(...to);
+        await settle();
+        await browser.run('new Promise((r) => { addEventListener("hashchange", () => setTimeout(r, 50), { once: true }); history.back(); })');
+      } else {
+        // Put aside, turned and loaded again.
+        await browser.run('document.dispatchEvent(new Event("visibilitychange")); addEventListener("pagehide", (e) => e.stopImmediatePropagation(), true)');
+        const saved = await browser.run('sessionStorage.places');
+        const again = await browser.onEveryPage(`try { sessionStorage.places = ${JSON.stringify(saved)}; } catch { /* a blank page has none */ }`);
+        await browser.size(...to);
+        await browser.reload();
+        await again();
+      }
+      await settle();
+      const where = `${from} to ${to}, ${leave}`;
+      assert.equal(await inView(), 2, where);
+      assert.ok(await browser.run('(() => { const r = document.querySelectorAll(".plant h2")[2].getBoundingClientRect(); return r.top >= document.querySelector(".top").offsetHeight && r.bottom <= innerHeight; })()'), `${where}: its headline is not in view`);
+    }
+  }
+  await browser.stillness(false);
+  await browser.size(1200);
+});
+
+test('a bar of the browser that slides away does not move a swipe', async () => {
+  await browser.size(390, 844);
+  const remembers = await forget();
+  await browser.open(`${page}#jade-forest/chart/all`);
+  await remembers();
+  await browser.run('document.querySelector(".charts").style.scrollSnapType = "none"; document.querySelector(".charts").scrollLeft = 130');
+  await settle();
+  await browser.size(390, 760);
+  await settle();
+  assert.equal(await browser.run('document.querySelector(".charts").scrollLeft'), 130);
+  await browser.size(1200);
+});
+
+test('a swipe counts while the page is zoomed with two fingers, and a scroll that comes before a turn does not', async () => {
+  const kept = () => browser.run('document.dispatchEvent(new Event("visibilitychange")); JSON.parse(sessionStorage.places)["pink-land/chart/all field"]');
+  const swipeTo = (i) => browser.run(`document.querySelector('.charts').scrollTo(document.querySelectorAll('.plant')[${i}].offsetLeft, 0)`);
+  await browser.stillness(true);
+  await browser.size(390, 844);
+  const remembers = await forget();
+  await browser.open(`${page}#pink-land/chart/all`);
+  await remembers();
+  // Safari makes the window smaller under a zoom, and the page stays as wide as it was.
+  await browser.run('Object.defineProperty(window, "innerWidth", { configurable: true, get: () => 195 }); 0');
+  await swipeTo(2);
+  await settle();
+  assert.equal(await kept(), 2);
+  // The page already has its new width, and nobody has said so yet.
+  await browser.run('Object.defineProperty(document.documentElement, "clientWidth", { configurable: true, get: () => 829 }); 0');
+  await swipeTo(0);
+  await settle();
+  assert.equal(await kept(), 2);
+  await browser.stillness(false);
+  await browser.size(1200);
+});
+
+test('a button on top opens its chart from the start, also after the window changed its width', async () => {
+  await browser.size(1200);
+  const remembers = await forget();
+  await browser.open(`${page}#pink-land/chart/all`);
+  await remembers();
+  await browser.run('scrollTo(0, 1500)');
+  await browser.click('Sky');
+  await browser.size(1400);
+  await settle();
+  await browser.click('All');
+  assert.equal(await browser.run('scrollY'), 0);
+  await browser.size(1200);
+});
+
+test('the chart opens on iPhones of some years ago too', async () => {
+  // Safari has Array.at and String.at since iOS 15.4.
+  const back = await browser.onEveryPage('delete Array.prototype.at; delete String.prototype.at;');
+  browser.errors.length = 0;
+  for (const address of ['pink-land/chart/land-field', 'neon-planets/chart/all', 'pink-land', 'pink-land/mametchi']) {
+    await browser.open(`${page}#${address}`);
+    assert.ok((await browser.run('document.querySelector("h1")?.innerText ?? ""')).length > 5, address);
+  }
+  await back();
+  assert.deepEqual(browser.errors.filter((e) => !pictures || !/ERR_FILE_NOT_FOUND/.test(e)), []);
+  // These came to Safari in 15.4 too.
+  assert.ok(!/:has\(|overflow-wrap: anywhere/.test(readFileSync(join(root, 'style.css'), 'utf8')));
+});
+
 test('the address of a chart works without a field, and one that is wrong leads somewhere', async () => {
   await browser.open(`${page}#white-glacier/chart`);
   assert.deepEqual(await words('h2'), ['Ice Field start field']);
   assert.deepEqual(await words('[aria-current]'), ['Ice']);
+  await browser.open(`${page}#white-glacier/chart/`);
+  assert.deepEqual(await words('h2'), ['Ice Field start field']);
   await browser.open(`${page}#pink-land/chart/ice-field`);
   assert.deepEqual(await words('h1, .button.back'), ['This field is not on Pink Land.', 'Back to Pink Land']);
   await browser.open(`${page}#no-such-version/chart/all`);

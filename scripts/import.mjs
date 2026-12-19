@@ -19,7 +19,7 @@ async function fetchPage(page) {
 export const pictureName = (wikiName) =>
   `${wikiName.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.webp`;
 
-// app.js finds the picture of a field or planet by the same rule.
+// chart.js finds the picture of a field or planet by the same rule, see placeId there.
 export const placePicture = (place) => `${place.toLowerCase().replaceAll(' ', '-')}.webp`;
 
 // What is in data.js without a picture, and which files it names that are not there. Files is null without an images folder.
