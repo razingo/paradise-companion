@@ -88,7 +88,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "meowtchi.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "pochitchi",
@@ -104,7 +104,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "pochitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "gumax",
@@ -184,7 +184,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mametchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "mimitchi",
@@ -200,7 +200,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mimitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "molmotchi",
@@ -215,7 +215,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "molmotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "sheeptchi",
@@ -230,7 +230,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sheeptchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -279,7 +279,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "leopatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "sebiretchi",
@@ -310,7 +310,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "elizardotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "heavytchi",
@@ -325,7 +325,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "heavytchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -367,7 +367,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "furawatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "potsunentchi",
@@ -398,7 +398,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tustustchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "shigemi-san",
@@ -413,7 +413,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "shigemisan-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -485,7 +485,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "horhotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "mongatchi",
@@ -501,7 +501,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mongatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "eagletchi",
@@ -531,7 +531,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "batchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -583,7 +583,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "peacotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "batatchi",
@@ -599,7 +599,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "batatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kuchipatchi",
@@ -629,7 +629,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kiwitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -678,7 +678,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "papillotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kabutotchi",
@@ -724,7 +724,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "hatchitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -766,7 +766,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "gemtchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "oretatchi",
@@ -782,7 +782,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "oretatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "ishikorotchi",
@@ -797,7 +797,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ishikorotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "magmatchi",
@@ -812,7 +812,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "magmatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -883,7 +883,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "irukatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kametchi",
@@ -899,7 +899,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kametchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kujiratchi",
@@ -929,7 +929,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "uruotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -978,7 +978,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "axolopatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "imoritchi",
@@ -994,7 +994,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "imoritchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kawazutchi",
@@ -1009,7 +1009,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kawazutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "beavertchi",
@@ -1024,7 +1024,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "beavertchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -1073,7 +1073,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tachutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "sharktchi",
@@ -1104,7 +1104,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ankotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "otototchi",
@@ -1177,7 +1177,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mendakotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "amefuratchi",
@@ -1192,7 +1192,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "amefuratchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "gusokutchi",
@@ -1207,7 +1207,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "gusokutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -1229,7 +1229,7 @@ window.TAMA = {
       "Cannot evolve from Sprout Young"
      ],
      "picture": "chodracotchi-paradise.webp",
-     "role": null
+     "role": "Neutral"
     },
     "kid": {
      "id": "land-kid",
@@ -1352,7 +1352,7 @@ window.TAMA = {
      "Cannot breed with other adults"
     ],
     "picture": "bbmarutchi-paradise-artwork.webp",
-    "role": null
+    "role": "Neutral"
    }
   },
   {
@@ -1441,7 +1441,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "irukatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kametchi",
@@ -1457,7 +1457,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kametchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kujiratchi",
@@ -1487,7 +1487,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "uruotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -1536,7 +1536,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "axolopatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "imoritchi",
@@ -1552,7 +1552,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "imoritchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kawazutchi",
@@ -1567,7 +1567,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kawazutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "beavertchi",
@@ -1582,7 +1582,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "beavertchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -1631,7 +1631,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tachutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "sharktchi",
@@ -1662,7 +1662,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ankotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "otototchi",
@@ -1735,7 +1735,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mendakotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "amefuratchi",
@@ -1750,7 +1750,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "amefuratchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "gusokutchi",
@@ -1765,7 +1765,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "gusokutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -1835,7 +1835,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "meowtchi.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "pochitchi",
@@ -1851,7 +1851,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "pochitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "gumax",
@@ -1931,7 +1931,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mametchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "mimitchi",
@@ -1947,7 +1947,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mimitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "molmotchi",
@@ -1962,7 +1962,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "molmotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "sheeptchi",
@@ -1977,7 +1977,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sheeptchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -2026,7 +2026,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "leopatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "sebiretchi",
@@ -2057,7 +2057,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "elizardotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "heavytchi",
@@ -2072,7 +2072,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "heavytchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -2114,7 +2114,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "furawatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "potsunentchi",
@@ -2145,7 +2145,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tustustchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "shigemi-san",
@@ -2160,7 +2160,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "shigemisan-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -2232,7 +2232,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "horhotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "mongatchi",
@@ -2248,7 +2248,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mongatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "eagletchi",
@@ -2278,7 +2278,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "batchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -2330,7 +2330,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "peacotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "batatchi",
@@ -2346,7 +2346,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "batatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kuchipatchi",
@@ -2376,7 +2376,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kiwitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -2425,7 +2425,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "papillotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kabutotchi",
@@ -2471,7 +2471,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "hatchitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -2513,7 +2513,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "gemtchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "oretatchi",
@@ -2529,7 +2529,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "oretatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "ishikorotchi",
@@ -2544,7 +2544,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ishikorotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "magmatchi",
@@ -2559,7 +2559,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "magmatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -2581,7 +2581,7 @@ window.TAMA = {
       "Cannot evolve from Float Young"
      ],
      "picture": "mermarintchi-paradise.webp",
-     "role": null
+     "role": "Neutral"
     },
     "kid": {
      "id": "water-kid",
@@ -2704,7 +2704,7 @@ window.TAMA = {
      "Cannot breed with other adults"
     ],
     "picture": "bbmarutchi-paradise-artwork.webp",
-    "role": null
+    "role": "Neutral"
    }
   },
   {
@@ -2794,7 +2794,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "horhotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "mongatchi",
@@ -2810,7 +2810,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mongatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "eagletchi",
@@ -2840,7 +2840,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "batchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -2892,7 +2892,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "peacotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "batatchi",
@@ -2908,7 +2908,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "batatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kuchipatchi",
@@ -2938,7 +2938,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kiwitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -2987,7 +2987,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "papillotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kabutotchi",
@@ -3033,7 +3033,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "hatchitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -3075,7 +3075,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "gemtchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "oretatchi",
@@ -3091,7 +3091,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "oretatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "ishikorotchi",
@@ -3106,7 +3106,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ishikorotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "magmatchi",
@@ -3121,7 +3121,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "magmatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -3192,7 +3192,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "irukatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kametchi",
@@ -3208,7 +3208,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kametchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kujiratchi",
@@ -3238,7 +3238,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "uruotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -3287,7 +3287,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "axolopatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "imoritchi",
@@ -3303,7 +3303,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "imoritchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kawazutchi",
@@ -3318,7 +3318,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kawazutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "beavertchi",
@@ -3333,7 +3333,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "beavertchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -3382,7 +3382,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tachutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "sharktchi",
@@ -3413,7 +3413,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ankotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "otototchi",
@@ -3486,7 +3486,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mendakotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "amefuratchi",
@@ -3501,7 +3501,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "amefuratchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "gusokutchi",
@@ -3516,7 +3516,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "gusokutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -3586,7 +3586,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "meowtchi.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "pochitchi",
@@ -3602,7 +3602,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "pochitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "gumax",
@@ -3682,7 +3682,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mametchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "mimitchi",
@@ -3698,7 +3698,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mimitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "molmotchi",
@@ -3713,7 +3713,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "molmotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "sheeptchi",
@@ -3728,7 +3728,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sheeptchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -3777,7 +3777,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "leopatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "sebiretchi",
@@ -3808,7 +3808,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "elizardotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "heavytchi",
@@ -3823,7 +3823,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "heavytchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -3865,7 +3865,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "furawatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "potsunentchi",
@@ -3896,7 +3896,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tustustchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "shigemi-san",
@@ -3911,7 +3911,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "shigemisan-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -3933,7 +3933,7 @@ window.TAMA = {
       "Cannot evolve from Rocky Young"
      ],
      "picture": "yayacorntchi-paradise.webp",
-     "role": null
+     "role": "Neutral"
     },
     "kid": {
      "id": "sky-kid",
@@ -4060,7 +4060,7 @@ window.TAMA = {
      "Cannot breed with other adults"
     ],
     "picture": "bbmarutchi-paradise-artwork.webp",
-    "role": null
+    "role": "Neutral"
    }
   },
   {
@@ -4148,7 +4148,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "foresthorhotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "konkotchi",
@@ -4164,7 +4164,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "konkotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tigaotchi",
@@ -4194,7 +4194,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "tanoontchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -4244,7 +4244,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "lessapantchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kanokotchi",
@@ -4260,7 +4260,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kanokotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "suigyutchi",
@@ -4275,7 +4275,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "sugyutchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "panbootchi",
@@ -4290,7 +4290,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "panbootchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -4339,7 +4339,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kachitchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tokipatchi",
@@ -4355,7 +4355,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tokipatchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kuchipatchi",
@@ -4385,7 +4385,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sparrotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -4427,7 +4427,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "shitaketchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "peatchi",
@@ -4458,7 +4458,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "nappatchifaceforward.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "rushraditchi",
@@ -4543,7 +4543,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "meowtchi.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "pochitchi",
@@ -4559,7 +4559,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "pochitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "gumax",
@@ -4639,7 +4639,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mametchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "mimitchi",
@@ -4655,7 +4655,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mimitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "molmotchi",
@@ -4670,7 +4670,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "molmotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "sheeptchi",
@@ -4685,7 +4685,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sheeptchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -4734,7 +4734,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "leopatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "sebiretchi",
@@ -4765,7 +4765,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "elizardotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "heavytchi",
@@ -4780,7 +4780,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "heavytchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -4820,7 +4820,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "furawatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "potsunentchi",
@@ -4851,7 +4851,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tustustchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "shigemi-san",
@@ -4866,7 +4866,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "shigemisan-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -4937,7 +4937,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "irukatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kametchi",
@@ -4953,7 +4953,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kametchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kujiratchi",
@@ -4983,7 +4983,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "uruotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -5032,7 +5032,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "axolopatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "imoritchi",
@@ -5048,7 +5048,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "imoritchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kawazutchi",
@@ -5063,7 +5063,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kawazutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "beavertchi",
@@ -5078,7 +5078,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "beavertchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -5127,7 +5127,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tachutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "sharktchi",
@@ -5158,7 +5158,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ankotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "otototchi",
@@ -5229,7 +5229,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mendakotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "amefuratchi",
@@ -5244,7 +5244,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "amefuratchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "gusokutchi",
@@ -5259,7 +5259,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "gusokutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -5281,7 +5281,7 @@ window.TAMA = {
       "Cannot evolve from a Forest Sprout Young"
      ],
      "picture": "tatsutchi-front-facing-artwork.webp",
-     "role": null
+     "role": "Neutral"
     },
     "kid": {
      "id": "forest-kid",
@@ -5404,7 +5404,7 @@ window.TAMA = {
      "Cannot breed with other adults"
     ],
     "picture": "bbmarutchi-paradise-artwork.webp",
-    "role": null
+    "role": "Neutral"
    }
   },
   {
@@ -5492,7 +5492,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tropicalmeowtchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "madillotchi",
@@ -5508,7 +5508,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "madillotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tarantytchi",
@@ -5588,7 +5588,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tropicalmametchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "parorotchi",
@@ -5604,7 +5604,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "parorotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tenatchi",
@@ -5619,7 +5619,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tenatchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "namakemotchi",
@@ -5699,7 +5699,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "poizutchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "chameleotchi",
@@ -5714,7 +5714,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "chameleotchi.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "iguanatchi",
@@ -5729,7 +5729,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "iguanatchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -5771,7 +5771,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "yashikitchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tropical-potsunentchi",
@@ -5817,7 +5817,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "avovotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -5887,7 +5887,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "okojotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "wolftchi",
@@ -5903,7 +5903,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "wolftchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "polakumatchi",
@@ -5982,7 +5982,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "shiroirukatchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "ginjirotchi",
@@ -5998,7 +5998,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "ginjirotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "rakkotchi",
@@ -6094,7 +6094,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "moosetchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "raichotchi",
@@ -6109,7 +6109,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "raichotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "yukiusatchi",
@@ -6166,7 +6166,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "nerinetchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "dangouotchi",
@@ -6182,7 +6182,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "dangouotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "yaytytchi",
@@ -6197,7 +6197,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "yaytytchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "yukiraratchi",
@@ -6212,7 +6212,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "yukiraratchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -6282,7 +6282,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "foresthorhotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "konkotchi",
@@ -6298,7 +6298,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "konkotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tigaotchi",
@@ -6328,7 +6328,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "tanoontchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -6378,7 +6378,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "lessapantchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kanokotchi",
@@ -6394,7 +6394,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kanokotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "suigyutchi",
@@ -6409,7 +6409,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "sugyutchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "panbootchi",
@@ -6424,7 +6424,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "panbootchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -6473,7 +6473,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kachitchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tokipatchi",
@@ -6489,7 +6489,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tokipatchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kuchipatchi",
@@ -6519,7 +6519,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sparrotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -6559,7 +6559,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "shitaketchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "peatchi",
@@ -6590,7 +6590,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "nappatchifaceforward.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "rushraditchi",
@@ -6627,7 +6627,7 @@ window.TAMA = {
       "Cannot evolve from a Tropical Sprout Young"
      ],
      "picture": "manapatchiparadiseartwork.webp",
-     "role": null
+     "role": "Neutral"
     },
     "kid": {
      "id": "tropical-kid",
@@ -6750,7 +6750,7 @@ window.TAMA = {
      "Cannot breed with other adults"
     ],
     "picture": "bbmarutchi-paradise-artwork.webp",
-    "role": null
+    "role": "Neutral"
    }
   },
   {
@@ -6838,7 +6838,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "okojotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "wolftchi",
@@ -6854,7 +6854,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "wolftchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "polakumatchi",
@@ -6933,7 +6933,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "shiroirukatchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "ginjirotchi",
@@ -6949,7 +6949,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "ginjirotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "rakkotchi",
@@ -7045,7 +7045,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "moosetchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "raichotchi",
@@ -7060,7 +7060,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "raichotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "yukiusatchi",
@@ -7117,7 +7117,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "nerinetchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "dangouotchi",
@@ -7133,7 +7133,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "dangouotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "yaytytchi",
@@ -7148,7 +7148,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "yaytytchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "yukiraratchi",
@@ -7163,7 +7163,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "yukiraratchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -7233,7 +7233,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tropicalmeowtchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "madillotchi",
@@ -7249,7 +7249,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "madillotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tarantytchi",
@@ -7329,7 +7329,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tropicalmametchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "parorotchi",
@@ -7345,7 +7345,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "parorotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tenatchi",
@@ -7360,7 +7360,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tenatchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "namakemotchi",
@@ -7440,7 +7440,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "poizutchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "chameleotchi",
@@ -7455,7 +7455,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "chameleotchi.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "iguanatchi",
@@ -7470,7 +7470,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "iguanatchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -7512,7 +7512,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "yashikitchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tropical-potsunentchi",
@@ -7558,7 +7558,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "avovotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -7628,7 +7628,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "foresthorhotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "konkotchi",
@@ -7644,7 +7644,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "konkotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tigaotchi",
@@ -7674,7 +7674,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "tanoontchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -7724,7 +7724,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "lessapantchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kanokotchi",
@@ -7740,7 +7740,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kanokotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "suigyutchi",
@@ -7755,7 +7755,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "sugyutchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "panbootchi",
@@ -7770,7 +7770,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "panbootchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -7819,7 +7819,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kachitchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tokipatchi",
@@ -7835,7 +7835,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tokipatchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kuchipatchi",
@@ -7865,7 +7865,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sparrotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -7905,7 +7905,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "shitaketchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "peatchi",
@@ -7936,7 +7936,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "nappatchifaceforward.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "rushraditchi",
@@ -7973,7 +7973,7 @@ window.TAMA = {
       "Cannot evolve from a Frozen Float Young"
      ],
      "picture": "hobohorntchiparadiseartwork.webp",
-     "role": null
+     "role": "Neutral"
     },
     "kid": {
      "id": "frozen-kid",
@@ -8096,7 +8096,7 @@ window.TAMA = {
      "Cannot breed with other adults"
     ],
     "picture": "bbmarutchi-paradise-artwork.webp",
-    "role": null
+    "role": "Neutral"
    }
   },
   {
@@ -8185,7 +8185,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "cosmitchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "hoshimortchi",
@@ -8201,7 +8201,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "hoshimortchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "uchutchi",
@@ -8216,7 +8216,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "uchutchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kumamutchi",
@@ -8231,7 +8231,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kumamutchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -8280,7 +8280,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "ukiukitchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "pochipotchi",
@@ -8296,7 +8296,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "pochipotchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "takonyatchi",
@@ -8311,7 +8311,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "takonyatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kumarstchi",
@@ -8375,7 +8375,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "hanawatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "nagarebotchi",
@@ -8391,7 +8391,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "nagarebotchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "planetchi",
@@ -8406,7 +8406,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "planetchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "quepealetchi",
@@ -8463,7 +8463,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mamerobotchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "uchuhikotchi",
@@ -8479,7 +8479,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "uchuhikotchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "satelatchi",
@@ -8494,7 +8494,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "satelatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "parabolatchi",
@@ -8509,7 +8509,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "parabolatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -8579,7 +8579,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "meowtchi.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "okojotchi",
@@ -8595,7 +8595,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "okojotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "molmotchi",
@@ -8610,7 +8610,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "molmotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "tenatchi",
@@ -8625,7 +8625,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "tenatchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -8675,7 +8675,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "irukatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "axolopatchi",
@@ -8691,7 +8691,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "axolopatchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "mendakotchi",
@@ -8706,7 +8706,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "mendakotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kawazutchi",
@@ -8721,7 +8721,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kawazutchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -8770,7 +8770,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "horhotchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "gemtchi",
@@ -8786,7 +8786,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "gemtchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "mongatchi",
@@ -8801,7 +8801,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "mongatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "batchi",
@@ -8816,7 +8816,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "batchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -8856,7 +8856,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "lessapantchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "parorotchi",
@@ -8872,7 +8872,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "parorotchiparadiseartwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kanokotchi",
@@ -8887,7 +8887,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kanokotchifaceforward-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "yukiusatchi",
@@ -8972,7 +8972,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "memetchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "furawatchi",
@@ -8988,7 +8988,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "furawatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "makiko",
@@ -9003,7 +9003,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "makiko-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "gozarutchi",
@@ -9018,7 +9018,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "gozarutchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -9067,7 +9067,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "lovelitchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "melodytchi",
@@ -9083,7 +9083,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "melodytchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "moriritchi",
@@ -9098,7 +9098,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "moriritchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kuromametchi",
@@ -9113,7 +9113,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kuromametchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -9163,7 +9163,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "neliatchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "milktchi",
@@ -9179,7 +9179,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "milktchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "unimarutchi",
@@ -9194,7 +9194,7 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "unimarutchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "weeptchi",
@@ -9209,7 +9209,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "weeptchi-paradise-artwork.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       },
@@ -9249,7 +9249,7 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mametchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "mimitchi",
@@ -9265,7 +9265,7 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mimitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         },
         {
          "id": "kuchipatchi",
@@ -9295,7 +9295,7 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "pochitchi-paradise.webp",
-         "role": null
+         "role": "Neutral"
         }
        ]
       }
@@ -9317,7 +9317,7 @@ window.TAMA = {
       "Cannot evolve from a Mech Young"
      ],
      "picture": "mimimimitchi-paradise-sprite.webp",
-     "role": null
+     "role": "Neutral"
     },
     "kid": {
      "id": "galaxy-kid",

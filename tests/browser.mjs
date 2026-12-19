@@ -79,6 +79,8 @@ export async function openBrowser() {
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
     return r.result.value;
   };
+  // The letters come a moment after the page, and the app puts things in order once more then.
+  const letters = () => run('document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))))');
   return {
     errors,
     requests,
@@ -91,6 +93,13 @@ export async function openBrowser() {
       await send('Page.navigate', { url: 'about:blank' });
       await send('Page.navigate', { url });
       await until(url, () => run('document.readyState === "complete" && location.href !== "about:blank"').catch(() => false));
+      await letters();
+    },
+    // Asks the page something before its letters are there.
+    async openEarly(url, expression) {
+      await send('Page.navigate', { url });
+      await until(url, () => run('Boolean(document.querySelector("h1"))').catch(() => false));
+      return run(expression);
     },
     // Runs a line before the scripts of every page from now on. Gives back a function that ends this.
     async onEveryPage(source) {
@@ -101,6 +110,7 @@ export async function openBrowser() {
       await run('window.old = true');
       await send('Page.reload');
       await until('the page to load again', () => run('!window.old && document.readyState === "complete"').catch(() => false));
+      await letters();
       await run('new Promise((r) => setTimeout(r, 50))');
     },
     // Clicks the first link or button with this text and waits until the address has changed.

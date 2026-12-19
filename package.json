@@ -7,7 +7,7 @@
   "scripts": {
     "import": "node scripts/import.mjs",
     "site": "node scripts/build-site.mjs",
-    "test": "node --test --test-concurrency=2 --test-timeout=180000 \"tests/*.test.mjs\""
+    "test": "node --test --test-concurrency=4 --test-timeout=180000 \"tests/*.test.mjs\""
   },
   "engines": { "node": ">=22" }
 }

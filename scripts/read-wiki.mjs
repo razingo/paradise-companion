@@ -278,9 +278,13 @@ function readGame(section, lasts, foods, icons) {
     };
   });
 
+  // An empty cell stays a gap. Only Bbmarutchi, who cannot breed and has no such cell, counts as neutral all the same.
+  const ROLES = { Prey: 'Prey', Predator: 'Predator', No: 'Neutral', '': null };
   const adultStep = (row) => {
-    const role = plain(row['Predator or Prey?'] ?? '');
-    return { ...step(row, lasts.adult), role: role === 'No' || !role ? null : role };
+    const adult = step(row, lasts.adult);
+    const word = plain(row['Predator or Prey?'] ?? '');
+    if (!(word in ROLES)) throw new Error(`Cannot tell whether ${adult.name} is prey or predator: ${word}`);
+    return { ...adult, role: adult.name === 'Bbmarutchi' ? 'Neutral' : ROLES[word] };
   };
   const fields = new Map();
   const specials = new Map();

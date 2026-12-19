@@ -251,7 +251,8 @@ function arrangeCharts() {
 }
 function evenOut(parts) {
   for (const p of parts) p.style.minHeight = '';
-  const tallest = Math.max(...parts.map((p) => p.offsetHeight));
+  // The exact height, rounded up: offsetHeight leaves out the part of a pixel that then shows as a step.
+  const tallest = Math.ceil(Math.max(...parts.map((p) => parseFloat(getComputedStyle(p).height))));
   for (const p of parts) p.style.minHeight = `${tallest}px`;
 }
 function watchField() {
@@ -346,6 +347,11 @@ function keepPlace() {
 }
 addEventListener('pagehide', keepPlace);
 document.addEventListener('visibilitychange', keepPlace);
+// The letters come a moment after the first page and change how high and wide things are.
+const letters = Promise.all(['400 16px "Pixelify Sans"', '400 16px "MPLUS Rounded 1c"', '700 16px "MPLUS Rounded 1c"'].map((f) => document.fonts.load(f))).catch(() => {});
+// From the first touch on, nothing moves the page under the reader.
+let touched = false;
+for (const kind of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(kind, () => { touched = true; }, { once: true, passive: true });
 let shown = null;
 function follow() {
   const address = location.hash.slice(1);
@@ -364,6 +370,20 @@ function follow() {
     else if (!isLife && from.startsWith(`${version}/`)) link = document.querySelector(`#page a[href="#${CSS.escape(from)}"]`);
     (link || document.querySelector('h1')).focus({ preventScroll: true });
   }
+  const land = () => goTo(address, from, isLife, link);
+  land();
+  if (from === null) {
+    letters.then(() => {
+      arrangeBar();
+      arrangeCharts();
+      if (shown === address && !touched) land();
+      else keepPick();
+    });
+  }
+  shown = address;
+}
+// The place on a page that has just been drawn.
+function goTo(address, from, isLife, link) {
   // A life opened with a click starts at the top.
   if (from !== null || history.scrollRestoration === 'manual') scrollTo(0, from !== null && isLife ? 0 : places[address] ?? 0);
   // The field of the character you came from, or the one that was in view.
@@ -378,7 +398,6 @@ function follow() {
     showFieldAnew();
     if (link?.matches('.adult')) link.scrollIntoView({ block: 'center', inline: 'nearest' });
   }
-  shown = address;
 }
 addEventListener('hashchange', follow);
 follow();
