@@ -298,7 +298,7 @@ test('a value the wiki does not have is shown as a gap, and a missing picture as
 const SIZES = [[320, 568], [390, 844], [844, 390], [820, 1180]];
 const PLACES = ['', '#pink-land', '#neon-planets', '#pink-land/mametchi', '#neon-planets/mimimimitchi'];
 
-test('at every size the page fits, and everything to tap is at least 44 high', async () => {
+test('at every size the page fits, also with a wide font, and every button is at least 44 high', async () => {
   for (const [width, height] of SIZES) {
     await browser.size(width, height);
     for (const address of PLACES) {
@@ -307,8 +307,12 @@ test('at every size the page fits, and everything to tap is at least 44 high', a
       assert.ok(await browser.run('document.documentElement.scrollWidth <= innerWidth'), `${where} is too wide`);
       const small = await browser.run(`[...document.querySelectorAll('button, .button, .version, a.card')].filter((e) => e.getBoundingClientRect().height < 44).map((e) => e.innerText)`);
       assert.deepEqual(small, [], where);
-      const cut = await browser.run(`[...document.querySelectorAll('.button, .needs span, .needs b, h1, h2')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.innerText)`);
-      assert.deepEqual(cut, [], `words run out of their box at ${where}`);
+      // Each device brings its own font. This one is about as wide as they get.
+      for (const font of ['', 'Verdana, "DejaVu Sans"']) {
+        await browser.run(`document.body.style.fontFamily = ${JSON.stringify(font)}`);
+        const cut = await browser.run(`[...document.querySelectorAll('.button, .needs span, .needs b, h1, h2')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.innerText)`);
+        assert.deepEqual(cut, [], `words run out of their box at ${where} ${font}`);
+      }
     }
   }
   await browser.size(1200);
@@ -340,6 +344,20 @@ test('the bar stays on top, and its buttons jump to the fields and to the steps 
   }
   await browser.stillness(false);
   await browser.size(1200);
+});
+
+test('the Tab key goes through the bar from left to right, with a ring that can be seen', async () => {
+  await browser.size(1200);
+  await browser.open(`${page}#neon-planets`);
+  const r = await browser.run(`(() => {
+    const buttons = [...document.querySelectorAll('.top .button')];
+    buttons[0].focus({ focusVisible: true });
+    const probe = document.body.appendChild(document.createElement('p'));
+    probe.style.color = 'var(--on)';
+    return { left: buttons.map((b) => b.getBoundingClientRect().left), ring: getComputedStyle(buttons[0]).outlineColor, on: getComputedStyle(probe).color };
+  })()`);
+  assert.deepEqual(r.left, [...r.left].sort((a, b) => a - b));
+  assert.equal(r.ring, r.on);
 });
 
 test('each field shows its own scene and the kid that grows up there', async () => {
@@ -387,11 +405,15 @@ test('words stand out enough from their background in every version', async () =
   assert.deepEqual(weak, []);
 });
 
-test('a drawing is always the same for one name, and no two in a version look the same', async () => {
+test('a drawing is always the same for one name, and no two in a version come close', async () => {
   await browser.open(page);
   const r = await browser.run(`TAMA.versions.map((v) => {
     const names = [...new Set(adultsOf(v).map((a) => a.name))];
-    return [names.length, new Set(names.map((n) => standIn(n).replace(/data-name="[^"]*"/, ''))).size, names.every((n) => standIn(n) === standIn(n))];
+    // Colours less than 10 degrees apart count as one.
+    const look = (n) => { const d = standIn(n).replace(/data-name="[^"]*"/, ''); return { hue: Number(d.match(/hsl\\((\\d+) 70%/)[1]), shape: d.replace(/hsl\\(\\d+/g, '') }; };
+    const looks = names.map(look);
+    const apart = (a, b) => a.shape !== b.shape || (Math.abs(a.hue - b.hue) >= 10 && Math.abs(a.hue - b.hue) <= 350);
+    return [names.length, looks.filter((a, i) => looks.every((b, j) => i === j || apart(a, b))).length, names.every((n) => standIn(n) === standIn(n))];
   })`);
   for (const [names, drawings, same] of r) {
     assert.equal(drawings, names);

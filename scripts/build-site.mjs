@@ -2,6 +2,7 @@
 // With --drawn it leaves out the pictures, and the app shows drawings of its own.
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { placePicture } from './import.mjs';
 
 const root = new URL('../', import.meta.url);
 const site = new URL('site/', root);
@@ -11,10 +12,7 @@ async function pictureNames() {
   globalThis.window = {};
   await import(new URL('data.js', root));
   const names = new Set();
-  for (const version of window.TAMA.versions) {
-    // app.js finds the picture of a field or planet by the same rule.
-    for (const { name } of version.fields) names.add(`${name.toLowerCase().replaceAll(' ', '-')}.webp`);
-  }
+  for (const version of window.TAMA.versions) for (const { name } of version.fields) names.add(placePicture(name));
   JSON.stringify(window.TAMA.versions, (key, value) => {
     if (key === 'picture' && value) names.add(value);
     return value;

@@ -64,6 +64,8 @@ export async function openBrowser() {
     socket.send(JSON.stringify({ id: last, method, params }));
   });
   for (const part of ['Page', 'Runtime', 'Log', 'Network']) await send(`${part}.enable`);
+  // A hidden page counts as the one in use, so that what has the focus looks like it.
+  await send('Emulation.setFocusEmulationEnabled', { enabled: true });
 
   const run = async (expression) => {
     const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });

@@ -1,5 +1,5 @@
 // Reads the saved wiki copies and writes data.js. With --fetch it gets new copies from the wiki first.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { readParadise } from './read-wiki.mjs';
 
@@ -18,6 +18,23 @@ async function fetchPage(page) {
 // "Mametchi_paradise.png" on the wiki is images/mametchi-paradise.webp here.
 export const pictureName = (wikiName) =>
   `${wikiName.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.webp`;
+
+// app.js finds the picture of a field or planet by the same rule.
+export const placePicture = (place) => `${place.toLowerCase().replaceAll(' ', '-')}.webp`;
+
+// What is in data.js without a picture, and which files it names that are not there. Files is null without an images folder.
+export function pictureReport(data, files) {
+  const { versions } = JSON.parse(data.slice(data.indexOf('{'), data.lastIndexOf(';')));
+  const none = new Set();
+  const named = new Set(versions.flatMap((v) => v.fields.map((f) => placePicture(f.name))));
+  JSON.stringify(versions, (key, value) => {
+    if (value && typeof value === 'object' && 'picture' in value) (value.picture ? named.add(value.picture) : none.add(value.name));
+    return value;
+  });
+  const words = (list) => list.join(', ') || 'none';
+  const missing = files && `Missing in images: ${words([...named].filter((n) => !files.includes(n)))}.`;
+  return `Characters without a picture on the wiki: ${words([...none])}. ${missing ?? 'There is no images folder, so the app shows drawings.'}`;
+}
 
 // Names the first picture that is not the wiki's placeholder. The files themselves are not part of the source.
 function choosePictures(value) {
@@ -57,9 +74,7 @@ async function run() {
   writeFileSync(new URL('data.js', root), data);
 
   const folder = new URL('images/', root);
-  const named = [...new Set([...data.matchAll(/"picture": "([^"]+)"/g)].map((m) => m[1]))];
-  const missing = named.filter((n) => !existsSync(new URL(n, folder)));
-  console.log(`data.js is written. ${existsSync(folder) ? `Missing in images: ${missing.join(', ') || 'none'}.` : 'There is no images folder, so the app shows drawings.'}`);
+  console.log(`data.js is written. ${pictureReport(data, existsSync(folder) ? readdirSync(folder) : null)}`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) await run();

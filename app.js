@@ -29,9 +29,9 @@ const BODIES = [
 ];
 const MOUTHS = ['M25 39q5 5 10 0', 'M27 40h6', 'M24 38q3 4 6 0q3 4 6 0', 'M26 38q4 7 8 0z'];
 function standIn(name) {
-  let seed = [...name].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 1000003, 7);
+  let seed = [...name].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 1000003, 0);
   const pick = (n) => { const i = seed % n; seed = (seed * 48271 + 11) % 2147483647; return i; };
-  const hue = pick(360);
+  const hue = pick(24) * 15;
   const [ears, body, mouth, spots] = [EARS[pick(EARS.length)], BODIES[pick(BODIES.length)], MOUTHS[pick(MOUTHS.length)], pick(2)];
   const belly = spots ? `<ellipse cx="30" cy="47" rx="11" ry="6" fill="hsl(${hue} 80% 90%)"/>` : '';
   return `<svg class="face" data-name="${safe(name)}" viewBox="0 0 60 56" aria-hidden="true"><g color="hsl(${(hue + 25) % 360} 62% 62%)" fill="hsl(${(hue + 25) % 360} 62% 62%)">${ears}</g><g fill="hsl(${hue} 70% 74%)">${body}</g>${belly}<circle cx="21" cy="31" r="3"/><circle cx="39" cy="31" r="3"/><circle cx="22" cy="30" r="1" fill="#fff"/><circle cx="40" cy="30" r="1" fill="#fff"/><ellipse cx="16" cy="37" rx="3" ry="2" fill="#ff9ec4"/><ellipse cx="44" cy="37" rx="3" ry="2" fill="#ff9ec4"/><path d="${mouth}" stroke="#33222c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
@@ -64,7 +64,7 @@ const SCENES = {
 const drawnScene = (place) => `<svg class="scene" data-place="${safe(place)}" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0H100V100H0Z" fill="${SCENES[place]?.[0] ?? '#bfe9fb'}"/>${SCENES[place]?.[1] ?? ''}</svg>`;
 
 // The bar on top: the name, the way back and a jump to each part.
-const bar = (title, back, jumps) => `<header class="top"><h1 tabindex="-1">${title}</h1>${back}<div class="jumps">${jumps.map(([id, text]) => `<button class="button" type="button" data-jump="${id}">${safe(text)}</button>`).join('')}</div></header>`;
+const bar = (title, back, jumps) => `<header class="top"><h1 tabindex="-1">${title}</h1><div class="jumps">${jumps.map(([id, text]) => `<button class="button" type="button" data-jump="${id}">${safe(text)}</button>`).join('')}</div>${back}</header>`;
 
 function shortNeeds({ hunger, happiness, sickness }) {
   const minutes = (text) => (text ? text.replace(/^.*every (\d+) minutes$/, '$1 min') : GAP);
