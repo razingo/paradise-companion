@@ -120,6 +120,19 @@ test('a card has the short needs and how to get the character', async () => {
     'If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each');
 });
 
+test('the three needs stand side by side, each value above its name', async () => {
+  await browser.size(390, 844);
+  await browser.open(`${page}#pink-land`);
+  const needs = await browser.run(`[...document.querySelector('.needs').children].map((n) => {
+    const name = document.createRange();
+    name.selectNodeContents(n.firstChild);
+    return { top: Math.round(n.getBoundingClientRect().top), above: n.querySelector('b').getBoundingClientRect().bottom <= name.getBoundingClientRect().top + 1 };
+  })`);
+  assert.equal(needs.length, 3);
+  assert.ok(needs.every((n) => n.above && n.top === needs[0].top), JSON.stringify(needs));
+  await browser.size(1200);
+});
+
 test('Neon Planets speaks of planets and has no Bbmarutchi', async () => {
   await browser.open(`${page}#neon-planets`);
   const text = await browser.text();
