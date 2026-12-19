@@ -38,6 +38,15 @@ test('a click goes from the start to a version, a life and back', async () => {
   has(await browser.text(), '49 characters you can breed');
 });
 
+test('going back to a version returns to the place you left', async () => {
+  await browser.open(`${page}#pink-land`);
+  await browser.run('scrollTo(0, 1500)');
+  await browser.click('Ankotchi');
+  assert.equal(await browser.run('scrollY'), 0);
+  await browser.click('Back to Pink Land');
+  assert.equal(await browser.run('scrollY'), 1500);
+});
+
 test('a version shows its fields in order, its special character and Bbmarutchi apart', async () => {
   await browser.open(`${page}#pink-land`);
   const text = await browser.text();
@@ -122,6 +131,30 @@ test('every life opens, without an error and without the internet', async () => 
   assert.deepEqual(bad, []);
   assert.deepEqual(browser.errors, []);
   assert.deepEqual(browser.requests.filter((u) => !/^(file|data|about):/.test(u)), []);
+});
+
+test('every character has a picture of its own that really opens', async () => {
+  await browser.open(page);
+  const result = await browser.run(`(async () => {
+    const names = new Map();
+    JSON.stringify(TAMA.versions, (key, v) => {
+      if (v && typeof v === 'object' && 'picture' in v) names.set(v.id + ' ' + v.lasts + ' ' + v.picture, v);
+      return v;
+    });
+    const closed = [];
+    await Promise.all([...names.values()].map(async (v) => {
+      const img = new Image();
+      img.src = 'images/' + v.picture;
+      await img.decode().catch(() => closed.push(v.name));
+    }));
+    const adults = new Map();
+    TAMA.versions.forEach((v) => v.fields.forEach((f) => f.groups.forEach((g) => g.adults.forEach((a) => adults.set(a.id, a.picture)))));
+    return { closed, adults: adults.size, pictures: new Set(adults.values()).size };
+  })()`);
+  assert.deepEqual(result.closed, []);
+  assert.equal(result.pictures, result.adults);
+  await browser.open(`${page}#neon-planets/mimimimitchi`);
+  assert.equal(await browser.run('document.querySelectorAll(".step img.face").length'), 6);
 });
 
 test('the bottom of the page names the source, the owner and the version', async () => {

@@ -38,7 +38,7 @@ ul { padding-left: 20px; }
 .hint { margin-top: 24px; }
 
 .face { width: 72px; height: 72px; flex: none; object-fit: contain; }
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.steps { display: grid; align-items: start; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
 .step { background: #fff; border-radius: 20px; box-shadow: 0 3px 0 var(--edge); padding: 14px; overflow-wrap: break-word; font-size: 15px; }
 .step h3 { margin: 12px 0 2px; font-size: 14px; color: var(--strong); }
 .stage { font-size: 14px; color: var(--quiet); }
