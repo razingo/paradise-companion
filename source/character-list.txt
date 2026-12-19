@@ -1,0 +1,4111 @@
+== General Overview ==
+
+=== Lifespan ===
+The general lifespans for each stage are:
+
+* '''Baby''': 1-4 hours, depending on how long it takes for a Babymarutchi to obtain four of the same Field Cell and for the user to interact with the Tama Cell to trigger the evolution
+* '''Kid''': 24-28 hours
+* '''Young''': 24 hours
+* '''Adult''': Indefinite until death with neglect, breeding using the Tamagotchi Lab or Connection features, or selecting a new egg
+
+=== Sleep Times ===
+There is no prescribed wake and sleep schedule for the Tamagotchi Paradise; this device allows users to wake up or put it to sleep between a certain range of times, after which it will do so on its own. This applies to all stages besides the Baby Stage, with the baby taking the typical 5-minute nap after 30 minutes has passed from hatching.
+
+* '''Morning''': The Tamagotchi can be woken up from 6:00 AM to 9:59 AM, after which it will wake up on its own.
+* '''Evening''': The Tamagotchi can be put to sleep from 7:00 PM to 9:59 PM, after which it will go to sleep on its own.
+
+=== Care Mistakes ===
+Care mistakes are when the Tamagotchi calls for attention (indicated by the attention symbol appearing and a beep playing) and the user fails to address the cause of it within 15 minutes. The cause can be from either the hunger or happiness meter being empty or from the Tamagotchi being sick. Care mistakes are cumulative starting from the kid stage, and—for the first time outside of glitches or debugging the device—it is possible to keep track of them at any time in the Tama Cell View. Care mistakes are non-reversible on the Land, Water, Sky, and Jade versions; however, on the Tropics and Glacier versions, the Golden Peach snack obtained when completing a successful Egg Hunt (9 eggs) will reduce the current care mistake count by one when consumed.
+
+=== Sickness ===
+The Tamagotchi has a chance of becoming sick after a care mistake if the number of mistakes made is not divisible by 2 or 3 (ex: 1, 5, 7) and is dependent on the stage of the Tamagotchi. They may also get sick if six dark poops (made dark by staying on the field for an hour) are left on the screen. Once the Tamagotchi has become sick 5 times in one growth stage, they will die.
+
+=== Predators and Prey ===
+Certain Tamagotchi are deemed either a predator Tamagotchi or a prey Tamagotchi. These types of Tamas cannot breed with the other type under normal circumstances, even when under the effect of a Love-Love Ice Cream snack; however, this does not apply to breeding via connection between two devices. If a Playdate is initiated between a device with a hungry (2 or fewer hunger) predator Tamagotchi and a device with a prey Tamagotchi, the predator will consume the prey and poop them out, sending them home in a large [[poo]] pile to be cleaned off and have the biofuel container filled by a significant portion.
+
+== Land, Water and Sky Versions ==
+
+=== Baby Stage ===
+Babymarutchi will take a 5-minute nap once 30 minutes has passed since hatching. It will also poop every 10 minutes, with users able to catch it by pressing any button when wiggle lines appear around it (this can be done either in Field or Tama View).
+
+The rate of neediness is as follows:
+
+* '''Hunger''': Drops by one every 3 minutes
+* '''Happiness''': Drops by one every 5 minutes
+* '''Sickness''': Always gets sick a single time 10 minutes after hatching
+
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+|[[Babymarutchi]]
+|[[File:Babymarutchi.png|center|60x60px]]
+|[[File:Babymarutchi_small_sprite.png|center]]
+|[[File:Babymarutchi_neutral.png|center]]
+|
+* Always hatches from an egg
+* Evolution is prompted upon obtaining 4 of a single field cell type
+* Automatically evolves if the evolution prompt is missed twice, or after 4 total hours
+|}
+
+=== Kid Stage ===
+The Kid Stage is determined by which [[Tama Field]] the user raises a Babymarutchi in. This is represented by a specific icon in the Tama Cell: leaves [[File:LandFieldCellIcon.png]] for Land, bubbles [[File:WaterFieldCellIcon.png]] for Water and clouds [[File:SkyFieldCellIcon.png]] for Sky. An icon is obtained for every 15 minutes a Babymarutchi spends in a specific field. If the first evolution prompt is missed, after 15 minutes the field type with the most cells will be removed. If multiple field cells have reached the amount of four, the earliest type obtained will be removed.
+
+The rate of neediness for kids are:
+
+* '''Hunger''': Decreases by one every 45 minutes
+* '''Happiness''': Decreases by one every 20 minutes
+* '''Sickness''': 35% chance after a care mistake
+
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+|[[Land Kid]]
+|[[File:Land_Kid.png|center|63x63px]]
+|[[File:LandKid_small_sprite.png|center]]
+|[[File:Landkid_sprite.png|center]]
+|
+* Raise Babymarutchi in the [[Tama Field#Land Field|Land Field]]
+* Evolution is prompted when there are 4 leaf [[File:LandFieldCellIcon.png]] icons in its Tama Cells
+|-
+|[[Water Kid]]
+|[[File:Water_Kid.png|center|70x70px]]
+|[[File:WaterKid_small_sprite.png|center]]
+|[[File:WaterKid_Paradise_sprite.png|center]]
+|
+* Raise Babymarutchi in the [[Tama Field#Water Field|Water Field]]
+* Evolution is prompted when there are 4 bubble [[File:WaterFieldCellIcon.png]] icons in its Tama Cells
+|-
+|[[Sky Kid]]
+|[[File:Sky_Kid.png|center|70x70px]]
+|[[File:SkyKid_small_sprite.png|center]]
+|[[File:SkyKid_Paradise_sprite.png|center]]
+|
+* Raise Babymarutchi in the [[Tama Field#Sky Field|Sky Field]]
+* Evolution is prompted when there are 4 cloud [[File:SkyFieldCellIcon.png]] icons in its Tama Cells
+|}
+
+=== Young Stage ===
+The Young Stage is determined both by Tama Field and the Tamagotchi's diet intake. During the Kid Stage, the Tama Field can be switched at any point, and the current Kid being raised will change to match that field after a certain amount of time; whichever associated icons are present in their cells at the time of evolution determines the group of species it can become.  Spending more than an hour consecutively in a specific field will trigger a change where all field cells are replaced with four cells from that field and the food cells are cleared.
+
+Diet determines which specific species it will become within a group. Feeding certain foods increases a hidden point counter for certain types, with 5 points adding one food icon of that type to its cells. Up to 4 food icons can be present in the cells at a time (the oldest one added is replaced if another one is obtained past 4), and the food type with the highest count in the cells at the time of evolution will determine growth.
+
+These food types are:
+
+* [[File:MeatCellIcon.png]] = Meat: Obtained from Big Meat, Small Meat, or Steak.
+* [[File:CarrotCellIcon.png]] = Carrot: Obtained from Carrots, Shredded Carrots, Apples, or Apple Pie.
+* [[File:MealWormCellIcon.png]] = Worm: Obtained from Meal Bugs, Meal Worms, or Bug Cookies.
+* [[File:SeafoodCellIcon.png]] = Seafood: Obtained from Seafood, Fried Fish, Shellfish, or Grilled Shellfish.
+* [[File:SeaweedCellIcon.png]] = Seaweed: Obtained from Green Seaweed, Red Seaweed, or Seaweed Salad.
+* [[File:PlanktonCellIcon.png]] = Plankton: Obtained from Meal Shrimp, Meal Plankton, or Plankton Dumplings.
+* [[File:ChickenCellIcon.png]] = Chicken: Obtained from Whole Chicken, Piece of Chicken, or Chicken Steak.
+* [[File:CornCellIcon.png]] = Corn: Obtained from Corn, Corn Flakes, Cherries, or Cherry Pie.
+* [[File:SyrupCellIcon.png]] = Honey: Obtained from Flower Syrup, Honey Syrup, or Flower Drops.
+
+: (Point values for each food can be found here: ''[[Tamagotchi Paradise/Item list#Meals|Tamagotchi Paradise/Item list]]'')
+
+<nowiki>*</nowiki>Feeding only meals with no point value, such as the default Pellets, or having equal amounts of different food types present in the cell will result in a diet that is indeterminate and defaults to a certain species for each group (Sprout for Land, Float for Water, Rocky for Sky).
+
+The rate of neediness for all Young characters is as follows:
+
+* '''Hunger''': Decreases by one every 60 minutes
+* '''Happiness''': Decreases by one every 30 minutes
+* '''Sickness''': 35% chance after a care mistake
+
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Species
+!Obtaining
+!Notes
+|-
+! colspan="7" |Land Field [[File:TamaField_LandIcon.png|30x30px]]
+|-
+|[[Roar Young]]
+|[[File:Roar_young.png|center|70x70px]]
+|[[File:RoarYoung_Paradise_Field_sprite.png|center]]
+|[[File:Roaryoung_idle_sprite.png|center]]
+|Roar
+|
+* Raise a Land Kid in the Land Field
+* Have majority Meat [[File:MeatCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Toddle Young]]
+|[[File:Toddle_Young.png|center|76x76px]]
+|[[File:ToddleYoung_Paradise_Field_sprite.png|center]]
+|[[File:ToddleYoung_Paradise_sprite.png|center]]
+|Toddle
+|
+* Raise a Land Kid in the Land Field
+* Have majority Carrot [[File:CarrotCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Lick Young]]
+|[[File:Lick_Young.png|center|70x70px]]
+|[[File:LickYoung_Paradise_Field_sprite.png|center]]
+|[[File:LickYoung_Paradise_sprite.png|center]]
+|Lick
+|
+* Raise a Land Kid in the Land Field
+* Have majority Worm [[File:MealWormCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Sprout Young]]
+|[[File:Sprout_Young.png|center|70x70px]]
+|[[File:SproutYoung_Paradise_Field_sprite.png|center]]
+|[[File:SproutYoung_Paradise_sprite.png|center]]
+|Sprout
+|
+* Appears if a Land Kid's diet is indeterminate*
+|
+* Cannot evolve into Chodracotchi
+|-
+! colspan="7" |Water Field [[File:TamaParadise_WaterIcon.png|30x30px]]
+|-
+|[[Glide Young]]
+|[[File:Glide_Young.png|center|86x86px]]
+|[[File:GlideYoung_Paradise_Field_sprite.png|center]]
+|[[File:GlideYoung_Paradise_sprite.png|center]]
+|Glide
+|
+* Raise a Water Kid in the Water Field
+* Have majority Seafood [[File:SeafoodCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Leap Young]]
+|[[File:Leap_Young.png|center|85x85px]]
+|[[File:LeapYoung_Paradise_Field_sprite.png|center]]
+|[[File:LeapYoung_Paradise_sprite.png|center]]
+|Leap
+|
+* Raise a Water Kid in the Water Field
+* Have majority Seaweed [[File:SeaweedCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Paddle Young]]
+|[[File:Paddle_Young.png|center|88x88px]]
+|[[File:PaddleYoung_Paradise_Field_sprite.png|center]]
+|[[File:PaddleYoung_Paradise_sprite.png|center]]
+|Paddle
+|
+* Raise a Water Kid in the Water Field
+* Have majority Plankton [[File:PlanktonCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Float Young]]
+|[[File:Float_Young.png|center|65x65px]]
+|[[File:FloatYoung_Paradise_Field_sprite.png|center]]
+|[[File:FloatYoung_Paradise_sprite.png|center]]
+|Float
+|
+* Appears if a Water Kid's diet is indeterminate*
+|
+* Cannot evolve into Mermarintchi
+|-
+! colspan="7" |Sky Field [[File:TamaParadise_SkyIcon.png|30x30px]]
+|-
+|[[Flap Young]]
+|[[File:Flap_Young_Paradise_Artwork.png|center|80x80px]]
+|[[File:FlapYoung_Paradise_Field_sprite.png|center]]
+|[[File:FlapYoung_Paradise_sprite.png|center]]
+|Flap
+|
+* Raise a Sky Kid in the Sky Field
+* Have majority Chicken [[File:ChickenCellIcon.png]] icons in its Tama Cells
+|
+* Flap Young is misnamed as "Chirp Young" on the device
+|-
+|[[Chirp Young]]
+|[[File:Chirp_Young_Paradise_Artwork.png|center|80x80px]]
+|[[File:ChirpYoung_Paradise_Field_sprite.png|center]]
+|[[File:ChirpYoung_Paradise_sprite.png|center]]
+|Chirp
+|
+* Raise a Sky Kid in the Sky Field
+* Have majority Corn [[File:CornCellIcon.png]] icons in its Tama Cells
+|
+* Chirp Young is misnamed as "Flap Young" on the device
+|-
+|[[Bumble Young]]
+|[[File:Bumble_Young.png|center|83x83px]]
+|[[File:BumbleYoung_Paradise_Field_sprite.png|center]]
+|[[File:BumbleYoung_Paradise_sprite.png|center]]
+|Flutter
+|
+* Raise a Sky Kid in the Sky Field
+* Have majority Syrup [[File:SyrupCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Rocky Young]]
+|[[File:Rocky_Young.png|center|67x67px]]
+|[[File:RockyYoung_Paradise_Field_sprite.png|center]]
+|[[File:RockyYoung_Paradise_sprite.png|center]]
+|Mineral
+|
+* Appears if a Sky Kid's diet is indeterminate*
+|
+* Cannot evolve into Yayacorntchi
+|}
+
+=== Adult Stage ===
+The Adult Stage is determined by the species of Young raised, as well as care mistakes (represented by scribbles [[File:CareMissCellIcon.png]] in the Tama Cell, which max out at 6) and—for perfect-care characters—filling the Hunger and Happy meters 5 or more times (represented by rice ball [[File:HungerCellIcon.png]] and sun [[File:HappyCellIcon.png]] icons respectively).
+
+There are 4 adults per species and one secret character per device color, totaling at 51 available base characters. All of these can be bred using the [[Tamagotchi Paradise#Breeding|Tamagotchi Lab]] feature or connection, and while color and eyes are passed on from the parents, the body is determined the same way as obtaining a base adult.
+
+==== Land Field [[File:TamaField_LandIcon.png|30x30px]] ====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+!Predator or Prey?
+|-
+! colspan="7" |Roar Species [[File:RoarYoung_Paradise_Field_sprite.png]]
+|-
+|[[Meowtchi]]
+|[[File:Meowtchi.png|center|92x92px]]
+|[[File:Meowtchi_Small_Sprite.png|center]]
+|[[File:Meowtchi_Neutral_Sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Pochitchi]]
+|[[File:Pochitchi_(Paradise).png|center|79x79px]]
+|[[File:Pochitchi_Paradise_Field_sprite.png|center]]
+|[[File:Pochitchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Gumax]]
+|[[File:Gumax_paradise.png|center|90x90px]]
+|[[File:Gumax_Paradise_Mini_Sprite.png|center]]
+|[[File:Gumax_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 30 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Ratchi]]
+|[[File:Ratchi_paradise.png|center|87x87px]]
+|[[File:Rattchi_Paradise_Mini_Sprite.png|center]]
+|[[File:RatchiSpriteParadise.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|Prey
+|-
+! colspan="7" |Toddle Species [[File:ToddleYoung Paradise Field sprite.png]]
+|-
+|[[Mametchi]]
+|[[File:Mametchi_paradise.png|center|88x88px]]
+|[[File:Mametchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Mametchi_neutral.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Mimitchi]]
+|[[File:Mimitchi_paradise.png|center|90x90px]]
+|[[File:Mimitchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Mimitchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Molmotchi]]
+|[[File:Molmotchi_paradise.png|center|90x90px]]
+|[[File:Molmotchi_Paradise_Field_sprite.png|center]]
+|[[File:Molmotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Sheeptchi]]
+|[[File:Sheeptchi_paradise.png|center|102x102px]]
+|[[File:Sheeptchi_Paradise_Field_sprite.png|center]]
+|[[File:Sheeptchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Lick Species [[File:LickYoung Paradise Field sprite.png]]
+|-
+|[[Leopatchi]]
+|[[File:Leopatchi_paradise.png|center|90x90px]]
+|[[File:Leopatchi_Paradise_Field_sprite.png|center]]
+|[[File:Leopatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Sebiretchi]]
+|[[File:Sebiretchi_paradise.png|center|85x85px]]
+|[[File:Sebiretchi_Paradise_Field_sprite.png|center]]
+|[[File:Sebiretchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|Predator
+|-
+|[[Elizardotchi]]
+|[[File:Elizardotchi_paradise.png|center|94x94px]]
+|[[File:Elizardotchi_Paradise_Field_sprite.png|center]]
+|[[File:Elizardotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Heavytchi]]
+|[[File:Heavytchi_paradise.png|center|76x76px]]
+|[[File:Heavytchi_Paradise_Field_sprite.png|center]]
+|[[File:Heavytchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 30 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Sprout Species [[File:SproutYoung_Paradise_Field_sprite.png]]
+|-
+|[[Flowertchi|Furawatchi]]
+|[[File:Furawatchi_Paradise_Artwork.png|center|82x82px]]
+|[[File:Furawatchi_Paradise_small_sprite.png|center]]
+|[[File:Furawatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Potsunentchi]]
+|[[File:Potsunentchi_paradise.png|center|80x80px]]
+|[[File:Potsunentchi_Paradise_Field_sprite.png|center]]
+|[[File:Potsunentchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|Prey
+|-
+|[[Tustustchi]]
+|[[File:Tustustchi_paradise.png|center|95x95px]]
+|[[File:Tustustchi_Paradise_Field_sprite.png|center]]
+|[[File:Tustustchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Shigemi-san]]
+|[[File:Shigemisan_paradise.png|center|89x89px]]
+|[[File:Shigemi-san_Paradise_Field_sprite.png|center]]
+|[[File:Shigemi-san_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |??? Species [[File:RoarYoung_Paradise_Field_sprite.png]] [[File:ToddleYoung Paradise Field sprite.png]] [[File:LickYoung Paradise Field sprite.png]]
+|-
+|[[Chodracotchi]]
+|[[File:Chodracotchi_paradise.png|center|95x95px]]
+|[[File:Chodracotchi_Paradise_Field_sprite.png|center]]
+|[[File:Chodracotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* Connect a Pink Land version with two different versions during the Young Stage
+* Cannot evolve from Sprout Young
+|No
+|}
+
+==== Water Field [[File:TamaParadise_WaterIcon.png|30x30px]] ====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+!Predator or Prey?
+|-
+! colspan="7" |Glide Species [[File:GlideYoung Paradise Field sprite.png]]
+|-
+|[[Irukatchi]]
+|[[File:Irukatchi_paradise.png|center|90x90px]]
+|[[File:Irukatchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Irukatchi_Paradise_Sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kametchi]]
+|[[File:Kametchi_paradise.png|center|90x90px]]
+|[[File:Kametchi_Paradise_Field_sprite.png|center]]
+|[[File:Kametchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kujiratchi]]
+|[[File:Kujiratchi_paradise.png|center|85x85px]]
+|[[File:Kujiratchi_Paradise_Field_sprite.png|center]]
+|[[File:Kujiratchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Uruotchi]]
+|[[File:Uruotchi_paradise.png|center|80x80px]]
+|[[File:Uruotchi_Paradise_Field_sprite.png|center]]
+|[[File:Uruotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Leap Species [[File:LeapYoung_Paradise_Field_sprite.png]]
+|-
+|[[Axolopatchi]]
+|[[File:Axolopatchi_paradise.png|center|99x99px]]
+|[[File:Axolopatchi_Paradise_Field_sprite.png|center]]
+|[[File:Axolopatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Imoritchi]]
+|[[File:Imoritchi_paradise.png|center|90x90px]]
+|[[File:Imoritchi_Paradise_Field_sprite.png|center]]
+|[[File:Imoritchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kawazutchi]]
+|[[File:Kawazutchi_paradise.png|center|82x82px]]
+|[[File:Kawazutchi_Paradise_Field_sprite.png|center]]
+|[[File:KawazutchiSprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Beavertchi]]
+|[[File:Beavertchi_paradise.png|center|87x87px]]
+|[[File:Beavertchi_Paradise_Field_sprite.png|center]]
+|[[File:Beavertchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 30 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Paddle Species [[File:PaddleYoung_Paradise_Field_sprite.png]]
+|-
+|[[Tachutchi]]
+|[[File:Tachutchi_paradise.png|center|85x85px]]
+|[[File:Tachutchi_Paradise_Field_sprite.png|center]]
+|[[File:Tachutchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Sharktchi]]
+|[[File:Sharktchi_paradise.png|center|94x94px]]
+|[[File:Sharktchi_Paradise_Field_sprite.png|center]]
+|[[File:Sharktchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 20 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|Predator
+|-
+|[[Ankotchi]]
+|[[File:Ankotchi_paradise.png|center|87x87px]]
+|[[File:Ankotchi_Paradise_Field_sprite.png|center]]
+|[[File:Ankotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Otototchi]]
+|[[File:Otototchi_paradise.png|center|81x81px]]
+|[[File:Otototchi_Paradise_Field_sprite.png|center]]
+|[[File:Otototchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 30 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|Prey
+|-
+! colspan="7" |Float Species [[File:FloatYoung Paradise Field sprite.png]]
+|-
+|[[Kuraratchi]]
+|[[File:Kuraratchi_paradise.png|center|90x90px]]
+|[[File:Kuraratchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuraratchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|Prey
+|-
+|[[Mendakotchi]]
+|[[File:Mendakotchi_paradise.png|center|76x76px]]
+|[[File:Mendakotchi_Paradise_Field_sprite.png|center]]
+|[[File:Mendakotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Amefuratchi]]
+|[[File:Amefuratchi_paradise.png|center|90x90px]]
+|[[File:Amefuratchi_Paradise_Field_sprite.png|center]]
+|[[File:Amefuratchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Gusokutchi]]
+|[[File:Gusokutchi_paradise.png|center|79x79px]]
+|[[File:Gusokutchi_Paradise_Field_sprite.png|center]]
+|[[File:Gusokutchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 40 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |??? Species [[File:GlideYoung Paradise Field sprite.png]] [[File:LeapYoung_Paradise_Field_sprite.png]] [[File:PaddleYoung_Paradise_Field_sprite.png]]
+|-
+|[[Mermarintchi]]
+|[[File:Mermarintchi_paradise.png|center|81x81px]]
+|[[File:Mermarintchi_Paradise_Field_sprite.png|center]]
+|[[File:Mermarintchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* Connect a Blue Water version with two different versions during the Young Stage
+* Cannot evolve from Float Young
+|No
+|}
+
+==== Sky Field [[File:TamaParadise_SkyIcon.png|30x30px]] ====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+!Predator or Prey?
+|-
+! colspan="7" |Flap Species [[File:FlapYoung_Paradise_Field_sprite.png]]
+|-
+|[[Horhotchi]]
+|[[File:Horhotchi_paradise.png|center|77x77px]]
+|[[File:Horhotchi_small_sprite.png|center]]
+|[[File:Horhotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Mongatchi]]
+|[[File:Mongatchi_Paradise_Artwork.png|center|89x89px]]
+|[[File:Mongatchi_Paradise_Field_sprite.png|center]]
+|[[File:Mongatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Eagletchi]]
+|[[File:Eagletchi_paradise.png|center|79x79px]]
+|[[File:Eagletchi_Paradise_Field_sprite.png|center]]
+|[[File:Eagletchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 30 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Batchi]]
+|[[File:Batchi_paradise.png|center|100x100px]]
+|[[File:Batchi_Paradise_Field_sprite.png|center]]
+|[[File:Batchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Chirp Species [[File:ChirpYoung_Paradise_Field_sprite.png]]
+|-
+|[[Peacotchi]]
+|[[File:Peacotchi_paradise.png|center|90x90px]]
+|[[File:Peacotchi_Paradise_Field_sprite.png|center]]
+|[[File:Peacotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Batatchi]]
+|[[File:Batatchi_paradise.png|center|95x95px]]
+|[[File:Batatchi_Paradise_Field_sprite.png|center]]
+|[[File:Batatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kuchipatchi]]
+|[[File:Kuchipatchi_paradise.png|center|78x78px]]
+|[[File:Kuchipatchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuchipatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 30 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Kiwitchi (2025)|Kiwitchi]]
+|[[File:Kiwitchi_paradise.png|center|78x78px]]
+|[[File:Kiwitchi_Paradise_small_sprite.png|center]]
+|[[File:Kiwitchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Flutter Species [[File:BumbleYoung_Paradise_Field_sprite.png]]
+|-
+|[[Papillotchi]]
+|[[File:Papillotchi_paradise.png|center|81x81px]]
+|[[File:Papillotchi_Paradise_Field_sprite.png|center]]
+|[[File:Papillotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kabutotchi]]
+|[[File:Kabutotchi_paradise.png|center|90x90px]]
+|[[File:Kabutotchi_Paradise_Field_sprite.png|center]]
+|[[File:Kabutotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|Prey
+|-
+|[[Tentotchi]]
+|[[File:Tentotchi_paradise.png|center|97x97px]]
+|[[File:Tentotchi_Paradise_Field_sprite.png|center]]
+|[[File:Tentotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|Prey
+|-
+|[[Hatchitchi]]
+|[[File:Hatchitchi_paradise.png|center|80x80px]]
+|[[File:Hatchitchi_Paradise_Field_sprite.png|center]]
+|[[File:Hatchitchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Mineral Species [[File:RockyYoung_Paradise_Field_sprite.png]]
+|-
+|[[Gemtchi]]
+|[[File:Gemtchi_paradise.png|center|83x83px]]
+|[[File:Gemtchi_Paradise_Field_sprite.png|center]]
+|[[File:Gemtchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Oretatchi]]
+|[[File:Oretatchi_paradise.png|center|89x89px]]
+|[[File:Oretatchi_Paradise_Field_sprite.png|center]]
+|[[File:Oretatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Ishikorotchi]]
+|[[File:Ishikorotchi_paradise.png|center|86x86px]]
+|[[File:Ishikorotchi_Paradise_Field_sprite.png|center]]
+|[[File:Ishikorotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Magmatchi]]
+|[[File:Magmatchi_paradise.png|center|81x81px]]
+|[[File:Magmatchi_Paradise_Field_sprite.png|center]]
+|[[File:Magmatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |??? Species [[File:FlapYoung_Paradise_Field_sprite.png]] [[File:ChirpYoung_Paradise_Field_sprite.png]] [[File:BumbleYoung_Paradise_Field_sprite.png]]
+|-
+|[[Yayacorntchi]]
+|[[File:Yayacorntchi_paradise.png|center|83x83px]]
+|[[File:Yayacorntchi_Paradise_Field_sprite.png|center]]
+|[[File:Yayacorntchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* Connect a Purple Sky version with two different versions during the Young Stage
+* Cannot evolve from Rocky Young
+|No
+|}
+
+==== Any Field ====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+|-
+|[[Bbmarutchi]]
+|[[File:Bbmarutchi_Paradise_Artwork.png|center|71x71px]]
+|[[File:Bbmarutchi_Paradise_Field_sprite.png|center]]
+|[[File:Bbmarutchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 5 minutes
+* '''Happiness''': Drops by one every 10 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* Evolves after 4 hours in the Baby stage by maintaining less than four of a single Field Cell type (e.g. switching Tama Fields just before 15 minutes)
+* Can also be obtained from the Kid stage by consistently switching fields and preventing evolution
+* Cannot breed with other adults
+|}
+
+== Jade Forest Version ==
+The Jade Forest version functions near-identically to the previous three versions. Users start in the [[Tama Field#Forest Field|Forest Field]] and unlock the Land Field and Water Field at later Planet Levels. The Sky Field is not present whatsoever, with most exclusive characters from it not appearing on the device.
+
+=== Baby Stage ===
+The rate of neediness is as follows:
+* '''Hunger''': Drops by one every 3 minutes
+* '''Happiness''': Drops by one every 5 minutes
+* '''Sickness''': Always gets sick a single time 10 minutes after hatching
+
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+|[[Babymarutchi]]
+|[[File:Babymarutchi.png|center|60x60px]]
+|[[File:Babymarutchi_small_sprite.png|center]]
+|[[File:Babymarutchi_neutral.png|center]]
+|
+* Always hatches from an egg
+* Evolution is prompted upon obtaining 4 of a single field cell type
+* Automatically evolves if the evolution prompt is missed twice, or after 4 total hours
+|}
+
+=== Kid Stage ===
+The three Tama Cell types are bamboo [[File:ForestFieldCellIcon.png]] for Forest, leaves [[File:LandFieldCellIcon.png]] for Land and bubbles [[File:WaterFieldCellIcon.png]] for Water. Notably, Forest Kid has an increased sickness chance of 40% instead of the usual 35%.
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+|-
+|[[Forest Kid]]
+|[[File:ForestKidParadiseArtwork.png|center|62x62px]]
+|[[File:ForestKid_Paradise_Field_sprite.png|center]]
+|[[File:ForestKid_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Decreases by one every 45 minutes
+* '''Happiness''': Decreases by one every 20 minutes
+* '''Sickness''': 40% chance after a care mistake
+|
+* Raise Babymarutchi in the [[Tama Field#Forest Field|Forest Field]]
+* Evolution is prompted when there are 4 bamboo [[File:ForestFieldCellIcon.png]] icons in its Tama Cells
+|-
+|[[Land Kid]]
+|[[File:Land_Kid.png|center|63x63px]]
+|[[File:LandKid_small_sprite.png|center]]
+|[[File:Landkid_sprite.png|center]]
+|
+* '''Hunger''': Decreases by one every 45 minutes
+* '''Happiness''': Decreases by one every 20 minutes
+* '''Sickness''': 35% chance after a care mistake
+|
+* Raise Babymarutchi in the [[Tama Field#Land Field|Land Field]]
+* Evolution is prompted when there are 4 leaf [[File:LandFieldCellIcon.png]] icons in its Tama Cells
+|-
+|[[Water Kid]]
+|[[File:Water_Kid.png|center|70x70px]]
+|[[File:WaterKid_small_sprite.png|center]]
+|[[File:WaterKid_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Decreases by one every 45 minutes
+* '''Happiness''': Decreases by one every 20 minutes
+* '''Sickness''': 35% chance after a care mistake
+|
+* Raise Babymarutchi in the [[Tama Field#Water Field|Water Field]]
+* Evolution is prompted when there are 4 bubble [[File:WaterFieldCellIcon.png]] icons in its Tama Cells
+|}
+
+=== Young Stage ===
+Despite having the same names as other species of Young, the Forest variants can only evolve into adults exclusive to the Forest Field. Thus, raising one only fills out their entry present in the "Forest" section of the Tama File.
+
+In addition to the Land and Water Field food types, the Jade Forest version has three unique food types obtainable in the Forest Field. These are:
+
+* [[File:DuckCellIcon.png]] = Peking Meat: Obtained from Chashu Pork, Peking Meat, or Warm Buns.
+* [[File:BambooGrassCellIcon.png]] = Bamboo Grass: Obtained from Bamboo Grass, Sesame Leaves, Bamboo Leaf Rice Cake, or Sesame Pancake.
+* [[File:PomegranateCellIcon.png]] = Pomegranate: Obtained from Persimmon, Pomegranate, or Che Thai.
+
+: (Point values for each food can be found here: ''[[Tamagotchi Paradise/Item list#Meals|Tamagotchi Paradise/Item list]]'')
+
+<nowiki>*</nowiki>Feeding only meals with no point value, such as the default Pellets, or having equal amounts of different food types present in the cell will result in a diet that is indeterminate and defaults to a certain species for each group (Sprout Young for Land, Float Young for Water, Forest Sprout Young for Forest).
+
+The rate of neediness for all Young characters is as follows:
+
+* '''Hunger''': Decreases by one every 60 minutes
+* '''Happiness''': Decreases by one every 30 minutes
+* '''Sickness''': 35% chance after a care mistake
+
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Species
+!Obtaining
+!Notes
+|-
+! colspan="7" |Forest Field [[File:TamagotchiParadiseJadeForestIcon.png|30x30px]]
+|-
+|[[Roar Young#Forest Variant|Roar Young]]
+|[[File:ForestRoarYoungParadiseArtwork.png|center|75x75px]]
+|[[File:ForestRoarYoung_Paradise_Field_sprite.png|center]]
+|[[File:ForestRoarYoung_Paradise_sprite.png|center]]
+|Roar
+|
+* Raise a Forest Kid in the Forest Field
+* Have majority Peking Meat [[File:DuckCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Toddle Young#Forest Variant|Toddle Young]]
+|[[File:ForestToddleYoungParadiseArtwork.png|center|75x75px]]
+|[[File:ForestToddleYoung_Paradise_Field_sprite.png|center]]
+|[[File:ForestToddleYoung_Paradise_sprite.png|center]]
+|Toddle
+|
+* Raise a Forest Kid in the Forest Field
+* Have majority Bamboo Grass [[File:BambooGrassCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Chirp Young#Forest Variant|Chirp Young]]
+|[[File:ForestChirpYoungParadiseArtwork.png|center|75x75px]]
+|[[File:ForestChirpYoung_Paradise_Field_sprite.png|center]]
+|[[File:ForestChirpYoung_Paradise_sprite.png|center]]
+|Chirp
+|
+* Raise a Forest Kid in the Forest Field
+* Have majority Pomegranate [[File:PomegranateCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Sprout Young#Forest Variant|Sprout Young]]
+|[[File:ForestSproutYoungParadiseArtwork.png|center|65x65px]]
+|[[File:ForestSproutYoung_Paradise_Field_sprite.png|center]]
+|[[File:ForestSproutYoung_Paradise_sprite.png|center]]
+|Sprout
+|
+* Appears if a Forest Kid's diet is indeterminate*
+|
+* Cannot evolve into Tatsutchi
+|-
+! colspan="7" |Land Field [[File:TamaField_LandIcon.png|30x30px]]
+|-
+|[[Roar Young]]
+|[[File:Roar_young.png|center|70x70px]]
+|[[File:RoarYoung_Paradise_Field_sprite.png|center]]
+|[[File:Roaryoung_idle_sprite.png|center]]
+|Roar
+|
+* Raise a Land Kid in the Land Field
+* Have majority Meat [[File:MeatCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Toddle Young]]
+|[[File:Toddle_Young.png|center|76x76px]]
+|[[File:ToddleYoung_Paradise_Field_sprite.png|center]]
+|[[File:ToddleYoung_Paradise_sprite.png|center]]
+|Toddle
+|
+* Raise a Land Kid in the Land Field
+* Have majority Carrot [[File:CarrotCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Lick Young]]
+|[[File:Lick_Young.png|center|70x70px]]
+|[[File:LickYoung_Paradise_Field_sprite.png|center]]
+|[[File:LickYoung_Paradise_sprite.png|center]]
+|Lick
+|
+* Raise a Land Kid in the Land Field
+* Have majority Worm [[File:MealWormCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Sprout Young]]
+|[[File:Sprout_Young.png|center|70x70px]]
+|[[File:SproutYoung_Paradise_Field_sprite.png|center]]
+|[[File:SproutYoung_Paradise_sprite.png|center]]
+|Sprout
+|
+* Appears if a Land Kid's diet is indeterminate*
+|
+|-
+! colspan="7" |Water Field [[File:TamaParadise_WaterIcon.png|30x30px]]
+|-
+|[[Glide Young]]
+|[[File:Glide_Young.png|center|86x86px]]
+|[[File:GlideYoung_Paradise_Field_sprite.png|center]]
+|[[File:GlideYoung_Paradise_sprite.png|center]]
+|Glide
+|
+* Raise a Water Kid in the Water Field
+* Have majority Seafood [[File:SeafoodCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Leap Young]]
+|[[File:Leap_Young.png|center|85x85px]]
+|[[File:LeapYoung_Paradise_Field_sprite.png|center]]
+|[[File:LeapYoung_Paradise_sprite.png|center]]
+|Leap
+|
+* Raise a Water Kid in the Water Field
+* Have majority Seaweed [[File:SeaweedCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Paddle Young]]
+|[[File:Paddle_Young.png|center|88x88px]]
+|[[File:PaddleYoung_Paradise_Field_sprite.png|center]]
+|[[File:PaddleYoung_Paradise_sprite.png|center]]
+|Paddle
+|
+* Raise a Water Kid in the Water Field
+* Have majority Plankton [[File:PlanktonCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Float Young]]
+|[[File:Float_Young.png|center|65x65px]]
+|[[File:FloatYoung_Paradise_Field_sprite.png|center]]
+|[[File:FloatYoung_Paradise_sprite.png|center]]
+|Float
+|
+* Appears if a Water Kid's diet is indeterminate*
+|
+|}
+
+=== Adult Stage ===
+
+==== Forest Field [[File:TamagotchiParadiseJadeForestIcon.png|30x30px]] ====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+!Predator or Prey?
+|-
+! colspan="7" |Roar Species [[File:ForestRoarYoung_Paradise_Field_sprite.png]]
+|-
+|[[Horhotchi#Forest Horhotchi|Forest Horhotchi]]
+|[[File:ForestHorhotchiFaceForward_Artwork.png|center|80x80px]]
+|[[File:ForestHorhotchi_Paradise_Field_sprite.png|center]]
+|[[File:ForestHorhotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Konkotchi]]
+|[[File:KonkotchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Konkotchi_Paradise_Field_sprite.png|center]]
+|[[File:Konkotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Tigaotchi]]
+|[[File:TigaotchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Tigaotchi_Paradise_Field_sprite.png|center]]
+|[[File:Tigaotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 30 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Tanoontchi]]
+|[[File:TanoontchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Tanoontchi_Paradise_Field_sprite.png|center]]
+|[[File:Tanoontchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Toddle Species [[File:ForestToddleYoung_Paradise_Field_sprite.png]]
+|-
+|[[Lessapantchi]]
+|[[File:LessapantchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Lessapantchi_Paradise_Field_sprite.png|center]]
+|[[File:Lessapantchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kanokotchi]]
+|[[File:KanokotchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Kanokotchi_Paradise_Field_sprite.png|center]]
+|[[File:Kanokotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Suigyutchi]]
+|[[File:SugyutchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Suigyutchi_Paradise_Field_sprite.png|center]]
+|[[File:Suigyutchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Panbootchi]]
+|[[File:PanbootchiFaceForward_Artwork.png|center|85x85px]]
+|[[File:Panbootchi_Paradise_Field_sprite.png|center]]
+|[[File:Panbootchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Chirp Species [[File:ForestChirpYoung_Paradise_Field_sprite.png]]
+|-
+|[[Kachitchi]]
+|[[File:KachitchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Kachitchi_Paradise_Field_sprite.png|center]]
+|[[File:Kachitchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Tokipatchi]]
+|[[File:TokipatchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Tokipatchi_Paradise_Field_sprite.png|center]]
+|[[File:Tokipatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kuchipatchi]]
+|[[File:Kuchipatchi_paradise.png|center|78x78px]]
+|[[File:Kuchipatchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuchipatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 30 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Sparrotchi]]
+|[[File:SparrotchiFaceForward_Artwork.png|center|75x75px]]
+|[[File:Sparrotchi_Paradise_Field_sprite.png|center]]
+|[[File:Sparrotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Sprout Species [[File:ForestSproutYoung_Paradise_Field_sprite.png]]
+|-
+|[[Shiitaketchi]]
+|[[File:ShitaketchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Shiitaketchi_Paradise_Field_sprite.png|center]]
+|[[File:Shiitaketchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Peatchi]]
+|[[File:PeatchiFaceForward_Artwork.png|center|85x85px]]
+|[[File:Peatchi_Paradise_Field_sprite.png|center]]
+|[[File:Peatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|Prey
+|-
+|[[Nappatchi]]
+|[[File:NappatchiFaceForward.png|center|100x100px]]
+|[[File:Nappatchi_Paradise_Field_sprite.png|center]]
+|[[File:Nappatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Rushraditchi]]
+|[[File:RushraditchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Rushraditchi_Paradise_Field_sprite.png|center]]
+|[[File:Rushraditchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|Prey
+|-
+! colspan="7" |??? Species [[File:ForestRoarYoung_Paradise_Field_sprite.png]] [[File:ForestToddleYoung_Paradise_Field_sprite.png]] [[File:ForestChirpYoung_Paradise_Field_sprite.png]]
+|-
+|[[Tatsutchi]]
+|[[File:Tatsutchi_Front-Facing_Artwork.png|center|100x100px]]
+|[[File:Tatsutchi_Paradise_Field_sprite.png|center]]
+|[[File:Tatsutchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* Connect a Jade Forest version with two different versions during the Young Stage
+* Cannot evolve from a Forest Sprout Young
+|No
+|}
+
+==== Land Field [[File:TamaField_LandIcon.png|30x30px]] ====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+!Predator or Prey?
+|-
+! colspan="7" |Roar Species [[File:RoarYoung_Paradise_Field_sprite.png]]
+|-
+|[[Meowtchi]]
+|[[File:Meowtchi.png|center|92x92px]]
+|[[File:Meowtchi_Small_Sprite.png|center]]
+|[[File:Meowtchi_Neutral_Sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Pochitchi]]
+|[[File:Pochitchi_(Paradise).png|center|79x79px]]
+|[[File:Pochitchi_Paradise_Field_sprite.png|center]]
+|[[File:Pochitchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Gumax]]
+|[[File:Gumax_paradise.png|center|90x90px]]
+|[[File:Gumax_Paradise_Mini_Sprite.png|center]]
+|[[File:Gumax_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 30 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Ratchi]]
+|[[File:Ratchi_paradise.png|center|87x87px]]
+|[[File:Rattchi_Paradise_Mini_Sprite.png|center]]
+|[[File:RatchiSpriteParadise.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|Prey
+|-
+! colspan="7" |Toddle Species [[File:ToddleYoung Paradise Field sprite.png]]
+|-
+|[[Mametchi]]
+|[[File:Mametchi_paradise.png|center|88x88px]]
+|[[File:Mametchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Mametchi_neutral.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Mimitchi]]
+|[[File:Mimitchi_paradise.png|center|90x90px]]
+|[[File:Mimitchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Mimitchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Molmotchi]]
+|[[File:Molmotchi_paradise.png|center|90x90px]]
+|[[File:Molmotchi_Paradise_Field_sprite.png|center]]
+|[[File:Molmotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Sheeptchi]]
+|[[File:Sheeptchi_paradise.png|center|102x102px]]
+|[[File:Sheeptchi_Paradise_Field_sprite.png|center]]
+|[[File:Sheeptchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Lick Species [[File:LickYoung Paradise Field sprite.png]]
+|-
+|[[Leopatchi]]
+|[[File:Leopatchi_paradise.png|center|90x90px]]
+|[[File:Leopatchi_Paradise_Field_sprite.png|center]]
+|[[File:Leopatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Sebiretchi]]
+|[[File:Sebiretchi_paradise.png|center|85x85px]]
+|[[File:Sebiretchi_Paradise_Field_sprite.png|center]]
+|[[File:Sebiretchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|Predator
+|-
+|[[Elizardotchi]]
+|[[File:Elizardotchi_paradise.png|center|94x94px]]
+|[[File:Elizardotchi_Paradise_Field_sprite.png|center]]
+|[[File:Elizardotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Heavytchi]]
+|[[File:Heavytchi_paradise.png|center|76x76px]]
+|[[File:Heavytchi_Paradise_Field_sprite.png|center]]
+|[[File:Heavytchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 30 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Sprout Species [[File:SproutYoung_Paradise_Field_sprite.png]]
+|-
+|[[Flowertchi|Furawatchi]]
+|[[File:Furawatchi_Paradise_Artwork.png|center|82x82px]]
+|[[File:Furawatchi_Paradise_small_sprite.png|center]]
+|[[File:Furawatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Potsunentchi]]
+|[[File:Potsunentchi_paradise.png|center|80x80px]]
+|[[File:Potsunentchi_Paradise_Field_sprite.png|center]]
+|[[File:Potsunentchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|Prey
+|-
+|[[Tustustchi]]
+|[[File:Tustustchi_paradise.png|center|95x95px]]
+|[[File:Tustustchi_Paradise_Field_sprite.png|center]]
+|[[File:Tustustchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Shigemi-san]]
+|[[File:Shigemisan_paradise.png|center|89x89px]]
+|[[File:Shigemi-san_Paradise_Field_sprite.png|center]]
+|[[File:Shigemi-san_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|}
+
+==== Water Field [[File:TamaParadise_WaterIcon.png|30x30px]] ====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+!Predator or Prey?
+|-
+! colspan="7" |Glide Species [[File:GlideYoung Paradise Field sprite.png]]
+|-
+|[[Irukatchi]]
+|[[File:Irukatchi_paradise.png|center|90x90px]]
+|[[File:Irukatchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Irukatchi_Paradise_Sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kametchi]]
+|[[File:Kametchi_paradise.png|center|90x90px]]
+|[[File:Kametchi_Paradise_Field_sprite.png|center]]
+|[[File:Kametchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kujiratchi]]
+|[[File:Kujiratchi_paradise.png|center|85x85px]]
+|[[File:Kujiratchi_Paradise_Field_sprite.png|center]]
+|[[File:Kujiratchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Uruotchi]]
+|[[File:Uruotchi_paradise.png|center|80x80px]]
+|[[File:Uruotchi_Paradise_Field_sprite.png|center]]
+|[[File:Uruotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Leap Species [[File:LeapYoung_Paradise_Field_sprite.png]]
+|-
+|[[Axolopatchi]]
+|[[File:Axolopatchi_paradise.png|center|99x99px]]
+|[[File:Axolopatchi_Paradise_Field_sprite.png|center]]
+|[[File:Axolopatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Imoritchi]]
+|[[File:Imoritchi_paradise.png|center|90x90px]]
+|[[File:Imoritchi_Paradise_Field_sprite.png|center]]
+|[[File:Imoritchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kawazutchi]]
+|[[File:Kawazutchi_paradise.png|center|82x82px]]
+|[[File:Kawazutchi_Paradise_Field_sprite.png|center]]
+|[[File:KawazutchiSprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Beavertchi]]
+|[[File:Beavertchi_paradise.png|center|87x87px]]
+|[[File:Beavertchi_Paradise_Field_sprite.png|center]]
+|[[File:Beavertchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 30 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Paddle Species [[File:PaddleYoung_Paradise_Field_sprite.png]]
+|-
+|[[Tachutchi]]
+|[[File:Tachutchi_paradise.png|center|85x85px]]
+|[[File:Tachutchi_Paradise_Field_sprite.png|center]]
+|[[File:Tachutchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Sharktchi]]
+|[[File:Sharktchi_paradise.png|center|94x94px]]
+|[[File:Sharktchi_Paradise_Field_sprite.png|center]]
+|[[File:Sharktchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 20 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|Predator
+|-
+|[[Ankotchi]]
+|[[File:Ankotchi_paradise.png|center|87x87px]]
+|[[File:Ankotchi_Paradise_Field_sprite.png|center]]
+|[[File:Ankotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Otototchi]]
+|[[File:Otototchi_paradise.png|center|81x81px]]
+|[[File:Otototchi_Paradise_Field_sprite.png|center]]
+|[[File:Otototchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 30 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|Prey
+|-
+! colspan="7" |Float Species [[File:FloatYoung Paradise Field sprite.png]]
+|-
+|[[Kuraratchi]]
+|[[File:Kuraratchi_paradise.png|center|90x90px]]
+|[[File:Kuraratchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuraratchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|Prey
+|-
+|[[Mendakotchi]]
+|[[File:Mendakotchi_paradise.png|center|76x76px]]
+|[[File:Mendakotchi_Paradise_Field_sprite.png|center]]
+|[[File:Mendakotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Amefuratchi]]
+|[[File:Amefuratchi_paradise.png|center|90x90px]]
+|[[File:Amefuratchi_Paradise_Field_sprite.png|center]]
+|[[File:Amefuratchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Gusokutchi]]
+|[[File:Gusokutchi_paradise.png|center|79x79px]]
+|[[File:Gusokutchi_Paradise_Field_sprite.png|center]]
+|[[File:Gusokutchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 40 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|}
+
+==== Any Field ====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+|-
+|[[Bbmarutchi]]
+|[[File:Bbmarutchi_Paradise_Artwork.png|center|71x71px]]
+|[[File:Bbmarutchi_Paradise_Field_sprite.png|center]]
+|[[File:Bbmarutchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 5 minutes
+* '''Happiness''': Drops by one every 10 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* Evolves after 4 hours in the Baby stage by maintaining less than four of a single Field Cell type (e.g. switching Tama Fields just before 15 minutes)
+* Can also be obtained from the Kid stage by consistently switching fields and preventing evolution
+* Cannot breed with other adults
+|}
+
+== Tropics and Glacier Versions ==
+The Orange Tropics and White Glacier versions start in the [[Tama Field#Tropical Field|Tropical Field]] and [[Tama Field#Ice Field|Ice Field]] respectively, with the other of the two and the Forest Field unlocking at later Planet Levels. The Land, Water and Sky Fields are not present whatsoever, with most exclusive characters from it not appearing on the device.
+
+=== Baby Stage ===
+The rate of neediness is as follows:
+* '''Hunger''': Drops by one every 3 minutes
+* '''Happiness''': Drops by one every 5 minutes
+* '''Sickness''': Always gets sick a single time 10 minutes after hatching
+
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+|[[Babymarutchi]]
+|[[File:Babymarutchi.png|center|60x60px]]
+|[[File:Babymarutchi_small_sprite.png|center]]
+|[[File:Babymarutchi_neutral.png|center]]
+|
+* Always hatches from an egg
+* Evolution is prompted upon obtaining 4 of a single field cell type
+* Automatically evolves if the evolution prompt is missed twice, or after 4 total hours
+|}
+
+=== Kid Stage ===
+The three Tama Cell types are hibiscuses [[File:TropicalField Cell Icon Paradise sprite.png]] for Tropical, snowflakes [[File:IceField Cell Icon Paradise sprite.png]] for Ice and bamboo [[File:ForestFieldCellIcon.png]] for Forest.
+
+The rate of neediness for Kids are:
+* '''Hunger''': Decreases by one every 45 minutes
+* '''Happiness''': Decreases by one every 20 minutes
+* '''Sickness''': 40% chance after a care mistake
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+|[[Tropical Kid]]
+|[[File:TropicalKidParadiseArtwork.png|center|62x62px]]
+|[[File:TropicalKid_Paradise_Field_sprite.png|center]]
+|[[File:TropicalKid Paradise sprite.png|center]]
+|
+* Raise Babymarutchi in the [[Tama Field#Tropical Field|Tropical Field]]
+* Evolution is prompted when there are 4 hibiscus [[File:TropicalField Cell Icon Paradise sprite.png]] icons in its Tama Cells
+|-
+|[[Frozen Kid]]
+|[[File:FrozenKidParadiseArtwork.png|center|64x64px]]
+|[[File:FrozenKid_Paradise_Field_sprite.png|center]]
+|[[File:FrozenKid Paradise sprite.png|center]]
+|
+* Raise Babymarutchi in the [[Tama Field#Ice Field|Ice Field]]
+* Evolution is prompted when there are 4 snowflake [[File:IceField Cell Icon Paradise sprite.png]] icons in its Tama Cells
+|-
+|[[Forest Kid]]
+|[[File:ForestKidParadiseArtwork.png|center|62x62px]]
+|[[File:ForestKid_Paradise_Field_sprite.png|center]]
+|[[File:ForestKid_Paradise_sprite.png|center]]
+|
+* Raise Babymarutchi in the [[Tama Field#Forest Field|Forest Field]]
+* Evolution is prompted when there are 4 bamboo [[File:ForestFieldCellIcon.png]] icons in its Tama Cells
+|-
+|}
+
+=== Young Stage ===
+Despite having the same names as other species of Young, the Tropical and Ice variants can only evolve into adults exclusive to the Tropical and Ice Fields respectively. Thus, raising one only fills out their entry present in the "Tropical" or "Ice" section of the Tama File.
+
+In addition to the Forest food types, the Tropics and Glacier versions have unique food types obtainable in the Tropical and Ice Fields. These are:
+* [[File:TropicalMeat Cell Icon Paradise sprite.png]] = Tropical Meat: Obtained from Tropical Steak, Tropical Patty, or Hawaiian Burger.
+* [[File:Banana Cell Icon Paradise sprite.png]] = Banana: Obtained from Tropical Fruits, Bananas, Fruit Jelly, or Banana on a Stick.
+* [[File:Butterflies Cell Icon Paradise sprite.png]] = Butterflies: Obtained from Butterfly Snacks, Meal Critters, or Butterfly Salad.
+* [[File:FrozenMeat Cell Icon Paradise sprite.png]] = Frozen Meat: Obtained from Frozen Meat, Canned Meat, or Beef Stroganoff.
+* [[File:NorthernSeafood Cell Icon Paradise sprite.png]] = Northern Seafood: Obtained from Northern Seafood, Salmon Roe, or Blinis.
+* [[File:RedBerries Cell Icon Paradise sprite.png]] = Red Berries: Obtained from Beets, Red Berries, Borscht, or Hot Tea with Jam.
+
+: (Point values for each food can be found here: ''[[Tamagotchi Paradise/Item list#Meals|Tamagotchi Paradise/Item list]]'')
+<nowiki>*</nowiki>Feeding only meals with no point value, such as the default Pellets, or having equal amounts of different food types present in the cell will result in a diet that is indeterminate and defaults to a certain species for each group (Tropical Sprout Young for Tropical, Frozen Float Young for Ice, Forest Sprout Young for Forest).
+
+The rate of neediness for all Young characters is as follows:
+
+* '''Hunger''': Decreases by one every 60 minutes
+* '''Happiness''': Decreases by one every 30 minutes
+* '''Sickness''': 35% chance after a care mistake
+
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Species
+!Obtaining
+!Notes
+|-
+! colspan="7" |Tropical Field [[File:TropicsLogo.png|30x30px]]
+|-
+|[https://tamagotchi.fandom.com/wiki/Roar_Young#Tropical_Variant Roar Young]
+|[[File:TropicalRoarYoungParadiseArtwork.png|center|85x85px]]
+|[[File:TropicalRoarYoung_Paradise_Field_sprite.png|center]]
+|[[File:TropicalRoarYoung Paradise sprite.png|center]]
+|Roar
+|
+* Raise a Tropical Kid in the Tropical Field
+* Have majority Tropical Meat [[File:TropicalMeat Cell Icon Paradise sprite.png]] icons in its Tama Cells
+|
+|-
+|[https://tamagotchi.fandom.com/wiki/Toddle_Young#Tropical_Variant Toddle Young]
+|[[File:TropicalToddleYoungParadiseArtwork.png|center|80x80px]]
+|[[File:TropicalToddleYoung_Paradise_Field_sprite.png|center]]
+|[[File:TropicalToddleYoung Paradise sprite.png|center]]
+|Toddle
+|
+* Raise a Tropical Kid in the Tropical Field
+* Have majority Banana [[File:Banana Cell Icon Paradise sprite.png]] icons in its Tama Cells
+|
+|-
+|[https://tamagotchi.fandom.com/wiki/Lick_Young#Tropical_Variant Lick Young]
+|[[File:TropicalLickYoungParadiseArtwork.png|center|85x85px]]
+|[[File:TropicalLickYoung_Paradise_Field_sprite.png|center]]
+|[[File:TropicalLickYoung Paradise sprite.png|center]]
+|Lick
+|
+* Raise a Tropical Kid in the Tropical Field
+* Have majority Butterflies [[File:Butterflies Cell Icon Paradise sprite.png]] icons in its Tama Cells
+|
+|-
+|[https://tamagotchi.fandom.com/wiki/Sprout_Young#Tropical_Variant Sprout Young]
+|[[File:TropicalSproutYoungParadiseArtwork.png|center|80x80px]]
+|[[File:TropicalSproutYoung_Paradise_Field_sprite.png|center]]
+|[[File:TropicalSproutYoung Paradise sprite.png|center]]
+|Sprout
+|
+* Appears if a Tropical Kid's diet is indeterminate*
+|
+* Cannot evolve into Manapatchi
+|-
+! colspan="7" |Ice Field [[File:GlacierLogo.png|30x30px]]
+|-
+|[https://tamagotchi.fandom.com/wiki/Roar_Young#Frozen_Variant Roar Young]
+|[[File:FrozenRoarYoungParadiseArtwork.png|center|85x85px]]
+|[[File:FrozenRoarYoung_Paradise_Field_sprite.png|center]]
+|[[File:FrozenRoarYoung Paradise sprite.png|center]]
+|Roar
+|
+* Raise a Frozen Kid in the Ice Field
+* Have majority Frozen Meat [[File:FrozenMeat Cell Icon Paradise sprite.png]] icons in its Tama Cells
+|
+|-
+|[https://tamagotchi.fandom.com/wiki/Glide_Young#Frozen_Variant Glide Young]
+|[[File:FrozenGlideYoungParadiseArtwork.png|center|86x86px]]
+|[[File:FrozenGlideYoung_Paradise_Field_sprite.png|center]]
+|[[File:FrozenGlideYoung Paradise sprite.png|center]]
+|Glide
+|
+* Raise a Frozen Kid in the Ice Field
+* Have majority Northern Seafood [[File:NorthernSeafood Cell Icon Paradise sprite.png]] icons in its Tama Cells
+|
+|-
+|[https://tamagotchi.fandom.com/wiki/Toddle_Young#Frozen_Variant Toddle Young]
+|[[File:FrozenToddleYoungParadiseArtwork.png|center|77x77px]]
+|[[File:FrozenToddleYoung_Paradise_Field_sprite.png|center]]
+|[[File:FrozenToddleYoung Paradise sprite.png|center]]
+|Toddle
+|
+* Raise a Frozen Kid in the Ice Field
+* Have majority Red Berries [[File:RedBerries Cell Icon Paradise sprite.png]] icons in its Tama Cells
+|
+|-
+|[https://tamagotchi.fandom.com/wiki/Float_Young#Frozen_Variant Float Young]
+|[[File:FrozenFloatYoungParadiseArtwork.png|center|84x84px]]
+|[[File:FrozenFloatYoung_Paradise_Field_sprite.png|center]]
+|[[File:FrozenFloatYoung Paradise sprite.png|center]]
+|Float
+|
+* Appears if a Frozen Kid's diet is indeterminate*
+|
+* Cannot evolve into Hobohorntchi
+|-
+! colspan="7" |Forest Field [[File:TamagotchiParadiseJadeForestIcon.png|30x30px]]
+|-
+|[[Roar Young#Forest Variant|Roar Young]]
+|[[File:ForestRoarYoungParadiseArtwork.png|center|75x75px]]
+|[[File:ForestRoarYoung_new_Paradise_Field_sprite.png|center]]
+|[[File:ForestRoarYoung new Paradise sprite.png|center]]
+|Roar
+|
+* Raise a Forest Kid in the Forest Field
+* Have majority Peking Meat [[File:DuckCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Toddle Young#Forest Variant|Toddle Young]]
+|[[File:ForestToddleYoungParadiseArtwork.png|center|75x75px]]
+|[[File:ForestToddleYoung_Paradise_Field_sprite.png|center]]
+|[[File:ForestToddleYoung_Paradise_sprite.png|center]]
+|Toddle
+|
+* Raise a Forest Kid in the Forest Field
+* Have majority Bamboo Grass [[File:BambooGrassCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Chirp Young#Forest Variant|Chirp Young]]
+|[[File:ForestChirpYoungParadiseArtwork.png|center|75x75px]]
+|[[File:ForestChirpYoung_Paradise_Field_sprite.png|center]]
+|[[File:ForestChirpYoung_Paradise_sprite.png|center]]
+|Chirp
+|
+* Raise a Forest Kid in the Forest Field
+* Have majority Pomegranate [[File:PomegranateCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Sprout Young#Forest Variant|Sprout Young]]
+|[[File:ForestSproutYoungParadiseArtwork.png|center|65x65px]]
+|[[File:ForestSproutYoung_Paradise_Field_sprite.png|center]]
+|[[File:ForestSproutYoung_Paradise_sprite.png|center]]
+|Sprout
+|
+* Appears if a Forest Kid's diet is indeterminate*
+|
+|-
+|}
+
+=== Adult Stage ===
+
+==== Tropical Field [[File:TropicsLogo.png|30x30px]] ====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+!Predator or Prey?
+|-
+! colspan="7" |Roar Species [[File:TropicalRoarYoung_Paradise_Field_sprite.png]]
+|-
+|[https://tamagotchi.fandom.com/wiki/Meowtchi#Tropical_Meowtchi Tropical Meowtchi]
+|[[File:TropicalMeowtchiParadiseArtwork.png|center|92x92px]]
+|[[File:TropicalMeowtchi_Paradise_Field_sprite.png|center]]
+|[[File:TropicalMeowtchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Madillotchi]]
+|[[File:MadillotchiParadiseArtwork.png|center|97x97px]]
+|[[File:Madillotchi_Paradise_Field_sprite.png|center]]
+|[[File:Madillotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Tarantytchi]]
+|[[File:TarantytchiParadiseArtwork.png|center|82x82px]]
+|[[File:Tarantytchi_Paradise_Field_sprite.png|center]]
+|[[File:Tarantytchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Crocotchi]]
+|[[File:CrocotchiParadiseArtwork.png|center|82x82px]]
+|[[File:Crocotchi_Paradise_Field_sprite.png|center]]
+|[[File:Crocotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 40 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|Predator
+|-
+! colspan="7" |Toddle Species [[File:TropicalToddleYoung_Paradise_Field_sprite.png]]
+|-
+|[[Mametchi/Other Forms#Tropical Mametchi|Tropical Mametchi]]
+|[[File:TropicalMametchiParadiseArtwork.png|center|85x85px]]
+|[[File:TropicalMametchi_Paradise_Field_sprite.png|center]]
+|[[File:TropicalMametchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Parorotchi]]
+|[[File:ParorotchiParadiseArtwork.png|center|86x86px]]
+|[[File:Parorotchi_Paradise_Field_sprite.png|center]]
+|[[File:Parorotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Tenatchi]]
+|[[File:TenatchiParadiseArtwork.png|center|84x84px]]
+|[[File:Tenatchi_Paradise_Field_sprite.png|center]]
+|[[File:Tenatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Namakemotchi]]
+|[[File:NamakemotchiParadiseArtwork.png|center|80x80px]]
+|[[File:Namakemotchi_Paradise_Field_sprite.png|center]]
+|[[File:Namakemotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|Prey
+|-
+! colspan="7" |Lick Species [[File:TropicalLickYoung_Paradise_Field_sprite.png]]
+|-
+|[[Kuikuitchi]]
+|[[File:KuikuitchiParadiseArtwork.png|center|83x83px]]
+|[[File:Kuikuitchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuikuitchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 30 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|Predator
+|-
+|[[Poizutchi]]
+|[[File:PoizutchiParadiseArtwork.png|center|80x80px]]
+|[[File:Poizutchi_Paradise_Field_sprite.png|center]]
+|[[File:Poizutchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Chameleotchi]]
+|[[File:Chameleotchi.png|center|81x81px]]
+|[[File:Chameleotchi_Paradise_Field_sprite.png|center]]
+|[[File:Chameleotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Iguanatchi]]
+|[[File:IguanatchiParadiseArtwork.png|center|95x95px]]
+|[[File:Iguanatchi_Paradise_Field_sprite.png|center]]
+|[[File:Iguanatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Sprout Species [[File:TropicalSproutYoung_Paradise_Field_sprite.png]]
+|-
+|[[Yashikitchi]]
+|[[File:YashikitchiParadiseArtwork.png|center|105x105px]]
+|[[File:Yashikitchi_Paradise_Field_sprite.png|center]]
+|[[File:Yashikitchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[https://tamagotchi.fandom.com/wiki/Potsunentchi#Tropical_Potsunentchi Tropical Potsunentchi]
+|[[File:TropicalPotsunentchiParadiseArtwork.png|center|86x86px]]
+|[[File:TropicalPotsunentchi_Paradise_Field_sprite.png|center]]
+|[[File:TropicalPotsunentchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|Prey
+|-
+|[[Ananatchi]]
+|[[File:AnanatchiParadiseArtwork.png|center|106x106px]]
+|[[File:Ananatchi_Paradise_Field_sprite.png|center]]
+|[[File:Ananatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|Prey
+|-
+|[[Avovotchi]]
+|[[File:AvovotchiParadiseArtwork.png|center|88x88px]]
+|[[File:Avovotchi_Paradise_Field_sprite.png|center]]
+|[[File:Avovotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |??? Species [[File:TropicalRoarYoung_Paradise_Field_sprite.png]] [[File:TropicalToddleYoung_Paradise_Field_sprite.png]] [[File:TropicalLickYoung_Paradise_Field_sprite.png]]
+|-
+|[[Manapatchi]]
+|[[File:ManapatchiParadiseArtwork.png|center|90x90px]]
+|[[File:Manapatchi_Paradise_Field_sprite.png|center]]
+|[[File:Manapatchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* Connect an Orange Tropics version with two different versions during the Young Stage
+* Cannot evolve from a Tropical Sprout Young
+|No
+|-
+|}
+
+==== Ice Field [[File:GlacierLogo.png|30x30px]] ====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+!Predator or Prey?
+|-
+! colspan="7" |Roar Species [[File:FrozenRoarYoung_Paradise_Field_sprite.png]]
+|-
+|[[Okojotchi]]
+|[[File:OkojotchiParadiseArtwork.png|center|86x86px]]
+|[[File:Okojotchi Paradise Field sprite.png|center]]
+|[[File:Okojotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Wolftchi]]
+|[[File:WolftchiParadiseArtwork.png|center|90x90px]]
+|[[File:Wolftchi Paradise Field sprite.png|center]]
+|[[File:Wolftchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Polakumatchi]]
+|[[File:PolakumatchiParadiseArtwork.png|center|83x83px]]
+|[[File:Polakumatchi Paradise Field sprite.png|center]]
+|[[File:Polakumatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 40 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Azaratchi]]
+|[[File:AzaratchiParadiseArtwork.png|center|80x80px]]
+|[[File:Azaratchi Paradise Field sprite.png|center]]
+|[[File:Azaratchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|Predator
+|-
+! colspan="7" |Glide Species [[File:FrozenGlideYoung_Paradise_Field_sprite.png]]
+|-
+|[[Irukatchi#Icy Irukatchi|Icy Irukatchi]]
+|[[File:ShiroIrukatchiParadiseArtwork.png|center|95x95px]]
+|[[File:IcyIrukatchi Paradise Field sprite.png|center]]
+|[[File:IcyIrukatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Ginjirotchi]]
+|[[File:GinjirotchiParadiseArtwork.png|center|81x81px]]
+|[[File:Ginjirotchi Paradise Field sprite.png|center]]
+|[[File:Ginjirotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Rakkotchi]]
+|[[File:RakkotchiParadiseArtwork.png|center|85x85px]]
+|[[File:Rakkotchi Paradise Field sprite.png|center]]
+|[[File:Rakkotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Hoppentchi]]
+|[[File:HoppentchiParadiseArtwork.png|center|91x91px]]
+|[[File:Hoppentchi Paradise Field sprite.png|center]]
+|[[File:Hoppentchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 30 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|Prey
+|-
+! colspan="7" |Toddle Species [[File:FrozenToddleYoung_Paradise_Field_sprite.png]]
+|-
+|[[Lemmingtchi]]
+|[[File:LemmingtchiParadiseArtwork.png|center|80x80px]]
+|[[File:Lemmingtchi Paradise Field sprite.png|center]]
+|[[File:Lemmingtchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|Prey
+|-
+|[[Moosetchi]]
+|[[File:MoosetchiParadiseArtwork.png|center|96x96px]]
+|[[File:Moosetchi Paradise Field sprite.png|center]]
+|[[File:Moosetchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Raichotchi]]
+|[[File:RaichotchiParadiseArtwork.png|center|95x95px]]
+|[[File:Raichotchi Paradise Field sprite.png|center]]
+|[[File:Raichotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Yukiusatchi]]
+|[[File:YukiusatchiParadiseArtwork.png|center|95x95px]]
+|[[File:Yukiusatchi Paradise Field sprite.png|center]]
+|[[File:Yukiusatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|Prey
+|-
+! colspan="7" |Float Species [[File:FrozenFloatYoung_Paradise_Field_sprite.png]]
+|-
+|[[Nerinetchi]]
+|[[File:NerinetchiParadiseArtwork.png|center|90x90px]]
+|[[File:Nerinetchi Paradise Field sprite.png|center]]
+|[[File:Nerinetchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Dangouotchi]]
+|[[File:DangouotchiParadiseArtwork.png|center|82x82px]]
+|[[File:Dangouotchi Paradise Field sprite.png|center]]
+|[[File:Dangouotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Yaytytchi]]
+|[[File:YaytytchiParadiseArtwork.png|center|114x114px]]
+|[[File:Yaytytchi Paradise Field sprite.png|center]]
+|[[File:Yaytytchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Yukiraratchi]]
+|[[File:YukiraratchiParadiseArtwork.png|center|98x98px]]
+|[[File:Yukiraratchi Paradise Field sprite.png|center]]
+|[[File:Yukiraratchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 30 minutes
+* '''Happiness''': Drops by one every 40 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |??? Species [[File:FrozenRoarYoung_Paradise_Field_sprite.png]] [[File:FrozenGlideYoung_Paradise_Field_sprite.png]] [[File:FrozenToddleYoung_Paradise_Field_sprite.png]]
+|-
+|[[Hobohorntchi]]
+|[[File:HobohorntchiParadiseArtwork.png|center|99x99px]]
+|[[File:Hobohorntchi Paradise Field sprite.png|center]]
+|[[File:Hobohorntchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* Connect a White Glacier version with two different versions during the Young Stage
+* Cannot evolve from a Frozen Float Young
+|No
+|}
+
+==== Forest Field [[File:TamagotchiParadiseJadeForestIcon.png|30x30px]] ====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+!Predator or Prey?
+|-
+! colspan="7" |Roar Species [[File:ForestRoarYoung_new_Paradise_Field_sprite.png]]
+|-
+|[[Horhotchi#Forest Horhotchi|Forest Horhotchi]]
+|[[File:ForestHorhotchiFaceForward_Artwork.png|center|80x80px]]
+|[[File:ForestHorhotchi_Paradise_Field_sprite.png|center]]
+|[[File:ForestHorhotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Konkotchi]]
+|[[File:KonkotchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Konkotchi_Paradise_Field_sprite.png|center]]
+|[[File:Konkotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Tigaotchi]]
+|[[File:TigaotchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Tigaotchi_Paradise_Field_sprite.png|center]]
+|[[File:Tigaotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 30 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Tanoontchi]]
+|[[File:TanoontchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Tanoontchi_Paradise_Field_sprite.png|center]]
+|[[File:Tanoontchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Toddle Species [[File:ForestToddleYoung_Paradise_Field_sprite.png]]
+|-
+|[[Lessapantchi]]
+|[[File:LessapantchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Lessapantchi_Paradise_Field_sprite.png|center]]
+|[[File:Lessapantchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kanokotchi]]
+|[[File:KanokotchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Kanokotchi_Paradise_Field_sprite.png|center]]
+|[[File:Kanokotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Suigyutchi]]
+|[[File:SugyutchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Suigyutchi_Paradise_Field_sprite.png|center]]
+|[[File:Suigyutchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Panbootchi]]
+|[[File:PanbootchiFaceForward_Artwork.png|center|85x85px]]
+|[[File:Panbootchi_Paradise_Field_sprite.png|center]]
+|[[File:Panbootchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Chirp Species [[File:ForestChirpYoung_Paradise_Field_sprite.png]]
+|-
+|[[Kachitchi]]
+|[[File:KachitchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Kachitchi_Paradise_Field_sprite.png|center]]
+|[[File:Kachitchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Tokipatchi]]
+|[[File:TokipatchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Tokipatchi_Paradise_Field_sprite.png|center]]
+|[[File:Tokipatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kuchipatchi]]
+|[[File:Kuchipatchi_paradise.png|center|78x78px]]
+|[[File:Kuchipatchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuchipatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 30 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Sparrotchi]]
+|[[File:SparrotchiFaceForward_Artwork.png|center|75x75px]]
+|[[File:Sparrotchi_Paradise_Field_sprite.png|center]]
+|[[File:Sparrotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Sprout Species [[File:ForestSproutYoung_Paradise_Field_sprite.png]]
+|-
+|[[Shiitaketchi]]
+|[[File:ShitaketchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Shiitaketchi_Paradise_Field_sprite.png|center]]
+|[[File:Shiitaketchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Peatchi]]
+|[[File:PeatchiFaceForward_Artwork.png|center|85x85px]]
+|[[File:Peatchi_Paradise_Field_sprite.png|center]]
+|[[File:Peatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|Prey
+|-
+|[[Nappatchi]]
+|[[File:NappatchiFaceForward.png|center|100x100px]]
+|[[File:Nappatchi_Paradise_Field_sprite.png|center]]
+|[[File:Nappatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Rushraditchi]]
+|[[File:RushraditchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Rushraditchi_Paradise_Field_sprite.png|center]]
+|[[File:Rushraditchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 90 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|Prey
+|}
+
+==== Any Field ====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+|-
+|[[Bbmarutchi]]
+|[[File:Bbmarutchi_Paradise_Artwork.png|center|71x71px]]
+|[[File:Bbmarutchi_Paradise_Field_sprite.png|center]]
+|[[File:Bbmarutchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 5 minutes
+* '''Happiness''': Drops by one every 10 minutes
+* '''Sickness''': 35% chance after care mistake
+|
+* Evolves after 4 hours in the Baby stage by maintaining less than four of a single Field Cell type (e.g. switching Tama Fields just before 15 minutes)
+* Can also be obtained from the Kid stage by consistently switching fields and preventing evolution
+* Cannot breed with other adults
+|}
+
+== Neon Planets Version ==
+The Neon Planets version replaces the standard Tama Fields with three planets, those being [[Cosmic Planet]], [[New Tamagotchi Planet]], and [[Tamagotchi Planet]]—the first of which being the one users start out on and the latter two being unlocked by leveling up the Tama Galaxy. Each planet functions identically to a Tama Field, with each containing 23 raisable characters.
+
+=== Baby Stage ===
+The rate of neediness is as follows:
+* '''Hunger''': Drops by one every 3 minutes
+* '''Happiness''': Drops by one every 5 minutes
+* '''Sickness''': Always gets sick a single time 10 minutes after hatching
+
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+|[[Babymarutchi]]
+|[[File:Babymarutchi.png|center|60x60px]]
+|[[File:Babymarutchi_small_sprite.png|center]]
+|[[File:Babymarutchi_neutral.png|center]]
+|
+* Always hatches from an egg
+* Evolution is prompted upon obtaining 4 of a single planet cell type
+* Automatically evolves if the evolution prompt is missed twice, or after 4 total hours
+|}
+
+=== Kid Stage ===
+The three Tama Cell types are icons for each planet, those being [[File:Cosmic Cell Icon.png]] for Cosmic Planet, [[File:Newtama Cell Icon.png]] for New Tamagotchi Planet, and [[File:TamaTown Cell Icon.png]] for Tamagotchi Planet.
+
+The rate of neediness for kids are:
+* '''Hunger''': Decreases by one every 45 minutes
+* '''Happiness''': Decreases by one every 20 minutes
+* '''Sickness''': 40% chance after a care mistake
+
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+|[[Galaxy Kid]]
+|[[File:Galaxy Kid Paradise Artwork.png|center|72x72px]]
+|[[File:GalaxyKid Paradise Field sprite.png|center]]
+|[[File:GalaxyKid Paradise sprite.png|center]]
+|
+* Raise Babymarutchi on [[Tama Field#Cosmic Planet|Cosmic Planet]]
+* Evolution is prompted when there are 4 Cosmic Planet [[File:Cosmic Cell Icon.png]] icons in its Tama Cells
+|-
+|[[Newtama Kid]]
+|[[File:Newtama Kid Paradise Artwork.png|center|64x64px]]
+|[[File:NewtamaKid Paradise Field sprite.png|center]]
+|[[File:NewtamaKid Paradise sprite.png|center]]
+|
+* Raise Babymarutchi on [[Tama Field#New Tamagotchi Planet|New Tamagotchi Planet]]
+* Evolution is prompted when there are 4 New Tamagotchi Planet [[File:Newtama Cell Icon.png]] icons in its Tama Cells
+|-
+|[[Marutchi]]
+|[[File:Marutchi Paradise Artwork.png|center|64x64px]]
+|[[File:Marutchi Paradise Field sprite.png|center]]
+|[[File:Marutchi Paradise sprite.png|center]]
+|
+* Raise Babymarutchi on [[Tama Field#Tamagotchi Planet|Tamagotchi Planet]]
+* Evolution is prompted when there are 4 Tamagotchi Planet [[File:TamaTown Cell Icon.png]] icons in its Tama Cells
+|}
+
+=== Young Stage ===
+The Neon Planets version has unique food types on the Cosmic Planet and Tamagotchi Planet; however, the New Tamagotchi Planet has food from the original Land, Water, and Sky versions that add to cells that are reminiscent of field cell icons.
+
+The cell icons and food types available are:
+* [[File:Pikopiko Cell Icon.png]] = Sparkle Fruit: Obtained from Sparkle Fruit, Sparkle Berry, Stargaze Pie, or Zero-Gravity Juice.
+* [[File:Slithr Cell Icon.png]] = Squiggle Ham: Obtained from Squiggle Ham, Squiggle Sausages, or Invader Sandwich.
+* [[File:Orbit Cell Icon.png]] = Mobius Donut: Obtained from Mobius Donut, Whirly Baumkuchen, or Moonsault Donut.
+* [[File:LandFieldCellIcon.png]] = Land: Obtained from Big Meat, Carrot, or Shredded Carrots.
+* [[File:WaterFieldCellIcon.png]] = Water: Obtained from Seafood, Shellfish, Fried Fish, or Grilled Shellfish.
+* [[File:SkyFieldCellIcon.png]] = Sky: Obtained from Whole Chicken, Corn, or Corn Flakes.
+* [[File:Curl Cell Icon.png]] = Curl: Obtained from Matsutake, Strawberry, or Strawberry Tart.
+* [[File:Sparkl Cell Icon.png]] = Sparkl: Obtained from TamaDonuts, Tomato, or Spaghetti.
+* [[File:Fluffy Cell Icon.png]] = Fluffy: Obtained from Rice Ball, Long Roll, Rice Ball Lunch, or Sandwich Roll.
+
+:(Point values for each food can be found here: ''[[Tamagotchi Paradise/Item list#Meals|Tamagotchi Paradise/Item list]]'')
+
+<nowiki>*</nowiki>Feeding only meals with no point value, such as the default Pellets, or having equal amounts of different food types present in the cell will result in a diet that is indeterminate and defaults to a certain species for each group (Mech for Cosmic Planet, Forest for New Tamagotchi Planet, Tama for Tamagotchi Planet).
+
+The rate of neediness for all Young characters is as follows:
+
+* '''Hunger''': Decreases by one every 60 minutes
+* '''Happiness''': Decreases by one every 30 minutes
+* '''Sickness''': 35% chance after a care mistake
+
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Species
+!Obtaining
+!Notes
+|-
+! colspan="7" |Cosmic Planet [[File:CosmicPlanetLogo.png|32x32px]]
+|-
+|[[Piko Young]]
+|[[File:Piko Young Paradise Artwork.png|center|72x72px]]
+|[[File:PikoYoung Paradise Field sprite.png|center]]
+|[[File:PikoYoung Paradise sprite.png|center]]
+|Pikopiko
+|
+* Raise a Galaxy Kid on Cosmic Planet
+* Have majority Sparkle Fruit [[File:Pikopiko Cell Icon.png]] icons in its Tama Cells
+|
+|-
+|[[Slithr Young]]
+|[[File:Slithr Young Paradise Artwork.png|center|78x78px]]
+|[[File:SlithrYoung Paradise Field sprite.png|center]]
+|[[File:SlithrYoung Paradise sprite.png|center]]
+|Slither
+|
+* Raise a Galaxy Kid on Cosmic Planet
+* Have majority Squiggle Ham [[File:Slithr Cell Icon.png]] icons in its Tama Cells
+|
+|-
+|[[Orbit Young]]
+|[[File:Orbit Young Paradise Artwork.png|center|92x92px]]
+|[[File:OrbitYoung Paradise Field sprite.png|center]]
+|[[File:OrbitYoung Paradise sprite.png|center]]
+|Orbit
+|
+* Raise a Galaxy Kid on Cosmic Planet
+* Have majority Mobius Donut [[File:Orbit Cell Icon.png]] icons in its Tama Cells
+|
+|-
+|[[Mech Young]]
+|[[File:Mech Young Paradise Artwork.png|center|64x64px]]
+|[[File:MechYoung Paradise Field sprite.png|center]]
+|[[File:MechYoung Paradise sprite.png|center]]
+|Mech
+|
+* Appears if a Galaxy Kid's diet is indeterminate*
+|
+* Cannot evolve into Mimimimitchi
+|-
+! colspan="7" |New Tamagotchi Planet [[File:NewTamagotchiPlanetLogo.png|32x32px]]
+|-
+|[[Land Young]]
+|[[File:Land Young Paradise Artwork.png|center|79x79px]]
+|[[File:LandYoung Paradise Field sprite.png|center]]
+|[[File:LandYoung Paradise sprite.png|center]]
+|Land
+|
+* Raise a Newtama Kid on New Tamagotchi Planet
+* Have majority Land [[File:LandFieldCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Water Young]]
+|[[File:Water Young Paradise Artwork.png|center|75x75px]]
+|[[File:WaterYoung Paradise Field sprite.png|center]]
+|[[File:WaterYoung Paradise sprite.png|center]]
+|Water
+|
+* Raise a Newtama Kid on New Tamagotchi Planet
+* Have majority Water [[File:WaterFieldCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Sky Young]]
+|[[File:Sky Young Paradise Artwork.png|center|80px]]
+|[[File:SkyYoung Paradise Field sprite.png|center]]
+|[[File:SkyYoung Paradise sprite.png|center]]
+|Sky
+|
+* Raise a Newtama Kid on New Tamagotchi Planet
+* Have majority Sky [[File:SkyFieldCellIcon.png]] icons in its Tama Cells
+|
+|-
+|[[Forest Young]]
+|[[File:Forest Young Paradise Artwork.png|center|80px]]
+|[[File:ForestYoung Paradise Field sprite.png|center]]
+|[[File:ForestYoung Paradise sprite.png|center]]
+|Forest
+|
+* Appears if a Newtama Kid's diet is indeterminate*
+|
+|-
+! colspan="7" |Tamagotchi Planet [[File:TamagotchiPlanetLogo.png|32x32px]]
+|-
+|[[Curl Young]]
+|[[File:Curl Young Paradise Artwork.png|center|85x85px]]
+|[[File:CurlYoung Paradise Field sprite.png|center]]
+|[[File:CurlYoung Paradise sprite.png|center]]
+|Curl
+|
+* Raise Marutchi on Tamagotchi Planet
+* Have majority Curl [[File:Curl Cell Icon.png]] icons in its Tama Cells
+|
+|-
+|[[Sparkl Young]]
+|[[File:Sparkl Young Paradise Artwork.png|center|75x75px]]
+|[[File:SparklYoung Paradise Field sprite.png|center]]
+|[[File:SparklYoung Paradise sprite.png|center]]
+|Sparkle
+|
+* Raise Marutchi on Tamagotchi Planet
+* Have majority Sparkl [[File:Sparkl Cell Icon.png]] icons in its Tama Cells
+|
+|-
+|[[Fluffy Young]]
+|[[File:Fluffy Young Paradise Artwork.png|center|75x75px]]
+|[[File:FluffyYoung Paradise Field sprite.png|center]]
+|[[File:FluffyYoung Paradise sprite.png|center]]
+|Fluffy
+|
+* Raise Marutchi on Tamagotchi Planet
+* Have majority Fluffy [[File:Fluffy Cell Icon.png]] icons in its Tama Cells
+|
+|-
+|[[Tama Young]]
+|[[File:Tama Young Paradise Artwork.png|center|80px]]
+|[[File:TamaYoung Paradise Field sprite.png|center]]
+|[[File:TamaYoung Paradise sprite.png|center]]
+|Tama
+|
+* Appears if a Marutchi's diet is indeterminate*
+|
+|}
+
+===Adult Stage===
+====Cosmic Planet====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+!Predator or Prey?
+|-
+! colspan="7" |Pikopiko Species [[File:PikoYoung Paradise Field sprite.png]]
+|-
+|[[Cosmitchi]]
+|[[File:Cosmitchi Paradise Artwork.png|center|92x92px]]
+|[[File:Cosmitchi Paradise Field sprite.png|center]]
+|[[File:Cosmitchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Hoshimortchi]]
+|[[File:Hoshimortchi Paradise Artwork.png|center|90x90px]]
+|[[File:Hoshimortchi Paradise Field sprite.png|center]]
+|[[File:Hoshimortchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Uchutchi]]
+|[[File:Uchutchi Paradise Artwork.png|center|105x105px]]
+|[[File:Uchutchi Paradise Field sprite.png|center]]
+|[[File:Uchutchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 40 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Kumamutchi]]
+|[[File:Kumamutchi Paradise Artwork.png|center|90x90px]]
+|[[File:Kumamutchi Paradise Field sprite.png|center]]
+|[[File:Kumamutchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Slither Species [[File:SlithrYoung Paradise Field sprite.png]]
+|-
+|[[Ukiukitchi]]
+|[[File:Ukiukitchi Paradise Artwork.png|center|97x97px]]
+|[[File:Ukiukitchi Paradise Field sprite.png|center]]
+|[[File:Ukiukitchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Pochipotchi]]
+|[[File:Pochipotchi Paradise Artwork.png|center|95x95px]]
+|[[File:Pochipotchi Paradise Field sprite.png|center]]
+|[[File:Pochipotchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Takonyatchi]]
+|[[File:Takonyatchi Paradise.png|center|90x90px]]
+|[[File:Takonyatchi Paradise Field sprite.png|center]]
+|[[File:Takonyatchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 30 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Kumarstchi]]
+|[[File:Kumarstchi Paradise Artwork.png|center|100x100px]]
+|[[File:Kumarstchi Paradise Field sprite.png|center]]
+|[[File:Kumarstchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|Predator
+|-
+! colspan="7" |Orbit Species [[File:OrbitYoung Paradise Field sprite.png]]
+|-
+|[[Hanawatchi]]
+|[[File:Hanawatchi Paradise Artwork.png|center|100x100px]]
+|[[File:Hanawatchi Paradise Field sprite.png|center]]
+|[[File:Hanawatchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Nagarebotchi]]
+|[[File:Nagarebotchi Paradise Artwork.png|center|95x95px]]
+|[[File:Nagarebotchi Paradise Field sprite.png|center]]
+|[[File:Nagarebotchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Planetchi]]
+|[[File:Planetchi Paradise Artwork.png|center|100x100px]]
+|[[File:Planetchi Paradise Field sprite.png|center]]
+|[[File:Planetchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Quepealetchi]]
+|[[File:Quepealetchi Paradise Artwork.png|center|100x100px]]
+|[[File:Quepealetchi Paradise Field sprite.png|center]]
+|[[File:Quepealetchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|Prey
+|-
+! colspan="7" |Mech Species [[File:MechYoung Paradise Field sprite.png]]
+|-
+|[[Mamerobotchi]]
+|[[File:Mamerobotchi Paradise Artwork.png|center|94x94px]]
+|[[File:Mamerobotchi Paradise Field sprite.png|center]]
+|[[File:Mamerobotchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Uchuhikotchi]]
+|[[File:Uchuhikotchi Paradise Artwork.png|center|100x100px]]
+|[[File:Uchuhikotchi Paradise Field sprite.png|center]]
+|[[File:Uchuhikotchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Satelatchi]]
+|[[File:Satelatchi Paradise Artwork.png|center|105x105px]]
+|[[File:Satelatchi Paradise Field sprite.png|center]]
+|[[File:Satelatchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Parabolatchi]]
+|[[File:Parabolatchi Paradise Artwork.png|center|83x83px]]
+|[[File:Parabolatchi Paradise Field sprite.png|center]]
+|[[File:Parabolatchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 30 minutes
+* '''Happiness''': Drops by one every 40 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |??? Species [[File:PikoYoung Paradise Field sprite.png]] [[File:SlithrYoung Paradise Field sprite.png]] [[File:OrbitYoung Paradise Field sprite.png]]
+|-
+|[[Mimimimitchi]]
+|[[File:Placeholder.png|center|78x78px]]
+|[[File:Mimimimitchi Paradise Field sprite.png|center]]
+|[[File:Mimimimitchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* Connect a Neon Planets version with two different versions during the Young Stage
+* Cannot evolve from a Mech Young
+|No
+|}
+
+====New Tamagotchi Planet====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+!Predator or Prey?
+|-
+! colspan="7" |Land Species [[File:LandYoung Paradise Field sprite.png]]
+|-
+|[[Meowtchi]]
+|[[File:Meowtchi.png|center|92x92px]]
+|[[File:Meowtchi_Small_Sprite.png|center]]
+|[[File:Meowtchi_Neutral_Sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Okojotchi]]
+|[[File:OkojotchiParadiseArtwork.png|center|86x86px]]
+|[[File:Okojotchi Paradise Field sprite.png|center]]
+|[[File:Okojotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Molmotchi]]
+|[[File:Molmotchi_paradise.png|center|88x88px]]
+|[[File:Molmotchi_Paradise_Field_sprite.png|center]]
+|[[File:Molmotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Tenatchi]]
+|[[File:TenatchiParadiseArtwork.png|center|84x84px]]
+|[[File:Tenatchi_Paradise_Field_sprite.png|center]]
+|[[File:Tenatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Water Species [[File:WaterYoung Paradise Field sprite.png]]
+|-
+|[[Irukatchi]]
+|[[File:Irukatchi_paradise.png|center|90x90px]]
+|[[File:Irukatchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Irukatchi_Paradise_Sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Axolopatchi]]
+|[[File:Axolopatchi_paradise.png|center|99x99px]]
+|[[File:Axolopatchi_Paradise_Field_sprite.png|center]]
+|[[File:Axolopatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Mendakotchi]]
+|[[File:Mendakotchi_paradise.png|center|76x76px]]
+|[[File:Mendakotchi_Paradise_Field_sprite.png|center]]
+|[[File:Mendakotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Kawazutchi]]
+|[[File:Kawazutchi_paradise.png|center|82x82px]]
+|[[File:Kawazutchi_Paradise_Field_sprite.png|center]]
+|[[File:KawazutchiSprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Sky Species [[File:SkyYoung Paradise Field sprite.png]]
+|-
+|[[Horhotchi]]
+|[[File:Horhotchi_paradise.png|center|77x77px]]
+|[[File:Horhotchi_small_sprite.png|center]]
+|[[File:Horhotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Gemtchi]]
+|[[File:Gemtchi_paradise.png|center|83x83px]]
+|[[File:Gemtchi_Paradise_Field_sprite.png|center]]
+|[[File:Gemtchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Mongatchi]]
+|[[File:Mongatchi_Paradise_Artwork.png|center|89x89px]]
+|[[File:Mongatchi_Paradise_Field_sprite.png|center]]
+|[[File:Mongatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Batchi]]
+|[[File:Batchi_paradise.png|center|100x100px]]
+|[[File:Batchi_Paradise_Field_sprite.png|center]]
+|[[File:Batchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Forest Species [[File:ForestYoung Paradise Field sprite.png]]
+|-
+|[[Lessapantchi]]
+|[[File:LessapantchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Lessapantchi_Paradise_Field_sprite.png|center]]
+|[[File:Lessapantchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Parorotchi]]
+|[[File:ParorotchiParadiseArtwork.png|center|86x86px]]
+|[[File:Parorotchi_Paradise_Field_sprite.png|center]]
+|[[File:Parorotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kanokotchi]]
+|[[File:KanokotchiFaceForward_Artwork.png|center|95x95px]]
+|[[File:Kanokotchi_Paradise_Field_sprite.png|center]]
+|[[File:Kanokotchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Yukiusatchi]]
+|[[File:YukiusatchiParadiseArtwork.png|center|90x90px]]
+|[[File:Yukiusatchi Paradise Field sprite.png|center]]
+|[[File:Yukiusatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|Prey
+|-
+|}
+
+====Tamagotchi Planet====
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Needs Rate
+!Obtaining
+!Predator or Prey?
+|-
+! colspan="7" |Curl Species [[File:CurlYoung Paradise Field sprite.png]]
+|-
+|[[Memetchi]]
+|[[File:Memetchi Paradise Artwork.png|center|100x100px]]
+|[[File:Memetchi Paradise Field sprite.png|center]]
+|[[File:Memetchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Flowertchi|Furawatchi]]
+|[[File:Furawatchi_Paradise_Artwork.png|center|82x82px]]
+|[[File:Furawatchi_Paradise_small_sprite.png|center]]
+|[[File:Furawatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 40 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Makiko]]
+|[[File:Makiko Paradise Artwork.png|center|94x94px]]
+|[[File:Makiko Paradise Field sprite.png|center]]
+|[[File:Makiko Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 40 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Gozarutchi]]
+|[[File:Gozarutchi Paradise Artwork.png|center|90x90px]]
+|[[File:Gozarutchi Paradise Field sprite.png|center]]
+|[[File:Gozarutchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 30 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Sparkle Species [[File:SparklYoung Paradise Field sprite.png]]
+|-
+|[[Lovelitchi]]
+|[[File:Lovelitchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Lovelitchi Paradise Field sprite.png|center]]
+|[[File:Lovelitchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Melodytchi]]
+|[[File:Melodytchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Melodytchi Paradise Field sprite.png|center]]
+|[[File:Melodytchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Moriritchi]]
+|[[File:Moriritchi_Paradise_Artwork.png|center|120x120px]]
+|[[File:Moriritchi Paradise Field sprite.png|center]]
+|[[File:Moriritchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Kuromametchi]]
+|[[File:Kuromametchi_Paradise_Artwork.png|center|90x90px]]
+|[[File:Kuromametchi Paradise Field sprite.png|center]]
+|[[File:Kuromametchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Fluffy Species [[File:FluffyYoung Paradise Field sprite.png]]
+|-
+|[[Neliatchi]]
+|[[File:Neliatchi_Paradise_Artwork.png|center|86x86px]]
+|[[File:Neliatchi Paradise Field sprite.png|center]]
+|[[File:Neliatchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Milktchi]]
+|[[File:Milktchi_Paradise_Artwork.png|center|103x103px]]
+|[[File:Milktchi Paradise Field sprite.png|center]]
+|[[File:Milktchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Unimarutchi]]
+|[[File:Unimarutchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Unimarutchi Paradise Field sprite.png|center]]
+|[[File:Unimarutchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 60 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|No
+|-
+|[[Weeptchi]]
+|[[File:Weeptchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Weeptchi Paradise Field sprite.png|center]]
+|[[File:Weeptchi Paradise sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 70 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+! colspan="7" |Tama Species [[File:TamaYoung Paradise Field sprite.png]]
+|-
+|[[Mametchi]]
+|[[File:Mametchi_paradise.png|center|88x88px]]
+|[[File:Mametchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Mametchi_neutral.png|center]]
+|
+* '''Hunger''': Drops by one every 60 minutes
+* '''Happiness''': Drops by one every 80 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0 care mistakes
+* Fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Mimitchi]]
+|[[File:Mimitchi_paradise.png|center|90x90px]]
+|[[File:Mimitchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Mimitchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 50 minutes
+* '''Happiness''': Drops by one every 70 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 0-1 care mistakes
+* If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each
+|No
+|-
+|[[Kuchipatchi]]
+|[[File:Kuchipatchi_paradise.png|center|78x78px]]
+|[[File:Kuchipatchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuchipatchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 30 minutes
+* '''Happiness''': Drops by one every 90 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 2-5 care mistakes
+|Predator
+|-
+|[[Pochitchi]]
+|[[File:Pochitchi_(Paradise).png|center|83x83px]]
+|[[File:Pochitchi_Paradise_Field_sprite.png|center]]
+|[[File:Pochitchi_Paradise_sprite.png|center]]
+|
+* '''Hunger''': Drops by one every 80 minutes
+* '''Happiness''': Drops by one every 50 minutes
+* '''Sickness''': 30% chance after care mistake
+|
+* 6+ care mistakes
+|No
+|-
+|}
+
+== Lab Tama Exclusive ==
+These characters are exclusively found at [[Deka Tamagotchi#Lab Tama|Lab Tama]] devices located at different stores around the world. Users can attempt to breed with them by playing a memory game, and if users succeed at all three rounds, the Lab Tama character will be impressed and the user is prompted to accept or deny the breeding proposal. If accepted, the two Tamagotchi characters will dance and produce an egg, which hatches with exclusive genes from the Lab Tama character—always guaranteeing that their eyes are passed down, but only sometimes their color. Their body cannot be obtained, as the actual characters themselves cannot be raised in any way.
+
+=== Savanna Land ===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Notes
+|-
+|[[Shyontchi]]
+|[[File:ShyontchiParadiseArtwork.png|center|85x85px]]
+|[[File:Shyontchi_Paradise_Field_sprite.png|center]]
+|[[File:Shyontchi_Paradise_sprite.png|center]]
+| rowspan="2" |
+* Cannot be raised, but can be bred with when using a Lab Tama
+* Available from July 12, 2025 to March 12, 2026
+|-
+|[[Meertchi]]
+|[[File:MeertchiParadiseArtwork.png|center|85x85px]]
+|[[File:Meertchi_Paradise_Field_sprite.png|center]]
+|[[File:Meertchi_Paradise_sprite.png|center]]
+|-
+|}
+
+=== Poo Park ===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Notes
+|-
+|[[Omarutchi]]
+|[[File:OmarutchiParadiseArtwork.png|center|105x105px]]
+|[[File:Omarutchi_Paradise_Field_sprite.png|center]]
+|[[File:Omarutchi_Paradise_sprite.png|center]]
+| rowspan="2" |
+* Cannot be raised, but can be bred with when using a Lab Tama
+* Available from November 20, 2025 to July 9, 2026
+|-
+|[[Pooptchi]]
+|[[File:PooptchiParadiseArtwork.png|center|80x80px]]
+|[[File:Pooptchi_Paradise_Field_sprite.png|center]]
+|[[File:Pooptchi_Paradise_sprite.png|center]]
+|}
+
+=== Pacific Island ===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Notes
+|-
+|[[Koalabutchi]]
+|[[File:KoalabutchiParadiseArtwork.png|center|95x95px]]
+|[[File:Koalabutchi_Paradise_Field_sprite.png|center]]
+|[[File:Koalabutchi_Paradise_sprite.png|center]]
+| rowspan="2" |
+* Cannot be raised, but can be bred with when using a Lab Tama
+* Available from March 12, 2026 to November 19, 2026
+|-
+|[[Platyputchi]]
+|[[File:PlatyputchiParadiseArtwork.png|center|80x80px]]
+|[[File:Platyputchi_Paradise_Field_sprite.png|center]]
+|[[File:Platyputchi_Paradise_sprite.png|center]]
+|}
+
+=== Tamacho Camp ===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Notes
+|-
+|[[Shykutchi]]
+|[[File:ShykutchiParadiseArtwork.png|center|85x85px]]
+|[[File:Shykutchi Paradise Field sprite.png|center]]
+|[[File:Shykutchi_Paradise_sprite.png|center]]
+| rowspan="2" |
+* Cannot be raised, but can be bred with when using a Lab Tama
+* Available starting July 9, 2026 (no current end date specified)
+|-
+|[[Gorimatchi]]
+|[[File:GorimatchiParadiseArtwork.png|center|86x86px]]
+|[[File:Gorimatchi Field Paradise Sprite.png|center]]
+|[[File:Gorimatchi_Paradise_sprite.png|center]]
+|}
+
+=== Royal Kingdom ===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Notes
+|-
+|[[Camelitchi]]
+|[[File:Placeholder.png|center|85x85px]]
+|
+|[[File:Camelitchi Paradise sprite.png|center]]
+| rowspan="2" |
+* Cannot be raised, but can be bred with when using a Lab Tama
+* Available starting November 19, 2026 (no current end date specified)
+|-
+|[[Falcotchi]]
+|[[File:Placeholder.png|center|86x86px]]
+|[[File:Falcotchi Paradise Field sprite.png|center]]
+|[[File:Falcotchi Paradise sprite.png|center|63x63px]]
+|}
+
+=== Big Tamas ===
+{| class="wikitable"
+!Character
+!Artwork
+!Small Sprite
+!Big Sprite
+!Notes
+|-
+|[[Metafoamtchi]]<br>(Land Form)
+|[[File:Placeholder.png|center|80x80px]]
+|[[File:Metafoamtchi Land Paradise small sprite.png|center]]
+|[[File:Metafoamtchi Land Paradise sprite.png|center]]
+| rowspan="6" |
+* Can be interacted with at any Lab Tama starting July 9, 2026
+* Form can be altered by users feeding and playing with toys
+|-
+|[[Metafoamtchi]]<br>(Water Form)
+|[[File:Placeholder.png|center|80x80px]]
+|[[File:Metafoamtchi Water Paradise small sprite.png|center]]
+|[[File:Metafoamtchi Water Paradise sprite.png|center]]
+|-
+|[[Metafoamtchi]]<br>(Sky Form)
+|[[File:Placeholder.png|center|80x80px]]
+|[[File:Metafoamtchi Sky Paradise small sprite.png|center]]
+|[[File:Metafoamtchi Sky Paradise sprite.png|center]]
+|-
+|[[Metafoamtchi]]<br>(Forest Form)
+|[[File:Placeholder.png|center|80x80px]]
+|[[File:Metafoamtchi Forest Paradise small sprite.png|center]]
+|[[File:Metafoamtchi Forest Paradise sprite.png|center]]
+|-
+|[[Metafoamtchi]]<br>(Tropical Form)
+|[[File:Placeholder.png|center|80x80px]]
+|[[File:Metafoamtchi Tropical Paradise small sprite.png|center]]
+|[[File:Metafoamtchi Tropical Paradise sprite.png|center]]
+|-
+|[[Metafoamtchi]]<br>(Frozen Form)
+|[[File:Placeholder.png|center|80x80px]]
+|[[File:Metafoamtchi Ice Paradise small sprite.png|center]]
+|[[File:Metafoamtchi Ice Paradise sprite.png|center]]
+|-
+|[[Metafoamtchi]]<br>(Cosmic★ Form)
+|[[File:Placeholder.png|center|80x80px]]
+|[[File:CosmicMetafoamtchi Paradise sprite small.png|center]]
+|[[File:CosmicMetafoamtchi Paradise sprite.png|center]]
+| rowspan="2" |
+*Added November 19, 2026
+*Form can be altered by users feeding and playing with toys
+|-
+|[[Metafoamtchi]]<br>(Tama★ Form)
+|[[File:Placeholder.png|center|80x80px]]
+|[[File:TamaMetafoamtchi Paradise sprite small.png|center]]
+|[[File:TamaMetafoamtchi Paradise sprite.png|center]]
+|}
+
+== Non-Raisable Characters ==
+While these characters are not raisable in any way, they appear as NPCs and can be met or seen in various circumstances.
+{| class="wikitable"
+!Character
+!Artwork
+!Sprite
+!Notes
+|-
+|[[White Tamas|Shirotamas]]
+|[[File:Shirotama_Artwork.png|center|75x75px]]
+|[[File:Shirotama_Paradise_sprite.png|center]]
+|
+* Appear throughout menus and various other locations
+|-
+|Hunter Shirotama
+|[[File:HunterShirotama.png|center|98x98px]]
+|[[File:HunterShirotama_Paradise_sprite.png|center]]
+|
+* Assists the user's Tamagotchi during Egg Hunt
+|-
+|Sitter Shirotama
+|[[File:Placeholder.png|center|80x80px]]
+|[[File:SitterShirotama_Paradise_sprite.png|center]]
+|
+* Cares for the user's Tamagotchi for 300G until 7:00 PM
+|-
+|Cleaner Shirotama
+|[[File:CleaningShirotama_Artwork.png|center|100x100px]]
+|[[File:CleanerShirotama_Paradise_idle_sprite.png|center]]
+|
+* Appears when cleaning up poop
+* Also is playable during the "Catching Poop" minigame
+|-
+|Chef Shirotama
+|[[File:Placeholder.png|center|80x80px]]
+|[[File:ChefShirotama_Paradise_Field_sprite.png|center]]
+|
+* Appears when cooking recipes
+* Also appears during the "Matching Meals!" minigame
+|-
+|[[Grim Gotchi]]
+|[[File:Grim_Gotchi.png|center|65x65px]]
+|[[File:GrimGotchi_Paradise_sprite.png|center]]
+|
+* Appears as a warning for the user to care for their Tamagotchi before it [[Death|dies]]
+|-
+|[[Chestnut Angel]]
+|[[File:21_Kuriten.gif|center|80x80px]]
+|[[File:ChestnutAngel_Paradise_sprite.png|center]]
+|
+* Appears during the death sequence to take a Tamagotchi away and have them become a Tama Star
+|}
+===Space Travel===
+{| class="wikitable"
+!Character
+!Artwork
+!Sprite
+!Notes
+|-
+! colspan="4" |All Versions
+|-
+|[[Donutchi]]
+|[[File:Donutchi.png|center|80x80px]]
+|[[File:Donutchi_ID.png|center]]
+| rowspan="2" |
+* Appears during Space Travel at the Sweet Planet
+* Can also visit the user's [[New Tamagotchi Planet]] when decorated with only the Crepe Hat + Fruit Balloons
+|-
+|[[Hotcaketchi]]
+|[[File:1638476679612.png|center|90x90px]]
+|[[File:Hotcaketchi_Paradise_sprite.png|center]]
+|-
+|[[Happyburgertchi]]
+|[[File:Happyburgertchi_blue.PNG|center|70x70px]]
+|[[File:ID_happyburgertchi.PNG|center]]
+| rowspan="2" |
+* Appears during Space Travel at the Foodie Planet
+* Can also visit the user's New Tamagotchi Planet when decorated with only the Bento Beret + Big Rice Paddle
+|-
+|[[Pizalinatchi]]
+|[[File:Pizzarinatchi.png|center|85x85px]]
+|[[File:Pizalinatchi_On_sprite_small.png|center]]
+|-
+|[[Smartotchi]]
+|[[File:SmartotchiModern.png|center|80x80px]]
+|[[File:Smartotchi_sprite.png|center]]
+| rowspan="2" |
+* Appears during Space Travel at the Music Planet
+* Can also visit the user's New Tamagotchi Planet when decorated with only the Keyboard Ribbon + Accordion
+|-
+|[[Pianitchi]]
+|[[File:Pianitchi_normal.png|center|85x85px]]
+|[[File:Pianitchi_P's_sprite_with_Smapi.png|center]]
+|-
+! colspan="4" |Land, Water, Sky, Jade, Tropics and Glacier Versions
+|-
+|[[Beartchi]]
+|[[File:Beartchi_artwork.png|center|80x80px]]
+|[[File:Beartchi_Paradise_sprite.png|center]]
+| rowspan="2" |
+* Appears during Space Travel at the Relax Planet
+* Can also visit the user's New Tamagotchi Planet when decorated with only the Turban + Hot Spring Set
+|-
+|[[Onsenmoguratchi]]
+|[[File:Onsenmoguratchi_blue.PNG|center|87x87px]]
+|[[File:Onsenmoguratchi_Paradise_sprite.png|center]]
+|-
+! colspan="4" |Land, Water, Sky and Jade Versions
+|-
+|[[Crayontchi]]
+|[[File:CrayontchiArtwork.png|center|79x79px]]
+|[[File:Crayontchi_sprite_on.png|center]]
+| rowspan="2" |
+* Appears during Space Travel at the Art Planet
+* Can also visit the user's New Tamagotchi Planet when decorated with only the Artist Beret + Palette
+|-
+|[[Paintotchi]]
+|[[File:Paintotchi.png|center|95x95px]]
+|[[File:Paintotchi-idl.png|center]]
+|-
+|[[Hatsudentchi]]
+|[[File:HatsudentchiP'sGuide.png|center|100x100px]]
+|[[File:HatsudentchiSprite.png|center]]
+| rowspan="2" |
+* Appears during Space Travel at the Eco Planet
+* Can also visit the user's New Tamagotchi Planet when decorated with only the Light Bulb Headband + Watering Can
+|-
+|[[Eco-usatchi Triplets|Zero-usatchi]]
+|[[File:Placeholder.png|center|80x80px]]
+|[[File:EcousatchiTripletOPsSprite.png|center]]
+|-
+! colspan="4" |Land, Water and Sky Ver. Exclusive
+|-
+|[[Gozarutchi]]
+|[[File:Gozarutchi_blue.png|center|80x80px]]
+|[[File:ID-L_Gozarutchi.png|center]]
+| rowspan="2" |
+* Appears during Space Travel at the Ninja Planet
+* Can also visit the user's New Tamagotchi Planet when decorated with only the Scroll + Shuriken
+|-
+|[[Bushinosuketchi|Businosuketchi]]
+|[[File:Bushinosuketchi.png|center|100x100px]]
+|[[File:Bushinosuketchi_m!x_sprite_small.png|center]]
+|-
+! colspan="4" |Jade, Tropics, Glacier and Planets Versions
+|-
+|[[Nonopotchi]]
+|[[File:Nonopotchi.PNG|center|80x80px]]
+|[[File:ID-L-15_nonopotchi.png|center]]
+| rowspan="2" |
+* Appears during Space Travel at the Ice Planet
+* Can also visit the user's New Tamagotchi Planet when decorated with only the Snow Flake Tiara + Snow Flake Wand
+|-
+|[[Yukipatchi]]
+|[[File:Yukipatchi_anime1.png|center|80x80px]]
+|[[File:Yukipatchi_Paradise_sprite.png|center]]
+|-
+! colspan="4" |Tropics, Glacier and Planets Versions
+|-
+|[[Chestnut Angel]]
+|[[File:21_Kuriten.gif|center|80x80px]]
+|[[File:ChestnutAngel Paradise NPC sprite.png|center]]
+| rowspan="2" |
+* Appears during Space Travel at the Angel Planet
+* Can also visit the user's New Tamagotchi Planet when decorated with only the Ascension Hat + Holy Bell
+|-
+|[[Chubby Angel]]
+|[[File:ChubbyAngel_tah.png|center|80x80px]]
+|[[File:ChubbyAngel Paradise sprite.png|center]]
+|-
+|[[Deviltchi]]
+|[[File:82_Deviltchi.gif|center|80x80px]]
+|[[File:Deviltchi Paradise sprite.png|center]]
+| rowspan="2" |
+* Appears during Space Travel at the Monster Planet
+* Can also visit the user's New Tamagotchi Planet when decorated with only the Monster Horns + Trident
+|-
+|[[Bird Deviltchi]]
+|[[File:BirdDeviltchi_tah.png|center|100x100px]]
+|[[File:BirdDeviltchi Paradise sprite.png|center]]
+|-
+! colspan="4" |Neon Planets Version
+|-
+|[[Spacytchi]]
+|[[File:Spacytchi blue large.png|center|80x80px]]
+|[[File:ID-L Spacytchi.PNG|center]]
+| rowspan="2" |
+* Appears during Space Travel at [[Spacy Land|Spacey Land]]
+* Can also visit the user's New Tamagotchi Planet when decorated with only the Heartthrob Eyewear + Aka & Pipo Plush
+|-
+|[[Himespetchi]]
+|[[File:Himespetchi blue.png|center|90x90px]]
+|[[File:ID-L-ps himespetchi.png|center]]
+|}
+[[Category:Character lists]]
+[[Category:Tamagotchi Paradise]]

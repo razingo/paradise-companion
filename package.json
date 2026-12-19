@@ -1,0 +1,11 @@
+{
+  "name": "tama-paradise",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import": "node scripts/import.mjs",
+    "test": "node --test --test-timeout=60000 \"tests/*.test.mjs\""
+  },
+  "engines": { "node": ">=22" }
+}

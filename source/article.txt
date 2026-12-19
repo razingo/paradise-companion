@@ -1,0 +1,545 @@
+:''This page is about the virtual pet. For the comic book series, see [[Tamagotchi Paradise (Comic book)]].''
+{{infobox toy
+  |logo = <gallery>
+Paradise_Logo_EN.png|US
+Paradise Logo JP.png|JP
+</gallery>
+  |image = <gallery>
+TamagotchiParadise PinkLand Packaging.jpg|International
+TamagotchiParadisePinkLandPackaging.jpeg|Japanese
+</gallery>
+  |series = [[Tamagotchi (modern franchise)|Modern Tamagotchi]]
+  |resolution = 
+  |battery =2x AAA batteries 
+  |jp release date =July 12th, 2025 
+  |jp price =6,380円 
+  |na release date =August 1st, 2025 
+  |na price =$44.99 
+  |eu release date = July 12th, 2025
+  |eu price=EU: €44.99
+UK: £42.99
+  |int release date = July 12th, 2025
+  |int price= Korea: 44.99달러
+China: 339.9元
+Australia: $69.95
+}}
+The '''Tamagotchi Paradise''' ({{Ja|たまごっちパラダイス|Tamagotchi Paradaisu}}) is a color-screen virtual pet released by [[Bandai]] worldwide. It initially released on July 12th, 2025 in Japan, Australia, and parts of Europe, and released on August 1st, 2025 in North America.
+
+The key feature of the Tamagotchi Paradise is the turn dial, which is used for zooming in and out on the main screen and can also be used to scroll through options.
+
+==History==
+A trademark for the name ''Tamagotchi Paradise'' was filed in Japan on January 7, 2025, and was published on the 16th.<ref>https://www.j-platpat.inpit.go.jp/t0201</ref> The trademark would not be discovered until late February of the same year.<ref>https://www.reddit.com/r/tamagotchi/comments/1iympv8/bandai_has_registered_a_new_trademark_called/</ref>
+
+A tie-in comic book dubbed "Tamagotchi Paradise Episode #0" was released on May 3rd, 2025 for {{wp|Free Comic Book Day}}, and a digital version of the first few pages of the comic were uploaded to the [https://tamagotchi-official.com/us/series/paradise/comics/ official Tamagotchi Paradise website], with more pages being added on May 16th and a teaser for more info on May 21st.
+
+On May 20th, 2025, product info appeared on the [https://tamagotchi-official.com/jp/item/01_998/ official Tamagotchi website], fully revealing the device and all of its features. On October 9th, 2025, the Jade Forest shell was announced along with the Takeshita Paradise & Shinako shell. On May 20th, 2026, the Orange Tropics and White Glacier shells were announced.
+
+==Backstory==
+As detailed in the tie-in comic, thanks to all of the love the people of [[The Earth]] have shown to the Tamagotchi for 29 years, the [[Tamagotchi Planet]] became overwhelmed with the love, which caused a volcano to erupt with large eggs that were scattered throughout space. These eggs hatched into [[New Tamagotchi Planet|New Tamagotchi Planets]], smaller [[Gaiatchi]] brimming with new Tamagotchi life. Caregivers entrusted with a Tamagotchi Paradise device must care for one of these new planets by maintaining the Tamagotchi characters developing in its variety of ecosystems; what ecosystems the eggs are hatched in, along with how they're cared for and fed, will determine which species will evolve and thrive on the planet over time.
+
+==Design==
+[[File:TamagotchiParadisePurpleSkyShell2.jpeg|thumb|150px|Side profile, showing the uniquely-colored arrows inside the dial]]
+The Tamagotchi Paradise has a color-screen, and the shell bears a visual resemblance to the [[Tamagotchi Pix]] in many ways, sharing a similar overall size and having printed graphics for the cracked-egg screen borders. The top half of the shell also has a cracked-egg design and is colored differently from the rest of the shell body; though, unlike the Pix, it can be flipped open and reveals a dock port for connection similar to the [[Tamagotchi Osutchi and Mesutchi]]. Unique to the Paradise is an antenna on the right side with a dial, which can be turned to zoom in and out on the device's screen. The dial features a clear window on the outside, a printed pattern of two arrows facing opposite directions inside. This clear window also serves as a button, where holding it down brings the user to Lab Mode; though, it also functions the same as the B button in some menus and games.
+
+== Versions ==
+
+The Tamagotchi Paradise is broken up into three distinct "core" versions, each having a default Tama Field that matches the shell design, with two additional fields unlocked through gameplay. Each shell also includes a secret character that can only be raised on that shell's default field; even if the character is raised on a different field and otherwise meets the necessary evolution conditions, it cannot become the secret character of that field. Additionally, there are certain travel planets, minigames, and functions that are exclusive to some versions. In total, six different versions were released between July 2025 and July 2026.
+
+* '''Land, Water, and Sky''': The original version of the Tamagotchi Paradise, released in July 2025 in Japan and August 2025 in the USA. These introduce the standard functionality of the Paradise devices, and have the Land, Water, and Sky Fields.
+** The '''Pink Land''' ({{Ja|ピンクランド|Pinku Rando}}) version: Users start in the Land Field and unlock Sky and Water as the planet levels up. [[Chodracotchi]] is the special character exclusive to this version.
+** The '''Blue Water''' ({{Ja|ブルーウォーター|Burū Uōtā}}) version: Users start in the Water Field and unlock Land and Sky as the planet levels up. [[Mermarintchi]] is the special character exclusive to this version.
+** The '''Purple Sky''' ({{Ja|パープルスカイ|Pāpuru Sukai}}) version: Users start in the Sky Field and unlock Water and Land as the planet levels up. [[Yayacorntchi]] is the special character exclusive to this version.
+*** In addition to the standard purple shell, a special translucent edition, the '''Takeshita ☆ Paradise & Shinako Special Set''' ({{Ja|竹下☆ぱらだいす&しなこスペシャルセット}}), commemorating the Takeshita Paradise & Shinako group who produced and performed [[The Song of Tamagotchi Paradise]], was released in Japan on November 22, 2025. It is identical in functionality.
+* '''Jade Forest''': The second version of the Tamagotchi Paradise, released worldwide on November 22, 2025. While its functionality is identical to the original version, it replaces the Sky field with the new Forest field, with new characters and items matching the field, and two new minigames. Users start in the Forest Field and unlock Land and Water as the planet levels up. [[Tatsutchi]] is the special character exclusive to this version.
+* '''Tropics and Glacier''': The third version of the Tamagotchi Paradise, released worldwide on July 10, 2026. In addition to retaining the Forest Field from the Jade Forest version, this version replaces the Land and Water Fields with the Tropics and Ice Fields respectively, replacing the characters and items of those fields to match. Several minigames are re-themed to match the new fields. This version also includes two new functions: field expansion (making a field larger to accommodate eight characters instead of four) and connection games (two games that are played between the two devices when connected).
+** The '''Orange Tropics''' version: Users start in the Tropical Field and unlock Ice and Forest as the planet levels up. [[Manapatchi]] is the special character exclusive to this version.
+** The '''White Glacier''' version: Users start in the Ice Field and unlock Tropical and Forest as the planet levels up. [[Hobohorntchi]] is the special character exclusive to this version.
+* '''Neon Planets''': The fourth version of the Tamagotchi Paradise, released worldwide on November 21, 2026. This version has an additional fifth zoom level called the "Tama Galaxy" level, and rather than maintaining three different fields on one planet, this version instead re-imagines the gameplay to be maintaining three different planets with their own single field. In addition to new characters and environments, the food, items, and games are also modified to match the themes. It also retains field expansion and the connection games features introduced on the Tropics and Glacier versions. The device also has exclusive functionality when connecting to a [[My Lab Tamagotchi]]. Users start on the [[Tama Field#Cosmic Planet|Cosmic Planet]] and unlock the [[New Tamagotchi Planet]] and [[Tamagotchi Planet]] as the Tama Galaxy levels up. [[Mimimimitchi]] is the special character exclusive to this version. 
+
+== Features ==
+
+=== Turn Dial ===
+The dial found on the antenna on the right side of the device is able to be turned clockwise or counterclockwise, causing the screen to zoom in or out on the planet and showing users their Tamagotchi at different perspectives. The user can zoom in and out from four different levels, each with different functions:
+
+* '''Galaxy View''': Exclusive to the Neon Planets version. View the state of three different planets at an intergalactic level.
+* '''Space View''': View the state of New Tamagotchi Planet at a cosmic level. ''Functions: Clock, Connection, Tama Stars, Deco Planet, Travel, and Planet Lv.''
+* '''Field View''': View the state of the land and see Tamagotchi roaming around and interacting with placed objects. ''Functions: Place Outside Toys, Egg Hunt, Clean Poop, and Change Field.''
+* '''Tama View''': View a Tamagotchi up close and feed, clean, and care for them. ''Functions: Feed, Play, and Clean Tama.''
+* '''Cell View''': Zoom inside a Tamagotchi's body, view their cells, and cure diseased cells if the Tamagotchi is sick. ''Functions:'' ''Status, Species, and Secret QR Code for [[Tamagotchi Party]].''
+
+==== Tamagotchi Lab ====
+Pressing and holding the center button of the dial will bring the user to the Tamagotchi Lab, where six additional menus can be accessed:
+
+* '''Information''': Users may check the User Info menu, which shows the set birthday, planet name, number of days active, amount of [[Gotchi Points]] owned, and number of Tamas nurtured in each biome. Mission progress can also be viewed here. The Tropics and Glacier versions have a third screen under User Info that displays the date the device was started, labeled "Day of the Egg Bang".
+* '''Mini Games''': Six (on Tropics and Glacier, seven) minigames can be found here to earn Gotchi Points. Each has three difficulties that can be unlocked depending on the Planet Level. These games do not increase happiness for the user's Tamagotchi; however, they can be played even if the Tamagotchi is asleep.
+* '''Shop''': Users can spend their Gotchi Points to buy food, snacks, outside toys, and planet decoration items here. The user can also cook meals, sell items, input shop codes or—exclusively on the Tropics and Glacier—expand their Tama Fields.
+** '''Sales''': Food and Snacks are 50% off on the 5th, 15th and 25th of days of the month, and Outside Toys and Deco Items are 50% off on the 10th, 20th and 30th days of the month.
+* '''Help''': Users can spend 300 Gotchi Points to hire a babysitter [[Shirotamas|Shirotama]] who will look after their Tamagotchi until 7:00 PM. There are also menu options to raise a New Tama here: if the user selects "New Egg", the user's current Tamagotchi will simply leave and users will be given a new egg with no genes being carried over; if the user selects "Breed", four pure Tamagotchis from the current Tama Field are generated for the user to choose from, and the user's Tamagotchi may or may not succeed in courting them. Users can attempt this up to 3 times a day.
+* '''Lab Log''': Users may access the Tama File, which catalogues and displays information about the characters they have raised before. There is also the Microscope, where users can view the cell make-up of a select few characters after inputting their sticker code. These act as hints on how to obtain said characters; however, if attempting to input a sticker code for a character that was not discovered until after the device's version released, users instead receive 50G and a message stating that no data can be found.
+* '''Settings:''' Volume, brightness and time/date can be changed here.
+Interestingly, on the Pink Land, Blue Water, Purple Sky, and Jade Forest versions, the background for the menus here are blue; but in Orange Tropics and White Glacier, they are all pink instead.
+
+=== Tama Fields ===
+{{Main|Tama Field}}
+'''Tama Fields''' are specific areas of the planet where environmental factors will impact the growth of the user's Tamagotchi. There are three main areas in the first release: Land, Water and Sky. Jade Forest has the same ones; except Sky is replaced by Forest, and the Orange Tropics and White Glacier have their namesake Fields (Tropical and Glacier) while the Forest returns as the last Field unlock. Neon Planets utilizes a new three Planet system instead, with Cosmic, Tamagotchi, and New Tamagotchi Planet being the locations where the Tamagotchi may be raised.  
+
+Each harbors unique species of Tamagotchi, with a Tamagotchi raised in a certain Field gaining icons of a certain type to indicate their species (leaves for Land, bubbles for Water, clouds for Sky, bamboo for Forest, hibiscus for Tropical, and snowflakes for Ice). The different device shells start the user off in the matching area, and the other two are unlocked later through gameplay. The Fields have differing weather; either clear, rain, or cloudiness, and the weather for all three on a device will always be the same at a given time, but it may change when the background type, reflective of time, changes (6:00 AM to 9:59 AM is morning, 10:00 AM to 3:59 PM is day, 4:00 PM to 6:59 is dusk, and 7:00 PM to 5:59 AM is night); as with many prior models. 
+
+On the Orange Tropics, White Glacier and Neon Planets versions, the user has the option of buying an expansion for their Tama Fields to hold double the amount of past Tamagotchis and outside toys after they have reached Planet Level 10. Each expansion (separate for each Field) costs 10,000G and is permanent. 
+
+=== Growth ===
+On the Tamagotchi Paradise, raisable Tamagotchi characters are grouped into multiple different species, with a Tamagotchi's growth being influenced by which Tama Field it is raised in, which types of food it eats and care quality (how many care mistakes it receives, and hunger and happiness maxing as a distinction between perfect and good care). All of these can be viewed in the Tamagotchi's [[Tama Cell|Tama Cells]], with unique icons showing up depending on these different factors. 
+
+=== Breeding ===
+Additionally, the user can breed two compatible Tamagotchi to obtain new characters. Compatibility is determined by how well the given adult character was cared for to be obtained, how full the Tamagotchi's happiness and hunger meters are, and whether the two Tamagotchi form a predator and prey pairing, with some characters being labeled as either predator or prey. The first two factors affect how successful the breeding will be, while the third will cause the breed to fail if the two Tamagotchi are a predator and prey pairing.  
+
+Similar to the [[Mix|mix mechanic]] from the [[Tamagotchi m!x]] and [[Tamagotchi On|On]], genes from the parents are combined and passed down to future generations. However, this is limited to eyes and body color, and the resulting child will have a new body that depends on how the user raises it, the same as raising a pure Tamagotchi otherwise. There are said to be 50,000+ possible combinations of Tamagotchi the user can get in the marketing of the Paradise.  
+
+If the user raises a new Kid, Young or Adult stage Tamagotchi, they are logged into the Tama File which keeps track of all the Tamagotchi characters the user has discovered. The user also has the option to raise their next Tamagotchi from a new egg, thus ensuring the offspring won't inherit any traits from the previously raised Tamagotchi.
+
+=== Food and Items ===
+{{main|Tamagotchi Paradise/Item list}}
+
+Outdoor toys can be placed around the Tama Field for current and past Tamagotchis to interact with. In addition to food having an influence on what character a Tamagotchi may evolve into, special snacks under the Snacks menu can be found, such as juices that can be used to change the current color of the Tamagotchi's body. Besides juices for specific colors such as light pink or sky blue, there are also juices that can turn the Tamagotchi into a random pastel color or a random vivid color.
+
+Cooking can be accessed via the shop in Lab Mode, wherein multiple of an ingredient can be combined for Chef Shirotama to cook meals that increase more hunger and icon points.
+
+=== Egg Hunt ===
+The user can choose to go on an egg hunt at a volcano or spring, and select up to 3 Tamagotchi to go. Hunter Shirotamas can be also be used to fill out the team, with the number available rising with the Planet level. The Tamagotchi will then collect a number of eggs that burst from the volcano or spring and they will hatch into food that can influence the Tamagotchi's growth. Each Tamagotchi (including Shirotama) can only use this feature once each day.
+
+=== Games ===
+There are two different types of games available on the Tamagotchi Paradise:
+
+==== Play ====
+These games increase the Tamagotchi's happiness, but do not grant any Gotchi Points.
+<tabber>
+|-| Land, Water, Sky=
+* '''Arrow''': This game is a callback to Left or Right on the [[Tamagotchi (1996 Pet)#Left or Right|original Tamagotchi]]. The user uses the A and B buttons to guess whether the Tamagotchi will face left or right, with at least 3 out of 5 correct guesses counting as a win.
+* '''Flags''': The Tamagotchi will hold up a white or red flag, and the user must react quickly by pressing A or B in response. The A button is for the white flag (left) and the B button is for the red flag (right), and the Tamagotchi will try to trick the user by raising their flag up only halfway. If the Tamagotchi instead completely lowers both flags, the user must not press any buttons that round. The game lasts ten rounds, and it is somewhat similar to Flag from the [[Tamagotchi Connection Version 3]] and [[Tamagotchi Connection Version 4|Version 4]].
+* '''3 UFOs''': Three UFOs appear at the top of the screen, and one of them will beam the user's Tamagotchi up. The UFOs will then shuffle around, and the user has to correctly select which of the UFOs contains the Tamagotchi. This lasts for three rounds, with each having the UFOs shuffle slightly faster than before.
+* '''Walking''': The Tamagotchi will walk downwards in a top-down environment based on the current Tama Field. The user must rotate the dial to change the direction of the map and help the Tamagotchi avoid ghosts and obstacles, with the game ending once the Tamagotchi finds the sought-after treasure.
+|-| Jade=
+** '''Flags''': The Tamagotchi will hold up a white or red flag, and the user must react quickly by pressing A or B in response. The A button is for the white flag (left) and the B button is for the red flag (right), and the Tamagotchi will try to trick the user by raising their flag up only halfway. If the Tamagotchi instead completely lowers both flags, the user must not press any buttons that round. The game lasts ten rounds, and it is somewhat similar to Flag from the [[Tamagotchi Connection Version 3]] and [[Tamagotchi Connection Version 4|Version 4]].
+** '''3 UFOs''': Three UFOs appear at the top of the screen, and one of them will beam the user's Tamagotchi up. The UFOs will then shuffle around, and the user has to correctly select which of the UFOs contains the Tamagotchi. This lasts for three rounds, with each having the UFOs shuffle slightly faster than before.
+** '''Walking''': The Tamagotchi will walk downwards in a top-down environment based on the current Tama Field. The user must rotate the dial to change the direction of the map and help the Tamagotchi avoid ghosts and obstacles, with the game ending once the Tamagotchi finds the sought-after treasure.
+** '''Matching''': A table appears with three cards facing down, and the Tamagotchi will choose one at random. The user is then prompted to select one of the other two cards, and a point is gained if the two cards picked have matching pictures when flipped over. The game lasts three total rounds, and it is nearly identical to the game of the same name on the [[Tamagotchi Pix]].
+|-| Tropics and Glacier=
+*** '''Flags''': The Tamagotchi will hold up a white or red flag, and the user must react quickly by pressing A or B in response. The A button is for the white flag (left) and the B button is for the red flag (right), and the Tamagotchi will try to trick the user by raising their flag up only halfway. If the Tamagotchi instead completely lowers both flags, the user must not press any buttons that round. 
+*** '''Matching''': A table appears with three cards facing down, and the Tamagotchi will choose one at random. The user is then prompted to select one of the other two cards, and a point is gained if the two cards picked have matching pictures when flipped over. The game lasts three total rounds, and it is nearly identical to the game of the same name on the [[Tamagotchi Pix]].
+*** '''Catch''': The user must successfully play catch back and forth with their Tamagotchi. A colored bar appears with an arrow that moves quickly to the right, and users must press the A or B button when the arrow is over the red portion at the end of the bar. The game lasts three rounds, with the arrow getting slightly faster each one.
+*** '''Shirotamas''': Several Shirotamas appear within a rectangular field, and the user is tasked with guiding their Tamagotchi to find all five of them. The Tamagotchi will walk on its own, and users must turn them using the turn dial. Like the Walking game, ghosts will appear to try and impede the Tamagotchi's progress. Users succeed after finding all five Shirotamas in time.
+|-| Neon Planets=
+**** '''Arrow''': This game is a callback to Left or Right on the [[Tamagotchi (1996 Pet)#Left or Right|original Tamagotchi]]. The user uses the A and B buttons to guess whether the Tamagotchi will face left or right, with at least 3 out of 5 correct guesses counting as a win.
+**** '''3 UFOs''': Three UFOs appear at the top of the screen, and one of them will beam the user's Tamagotchi up. The UFOs will then shuffle around, and the user has to correctly select which of the UFOs contains the Tamagotchi. This lasts for three rounds, with each having the UFOs shuffle slightly faster than before.
+**** '''Catch''': The user must successfully play catch back and forth with their Tamagotchi. A colored bar appears with an arrow that moves quickly to the right, and users must press the A or B button when the arrow is over the red portion at the end of the bar. The game lasts three rounds, with the arrow getting slightly faster each one.
+**** '''Shirotamas''': Several Shirotamas appear within a rectangular field, and the user is tasked with guiding their Tamagotchi to find all five of them. The Tamagotchi will walk on its own, and users must turn them using the turn dial. Like the Walking game, ghosts will appear to try and impede the Tamagotchi's progress. Users succeed after finding all five Shirotamas in time.
+</tabber>
+
+==== Mini Games ====
+These games can be accessed in Lab Mode and will earn the user [[Gotchi Points]], but do not increase the Tamagotchi's happiness. They have the same 3-star scoring system as the [[Tamagotchi Uni]], earning different amounts of points depending on how the user scores. They also come in three difficulties: Easy, Normal, and Hard. Easy is unlocked by default, while Normal and Hard must be unlocked by raising the planet level to Lv. 6 and Lv. 9 respectively.
+
+<tabber>
+|-| Land, Water, Sky=
+* '''Feeding Baby Milk!''': The user must feed the baby Tamagotchis when they cry by pressing A to move the milk bottle, and pressing B to feed. The game is won after feeding 10 of them.
+* '''Delivering Vitamin!''': The A and B buttons or the turn dial must be used to move the vitamin as it jumps through the vessel, helping it jump on the platforms without letting it fall. Each of the platforms have different attributes: The red blood cells make the vitamin jump extra high, the [[Tama Cell|Tama Cells]] move back and forth, and the yellow bubbles can only be jumped on once, the orange objects are smaller, and the white blood cells are the regular, most common type.
+* '''Matching Meals!''': A memory game where the user must find matching pairs of food under the cloches, while avoiding the burnt meal.
+* '''Catching Poop''': A [[Shirotamas|Shirotama]] will move across the screen with a broom and dustpan, and the user must move them up and down (via the A and B buttons or turn dial) to help them clean up as much poop as possible. Picking up a vacuum cleaner will briefly cause any poop to be sucked towards it.
+* '''Cleaning Dust!''': The user must move the board back and forth along the bottom of the screen to bump the vacuum cleaner towards the dust clouds, until a hidden Tamagotchi is revealed. The A and B buttons, or alternatively the dial, can be used to move the board. The board resets after finding a hidden Tamagotchi, and the game lasts a total of 10 rounds.
+* '''Punching Meteorite!''': Meteorites are heading towards New Tamagotchi Planet, and the user must press the A, B, and C buttons to punch them away at the right time. The buttons correspond with the direction that the meteorite is coming from.
+|-| Jade=
+** '''Feeding Baby Milk!''': The user must feed the baby Tamagotchis when they cry by pressing A to move the milk bottle, and pressing B to feed. The game is won after feeding 10 of them.
+** '''Delivering Vitamin!''': The A and B buttons or the turn dial must be used to move the vitamin as it jumps through the vessel, helping it jump on the platforms without letting it fall. Each of the platforms have different attributes: The red blood cells make the vitamin jump extra high, the [[Tama Cell|Tama Cells]] move back and forth, and the yellow bubbles can only be jumped on once, the orange objects are smaller, and the white blood cells are the regular, most common type.
+** '''Matching Meals!''': A memory game where the user must find matching pairs of food under the cloches, while avoiding the burnt meal.
+** '''Catching Poop''': A [[Shirotamas|Shirotama]] will move across the screen with a broom and dustpan, and the user must move them up and down (via the A and B buttons or turn dial) to help them clean up as much poop as possible. Picking up a vacuum cleaner will briefly cause any poop to be sucked towards it.
+** '''Punching Meteorite!''': Meteorites are heading towards New Tamagotchi Planet, and the user must press the A, B, and C buttons to punch them away at the right time. The buttons correspond with the direction that the meteorite is coming from.
+** '''Cloudy Coin Collection''': The user must guide a monk Shirotama through the sky on a cloud to collect coins and avoid birds before time runs out. Holding the A button moves the cloud upwards, and releasing it will have it fall back down automatically. Hitting a bird will cause the Shirotama to crash and spend a few seconds respawning. The game is finished after passing the goal or if the timer reaches zero, and different coin totals are necessary to reach 3 stars per each difficulty.
+|-| Tropics and Glacier=
+*** '''Feeding Baby Milk!''': The user must feed the baby Tamagotchis when they cry by pressing A to move the milk bottle, and pressing B to feed. The game is won after feeding 10 of them.
+*** '''Delivering Vitamin!''': The A and B buttons or the turn dial must be used to move the vitamin as it jumps through the vessel, helping it jump on the platforms without letting it fall. Each of the platforms have different attributes: The red blood cells make the vitamin jump extra high, the [[Tama Cell|Tama Cells]] move back and forth, and the yellow bubbles can only be jumped on once, the orange objects are smaller, and the white blood cells are the regular, most common type.
+*** '''Punching Meteorite!''': Meteorites are heading towards New Tamagotchi Planet, and the user must press the A, B, and C buttons to punch them away at the right time. The buttons correspond with the direction that the meteorite is coming from.
+*** '''Cloudy Coin Collection''': The user must guide a monk Shirotama through the sky on a cloud to collect coins and avoid birds before time runs out. Holding the A button moves the cloud upwards, and releasing it will have it fall back down automatically. Hitting a bird will cause the Shirotama to crash and spend a few seconds respawning. The game is finished after passing the goal or if the timer reaches zero, and different coin totals are necessary to reach 3 stars per each difficulty.
+*** '''Fish Matching''': A memory game where the user must find matching pairs of fish under the shells. Re-skinned version of Matching Meals!.
+*** '''Fruit Gathering''': A Shirotama will move across the screen with a basket, and the user must move them up and down (via the A and B buttons or turn dial) to help them collect as much fruit as possible. Re-skinned version of Catching Poop.
+*** '''Curling''': The user must move the yellow curling stone back and forth along the bottom of the screen to bump the red curling stone towards the ice blocks, until a hidden Tamagotchi is revealed. The A and B buttons, or alternatively the dial, can be used to move the board. The board resets after finding a hidden Tamagotchi, and the game lasts a total of 10 rounds. Re-skinned version of Cleaning Dust!.
+|-| Neon Planets=
+**** '''Feeding Baby Milk!''': The user must feed the baby Tamagotchis when they cry by pressing A to move the milk bottle, and pressing B to feed. The game is won after feeding 10 of them.
+**** '''Flee From Blackholetchi!''': New Tamagotchi Planet must be saved from being sucked in by [[Blackholetchi]] by repeatedly pressing the A button. 
+**** '''Catching Poop''': A [[Shirotamas|Shirotama]] will move across the screen with a broom and dustpan, and the user must move them up and down (via the A and B buttons or turn dial) to help them clean up as much poop as possible. Picking up a vacuum cleaner will briefly cause any poop to be sucked towards it.
+**** '''Donut Munching''': The user must move the cup back and forth along the bottom of the screen to bump Kuchipatchi towards the doughnuts. The A and B buttons, or alternatively the dial, can be used to move the cup. Re-skinned version of Cleaning Dust!, but with one round instead of ten.
+**** '''Space Jump''': The A and B buttons or the turn dial must be used to move the Shirotama as it jumps through space, helping it jump on planets and UFOs without letting it fall. Re-skinned version of Delivering Vitamin!
+**** '''Harmonius Concert''': The A and B buttons or the turn dial must be used to move the [[Melody Violin]] left and right to catch falling notes. 
+**** '''Photo Match''': A memory game where the user must find matching pairs of Tamagotchi under the photos. Re-skinned version of Matching Meals!.
+</tabber>
+
+==== Connection Minigames ====
+Exclusive to the Tropical, Glacier and Planets versions are connection minigames which can be played while connecting to another Tropical, Glacier or Planets device. These can earn the user Gotchi Points depending on their performance, and they be accessed through the Connection menu. 
+
+* '''Shooting''': This is a cooperative game where both players control the cursor and aim to shoot all viruses that pop up. One player moves the cursor vertically while the other moves the cursor horizontally. The cursors are controlled with the A or C button or dials and pressing B will shoot.
+* '''Hockey''': This a competitive game where the players must shoot balls in the opponent's goal while protecting their own. The cursors are controlled with the A or C button or dials, with users able to run into the ball to knock it in any direction. Holding B will charge up the cursor, and releasing it will launch it forward to perform a power shot when connecting with the ball.
+
+=== Planet/Galaxy Level ===
+{{Main|Tamagotchi Paradise/Unlocks and Missions}}
+The [[New Tamagotchi Planet]]—and Tama Galaxy, on the Neon Planets version—has the ability to evolve and upgrade based on the user achieving milestones in raising their Tamagotchi. Some features, mini-games, and mini-game difficulties cannot be accessed until the user has reached specific planet/galaxy levels. For example, the Hard difficulty on some of the mini-games can only be accessed if the planet is at Level 9.
+
+The leveling system below applies to the Pink Land, Blue Water, and Purple Sky versions. The ''Main Article'' shown above contains the criteria for the other versions.
+
+* '''Level 0''': Starting level
+* '''Level 1''': Raise Tama to Kid stage
+* '''Level 2''': Raise Tama to Young stage
+* '''Level 3''': Raise Tama to Adult stage
+* '''Level 4''': Start a new generation (from breeding or getting a brand new egg)
+* '''Level 5''': Switch fields
+* '''Level 6''': Raise second Tama to Adult stage
+* '''Level 7''': Raise third Tama to Adult stage
+* '''Level 8''': Raise fourth Tama to Adult stage
+* '''Level 9''': Raise fifth Tama to Adult stage
+* '''Level 10''': Raise sixth Tama to Adult stage
+
+=== Missions ===
+{{Main|Tamagotchi Paradise/Unlocks and Missions}}
+There are 22 missions that can be completed via nurturing Tamagotchis, performing certain actions a number of times, etc. For each mission cleared, the user will receive a trophy and earn 1000 Gotchi Points.
+
+=== Monthly Events ===
+Special events take place on certain days of the month.
+{| class="wikitable"
+!Date
+!Event
+|-
+! colspan="2" |Holiday Events
+|-
+|User's Birthday
+|The Tamagotchi and a Shirotama will sing to the player.
+|-
+|January 1st
+|The user receives a New Year's Day gift of 1000 gotchi points.
+|-
+|November 23rd
+|A [[UFO]] visits the planet to celebrate Tamagotchi Day.
+|-
+|December 1st to 23rd
+|The user can view [[Santaclautchi (modern)|Santaclautchi]] and [[Rednosetchi]] traveling through space.
+|-
+|December 24th
+|Santaclautchi and Rednosetchi will drop a present on the planet.
+|-
+|December 25th
+|The Tamagotchi will receive the present and open it, revealing a special cake that the Tamagotchi would eat immediately, increasing Happiness.
+|-
+|-
+! colspan="2" |Other Events
+|-
+|5th, 15th and 25th of every month
+|50% off Food and Snacks in the Shop
+|-
+|10th, 20th and 30th of every month
+|50% off Outdoor Toys and Deco Items in the Shop
+|-
+|7th, 14th, 21st, and 28th of every month
+|Shooting stars will appear in the sky and the user will be prompted to make a wish, with a special animation playing if yes is chosen, and nothing more occurring if no is selected instead.
+|-
+| rowspan="2" |9th, 19th, and 29th of every month
+|A meteorite will head towards the planet and the user will need to complete a minigame to protect it from impact. (All versions except Neon Planets.)
+|-
+|[[Blackholetchi]] will appear inhaling in his sleep, and the user must rapidly press the A button to escape from him sucking up the user's current planet by accident. (Neon Planets version only.)
+|-
+|13th of every month at 5 PM
+|A herd of [[Dododotchi]] will stampede across the screen and the user will be prompted to hide their Tamagotchi. Planet level must be at least six to occur.
+|}
+
+=== Emergencies ===
+Similar to [[predator]]s from the [[Tamagotchi Ocean]] and [[Mori de Hakken! Tamagotchi]], emergencies are events that can occasionally put the New Tamagotchi Planet at risk, requiring the user to protect their Tamagotchi character. On most versions, the types of emergencies are meteor showers and [[Dododotchi]] stampedes; however, on the Neon Planets version, the former is replaced by Blackholetchi and functions the same besides a different minigame. 
+
+In the event of a meteor shower, of which occur on days that end in "9", the '''Punching Meteorite!''' minigame on the hardest difficulty (one heart) will begin automatically after a warning occurs at random whenever the user turns on the screen between 10 AM and 7 PM. If the user succeeds at the minigame, then it will show the user's Tamagotchi and a few others from the field to be relieved, and the current Tamagotchi's happiness will increase. If the user fails at the minigame, several meteorites will hit the New Tamagotchi Planet and cause all outdoor toys placed to be swept away and returned to the inventory, as well as causing the user's current Tamagotchi to become injured, which prevents most options from being accessed until the user tends to their injuries by pressing any button multiple times in the Tama View.
+
+In the event of Blackholetchi appearing, of which occurs on days that end in "9", the '''Flee From Blackholetchi!''' minigame on the hardest difficulty (10 seconds) will begin automatically after a warning occurs at random whenever the user turns on the screen between 10 AM and 7 PM. The success/failure conditions and results are the same as the meteor shower emergency, with the animations shown involving either the planet escaping Blackholetchi's suction or Blackholetchi sucking up the planet in his mouth and waking up to spit it back out.
+
+In the events of a [[Dododotchi]] stampede, of which occur on the 13th of every month at 5:00 PM, the user is simply prompted to have their Tamagotchi hide in a yes/no menu. If yes is selected, the Tamagotchi panics before running away and successfully dodges the stampede, increasing happiness. If no is chosen, they become injured.
+
+=== Space Travel ===
+Whenever poop is cleaned up, it is added to a biofuel tank. If the user has collected enough poop, they will be able to take their Tamagotchi (and the two oldest members of the same Field) to themed planets on a rocket ship. On a visited planet, the user's Tamagotchis will meet an NPC and receive a gift. These gifts are always accessories that the user can decorate their Tamagotchi Planet with. There are a multitude of planets which can be visited depending on the version:
+
+<tabber>
+|-| Land, Water and Sky=
+* '''Sweet Planet''': This planet resembles [[Berry Town]]. Visitors can encounter [[Donutchi]] or [[Hotcaketchi]], and receive the "Crepe Hat" or "Fruit Balloons" deco items.
+* '''Relax Planet''': This planet resembles [[Patchi Forest]]. Visitors can encounter [[Beartchi]] or [[Onsenmoguratchi]], and receive the "Turban" or "Hot Spring Set" deco items.
+* '''Foodie Planet''': This planet resembles [[Food Town]]. Visitors can encounter [[Happyburgertchi]] or [[Pizalinatchi]], and receive the "Bento Beret" or "Large Rice Paddle" deco items.
+* '''Art Planet''': This planet resembles [[Toy Park]]. Visitors can encounter [[Crayontchi]] or [[Paintotchi]], and receive the "Artist Beret" or "Palette" deco items.
+* '''Ninja Planet''': This planet resembles [[Gozaru Village]]. Visitors can encounter [[Gozarutchi]] or [[Bushinosuketchi]], and receive the "Scroll" or "Shuriken" deco items.
+* '''Eco Planet''': This planet resembles [[Eco Town]]. Visitors can encounter [[Hatsudentchi]] or [[Eco-usatchi Triplets|Zerousatchi]], and receive the "Light Bulb Headband" or "Watering Can" deco items.
+* '''Music Planet''': This planet resembles [[Melody Land]]. Visitors can encounter [[Smartotchi]] or [[Pianitchi]], and receive the "Accordion" or "Keyboard Ribbon" deco items.
+|-| Jade=
+** '''Sweet Planet''': This planet resembles [[Berry Town]]. Visitors can encounter [[Donutchi]] or [[Hotcaketchi]], and receive the "Crepe Hat" or "Fruit Balloons" deco items.
+** '''Relax Planet''': This planet resembles [[Patchi Forest]]. Visitors can encounter [[Beartchi]] or [[Onsenmoguratchi]], and receive the "Turban" or "Hot Spring Set" deco items.
+** '''Foodie Planet''': This planet resembles [[Food Town]]. Visitors can encounter [[Happyburgertchi]] or [[Pizalinatchi]], and receive the "Bento Beret" or "Large Rice Paddle" deco items.
+** '''Art Planet''': This planet resembles [[Toy Park]]. Visitors can encounter [[Crayontchi]] or [[Paintotchi]], and receive the "Artist Beret" or "Palette" deco items.
+** '''Ice Planet''': This planet resembles [[North North Point]]. Visitors can encounter [[Nonopotchi]] or [[Yukipatchi]], and receive the "Snow Flake Tiara" or "Snow Flake Wand" deco items.
+** '''Eco Planet''': This planet resembles [[Eco Town]]. Visitors can encounter [[Hatsudentchi]] or [[Eco-usatchi Triplets|Zerousatchi]], and receive the "Light Bulb Headband" or "Watering Can" deco items.
+** '''Music Planet''': This planet resembles [[Melody Land]]. Visitors can encounter [[Smartotchi]] or [[Pianitchi]], and receive the "Accordion" or "Keyboard Ribbon" deco items.
+|-| Tropics and Glacier=
+*** '''Sweet Planet''': This planet resembles [[Berry Town]]. Visitors can encounter [[Donutchi]] or [[Hotcaketchi]], and receive the "Crepe Hat" or "Fruit Balloons" deco items.
+*** '''Relax Planet''': This planet resembles [[Patchi Forest]]. Visitors can encounter [[Beartchi]] or [[Onsenmoguratchi]], and receive the "Turban" or "Hot Spring Set" deco items.
+*** '''Foodie Planet''': This planet resembles [[Food Town]]. Visitors can encounter [[Happyburgertchi]] or [[Pizalinatchi]], and receive the "Bento Beret" or "Large Rice Paddle" deco items.
+*** '''Monster Planet''': This planet resembles [[Devil World]]. Visitors can encounter [[Deviltchi]] or [[Bird Deviltchi]], and receive the "Monster Horns" or "Trident" deco items.
+*** '''Ice Planet''': This planet resembles [[North North Point]]. Visitors can encounter [[Nonopotchi]] or [[Yukipatchi]], and receive the "Snow Flake Tiara" or "Snow Flake Wand" deco items.
+*** '''Angel Planet''': This planet resembles [[Tenshitchi Capital]]. Visitors can encounter [[Chestnut Angel]] or [[Chubby Angel]], and receive the "Ascension Hat" or "Holy Bell" deco items.
+*** '''Music Planet''': This planet resembles [[Melody Land]]. Visitors can encounter [[Smartotchi]] or [[Pianitchi]], and receive the "Accordion" or "Keyboard Ribbon" deco items.
+|-| Neon Planets=
+**** '''Sweet Planet''': This planet resembles [[Berry Town]]. Visitors can encounter [[Donutchi]] or [[Hotcaketchi]], and receive the "Crepe Hat" or "Fruit Balloons" deco items.
+**** '''Spacey Land''': Visitors can visit [[Spacy Land]] to encounter [[Spacytchi]] or [[Himespetchi]], and receive the "Heartthrob Eyewear" or "Aka & Pipo Plush" deco items.
+**** '''Foodie Planet''': This planet resembles [[Food Town]]. Visitors can encounter [[Happyburgertchi]] or [[Pizalinatchi]], and receive the "Bento Beret" or "Large Rice Paddle" deco items.
+**** '''Monster Planet''': This planet resembles [[Devil World]]. Visitors can encounter [[Deviltchi]] or [[Bird Deviltchi]], and receive the "Monster Horns" or "Trident" deco items.
+**** '''Ice Planet''': This planet resembles [[North North Point]]. Visitors can encounter [[Nonopotchi]] or [[Yukipatchi]], and receive the "Snow Flake Tiara" or "Snow Flake Wand" deco items.
+**** '''Angel Planet''': This planet resembles [[Tenshitchi Capital]]. Visitors can encounter [[Chestnut Angel]] or [[Chubby Angel]], and receive the "Ascension Hat" or "Holy Bell" deco items.
+**** '''Music Planet''': This planet resembles [[Melody Land]]. Visitors can encounter [[Smartotchi]] or [[Pianitchi]], and receive the "Accordion" or "Keyboard Ribbon" deco items.
+</tabber>
+
+=== Connection ===
+Like most modern Tamagotchi devices, two Tamagotchi Paradise devices can connect and interact; though, the Paradise uses physical dock ports similar to the [[Tamagotchi Osutchi and Mesutchi|OsuMesu]] for two characters to meet. The user's Tamagotchi will be taken to the moon where they can interact. Depending on species compatibility and the happiness and hunger levels of the two connecting, a different result will occur. They can have differing initial relationships (between 1-4 hearts), and this number will increase by one every time they connect, and should they meet at 4 hearts (as long as this is not the first time they interacted), they can breed. If either Tamagotchi has poor stats (hunger at 0-2 and/or happiness at 0-5) then they will fight, causing both to become injured. This will not lower relationship, but it is unknown if it increases it. If a predator-prey pairing connects, and the [[predator]] has low hunger (0-2), then the predator will eat the prey, causing the latter to become poop.
+
+=== Passwords and Codes ===
+{{Main|Tamagotchi Paradise/List of Codes}}
+The Tamagotchi Paradise has an 8-digit alphanumerical password system for users to input codes. These serve different functions and can be obtained externally in different ways; codes found on physical stickers handed out at events or packaged with bundles will reveal information about the associated character (showing their Tama Cells which will give hints on how to obtain them), while codes found in the box or with the various accessories and add-ons sold separately—such as lanyards or carrying pouches—will unlock items and accessories for the user to purchase at the shop.
+
+=== Death and Tama Stars ===
+If the Tamagotchi gets sick five times in one growth stage, or the user allows the hunger meter to remain empty for hours on end, it will trigger the [[death]] sequence, signified by the Tamagotchi falling over and being surrounded by a trio of [[Grim Gotchi]]s. After the death animation, the Tamagotchi will transform into a Tama Star, which is visible on the Space View to the top left of the Planet. The user will be able to select the Tama Star from the menu to see an image of the character, the age it was when it passed, and the cause of death (either "Hunger" or "Tama Sick"). In the immediate aftermath of the Tamagotchi's death, the user will be prompted to press A and C together to begin a new egg, hatching into a pure Tamagotchi character without any genes inherited.
+
+Tama Stars come in two varieties:
+* If the Tamagotchi dies before the age of 30, they will go through the standard death sequence, in which a pair of [[Chestnut Angel]]s appear and escort the Tamagotchi away. They will transform into a standard Tama Star. The Tamagotchi will appear sad in its image, and has no additional functions.
+* If the Tamagotchi dies from the age of 30 and up, they will go through the special "peaceful death" sequence in which they are escorted to the [[Tenshitchi Capital]] by a trio of [[Chestnut Angel]]s. The Tama Star will have extra sparkles around it, and the Tamagotchi will appear happy when viewed. This special Tama Star will automatically be used once to save the current Tamagotchi from death—should the condition arise—by chasing the Grim Gotchis away.
+
+== Lab Tama ==
+[[File:TamagotchiLab Device.jpg|thumb|right]]
+The '''Lab Tama''' is a [[Deka Tamagotchi]] set up by the Tamagotchi Lab at participating stores. The user can connect their Tamagotchi Paradise to it and send their Tamagotchi to a Tamagotchi Planet being researched by the lab. Once connected, the user can download exclusive items, play minigames for prizes, or try to breed their Tamagotchi to obtain exclusive character genes. 
+
+Locations that could be visited include: 
+
+* '''Savanna Land''': A savanna-themed land, featuring [[Shyontchi]] and [[Meertchi]].
+* '''Poo Park''': A poo-themed land, featuring [[Omarutchi]] and [[Pooptchi]].
+* '''Pacific Island''': A land themed after islands in the Pacific Ocean, featuring [[Koalabutchi]] and [[Platyputchi]].
+* '''Tamacho Camp''': A land themed after exercising and muscles, featuring [[Shykutchi]] and [[Gorimatchi]].
+* '''Royal Kingdom''': A land themed after royalty, featuring [[Camelitchi]] and [[Falcotchi]].
+<gallery>
+LabTama TamaRun.png|Tama Run minigame
+LabTama TamaWatch.png|Tama Watch
+メタフォムっち トピックス画像1.jpeg|Raise a Big Tama
+PooPark AnnouncementBanner.png|Poo Park
+Pacificisland.png|Pacific Island
+TamachoCamp Announcement.jpg|Tamacho Camp
+RoyalKingdom Banner.jpg|Royal Kingdom
+</gallery>
+
+There have also been several collaborations with Japanese companies that have exclusive items that cannot be found on standard Lab Tamas. These collaborations are:
+
+* '''NEXCO''': Running from July 1st, 2025 to Sept. 23rd, 2025, this stamp rally encouraged users to visit NEXCO service areas to collect stamps for prizes. Service stations included a Lab Tama that would allow you to download the ''Patrol Car'' item.
+* '''Raku Spa''': Running from July 17th, 2025 to Aug. 17th, 2025, this themed collaboration included a Lab Tama that would allow users to download the ''Milk Bottle'' and ''Sauna'' items.
+* '''Sagamiko Resort''': Running from Nov. 15th, 2025 to May 10th, 2026, this Tamagotchi themed light show included a Lab Tama that allows users to download the ''Illumination'' item.
+* '''Roppongi Museum''': Running from Jan. 7th, 2026 to Feb. 2nd, 2026, this exhibit celebrating Tamagotchi's 30th Anniversary included a Lab Tama that allowed users to download the ''Exhibition Logo'' item.
+* '''Enoshima Aquarium''': Running from March 14th, 2026 to May 17th, 2026, this themed collaboration included a Lab Tama that allows users to download the ''Enosui Show Stadium'' and ''Awatan Plush'' items.
+* '''Tamagotchi Factory''': The Harajuku Tamagotchi Factory includes a Lab Tama that allows users to download the ''Generator'' item.
+* '''2026 World Tama Tour''': In celebration of Tamagotchi's 30th anniversary, a World Tour event was held at several locations across the United States, England, Australia, France, and Japan. Included in this event is a Lab Tama that allows users to download the ''Tropical Mametchi Visor'' item.
+* '''Super Tamagotchi Festival''': Running from Nov. 6th, 2026 to Nov. 30th, 2026 at Tokyu Plaza Harajuku, this 30th anniversary event included a Lab Tama that allowed users to download the ''Exhibition Case'' and ''Clay Figure'' items.
+* '''Lotte World Aquarium:''' Running from Dec. 4th, 2026 to Feb. 28th, 2027, this themed collaboration included a Lab Tama that allows users to download the ''The Ocean'' and ''Sander Headband'' items.
+
+== My Lab Tamagotchi ==
+[[File:MLT Promo.jpeg|thumb|right|250px]]
+{{Main|My Lab Tamagotchi}}
+The '''My Lab Tamagotchi''' is a [[Deka Tamagotchi#Home Deka Tamagotchi Releases|Home Deka Tamagotchi]] released in Japan on November 7th, 2026 and set to release in the US at an unknown date. The Lab Tamagotchi has the user researching Tamagotchi by attracting them with food from Egg Hunts and registering them in the Tama Compendium. Up to 150 Tamas can be encountered which consists of characters from the previous Paradises, characters formally exclusive to the Lab Tama, and new characters debuting on the My Lab Tamagotchi. 
+
+The My Lab Tamagotchi also functions similarly to a Lab Tama by allowing the user to breed their Paradise device with Tamas they've found, as well as create unique outside toys and planet decorations to send them to a Paradise device. Other features include the Laboratory where users can simulate what an offspring between three different Tamas can look like, and the Garden where the user can view Tamas that they have found and see them interact with outside toys. Additionally, it offers unique functionality with the Neon Planets version, with users able to send exclusive food to be able to raise their simulated offspring on the Paradise device, as well as being able to release their Tamas onto the My Lab Tamagotchi to live in the Garden permanently.
+
+== Accessories and Add-Ons ==
+:''See [[Tamagotchi Paradise/Shell list#Accessories]] for all accessories.''
+[[File:ParadiseMametchiItaPouchPromo.jpeg|thumb|Mametchi Carrying Pouch]]
+Additional accessories were released for the Tamagotchi Paradise, such as lanyards and carrying pouches. Each one comes with a shop code that can be used on the device for an accessory or item.
+* '''Neck Straps''': Lanyards in various colors and designs, each sold for for 1,100円 (~$7.60USD). The lanyards feature characters and patterns themed after the Paradise, and they have a loop at the bottom to carry the Paradise device using the charm hole. They also have a lobster claw for other charms or Tamagotchi devices.
+* '''Carrying Pouches''': Pouches designed after characters that appear on the Paradise, each sold for 2,640円 (~$18.25USD). Each pouch features the character's head in which a Paradise device can fit, with a clear, plastic window on the back, a zipper on the top and a strap to carry the pouch. Notably, there is a small hole where the dial will stick out, with users able to use it while in a pouch.
+* '''Cases''': Silicone cases that wrap around the Paradise, with a Tamagotchi-esque face on them and a star-shaped dial cover. Two colors (pink and white) were sold separately alongside the release of the Orange Tropics and White Glacier versions, and two exclusive colors (teal and lavender) were bundled in premium sets with the new versions.
+== Literature ==
+
+=== Tamagotchi Paradise ===
+[[File:TamagotchiParadise Episode0Header.jpg|200px|right]]
+{{Main|Tamagotchi Paradise (Comic book)}}
+'''Tamagotchi Paradise''' is a comic book series in May 3rd, 2025 on {{wp|Free Comic Book Day}}. The series teased and promoted the Tamagotchi Paradise before its announcement, introducing the backstory and general gameplay of the device through a [[Tamagotchi Lab]] researcher's perspective. The first episode was released both physically and online while further episodes were released exclusively online.
+
+=== It's a Manga of Tamagotchi! Paradise Edition ===
+[[File:IAMOTPE Promo.jpg|180px|right]]
+{{Main|It's a Manga of Tamagotchi! Paradise Edition}}
+'''It's a Manga of Tamagotchi! Paradise Edition''' is a manga series written by Yua Hayama and published by Shogakukan in Ciao magazine on July 23, 2025. The manga consists of short stories presented as comedic episodes taking some elements from the Tamagotchi Paradise.
+
+== Gallery ==
+:''For a full gallery featuring promotional artwork, merchandise, sprites and more, please see [[Tamagotchi Paradise/Gallery]].''
+=== Artwork ===
+<gallery>
+File:Paradise teasergraphic.png|Artwork of the device from the [[Tamagotchi Paradise (Comic book)|comic]]
+File:NewTamagotchiPlanet Artwork.png|[[New Tamagotchi Planet]]
+File:MeowHorhoIrukaRunning.jpg|[[Meowtchi]], [[Horhotchi]], and [[Irukatchi]] running
+File:TamagotchiParadise PromoArtwork.jpg
+File:TamagotchiParadise PromoArtwork2.jpg
+File:TamagotchiParadise PromoArtwork3.jpg|Promotional artwork to count the days until the Paradise released
+File:TamagotchiParadise PromoArtwork4.jpg
+File:TamagotchiParadise PromoArtwork5.jpg
+</gallery>
+
+=== Promotional Images ===
+<gallery>
+File:TamagotchiParadise AnnouncementBanner.png|Original announcement banner
+File:TamagotchiParadiseJadeCollabShells Announcement.jpg|Jade Forest and Takeshita Paradise & Shinako shells announcement
+File:OrangeTropicsWhiteGlacierParadise Banner.jpg|Orange Tropics and White Glacier announcement
+NeonPlanetsParadise AnnouncementJP.jpg|Neon Planets announcement
+File:TamagotchiParadisePinkLandPromo3.jpeg|Showcasing the 3 types of areas: Land, Water and Sky
+File:TamagotchiParadise GameplayPromo.jpg|Care, games, encyclopedia and other features
+File:TamagotchiParadise GrowthPromo.jpg|"Breed" feature, showing the mixing of DNA
+File:TamagotchiParadise ConnectionPromo.jpg|Connection using a physical dock, similarly to the [[Tamagotchi Osutchi and Mesutchi|OsuMesu]]
+</gallery>
+
+===Features===
+<gallery>
+TamagotchiParadise EggStart.png|Pressing the dial to start an Egg Bang
+TamagotchiParadise TamaFields.png|Three different fields to start in and unlock
+TamagotchiParadiseGrowth.png|Tamagotchi growth and species
+TamagotchiParadiseGrowth2.png|50 different characters to raise
+TamagotchiParadise Zoom1.png|Tama Space and Tama Field
+TamagotchiParadise Zoom2.png|Tama and Tama Cell
+TamagotchiParadise Connection1.png|Connection
+TamagotchiParadise Connection2.png|Gene mixing and connection outcomes
+TamagotchiParadise Gameplay1.png|Growth affected by food
+TamagotchiParadise Gameplay2.png|Collecting poop for space travel and object use
+TamagotchiParadise Gameplay3.png|Cell level activities, minigames, and compendium
+</gallery>
+
+===Accessories===
+<gallery>
+File:ParadiseMametchiItaPouchFront.jpeg|Mametchi Carrying Pouch
+File:ParadiseMeowtchiItaPouchFront.jpeg|Meowtchi Carrying Pouch
+File:ParadiseIrukatchiItaPouchFront.jpeg|Irukatchi Carrying Pouch
+File:ParadiseHorhotchiItaPouchFront.jpeg|Horhotchi Carrying Pouch
+File:ParadisePinkLanyard.jpeg|Pink Lanyard
+File:ParadiseBlueLanyard.jpeg|Blue Lanyard
+File:TamagotchiParadise PinkCase1.jpg|Pink Case
+File:TamagotchiParadise WhiteCase2.jpg|White Case
+</gallery>
+
+=== Packaging ===
+
+==== Japan ====
+<gallery>
+File:TamagotchiParadisePurpleSkyPackaging.jpeg|Purple Sky
+File:TamagotchiParadiseBlueWaterPackaging.jpeg|Blue Water
+File:JadeForestParadise JPBox.jpg|Jade Forest
+File:OrangeTropicsParadise BoxJP.jpg|Orange Tropics
+File:WhiteGlacierParadise BoxJP.jpg|White Glacier
+File:NeonPlanetsParadise JPBox.jpg|Neon Planets
+File:TakeshitaParadise Box.jpg|Takeshita Paradise & Shinako
+File:OrangeTropicsParadise PremiumSetBox.jpg|Orange Tropics Premium Set w/Teal Case
+File:White Glacier Premium Set Japanese.jpg|White Glacier Premium Set w/ Lavender Case
+File:Neon Planets Premium Set Japan.jpg|Neon Planets Premium Set w/ Yellow Case
+</gallery>
+
+==== International ====
+<gallery>
+File:TamagotchiParadisePurpleSkyInternationalPackaging.png|Purple Sky box
+File:TamagotchiParadiseBlueWaterInternationalPackaging.png|Blue Water box
+File:JadeForestParadise INTBox.jpg|Jade Forest box
+File:Orange tropics INT.jpg|Orange Tropics box
+File:White glacier INT.jpg|White Glacier box
+File:NeonPlanets INTBox.jpg|Neon Planets box
+File:Orange Tropics Premium Set International.webp|Orange Tropics Premium Set box
+File:White Glacier Premium Set International.webp|White Glacier Premium Set box
+</gallery>
+
+=== Sprites ===
+<gallery>
+File:ZoomFunctionTamagotchiParadise.gif|link=|Zoom functionality
+File:RoarYoungEvolvesIntoMeowtchiTamagotchiParadise.gif|link=|[[Roar Young]] evolving into [[Meowtchi]]
+File:MeowtchiMametchiDanceTamagotchiParadise.gif|link=|Meowtchi and [[Mametchi]] doing a breeding dance
+File:TachutchiAxolopatchiFieldViewTamagotchiParadise.gif|link=|[[Tachutchi]] interacting with the Parasol, [[Axolopatchi]] playing with the Balance Ball
+File:SpaceTravelTamagotchiParadise.gif|link=|Space Travel functionality (interestingly, the Planet shown is visibly at level zero, which is before this action is available)
+File:DeliveringVitaminTamagotchiParadise.gif|link=|Delivering Vitamin! Minigame
+File:CatchingPoopMinigameTamagotchiParadise.gif|link=|Catching Poop Minigame
+File:SebiretchiEatsRatchiTamagotchiParadise.gif|link=|[[Sebiretchi]] eating [[Ratchi]], then [[Poo|pooping]] it out
+</gallery>
+
+===Miscellaneous===
+<gallery>
+File:PrototypeParadise CatralogPage.png|Prototype shells and growth chart from Bandai France catalog page
+File:BandaiCatalog Wave3Paradises.jpg|Bandai Catalog page showing initial design for White Glacier shell
+File:PrototypeParadise Molds.png|Prototype Paradise molds from Fuji News Network interview
+File:TamagotchiParadise ConceptualArt.png|Conceptual art used during Paradise development
+CosmicPlanet ConceptArt.png|Conceptual art of Cosmic Planet
+File:Beta Paradise Character Designs.png|Beta designs for characters from the SDCC 2025 Tamagotchi panel
+File:More paradise concept art.jpg|More concept designs shown off in an interview
+NeonPlanets CharacterConcepts.png|Neon Planets beta designs for characters
+</gallery>
+
+===Videos===
+<gallery>
+Tamagotchi Paradise Product Video|Official Trailer (EN)
+【Tamagochi Paradise】Tamagotchi Paradise商品PV【たまごっち】|Official Trailer (JP)
+【Tamagochi Paradise】Tamagotchi Paradise TVCM【たまごっち】|TV commercial (JP)
+Tamagotchi Paradise|TV commercial (US)
+【Tamagochi Paradise】Tamagotchi Lab世界観PV【たまごっち】|Tamagotchi Lab commercial (JP)
+【Tamagotchi Paradise】Tamagotchi Paradise - Orange Tropics - White Glacier商品PV【たまごっち】|White Glacier and Orange Tropics Trailer (JP)
+【Tamagotchi Paradise】Tamagotchi Paradise - Neon Planets 新登場！ TVCM【たまごっち】|Neon Planets Trailer (JP)
+</gallery>
+
+== Glitches ==
+The Tamagotchi Paradise has one notable glitch which was addressed on social media<ref>https://tamagotchi-official.com/us/series/paradise/news/01_1496/</ref>:
+
+* '''Tama Star Glitch''': Typically, if a Tamagotchi is raised to 30 years or older and dies, they will turn into a smiling Tama Star and will have the ability to save the user's following Tamagotchi if they are about to die. However, if the Tamagotchi's age is raised up between certain age ranges (256 to 285, 512 to 541, and 768 to 797) the following will occur:
+** The age displayed on the status screen will be an incorrect number.
+** The Tama Star displayed upon death will be a normal star instead of a smiling one. The Tamagotchi will also be crying instead of smiling.
+** If a subsequent Tamagotchi is about to die, the previous Tamagotchi will not save it.
+
+* '''Sitter Kick-Out Glitch''': Randomly—for an unclear reason—a Tamagotchi using the Sitter functionality may disable this feature, forcing the character back into stat loss. It has only been confirmed to occur in the Pink Land, Blue Water, and Purple Sky versions. It appears to be able to happen at any age of character.
+** Symptoms may include Happiness drop (as though it were kicked out at 7 PM as usual) and a peculiar effect where the device loads the "Time to sleep?" screen prematurely.
+*** If yes is selected, nothing happens at first. However, the Tamagotchi may fall asleep at exactly 7 PM. If no is chosen, the screen mysteriously ceases to appear until the normal timeframe.
+*** These effects may suggest prototypical code that somehow triggers the time to be erroneously be interpreted as 7 PM by the device.
+
+==Credits==
+{{main|Tamagotchi Paradise/Credits}}
+
+==Trivia==
+*The Tamagotchi Paradise is the first mainline release for a few things:
+**The first release where toddler and teen characters do not have "-tchi" at the end of their names.
+**The first release since the 2004 reboot to have no gender for all of the raisable characters. Gender is not mentioned for any character on the device and character profiles on the website and guidebook utilize neutral pronouns. This extends to breeding which no longer has gender restrictions like previous devices.
+**The first color release to utilize a new art style other than the modern and anime art styles previously used for previous devices.
+**The first release since the [[Tamagotchi Osutchi and Mesutchi|Osutchi and Mesutchi]] to use physical dock ports for connection.
+**The first release where the user can keep track of [[care|care mistakes]] without the use of hacking or glitches.
+**The first release to have difficulty levels for the minigames and allow the user to play them while the Tamagotchi is asleep.
+**The first release since the Tamagotchi Plus Color to not have the raisable Tamagotchi wear accessories. While accessories still appear on the device, they are only able to be used to decorate New Tamagotchi Planet.
+**The first release to feature a credits sequence.
+*[[Chirp Young]] and [[Flap Young]]'s names are mistakenly switched on the device. This error was also present on the official website, eventually being updated with the correct names and corrected on the Jade Forest.
+*The Tamagotchi Paradise uses the same beep sounds as the [[Tamagotchi Pix]].
+*[[Mermarintchi]], [[Yayacorntchi]], and [[Chodracotchi]] were initially included in the Tama Collection when the Paradise website was launched, but were removed a few days later to keep their appearance a secret. They were re-added to the Tama Collection once episode #1 of the comic released.
+*Bandai product catalogs, the "Inside the World of Tamagotchi Panel" panel at San Diego Comic-Con, and TV interviews with Bandai revealed some information about the Paradise's development.
+**Development of the Tamagotchi Paradise started in August 2023, a month after the release of the Tamagotchi Uni.
+**The development team originally considered making the screen circular.
+**Prototypes of the Paradise shells had lighter coloring and the logo said "Tamagotchi Paradise" instead of just "Tamagotchi".
+**[[Butterflytchi]], [[Daiyatchi]], and [[Woopatchi]] were raisable characters, but were ultimately not used and they do not make an appearance on the Paradise. Similar characters [[Papillotchi]], [[Gemtchi]], and [[Axolopatchi]] were created in their place instead.
+**An amoeba shaped character originally took the place of [[Float Young]].
+**The White Glacier shell initially had a transparent milky white shell and the faceplate's color palette was much darker. The final design would have a solid white glimmering shell with the faceplate's color palette being more pastel.
+*A decorative standee of [[Lessapantchi]] was placed at Bandai's booth at the 2025 Tokyo Toy Show, teasing the Jade Forest Paradise shell. The sixth Tama Lab Report would later point out Lessapantchi's appearance.
+**This also occurred with [[Cosmitchi]] at the 2026 Tokyo Toy Show, teasing the Neon Planets Paradise shell.
+*Despite the Orange Tropics and White Glacier versions having a slated worldwide release of July 10th, 2026, some stores in Canada had mistakenly received shipments a month early.
+
+==References==
+<references />
+
+==External Links==
+===Official Links===
+*[https://tamagotchi-official.com/us/series/paradise/ Official website]
+*[https://tamagotchi-official.com/us/series/paradise/faq/ Frequently Asked Questions]
+*[https://www.instagram.com/tamagotchi_us/p/DRUxddIDWbJ/?img_index=2 Tama Lab locations] (US & Canada)
+*[https://toy.bandai.co.jp/assets/products/tamagotchi/documents/storelist/labtama_202507.pdf Tama Lab locations] (Japan)
+===Instruction Manuals===
+*[https://tamagotchi-official.com/manual/toy/paradise/ List of Instruction Manuals]
+===Guides & Resources===
+*[https://tamagotchi.fandom.com/wiki/User_blog:NightBladeSequel/Tamagotchi_Paradise_FAQ Tamagotchi Paradise FAQ]
+*[https://neomametchi-logs.freeforums.net/thread/408/tamagotchi-paradise Growth chart, Game guide, and Item charts]
+*[https://www.google.com/maps/d/u/1/viewer?mid=1O5P_hC_sbqoXmTH-GsHyfbuydA68lEs&ll=32.97074015243435%2C-4.854548427513123&z=2 Tama Lab locations] (Worldwide, based on user reports)
+
+{{Tamagotchi Releases}}
+[[Category:List of all Tamagotchi Releases]]
+[[Category:Tamagotchi Releases in 2025]]
+[[Category:Tamagotchi Releases in Color]]
+[[Category:Tamagotchi Paradise]]
