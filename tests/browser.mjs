@@ -67,6 +67,13 @@ export async function openBrowser() {
   // A hidden page counts as the one in use, so that what has the focus looks like it.
   await send('Emulation.setFocusEmulationEnabled', { enabled: true });
 
+  const wishes = new Map();
+  const media = (name, value) => {
+    wishes.set(name, value);
+    return send('Emulation.setEmulatedMedia', { features: [...wishes].map(([n, v]) => ({ name: n, value: v })) });
+  };
+  // The look of the computer that runs the tests must not count.
+  await media('prefers-color-scheme', 'light');
   const run = async (expression) => {
     const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
@@ -77,8 +84,9 @@ export async function openBrowser() {
     requests,
     run,
     size: (width, height = 900) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }),
-    // Asks for less motion, as a device set that way does, or ends that again.
-    stillness: (on) => send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: on ? 'reduce' : '' }] }),
+    // Asks for less motion or for dark colours, as a device set that way does, or ends that again.
+    stillness: (on) => media('prefers-reduced-motion', on ? 'reduce' : ''),
+    dark: (on) => media('prefers-color-scheme', on ? 'dark' : 'light'),
     async open(url) {
       await send('Page.navigate', { url: 'about:blank' });
       await send('Page.navigate', { url });

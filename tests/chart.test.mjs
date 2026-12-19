@@ -227,19 +227,35 @@ test('a life leads back to the chart it was opened from, at the same place, also
   await browser.size(1200);
 });
 
-test('All shows the three charts below each other on a big screen, each with its foods, and one key', async () => {
-  await browser.size(1200);
+// What has to stand at one height in charts next to each other.
+const levels = () => browser.run(`(() => {
+  const top = (e) => Math.round(e.getBoundingClientRect().top);
+  return [...document.querySelectorAll('.plant')].map((p) => [...p.querySelectorAll('h2, .chart, .early, .young, .head, .group .adult, .foods, .foods h3, .meals')].map(top).concat([...p.querySelectorAll('.meals')].map((m) => Math.round(m.offsetHeight))).join());
+})()`);
+
+test('on a computer All shows the three charts next to each other, all rows at one height, the foods below and one key', async () => {
+  for (const width of [1200, 1000]) {
+    await browser.size(width);
+    for (const version of ['pink-land', 'orange-tropics', 'neon-planets']) {
+      await browser.open(`${page}#${version}/chart/all`);
+      const r = await browser.run(`(() => {
+        const boxes = [...document.querySelectorAll('.plant')].map((p) => p.getBoundingClientRect());
+        return { beside: boxes.every((b, i) => i === 0 || b.left >= boxes[i - 1].right), whole: boxes[0].left >= 0 && boxes[2].right <= document.documentElement.clientWidth, same: new Set(boxes.map((b) => Math.round(b.width))).size,
+          foods: [...document.querySelectorAll('.plant')].every((p) => p.querySelector('.foods').getBoundingClientRect().top >= p.querySelector('.chart').getBoundingClientRect().bottom),
+          keys: [...document.querySelectorAll('.key')].filter((k) => k.offsetHeight).length, current: document.querySelector('[aria-current]').innerText, stop: document.querySelector('.charts').hasAttribute('tabindex') };
+      })()`);
+      assert.deepEqual(r, { beside: true, whole: true, same: 1, foods: true, keys: 1, current: 'All', stop: false }, `${width} ${version}`);
+      assert.equal(new Set(await levels()).size, 1, `${width} ${version}: rows at different heights`);
+      // One headline for the foods of all three, in one line.
+      assert.deepEqual(await browser.run('[...document.querySelectorAll(".foods h3")].filter((h) => getComputedStyle(h).visibility === "visible").map((h) => [h.innerText, h.offsetHeight < 40])'), [['Foods, their points and how to get them', true]], `${width} ${version}`);
+    }
+  }
   await browser.open(`${page}#pink-land/chart/all`);
-  assert.deepEqual(await words('h2'), ['Land Field start field', 'Sky Field unlocks as the planet levels up', 'Water Field unlocks as the planet levels up']);
-  const r = await browser.run(`(() => {
-    const parts = [...document.querySelectorAll('.plant')].flatMap((p) => [p.querySelector('.chart'), p.querySelector('.foods')]).concat(document.querySelector('.together'));
-    const boxes = parts.map((e) => e.getBoundingClientRect());
-    return { order: boxes.every((b, i) => i === 0 || b.top >= boxes[i - 1].bottom), keys: [...document.querySelectorAll('.key')].filter((k) => k.offsetHeight).length, current: document.querySelector('[aria-current]').innerText };
-  })()`);
-  assert.deepEqual(r, { order: true, keys: 1, current: 'All' });
+  assert.deepEqual(await words('h2'), ['Land Field', 'Sky Field', 'Water Field']);
   assert.deepEqual((await words('.together li')).slice(0, 4).map((w) => w.split('. Only')[0]), [
     'One for every 15 minutes the baby spends in the Land Field', 'One for every 15 minutes the baby spends in the Sky Field',
     'One for every 15 minutes the baby spends in the Water Field', 'A type of food. 5 points make one icon']);
+  await browser.size(1200);
 });
 
 test('on a phone All puts the charts side by side, and swiping goes from one to the next', async () => {
@@ -256,6 +272,7 @@ test('on a phone All puts the charts side by side, and swiping goes from one to 
         wide: document.documentElement.scrollWidth <= innerWidth, keys: [...document.querySelectorAll('.key')].filter((k) => k.offsetHeight).length, snap: getComputedStyle(box).scrollSnapType, stop: box.tabIndex, name: document.getElementById(box.getAttribute('aria-labelledby'))?.innerText };
     })()`);
     assert.deepEqual(r, { level: 1, beside: true, peeks: true, whole: true, wide: true, keys: 3, snap: 'x mandatory', stop: 0, name: 'All' }, `${width}`);
+    assert.equal(new Set(await levels()).size, 1, `${width}: rows at different heights`);
     for (const i of [1, 2, 0]) {
       await browser.run(`document.querySelector('.charts').scrollTo(document.querySelectorAll('.plant')[${i}].offsetLeft - 30, 0)`);
       await settle();
@@ -275,21 +292,50 @@ test('on a phone All puts the charts side by side, and swiping goes from one to 
   await browser.size(1200);
 });
 
-test('turning the device changes the chart and keeps the field in view', async () => {
+const swipeTo = async (i) => {
+  await browser.run(`document.querySelector('.charts').scrollTo(document.querySelectorAll('.plant')[${i}].offsetLeft - 16, 0)`);
+  await settle();
+};
+const allWhole = () => browser.run('[...document.querySelectorAll(".plant")].every((p) => { const r = p.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; })');
+
+test('turning the device changes All and comes back to the field that was in view', async () => {
   await browser.stillness(true);
   for (const field of [1, 2, 0]) {
-    await browser.size(1180, 820);
+    await browser.size(820, 1180);
+    const remembers = await forget();
     await browser.open(`${page}#jade-forest/chart/all`);
-    await browser.run(`scrollTo(0, document.querySelectorAll('.plant')[${field}].offsetTop + 200)`);
-    await settle();
-    assert.equal(await inView(), field);
-    for (const [width, height] of [[820, 1180], [1180, 820], [820, 1180]]) {
-      await browser.size(width, height);
+    await remembers();
+    await swipeTo(field);
+    for (let i = 0; i < 2; i += 1) {
+      await browser.size(1180, 820);
       await settle();
       await settle();
-      assert.equal(await inView(), field, `field ${field} at ${width}`);
+      assert.ok(await allWhole());
+      assert.equal(new Set(await levels()).size, 1, 'rows at different heights after a turn');
+      await browser.size(820, 1180);
+      await settle();
+      await settle();
+      assert.equal(await inView(), field, `field ${field}`);
+      assert.equal(new Set(await levels()).size, 1, 'rows at different heights after a turn');
     }
   }
+  // Names that take two lines only where it is narrow, also in a wide font.
+  for (const font of ['', 'Verdana, "DejaVu Sans"']) {
+    await browser.size(844, 390);
+    await browser.open(`${page}#neon-planets/chart/all`);
+    await browser.run(`document.body.style.fontFamily = ${JSON.stringify(font)}`);
+    await browser.size(320, 568);
+    await settle();
+    assert.equal(new Set(await levels()).size, 1, `rows at different heights at 320 ${font}`);
+  }
+  await browser.size(820, 1180);
+  // One field changes between the two forms of the chart.
+  await browser.open(`${page}#jade-forest/chart/land-field`);
+  const across = () => browser.run('document.querySelector(".diet").offsetHeight > 0');
+  assert.equal(await across(), false);
+  await browser.size(1180, 820);
+  await settle();
+  assert.equal(await across(), true);
   await browser.stillness(false);
   await browser.size(1200);
 });
@@ -311,7 +357,7 @@ test('turning the device while a life is open, then going back, shows the charac
     await settle();
     await browser.click('Back to the chart');
     await settle();
-    assert.equal(await inView(), field, `${chart} from ${from} to ${to}`);
+    if (to[0] < 1000) assert.equal(await inView(), field, `${chart} from ${from} to ${to}`);
     assert.ok(await there('ankotchi'), `${chart} from ${from} to ${to}: the character is not in view`);
   }
   await browser.stillness(false);
@@ -336,16 +382,32 @@ test('a phone that is turned shows the same field whole, also when the browser d
   await browser.size(1200);
 });
 
+test('back on All where all three fit, a turn shows the field of the character you came from', async () => {
+  await browser.stillness(true);
+  await browser.size(1180, 820);
+  const remembers = await forget();
+  await browser.open(`${page}#pink-land/chart/all`);
+  await remembers();
+  await browser.click('Ankotchi');
+  await browser.click('Back to the chart');
+  await settle();
+  await browser.size(820, 1180);
+  await settle();
+  await settle();
+  assert.equal(await inView(), 2);
+  await browser.stillness(false);
+  await browser.size(1200);
+});
+
 test('turning the device on another page, or loading All again after it, keeps the field of All', async () => {
   await browser.stillness(true);
-  for (const [from, to] of [[[820, 1180], [1180, 820]], [[1180, 820], [820, 1180]], [[390, 844], [844, 390]]]) {
+  for (const [from, to] of [[[820, 1180], [1180, 820]], [[390, 844], [844, 390]]]) {
     for (const leave of ['Back to Pink Land', 'Sky', null]) {
       await browser.size(...from);
       const remembers = await forget();
       await browser.open(`${page}#pink-land/chart/all`);
       await remembers();
-      await browser.run('document.querySelectorAll(".plant")[2].scrollIntoView()');
-      await settle();
+      await swipeTo(2);
       if (leave) {
         await browser.click(leave);
         await browser.size(...to);
@@ -362,6 +424,12 @@ test('turning the device on another page, or loading All again after it, keeps t
       }
       await settle();
       const where = `${from} to ${to}, ${leave}`;
+      if (to[0] >= 1000) {
+        assert.ok(await allWhole(), where);
+        await browser.size(...from);
+        await settle();
+        await settle();
+      }
       assert.equal(await inView(), 2, where);
       assert.ok(await browser.run('(() => { const r = document.querySelectorAll(".plant h2")[2].getBoundingClientRect(); return r.top >= document.querySelector(".top").offsetHeight && r.bottom <= innerHeight; })()'), `${where}: its headline is not in view`);
     }
@@ -385,7 +453,6 @@ test('a bar of the browser that slides away does not move a swipe', async () => 
 
 test('a swipe counts while the page is zoomed with two fingers, and a scroll that comes before a turn does not', async () => {
   const kept = () => browser.run('document.dispatchEvent(new Event("visibilitychange")); JSON.parse(sessionStorage.places)["pink-land/chart/all field"]');
-  const swipeTo = (i) => browser.run(`document.querySelector('.charts').scrollTo(document.querySelectorAll('.plant')[${i}].offsetLeft, 0)`);
   await browser.stillness(true);
   await browser.size(390, 844);
   const remembers = await forget();
@@ -394,12 +461,10 @@ test('a swipe counts while the page is zoomed with two fingers, and a scroll tha
   // Safari makes the window smaller under a zoom, and the page stays as wide as it was.
   await browser.run('Object.defineProperty(window, "innerWidth", { configurable: true, get: () => 195 }); 0');
   await swipeTo(2);
-  await settle();
   assert.equal(await kept(), 2);
   // The page already has its new width, and nobody has said so yet.
   await browser.run('Object.defineProperty(document.documentElement, "clientWidth", { configurable: true, get: () => 829 }); 0');
   await swipeTo(0);
-  await settle();
   assert.equal(await kept(), 2);
   await browser.stillness(false);
   await browser.size(1200);
@@ -419,6 +484,15 @@ test('a button on top opens its chart from the start, also after the window chan
   await browser.size(1200);
 });
 
+test('the bottom of the page is as wide as what stands above it', async () => {
+  await browser.size(1920);
+  for (const address of ['#pink-land/chart/all', '#pink-land/chart/land-field', '#pink-land']) {
+    await browser.open(page + address);
+    const r = await browser.run(`['main', 'footer'].map((n) => Math.round(document.querySelector(n).getBoundingClientRect().left))`);
+    assert.equal(r[0], r[1], address);
+  }
+});
+
 test('the chart opens on iPhones of some years ago too', async () => {
   // Safari has Array.at and String.at since iOS 15.4.
   const back = await browser.onEveryPage('delete Array.prototype.at; delete String.prototype.at;');
@@ -431,6 +505,34 @@ test('the chart opens on iPhones of some years ago too', async () => {
   assert.deepEqual(browser.errors.filter((e) => !pictures || !/ERR_FILE_NOT_FOUND/.test(e)), []);
   // These came to Safari in 15.4 too.
   assert.ok(!/:has\(|overflow-wrap: anywhere/.test(readFileSync(join(root, 'style.css'), 'utf8')));
+});
+
+test('food cards that stand next to each other are equally high, on a chart and on the page of a life', async () => {
+  for (const width of [1200, 820]) {
+    await browser.size(width);
+    for (const address of ['pink-land/chart/land-field', 'neon-planets/chart/cosmic-planet', 'purple-sky/yayacorntchi']) {
+      await browser.open(`${page}#${address}`);
+      const rows = await browser.run(`(() => { const rows = {}; for (const m of document.querySelectorAll('.meals')) { const r = m.getBoundingClientRect(); (rows[Math.round(r.top)] ??= []).push(Math.round(r.height)); } return Object.values(rows); })()`);
+      assert.ok(rows.some((r) => r.length > 1) && rows.every((r) => new Set(r).size === 1), `${width} ${address}: ${JSON.stringify(rows)}`);
+    }
+  }
+  await browser.size(1200);
+});
+
+test('the foods of a card share its whole height, so that nothing stays empty at the bottom', async () => {
+  await browser.size(1200);
+  for (const address of ['pink-land/chart/all', 'pink-land/chart/land-field', 'purple-sky/yayacorntchi']) {
+    await browser.open(`${page}#${address}`);
+    const r = await browser.run(`[...document.querySelectorAll('.meals')].map((m) => {
+      const rows = [...m.querySelectorAll('li')];
+      const box = (e) => e.getBoundingClientRect();
+      const inner = (li) => { const parts = [...li.children].map(box); return Math.max(...parts.map((p) => p.bottom)) - Math.min(...parts.map((p) => p.top)); };
+      const spare = rows.map((li) => Math.round(box(li).height - inner(li)));
+      return { empty: Math.round(box(m).bottom - parseFloat(getComputedStyle(m).paddingBottom) - box(rows[rows.length - 1]).bottom), uneven: Math.max(...spare.slice(0, -1)) - Math.min(...spare.slice(0, -1)) };
+    })`);
+    assert.ok(r.every((m) => m.empty <= 1), `${address}: ${JSON.stringify(r)}`);
+    assert.ok(r.every((m) => m.uneven <= 2), `${address}: ${JSON.stringify(r)}`);
+  }
 });
 
 test('the address of a chart works without a field, and one that is wrong leads somewhere', async () => {

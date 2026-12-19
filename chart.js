@@ -91,8 +91,8 @@ function meals(v, f, young) {
   const foods = young.foods && TAMA.foods[young.foods.type];
   const rows = foods
     ? foods.map((food) => row(food, wayTo(v, food, foods))).join('')
-    : `${row(plain, `<p>You always have ${plain.name.endsWith('s') ? 'them' : 'it'}, from the kid stage on</p>`)}<li class="words">or equal amounts of different types</li>`;
-  return `<div class="meals">${typeOf(young)}<ul>${rows}</ul></div>`;
+    : `${row(plain, `<p>You always have ${plain.name.endsWith('s') ? 'them' : 'it'}, from the kid stage on</p>`)}${f.kid ? '<li class="words">or equal amounts of different types</li>' : ''}`;
+  return `<ul>${rows}</ul>`;
 }
 
 function key(v, fields) {
@@ -105,14 +105,15 @@ function key(v, fields) {
     fields.includes(v.fields[0]) ? line(TOYS, 'Connect with another version') : ''}</ul>`;
 }
 
-function fieldChart(v, f) {
+// In All the headline is the field alone, so that the charts next to each other start at one height.
+function fieldChart(v, f, alone) {
   const takes = `<div class="takes"><span class="amount" role="img" aria-label="4 ${safe(f.icon)} icons">${icon(f.icon)}<b>4</b></span><span>one for every 15 minutes ${safe(inPlace(f.name))}</span></div>`;
-  return `<section class="plant"><h2 tabindex="-1">${safe(f.name)} ${whenOpen(v, f)}</h2>
+  return `<section class="plant columns"><h2 tabindex="-1">${safe(f.name)}${alone ? ` ${whenOpen(v, f)}` : ''}</h2>
     <div class="chart">
       <div class="early"><div class="backdrop">${scene(f.name)}</div>${v.cannotBreed ? aside(v.cannotBreed) : ''}${who(v.baby, 'baby')}${takes}${who(f.kid, 'kid')}</div>
       ${careHeads()}${f.groups.map((g) => group(v, f, g)).join('')}${f === v.fields[0] ? special(v) : ''}
     </div>
-    <div class="foods"><h3>Foods, their points and how to get them</h3><div class="lists">${f.groups.map((g) => meals(v, f, g.young)).join('')}</div></div>
+    <div class="foods"><h3>Foods, their points and how to get them</h3><div class="lists">${f.groups.map((g) => `<div class="meals">${typeOf(g.young)}${meals(v, f, g.young)}</div>`).join('')}</div></div>
     <div class="key">${key(v, [f])}</div></section>`;
 }
 
@@ -122,7 +123,7 @@ function chartPage(v, id = placeId(v.fields[0].name)) {
   if (!fields.length) return `<header class="top"><h1 tabindex="-1">This field is not on ${safe(v.name)}.</h1>${back}</header>`;
   const tab = (to, picture, words) => `<a class="button tab" id="to-${to}" href="#${v.id}/chart/${to}"${to === id ? ' aria-current="page"' : ''}>${picture}${safe(words)}</a>`;
   const tabs = v.fields.map((f) => tab(placeId(f.name), icon(f.icon), shortPlace(f.name))).join('') + tab('all', THREE, 'All');
-  const charts = fields.map((f) => fieldChart(v, f)).join('');
+  const charts = fields.map((f) => fieldChart(v, f, id !== 'all')).join('');
   return `<header class="top"><h1 tabindex="-1">Growth chart</h1><div class="jumps">${tabs}</div>${back}</header>
     ${id === 'all' ? `<div class="charts" role="region" aria-labelledby="to-all">${charts}</div><div class="key together">${key(v, fields)}</div>` : charts}`;
 }

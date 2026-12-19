@@ -38,7 +38,7 @@ function standIn(name) {
 }
 
 const STAR = '<path d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z" fill="currentColor"/>';
-const stars = ['one', 'two', 'three'].map((n) => `<svg class="star ${n}" viewBox="0 0 20 20" aria-hidden="true">${STAR}</svg>`).join('');
+const stars = `<svg class="star" viewBox="0 0 20 20" aria-hidden="true">${STAR}</svg>`.repeat(3);
 
 // The picture of a field or planet. Its file has the name of the place.
 const scene = (place) => (TAMA.drawn
@@ -107,20 +107,32 @@ function versionPage(v) {
     ${apart}`;
 }
 
-function form(step) {
-  let foods = '';
-  if (step.foods) {
-    const also = step.foods.also ? ` (the wiki also says ${safe(step.foods.also)})` : '';
-    foods = `<p class="foods">Foods that count as ${safe(step.foods.type)}${also}: ${safe(step.foods.list.join(', '))}. 5 food points add one icon.</p>`;
-  } else if (step.noDiet) {
-    foods = `<p class="foods">Feed only meals with no points, such as ${safe(always(step.field).name)}, or equal amounts of different types.</p>`;
-  }
+function title(step) {
   const role = step.role ? ` <span class="tag">${safe(step.role)}</span>` : '';
-  return `<div class="form"><div class="who">${face(step)}<h3 class="name">${safe(step.name)}${role}</h3></div>
-    <h4>Lasts</h4><p>${orGap(step.lasts)}</p>
+  return `<div class="who">${face(step)}<h3 class="name">${safe(step.name)}${role}</h3></div>`;
+}
+
+function facts(step) {
+  return `<h4>Lasts</h4><p>${orGap(step.lasts)}</p>
     <h4>Needs</h4><ul><li>Hunger: ${orGap(step.needs.hunger)}</li><li>Happiness: ${orGap(step.needs.happiness)}</li><li>Sickness: ${orGap(step.needs.sickness)}</li></ul>
-    <h4>How to get it</h4>${list(step.get)}${foods}
-    ${step.note?.length ? `<h4>Note</h4>${list(step.note)}` : ''}</div>`;
+    <h4>How to get it</h4>${step.foods ? list(step.get).replace(`majority ${safe(step.foods.type)} icons`, `majority ${safe(step.foods.type)}${icon(step.foods.type)} icons`) : list(step.get)}
+    ${step.note?.length ? `<h4>Note</h4>${list(step.note)}` : ''}`;
+}
+const form = (step) => `<div class="form">${title(step)}${facts(step)}</div>`;
+
+// A special character can come from three young forms. They share one card, and a button or a swipe leads to each.
+// Picture and name stand on top, level with the other cards, so they do not move with the swipe.
+const youngOnes = (youngs) => `${youngs.map(title).join('')}<p>It can come from any of these young forms.</p>
+  <div class="picks">${youngs.map((y, i) => `<button class="pick" type="button" data-pick="${i}" aria-pressed="${i === 0}">${face(y)}<span>${safe(y.name.replace(/ Young$/, ''))}</span></button>`).join('')}</div>
+  <div class="swipe">${youngs.map((y) => `<div class="form">${facts(y)}</div>`).join('')}</div>`;
+
+// What leads to a young form: its foods, or none that give points.
+function feeding(v, young) {
+  const also = young.foods?.also ? ` (the wiki also says ${safe(young.foods.also)})` : '';
+  const words = young.foods
+    ? `Foods that count as ${safe(young.foods.type)}${also}. 5 food points add one icon.`
+    : `Feed only meals with no points, such as ${safe(always(young.field).name)}, or equal amounts of different types.`;
+  return `<div class="meals"><p class="type">${young.foods ? icon(young.foods.type) : ''}<span>${words}</span></p>${meals(v, { name: young.field }, young)}</div>`;
 }
 
 // Back leads to the chart when the life was opened from there.
@@ -135,9 +147,10 @@ function lifePage(v, id, chart) {
     <div class="steps">
       ${step(0, 'Baby', form(v.baby))}
       ${step(1, 'Kid', form(life.kid))}
-      ${step(2, 'Young', (special ? '<p>It can come from any of these young forms.</p>' : '') + life.youngs.map((y) => form(y)).join(''))}
+      ${step(2, 'Young', special ? youngOnes(life.youngs) : form(life.youngs[0]))}
       ${step(3, 'Adult', form(life.adult))}
-    </div>`;
+    </div>
+    <section class="foods"><h3>Foods, their points and how to get them</h3><div class="lists">${life.youngs.map((y) => feeding(v, y)).join('')}</div></section>`;
 }
 
 function show(address) {
@@ -150,7 +163,39 @@ function show(address) {
   document.getElementById('page').innerHTML = page;
   arrangeBar();
   arrangeCharts();
+  showPick(0);
+  liven();
 }
+
+// Every star and every character moves in its own time, so that no two go in step.
+const between = (low, high) => low + Math.random() * (high - low);
+function liven() {
+  document.querySelectorAll('#page .star, #page .face').forEach((e) => {
+    const isStar = e.matches('.star');
+    const seconds = isStar ? between(1.8, 3.6) : between(1.4, 2.6);
+    e.style.animationDuration = `${seconds}s`;
+    // A delay below zero starts in the middle of the move.
+    e.style.animationDelay = `${-between(0, seconds)}s`;
+    if (isStar) {
+      placeStar(e);
+      return;
+    }
+    e.style.setProperty('--up', `${-between(3, 7)}px`);
+    e.style.setProperty('--tilt', `${between(2, 5) * (Math.random() < 0.5 ? -1 : 1)}deg`);
+  });
+}
+// Each of the three stars has its own part of the right half, so that they never lie on each other.
+function placeStar(star) {
+  const nth = [...star.parentNode.querySelectorAll('.star')].indexOf(star);
+  const size = `${between(12, 19)}px`;
+  // The first two can reach the name on the button, so they stay above or below it.
+  const top = nth === 2 ? between(8, 62) : Math.random() < 0.5 ? between(3, 14) : between(64, 72);
+  Object.assign(star.style, { left: `${between(51, 62) + nth * 12.5}%`, top: `${top}%`, width: size, height: size });
+}
+// A star that has faded out comes back at another place.
+document.addEventListener('animationiteration', ({ target }) => {
+  if (target.matches('.star')) placeStar(target);
+});
 
 // On a phone the way back stands before the jumps, where there is room after them. It moves in the page itself,
 // so that the keyboard and a screen reader go the way the eye does.
@@ -169,7 +214,7 @@ function arrangeBar() {
 }
 addEventListener('resize', arrangeBar);
 
-// All three charts stand below each other where there is room for it, otherwise side by side, and a swipe leads to the next.
+// All three charts stand next to each other. Where there is no room for that, a swipe leads to the next.
 const roomy = matchMedia('(min-width: 1000px)');
 // Safari makes innerWidth smaller while somebody zooms with two fingers. The page keeps its width.
 const pageWidth = () => document.documentElement.clientWidth;
@@ -178,39 +223,60 @@ let width = 0;
 function arrangeCharts() {
   width = pageWidth();
   const charts = document.querySelector('.charts');
+  for (const plant of document.querySelectorAll('.plant')) {
+    plant.classList.toggle('across', roomy.matches && !charts);
+    plant.classList.toggle('rows', roomy.matches && Boolean(charts));
+    plant.classList.toggle('columns', !roomy.matches);
+  }
+  // All three use the whole width of the window.
+  document.body.classList.toggle('broad', Boolean(charts));
   if (!charts) return;
   // The keyboard can move what is wider than the page.
   if (roomy.matches) charts.removeAttribute('tabindex');
   else charts.tabIndex = 0;
-  charts.dataset.beside = !roomy.matches;
+  // Charts next to each other have their rows at the same height.
+  const grids = [...charts.querySelectorAll('.chart')];
+  for (const g of grids) g.style.gridTemplateRows = '';
+  const rows = grids.map((g) => getComputedStyle(g).gridTemplateRows.split(' ').map(parseFloat));
+  const most = Math.max(...rows.map((r) => r.length));
+  const high = Array.from({ length: most }, (_, i) => `${Math.max(...rows.map((r) => r[i] ?? 0))}px`).join(' ');
+  for (const g of grids) g.style.gridTemplateRows = high;
+  // So have the headlines, and the food cards that stand next to each other.
+  const plants = [...charts.children];
+  evenOut(plants.map((p) => p.querySelector('h2')));
+  for (let i = 0; i < 4; i += 1) evenOut(plants.map((p) => p.querySelectorAll('.meals')[i]));
+}
+function evenOut(parts) {
+  for (const p of parts) p.style.minHeight = '';
+  const tallest = Math.max(...parts.map((p) => p.offsetHeight));
+  for (const p of parts) p.style.minHeight = `${tallest}px`;
 }
 function watchField() {
   const charts = document.querySelector('.charts');
-  // While the device turns, the page scrolls by itself. The field from before counts then.
-  if (!charts || width !== pageWidth() || charts.dataset.beside !== String(!roomy.matches)) return;
-  const parts = [...charts.children];
+  // While the device turns, the page scrolls by itself. The field from before counts then. Where all three fit, none is the one.
+  if (!charts || roomy.matches || width !== pageWidth()) return;
   const box = charts.getBoundingClientRect();
-  const past = parts.filter((p) => (roomy.matches ? p.getBoundingClientRect().top < innerHeight / 2 : p.getBoundingClientRect().left < box.left + box.width / 2));
-  field = Math.max(0, past.length - 1);
+  field = Math.max(0, [...charts.children].filter((p) => p.getBoundingClientRect().left < box.left + box.width / 2).length - 1);
 }
 function showField() {
   const charts = document.querySelector('.charts');
   const part = charts?.children[field];
-  if (!part) return;
-  if (roomy.matches) part.scrollIntoView();
-  else charts.scrollLeft += part.getBoundingClientRect().left - charts.firstElementChild.getBoundingClientRect().left - charts.scrollLeft;
+  if (part && !roomy.matches) charts.scrollLeft = part.offsetLeft - charts.firstElementChild.offsetLeft;
 }
 // After a turn the page is another one, so the field is shown from its top.
 function showFieldAnew() {
-  if (!roomy.matches) document.querySelector('.charts')?.scrollIntoView();
+  document.querySelector('.charts')?.scrollIntoView();
   showField();
 }
 addEventListener('scroll', watchField, true);
 // Turned from one narrow size to another, the field stays whole. A bar of the browser that slides away changes only the height.
 addEventListener('resize', () => {
   if (width === pageWidth()) return;
-  width = pageWidth();
-  if (!roomy.matches && document.querySelector('.charts')?.dataset.beside === 'true') showField();
+  arrangeCharts();
+  showField();
+  // The young form in view stays in view.
+  const pressed = document.querySelector('.pick[aria-pressed="true"]');
+  if (pressed) document.querySelector('.swipe').scrollLeft = document.querySelector('.swipe').children[pressed.dataset.pick].offsetLeft;
 });
 roomy.addEventListener('change', () => {
   arrangeCharts();
@@ -219,7 +285,27 @@ roomy.addEventListener('change', () => {
 
 const readOn = new Date(`${TAMA.readOn}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 document.getElementById('bottom').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a>, the <a href="${WIKI}/Item_list">item list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p>
-  <p class="links"><a class="button" href="https://github.com/razingo/paradise-companion">Source on GitHub</a><a class="button" href="https://buymeacoffee.com/razingo" title="Buy me a coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm12 1h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 21h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></p>`;
+  <p class="links"><a class="button" href="https://github.com/razingo/paradise-companion">Source on GitHub</a><a class="button" href="https://buymeacoffee.com/razingo" title="Buy me a coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm12 1h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 21h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><button class="button" type="button" id="look"></button></p>`;
+
+// The look follows the device until somebody picks one. The browser remembers the pick, where it allows that.
+const LOOKS = [['', 'Look as the device'], ['light', 'Light look'], ['dark', 'Dark look']];
+const darkDevice = matchMedia('(prefers-color-scheme: dark)');
+let look = '';
+try { look = localStorage['paradise-look'] ?? ''; } catch { /* no storage */ }
+// Something that is none of the three looks does not count.
+if (!LOOKS.some(([n]) => n === look)) look = '';
+function showLook() {
+  const [name, words] = LOOKS.find(([n]) => n === look);
+  document.documentElement.classList.toggle('dark', name ? name === 'dark' : darkDevice.matches);
+  document.getElementById('look').textContent = words;
+}
+darkDevice.addEventListener('change', showLook);
+document.getElementById('look').addEventListener('click', () => {
+  [look] = LOOKS[(LOOKS.findIndex(([n]) => n === look) + 1) % LOOKS.length];
+  try { localStorage['paradise-look'] = look; } catch { /* no storage */ }
+  showLook();
+});
+showLook();
 
 // A picture file that is not there gets the drawing too.
 document.addEventListener('error', ({ target }) => {
@@ -266,10 +352,13 @@ function follow() {
   }
   // A life opened with a click starts at the top.
   if (from !== null || history.scrollRestoration === 'manual') scrollTo(0, from !== null && isLife ? 0 : places[address] ?? 0);
-  field = places[`${address} field`] ?? 0;
+  // The field of the character you came from, or the one that was in view.
+  const charts = document.querySelector('.charts');
+  const own = charts ? [...charts.children].indexOf(link?.closest('.plant')) : -1;
+  field = own >= 0 ? own : places[`${address} field`] ?? 0;
   const before = places[`${address} width`];
   if (!before || before === width) {
-    if (!roomy.matches) showField();
+    showField();
   } else {
     // The device was turned in between, and the place is another one now: the character you came from, or the field.
     showFieldAnew();
@@ -279,6 +368,22 @@ function follow() {
 }
 addEventListener('hashchange', follow);
 follow();
+
+// The card with three young forms: the buttons follow the swipe, and what is not in view is left out for keyboard and screen reader.
+function showPick(i) {
+  if (!document.querySelector('.swipe')) return;
+  document.querySelector('.swipe').closest('.step').querySelectorAll('.who').forEach((w, n) => { w.hidden = n !== i; });
+  document.querySelectorAll('.pick').forEach((p, n) => p.setAttribute('aria-pressed', n === i));
+  document.querySelectorAll('.swipe .form').forEach((f, n) => (n === i ? f.removeAttribute('aria-hidden') : f.setAttribute('aria-hidden', 'true')));
+}
+document.addEventListener('scroll', ({ target }) => {
+  if (target.matches?.('.swipe')) showPick(Math.round(target.scrollLeft / target.clientWidth));
+}, true);
+document.addEventListener('click', ({ target }) => {
+  const pick = target.closest?.('[data-pick]');
+  const card = document.querySelector('.swipe');
+  if (pick) card.scrollTo({ left: card.children[pick.dataset.pick].offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 
 // A button of the bar leads to its part, and the keyboard goes on from there. A button to a chart opens it from the start.
 document.addEventListener('click', ({ target }) => {
