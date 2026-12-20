@@ -559,12 +559,14 @@ function arrangeCharts() {
   width = pageWidth();
   const charts = document.querySelector('.charts');
   for (const plant of document.querySelectorAll('.plant')) {
-    plant.classList.toggle('across', roomy.matches && !charts);
-    plant.classList.toggle('rows', roomy.matches && Boolean(charts));
+    // While a finger swipes, one chart and all three can be there together.
+    const among = Boolean(plant.closest('.charts'));
+    plant.classList.toggle('across', roomy.matches && !among);
+    plant.classList.toggle('rows', roomy.matches && among);
     plant.classList.toggle('columns', !roomy.matches);
   }
   // All three use the whole width of the window.
-  document.body.classList.toggle('broad', Boolean(charts));
+  if (!document.querySelector('.beside')) document.body.classList.toggle('broad', Boolean(charts));
   placeLamp();
   if (!charts) return;
   // The keyboard can move what is wider than the page.
@@ -884,17 +886,23 @@ function bringNext(side) {
   swipe.there = way.draw();
   const { next } = swipe.there;
   const { moving } = swipe.parts;
-  Object.assign(next.style, { top: `${Math.max(moving.offsetTop, scrollY + swipe.bar)}px`, left: `${moving.offsetLeft}px`, width: `${moving.offsetWidth}px` });
+  // All three charts use more of a wide window than other pages, see .broad.
+  const main = document.getElementById('page');
+  const wide = next.matches('.panel') ? Math.min(pageWidth(), next.querySelector('.charts') ? 1840 : 1160) : main.offsetWidth;
+  const edge = parseFloat(getComputedStyle(main).paddingLeft);
+  Object.assign(next.style, { top: `${Math.max(moving.offsetTop, scrollY + swipe.bar)}px`, left: `${(pageWidth() - wide) / 2 + edge}px`, width: `${wide - 2 * edge}px` });
   next.classList.add('beside');
   arrangeCharts();
   soften();
 }
 function cleanSwipe() {
   document.documentElement.classList.remove('sliding');
-  for (const e of [swipe?.parts.moving, swipe?.there?.next]) {
-    e?.classList.remove('beside');
-    e?.removeAttribute('style');
-  }
+  // What has arrived is taken in by show(), anything else that was brought goes.
+  if (swipe && brought) {
+    brought.panel.classList.remove('beside');
+    brought.panel.removeAttribute('style');
+  } else if (swipe) takeAway();
+  swipe?.parts.moving.removeAttribute('style');
   swipe = null;
   sliding = false;
 }
@@ -906,13 +914,13 @@ function endSwipe(arrives) {
     if (!sliding && scrollY > top) scrollTo(0, top);
     return;
   }
-  takeAway();
   cleanSwipe();
   arrangeCharts();
 }
 document.addEventListener('touchstart', (event) => {
   if (sliding) return;
-  if (swipe?.on) cleanSwipe();
+  // A second finger ends it.
+  if (swipe?.on) endSwipe(false);
   swipe = null;
   const [finger] = event.touches;
   if (event.touches.length > 1 || finger.clientX < 24 || finger.clientX > pageWidth() - 24 || (window.visualViewport?.scale ?? 1) > 1.01) return;
@@ -971,16 +979,20 @@ function swipeDone(event) {
   for (const e of [moving, there?.next]) if (e) e.style.transition = `transform ${time}ms cubic-bezier(.2, .7, .3, 1)`;
   slideTo(goal);
   // Not every browser reports the end of a move, for example when the page is put aside.
-  let over = false;
+  const mine = swipe;
   const done = () => {
-    if (over || !swipe) return;
-    over = true;
-    endSwipe(arrives);
+    if (swipe === mine && !brought) endSwipe(arrives);
   };
   moving.addEventListener('transitionend', ({ target }) => { if (target === moving) done(); });
   setTimeout(done, time + 60);
 }
 for (const kind of ['touchend', 'touchcancel']) document.addEventListener(kind, swipeDone);
+// Turned or made wider, the pages beside each other no longer fit.
+addEventListener('resize', () => { if (swipe?.on && !brought && swipe.width !== pageWidth()) endSwipe(false); });
+// Somebody who has made the page larger with two fingers moves it to all sides.
+const noteZoom = () => document.documentElement.classList.toggle('zoomed', (window.visualViewport?.scale ?? 1) > 1.01);
+window.visualViewport?.addEventListener('resize', noteZoom);
+noteZoom();
 
 // The button All fields: a field fades in, its kid jumps up from the bottom, stays a moment and walks out to the right. The next
 // field comes only when the kid is out of sight. All of it rests while nobody sees the button.
@@ -1073,7 +1085,10 @@ async function fetchAhead(address) {
   let fields = TAMA.versions.find((v) => v.id === base)?.fields ?? lands.filter((l) => base === `field/${placeId(l.f.name)}`).map((l) => l.f);
   // From the welcome page it goes on with the devices somebody has.
   if (!address) fields = TAMA.versions.filter((v) => hasDevice(v.id)).slice(0, 2).flatMap((v) => v.fields);
-  const waits = () => [...document.querySelectorAll('#page img.coming')].some((i) => i.getBoundingClientRect().top < innerHeight);
+  const waits = () => [...document.querySelectorAll('#page img.coming')].some((i) => {
+    const box = i.getBoundingClientRect();
+    return box.width > 0 && box.bottom > 0 && box.top < innerHeight;
+  });
   for (const name of new Set(fields.flatMap(ofField).filter(Boolean))) {
     // What the page itself still waits for goes first.
     while (turn === ahead && waits()) await new Promise((yes) => { setTimeout(yes, 200); });

@@ -374,6 +374,19 @@ test('when nothing can be saved, a window says so at the first mark and only the
   assert.match(await s.said('dialog'), /^This save comes from a newer version of the app\./);
 });
 
+test('when nothing can be saved, the window with the versions still comes and says so itself', async () => {
+  await s.browser.open(`${page}#field/land-field`);
+  await run('IDBFactory.prototype.open = () => { throw new DOMException("no", "SecurityError"); }; 0');
+  await hold('a[href="#field/land-field/mametchi"]', 'both');
+  assert.match(await s.said('dialog'), /^On which versions have you raised Mametchi\? .* This browser does not let the app save\. What you tick or enter is gone when you close the page\. Done$/);
+  await s.press('[data-raised="raised/pink-land/mametchi"]');
+  assert.match(await s.said('dialog'), /^On which versions/);
+  await s.press('dialog [data-keep="close"]');
+  assert.deepEqual(await signs('a[href="#field/land-field/mametchi"]'), ['favourite', 'raised']);
+  await s.press('#look');
+  assert.equal(await run('Boolean(document.querySelector("dialog[open]"))'), false);
+});
+
 test('on an iPhone the warning comes before the first mark too', async () => {
   const { userAgent } = await s.browser.send('Browser.getVersion');
   await s.browser.send('Emulation.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1' });

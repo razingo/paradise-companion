@@ -147,6 +147,93 @@ test('with less motion a swipe shows the next page at once', async () => {
   } finally { await s.browser.stillness(false); }
 });
 
+test('a second finger ends a swipe and leaves one page', async () => {
+  await s.browser.size(390, 844);
+  for (const address of ['#pink-land/list/land-field', '#pink-land/chart/sky-field', '']) {
+    await s.browser.open(page + address);
+    const y = address ? 300 : await run('Math.round(document.querySelector(".door.chosen").getBoundingClientRect().top + 200)');
+    const before = await run('[location.hash, document.documentElement.scrollHeight, document.querySelector(".door.chosen")?.id ?? ""].join()');
+    await drag([250, y], [-120, 0], { hold: true });
+    await s.browser.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 130, y, id: 0 }, { x: 250, y: y + 60, id: 1 }] });
+    await touch('touchEnd');
+    await done();
+    assert.ok((await clean())[0] <= 1);
+    assert.deepEqual([await run('[location.hash, document.documentElement.scrollHeight, document.querySelector(".door.chosen")?.id ?? ""].join()'), (await clean()).slice(1)], [before, [0, false, false]], address);
+  }
+});
+
+test('the charts of All still move with a finger by themselves', async () => {
+  await s.browser.size(390, 844);
+  await s.browser.open(`${page}#pink-land/chart/all`);
+  const y = await run('Math.round(document.querySelector(".charts").getBoundingClientRect().top + 300)');
+  await touch('touchStart', 330, y);
+  for (let x = 310; x > 60; x -= 25) { await touch('touchMove', x, y); await run('new Promise((r) => requestAnimationFrame(r))'); }
+  assert.ok(await run('document.querySelector(".charts").scrollLeft') > 100);
+  await touch('touchEnd');
+  assert.equal(await here(), '#pink-land/chart/all');
+});
+
+test('a page made larger with two fingers still moves to the sides', async () => {
+  await s.browser.size(390, 844);
+  for (const address of ['#pink-land', '']) {
+    await s.browser.open(page + address);
+    const ways = () => run('getComputedStyle(document.querySelector(".panel, .door.chosen")).touchAction');
+    assert.equal(await ways(), 'pan-y pinch-zoom');
+    await s.browser.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 });
+    // A finger moves the part one sees, also after the page was loaded again.
+    for (const again of [false, true]) {
+      if (again) await s.browser.reload();
+      assert.ok(await until('getComputedStyle(document.querySelector(".panel, .door.chosen")).touchAction === "auto"'), `${address} ${again}`);
+      const before = await run('visualViewport.offsetLeft');
+      await touch('touchStart', 180, 200);
+      for (let x = 170; x > 70; x -= 10) { await touch('touchMove', x, 200); await run('new Promise((r) => requestAnimationFrame(r))'); }
+      await touch('touchEnd');
+      assert.ok(await run('visualViewport.offsetLeft') > before + 20, `${address} ${again}`);
+    }
+    await s.browser.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 });
+    assert.ok(await until('getComputedStyle(document.querySelector(".panel, .door.chosen")).touchAction !== "auto"'), address);
+  }
+});
+
+test('a window that changes its width ends a swipe', async () => {
+  await s.browser.size(1100, 800);
+  await s.browser.open(`${page}#pink-land/chart/water-field`);
+  await drag([600, 300], [-60, 0], { hold: true });
+  await s.browser.size(900, 800);
+  await done();
+  const rests = async () => assert.deepEqual([await clean(), await run('scrollY'), await here()], [[1, 0, false, false], 0, '#pink-land/chart/water-field']);
+  await rests();
+  await touch('touchEnd');
+  // Also while the page is still on its way back.
+  await s.browser.size(1100, 800);
+  await s.browser.open(`${page}#pink-land/chart/water-field`);
+  await drag([600, 300], [-100, 0], { hold: true, rest: true });
+  await touch('touchEnd');
+  assert.equal(await run('sliding'), true);
+  await s.browser.size(900, 800);
+  await done();
+  await rests();
+});
+
+test('on a wide tablet a swipe between one chart and all three changes neither under the finger', async () => {
+  const look = () => run('[...document.querySelectorAll(".panel")].map((p) => [p.querySelector(".plant").className, Math.round(p.getBoundingClientRect().width), Math.round(p.querySelector(".chart").getBoundingClientRect().height)].join(" "))');
+  for (const width of [1180, 1366]) {
+    await s.browser.size(width, 900);
+    for (const [from, to, dx] of [['water-field', 'all', -500], ['all', 'water-field', 500]]) {
+      await s.browser.open(`${page}#pink-land/chart/${from}`);
+      const [alone] = await look();
+      // On All the finger starts beside the charts.
+      const y = from === 'all' ? await run('Math.round(document.querySelector(".views").getBoundingClientRect().top + 15)') : 300;
+      await drag([600, y], [dx, 0], { hold: true });
+      const both = await look();
+      assert.equal(both[0], alone, `${width} ${from}`);
+      await touch('touchEnd');
+      await done();
+      assert.deepEqual([await here(), await look()], [`#pink-land/chart/${to}`, [both[1]]], `${width} ${to}`);
+    }
+  }
+});
+
 test('the filter and the marks hold on the page a swipe brings', async () => {
   await s.browser.size(390, 844);
   await s.browser.open(page);
@@ -223,5 +310,30 @@ test('the pictures of the other fields are fetched ahead, and not when the devic
       if (saves) await run('new Promise((r) => setTimeout(r, 500))');
       assert.equal(missing().length === 0, !saves, `${missing().length} of ${all.length} not asked for`);
     } finally { await end(); site.stop(); }
+  }
+});
+
+test('pictures are fetched ahead also while the page has hidden ones', async () => {
+  for (const start of ['', '#pink-land/list/land-field']) {
+    const site = await slowSite();
+    try {
+      await s.browser.size(390, 844);
+      if (start) {
+        // With nobody left to show, every card is hidden before its picture is there.
+        await s.browser.send('Page.navigate', { url: site.url + start });
+        await until('document.querySelectorAll("img.coming").length > 3');
+        await run('document.querySelector("[data-sift=favourite]").click()');
+        site.letGo();
+      } else {
+        site.letGo();
+        await s.browser.open(site.url);
+        await run('(async () => { await setDevice("pink-land", true); places.way = "device"; keepPlace(); return 1; })()');
+        await s.browser.open(site.url);
+      }
+      const all = await run('[...new Set(TAMA.versions[0].fields.flatMap((f) => f.groups.flatMap((g) => g.adults.map((a) => a.picture))))]');
+      const missing = () => all.filter((n) => !site.asked.includes(n)).length;
+      for (let i = 0; i < 200 && missing(); i += 1) await run('new Promise((r) => setTimeout(r, 25))');
+      assert.equal(missing(), 0, start);
+    } finally { site.stop(); }
   }
 });

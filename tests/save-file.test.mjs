@@ -525,3 +525,41 @@ test('a table that comes again after another tab keeps what was picked', async (
   assert.ok(lines.includes('Mametchi: app') && lines.includes('Blue Water: file'), lines.join(' | '));
   assert.equal(Object.keys(await s.values()).length, 5, 'nothing is imported yet');
 });
+
+test('when another tab has imported since, the undo of the window here changes nothing and says so', async () => {
+  await s.press('[data-own="pink-land"]');
+  const tab = await s.otherTab(page);
+  try {
+    await s.bring(s.file(saveOf({ 'device/blue-water': entry(true, 5) })));
+    await take();
+    await tab.run(`(async () => { await readAgain(); offered = { entries: [['device/jade-forest', { value: true, at: 5 }]], saved: '' }; showOffer(); document.querySelector('[data-keep="ask-file"]').click(); document.querySelector('[data-keep="yes"]').click(); await new Promise((r) => setTimeout(r, 0)); await queue; return true; })()`);
+    const now = await s.values();
+    assert.equal(now['device/jade-forest'], true);
+    await s.press('dialog [data-keep="undo"]');
+    assert.equal(await s.said('dialog'), 'Nothing was changed. Close');
+    assert.deepEqual(await s.values(), now);
+  } finally { await tab.close(); }
+});
+
+test('a browser that only has the old way to tell a reload keeps the undo too', async () => {
+  // Safari before version 15.
+  const end = await s.browser.onEveryPage('performance.getEntriesByType = () => [];');
+  try {
+    await s.browser.open(page);
+    await s.bring(old);
+    await take();
+    await s.press('dialog [data-keep="close"]');
+    await s.browser.reload();
+    assert.ok(await s.browser.run('Boolean(document.querySelector(".undo button"))'));
+    await s.browser.open(page);
+    assert.equal(await s.browser.run('document.querySelector(".undo button")'), null);
+  } finally { await end(); }
+});
+
+test('two taps on Undo are one, and the window says that it is undone', async () => {
+  await s.bring(old);
+  await take();
+  await s.browser.run('(async () => { const b = document.querySelector("dialog [data-keep=undo]"); b.click(); b.click(); await new Promise((r) => setTimeout(r, 0)); await queue; await new Promise((r) => setTimeout(r, 30)); })()');
+  assert.equal(await s.said('dialog'), 'Undone. The app is as it was before. Close');
+  assert.deepEqual(await s.values(), {});
+});

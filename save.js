@@ -46,7 +46,9 @@ function isEntry(name, x) {
 // The undo of an import belongs to the tab that made it, until the site is closed. Only loading the page again keeps it.
 let visit = '';
 try {
-  if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') sessionStorage.removeItem('imported');
+  // Safari before version 15 only has the old way to ask.
+  const [how] = performance.getEntriesByType('navigation');
+  if (how ? how.type !== 'reload' : performance.navigation?.type !== 1) sessionStorage.removeItem('imported');
   visit = sessionStorage.imported ?? '';
 } catch { /* no storage */ }
 
@@ -214,6 +216,12 @@ const setDevice = (id, on) => change((s) => setEntry(s.entries, `device/${id}`, 
 let saidTrouble = false;
 const setMarks = (marks) => change((s) => { for (const [name, on] of marks) setEntry(s.entries, name, on); }).then(() => {
   if (!trouble || saidTrouble) return;
+  // The window with the versions says it itself, and no other one is taken away.
+  const box = document.getElementById('window');
+  if (box?.hasAttribute('open')) {
+    saidTrouble = Boolean(box.querySelector('.note'));
+    return;
+  }
   saidTrouble = true;
   sayTrouble();
 });
@@ -562,9 +570,15 @@ function importNow() {
   });
 }
 // Puts back what the import has changed, apart from what somebody has changed since.
+let undoing = false;
 function undoImport() {
+  // A second tap on the same button.
+  if (undoing) return;
+  undoing = true;
+  let can = false;
   change((s, h) => {
-    if (!canUndo(h)) return;
+    can = canUndo(h);
+    if (!can) return;
     for (const [name, at] of Object.entries(h.undo.after)) {
       if (own(s.entries, name)?.at !== at) continue;
       if (h.undo.before[name]) s.entries[name] = h.undo.before[name];
@@ -572,6 +586,12 @@ function undoImport() {
     }
     h.undo = null;
   }).then(() => {
+    undoing = false;
+    // Another tab has imported since, and its import cannot be undone here.
+    if (!can && !trouble) {
+      openWindow(`<p id="window-head">Nothing was changed.</p>${closing()}`);
+      return;
+    }
     openWindow(outcome('<p id="window-head"><b>Undone.</b> The app is as it was before.</p>') + closing());
     undone = true;
   });
@@ -580,7 +600,7 @@ function undoImport() {
 // The window that asks on which versions somebody has raised a character. A tap counts at once.
 function askVersions(id, on) {
   const rows = on.map((v) => `<button class="toy" type="button" data-version="${v}" data-raised="${raised(v, id)}" aria-pressed="${raisedOn(id, [v]).length > 0}"><span>${safe(nameOf(v))}</span><i>${CHECK}</i></button>`).join('');
-  openWindow(`<h2 id="window-head">On which versions have you raised ${safe(CHARACTERS.get(id).name)}?</h2><div class="toys-list">${rows}</div>${closing('Done')}`);
+  openWindow(`<h2 id="window-head">On which versions have you raised ${safe(CHARACTERS.get(id).name)}?</h2><div class="toys-list">${rows}</div><p class="note" role="status">${NOTES[trouble]}</p>${closing('Done')}`);
 }
 
 function deleteSave() {

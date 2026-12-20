@@ -58,6 +58,9 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 #menu .over svg { color: #fff; }
 /* The next page of a swipe lies beside this one, and nothing scrolls sideways by it. */
 .panel { display: flow-root; }
+/* The browser scrolls up and down there, and leaves the way to the sides to the app. The charts of All keep both. */
+.panel, .door { touch-action: pan-y pinch-zoom; }
+.zoomed .panel, .zoomed .door { touch-action: auto; }
 .sliding { overflow-x: hidden; }
 .beside { position: absolute; z-index: 1; }
 .button:active, .pick:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--cap-edge); }
