@@ -278,7 +278,9 @@ test('Bbmarutchi stands apart, and Neon Planets has none', () => {
 
 test('predator, prey and notes are kept', () => {
   assert.equal(find('neon-planets', 'Yukiusatchi').adult.role, 'Prey');
-  assert.equal(find('pink-land', 'Mametchi').adult.role, null);
+  assert.equal(find('pink-land', 'Gumax').adult.role, 'Predator');
+  // The wiki says "No" there.
+  assert.equal(find('pink-land', 'Mametchi').adult.role, 'Neutral');
   assert.deepEqual(find('purple-sky', 'Horhotchi').young.note, ['Flap Young is misnamed as "Chirp Young" on the device']);
 });
 
@@ -314,6 +316,29 @@ test('an empty cell becomes a gap, not a guess', () => {
   assert.equal(gap.name, 'Meowtchi');
   assert.deepEqual(gap.needs, { hunger: null, happiness: null, sickness: null });
   assert.deepEqual(gap.get, []);
+});
+
+// Counted by hand in the saved copy: every row of the adults ends with Predator, Prey or No.
+test('every field has as many prey, neutral ones and predators as the wiki text, and the special ones are neutral', () => {
+  const count = (list) => ['Prey', 'Neutral', 'Predator'].map((r) => list.filter((a) => a.role === r).length).join(' ');
+  const want = {
+    'Land Field': '2 12 2', 'Water Field': '2 12 2', 'Sky Field': '2 12 2', 'Forest Field': '2 12 2', 'Tropical Field': '3 10 3', 'Ice Field': '3 10 3',
+    'Cosmic Planet': '1 14 1', 'New Tamagotchi Planet': '1 15 0', 'Tamagotchi Planet': '0 15 1',
+  };
+  for (const v of data.versions) {
+    for (const f of v.fields) assert.equal(count(f.groups.flatMap((g) => g.adults)), want[f.name], `${v.name}, ${f.name}`);
+    assert.equal(v.special.adult.role, 'Neutral');
+  }
+});
+
+test('only Bbmarutchi counts as neutral without a word on the wiki, any other empty cell is a gap', () => {
+  for (const v of data.versions) if (v.cannotBreed) assert.equal(v.cannotBreed.role, 'Neutral', v.name);
+  const row = "* '''Sickness''': 35% chance after care mistake\n|\n* 2-5 care mistakes\n|Predator\n";
+  assert.ok(list.includes(row));
+  const cut = readParadise(list.replace(row, row.replace('|Predator', '|')), article, items);
+  const roles = cut.versions[0].fields.flatMap((f) => f.groups.flatMap((g) => g.adults.map((a) => [a.name, a.role]))).filter(([, r]) => r === null);
+  assert.deepEqual(roles.length, 1);
+  assert.throws(() => readParadise(list.replace('|Predator\n', '|Hunter\n'), article, items), /Hunter/);
 });
 
 test('a table the import cannot place stops it', () => {

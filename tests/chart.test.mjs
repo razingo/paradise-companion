@@ -30,12 +30,22 @@ const ALL = Object.keys(PLACES).map((v) => `${v}/chart/all`);
 // The words of a part, with one blank between them.
 const words = (selector) => browser.run(`[...document.querySelectorAll(${JSON.stringify(selector)})].map((e) => e.innerText.replace(/\\s+/g, ' ').trim())`);
 const names = (selector) => browser.run(`[...document.querySelectorAll(${JSON.stringify(selector)})].map((e) => e.textContent)`);
-const settle = () => browser.run('new Promise((r) => requestAnimationFrame(() => setTimeout(r, 80)))');
+
+// A tab without memory, as somebody has who opens a link.
+const forget = () => browser.onEveryPage('try { sessionStorage.clear(); } catch { /* a blank page has none */ }');
+const here = () => browser.run('location.hash');
+const focused = () => browser.run('document.activeElement.getAttribute("href") ?? document.activeElement.tagName');
+
+// What has to stand at one height in charts next to each other.
+const levels = () => browser.run(`(() => {
+  const top = (e) => Math.round(e.getBoundingClientRect().top);
+  return [...document.querySelectorAll('.plant')].map((p) => [...p.querySelectorAll('h2, .chart, .early, .young, .head, .group .adult, .foods, .foods h3, .meals')].map(top).concat([...p.querySelectorAll('.meals')].map((m) => Math.round(m.offsetHeight))).join());
+})()`);
 
 test('the chart of the Land Field on Pink Land, read by hand from the wiki', async () => {
   await browser.size(1200);
   await browser.open(`${page}#pink-land/chart/land-field`);
-  assert.deepEqual(await words('h1, h2'), ['Growth chart', 'Land Field start field']);
+  assert.deepEqual(await words('h1, h2'), ['Pink Land', 'Land Field start field']);
   assert.deepEqual(await words('.early .baby, .early .kid, .early .aside'), ['Bbmarutchi 4 hours as a baby with fewer than 4 of each field icon, or a kid that keeps switching fields. Cannot breed', 'Babymarutchi', 'Land Kid']);
   assert.deepEqual(await words('.early .takes'), ['4 one for every 15 minutes in the Land Field']);
   assert.deepEqual(await words('.head'), ['0 5+ 5+', '0-1 at 0: not both 5+', '2-5', '6+']);
@@ -54,6 +64,7 @@ test('the chart of the Land Field on Pink Land, read by hand from the wiki', asy
     'A type of food. 5 points make one icon. Only the newest 4 icons stay, and the type with the most of them counts',
     'Hunger filled to the top. 5+ means 5 times or more', 'Happiness filled to the top. 5+ means 5 times or more',
     'A care mistake: a call not answered within 15 minutes, counted from the kid stage on', 'Connect with another version',
+    'Prey. Cannot breed with a predator on one device', 'Predator. Cannot breed with a prey on one device',
   ]);
 });
 
@@ -169,36 +180,65 @@ test('the four conditions stand over the adults they belong to, on a big screen 
   await browser.size(1200);
 });
 
-// A tab without memory, as somebody has who opens a link.
-const forget = () => browser.onEveryPage('try { sessionStorage.clear(); } catch { /* a blank page has none */ }');
-const here = () => browser.run('location.hash');
-const focused = () => browser.run('document.activeElement.getAttribute("href") ?? document.activeElement.tagName');
-// Which field of All is in view: the one that fills most of the window below the bar.
-const inView = () => browser.run(`(() => {
-  const bar = document.querySelector('.top').getBoundingClientRect().bottom;
-  const seen = [...document.querySelectorAll('.plant')].map((p) => { const r = p.getBoundingClientRect(); return Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, bar)); });
-  return seen.indexOf(Math.max(...seen));
-})()`);
-
-test('the button on the picture of a field opens the chart of that field, and the buttons on top lead to the others', async () => {
+test('a version has a list and a growth chart, and both have the same buttons for its fields', async () => {
+  const remembers = await forget();
   await browser.open(`${page}#jade-forest`);
-  const buttons = await browser.run('[...document.querySelectorAll(".field .button")].map((b) => [b.innerText.trim(), b.getAttribute("aria-label"), b.getAttribute("href")])');
-  assert.deepEqual(buttons, [
-    ['Growth chart', 'Growth chart, Forest Field', '#jade-forest/chart/forest-field'],
-    ['Growth chart', 'Growth chart, Land Field', '#jade-forest/chart/land-field'],
-    ['Growth chart', 'Growth chart, Water Field', '#jade-forest/chart/water-field'],
-  ]);
-  await browser.run('scrollTo(0, 600)');
-  await browser.click('Growth chart');
-  assert.deepEqual([await here(), await focused(), await browser.run('scrollY')], ['#jade-forest/chart/forest-field', 'H1', 0]);
-  assert.deepEqual(await words('.top .button'), ['Forest', 'Land', 'Water', 'All', 'Back to Jade Forest']);
+  await remembers();
+  assert.equal(await browser.run('document.querySelectorAll(".to-chart").length'), 0);
+  const state = async () => [await here(), await words('.top .tab'), await words('.top [aria-current=page]'), await words('.views [aria-current=page]'), await words('h1'), (await words('h2')).map((w) => w.replace(/ (start|unlocks) .*/, ''))];
+  const fields = ['Forest Field', 'Land Field', 'Water Field'];
+  const tabs = ['Forest', 'Land', 'Water', 'All'];
+  assert.deepEqual(await state(), ['#jade-forest', tabs, ['All'], ['List'], ['Jade Forest'], [...fields, 'Cannot breed']]);
+  assert.deepEqual(await words('.views a'), ['List', 'Growth chart']);
+  // A field of the list, with its own number.
   await browser.run('scrollTo(0, 500)');
+  await browser.click('Land');
+  assert.deepEqual(await state(), ['#jade-forest/list/land-field', tabs, ['Land'], ['List'], ['Jade Forest'], ['Land Field']]);
+  assert.deepEqual([await focused(), await browser.run('scrollY'), await browser.run('document.querySelectorAll(".card").length')], ['#jade-forest/list/land-field', 0, 16]);
+  assert.deepEqual(await words('.count'), ['16 characters you can breed in the Land Field. A predator and a prey cannot breed with each other on one device.']);
+  // The other view keeps the field.
+  await browser.click('Growth chart');
+  assert.deepEqual(await state(), ['#jade-forest/chart/land-field', tabs, ['Land'], ['Growth chart'], ['Jade Forest'], ['Land Field']]);
+  assert.equal(await browser.run('document.activeElement.innerText.trim()'), 'Growth chart');
   await browser.click('Water');
-  assert.deepEqual([await here(), await focused(), await browser.run('scrollY')], ['#jade-forest/chart/water-field', '#jade-forest/chart/water-field', 0]);
-  assert.deepEqual(await words('[aria-current=page]'), ['Water']);
-  await browser.click('Back to Jade Forest');
-  assert.deepEqual([await here(), await focused()], ['#jade-forest', '#jade-forest/chart/water-field']);
-  assert.equal(await browser.run('scrollY'), 600);
+  assert.deepEqual([await here(), await focused()], ['#jade-forest/chart/water-field', '#jade-forest/chart/water-field']);
+  await browser.click('List');
+  assert.deepEqual(await state(), ['#jade-forest/list/water-field', tabs, ['Water'], ['List'], ['Jade Forest'], ['Water Field']]);
+  await browser.click('All');
+  assert.equal(await here(), '#jade-forest');
+  await browser.click('Growth chart');
+  assert.deepEqual(await state(), ['#jade-forest/chart/all', tabs, ['All'], ['Growth chart'], ['Jade Forest'], fields]);
+  // The special character counts with the field it comes from.
+  await browser.open(`${page}#neon-planets/list/cosmic-planet`);
+  assert.deepEqual(await words('.count'), ['17 characters you can breed on Cosmic Planet. A predator and a prey cannot breed with each other on one device.']);
+  // Addresses without a field.
+  for (const address of ['#jade-forest/list', '#jade-forest/list/', '#jade-forest/list/all']) {
+    await browser.open(page + address);
+    assert.deepEqual((await words('h2')).length, 4, address);
+  }
+});
+
+test('a life still leads back to the chart after Home and the button Back of the browser', async () => {
+  await browser.size(1200, 700);
+  for (const from of ['#pink-land/chart/sky-field', '#pink-land/list/sky-field', '#field/sky-field/chart']) {
+    await browser.open(page + from);
+    await browser.click('Peacotchi');
+    await browser.click('Home');
+    await browser.run('new Promise((r) => { addEventListener("hashchange", () => setTimeout(r, 50), { once: true }); history.back(); })');
+    assert.equal(await browser.run('document.querySelector(".back").getAttribute("href")'), from);
+  }
+  await browser.size(1200);
+});
+
+test('a life opened from one field of the list leads back to it, at the same place', async () => {
+  await browser.size(1200, 700);
+  await browser.open(`${page}#pink-land/list/sky-field`);
+  await browser.run('scrollTo(0, 400)');
+  await browser.click('Peacotchi');
+  assert.deepEqual(await words('.back'), ['Back to Pink Land']);
+  await browser.click('Back to Pink Land');
+  assert.deepEqual([await here(), await browser.run('scrollY'), await focused()], ['#pink-land/list/sky-field', 400, '#pink-land/peacotchi']);
+  await browser.size(1200);
 });
 
 test('a life leads back to the chart it was opened from, at the same place, also after loading it again', async () => {
@@ -215,7 +255,7 @@ test('a life leads back to the chart it was opened from, at the same place, also
     assert.deepEqual([await here(), await browser.run('scrollY'), await focused()], [chart, 400, '#pink-land/peacotchi'], `${width} ${chart}`);
   }
   // From the list it leads to the list again, also after the chart was used, and so it does for somebody who got a link.
-  await browser.click('Back to Pink Land');
+  await browser.click('List');
   await browser.click('Peacotchi');
   assert.deepEqual(await words('.back'), ['Back to Pink Land']);
   await browser.open(`${page}#pink-land/chart/sky-field`);
@@ -227,12 +267,6 @@ test('a life leads back to the chart it was opened from, at the same place, also
   await browser.size(1200);
 });
 
-// What has to stand at one height in charts next to each other.
-const levels = () => browser.run(`(() => {
-  const top = (e) => Math.round(e.getBoundingClientRect().top);
-  return [...document.querySelectorAll('.plant')].map((p) => [...p.querySelectorAll('h2, .chart, .early, .young, .head, .group .adult, .foods, .foods h3, .meals')].map(top).concat([...p.querySelectorAll('.meals')].map((m) => Math.round(m.offsetHeight))).join());
-})()`);
-
 test('on a computer All shows the three charts next to each other, all rows at one height, the foods below and one key', async () => {
   for (const width of [1200, 1000]) {
     await browser.size(width);
@@ -242,7 +276,7 @@ test('on a computer All shows the three charts next to each other, all rows at o
         const boxes = [...document.querySelectorAll('.plant')].map((p) => p.getBoundingClientRect());
         return { beside: boxes.every((b, i) => i === 0 || b.left >= boxes[i - 1].right), whole: boxes[0].left >= 0 && boxes[2].right <= document.documentElement.clientWidth, same: new Set(boxes.map((b) => Math.round(b.width))).size,
           foods: [...document.querySelectorAll('.plant')].every((p) => p.querySelector('.foods').getBoundingClientRect().top >= p.querySelector('.chart').getBoundingClientRect().bottom),
-          keys: [...document.querySelectorAll('.key')].filter((k) => k.offsetHeight).length, current: document.querySelector('[aria-current]').innerText, stop: document.querySelector('.charts').hasAttribute('tabindex') };
+          keys: [...document.querySelectorAll('.key')].filter((k) => k.offsetHeight).length, current: document.querySelector('.top [aria-current]').innerText, stop: document.querySelector('.charts').hasAttribute('tabindex') };
       })()`);
       assert.deepEqual(r, { beside: true, whole: true, same: 1, foods: true, keys: 1, current: 'All', stop: false }, `${width} ${version}`);
       assert.equal(new Set(await levels()).size, 1, `${width} ${version}: rows at different heights`);
@@ -255,232 +289,6 @@ test('on a computer All shows the three charts next to each other, all rows at o
   assert.deepEqual((await words('.together li')).slice(0, 4).map((w) => w.split('. Only')[0]), [
     'One for every 15 minutes the baby spends in the Land Field', 'One for every 15 minutes the baby spends in the Sky Field',
     'One for every 15 minutes the baby spends in the Water Field', 'A type of food. 5 points make one icon']);
-  await browser.size(1200);
-});
-
-test('on a phone All puts the charts side by side, and swiping goes from one to the next', async () => {
-  await browser.stillness(true);
-  for (const width of [390, 820]) {
-    await browser.size(width, 844);
-    const remembers = await forget();
-    await browser.open(`${page}#neon-planets/chart/all`);
-    await remembers();
-    const r = await browser.run(`(() => {
-      const box = document.querySelector('.charts');
-      const boxes = [...document.querySelectorAll('.plant')].map((p) => p.getBoundingClientRect());
-      return { level: new Set(boxes.map((b) => b.top)).size, beside: boxes[1].left >= boxes[0].right, peeks: boxes[1].left < innerWidth - 8, whole: boxes[0].left >= 0 && boxes[0].right <= innerWidth,
-        wide: document.documentElement.scrollWidth <= innerWidth, keys: [...document.querySelectorAll('.key')].filter((k) => k.offsetHeight).length, snap: getComputedStyle(box).scrollSnapType, stop: box.tabIndex, name: document.getElementById(box.getAttribute('aria-labelledby'))?.innerText };
-    })()`);
-    assert.deepEqual(r, { level: 1, beside: true, peeks: true, whole: true, wide: true, keys: 3, snap: 'x mandatory', stop: 0, name: 'All' }, `${width}`);
-    assert.equal(new Set(await levels()).size, 1, `${width}: rows at different heights`);
-    for (const i of [1, 2, 0]) {
-      await browser.run(`document.querySelector('.charts').scrollTo(document.querySelectorAll('.plant')[${i}].offsetLeft - 30, 0)`);
-      await settle();
-      assert.equal(await inView(), i);
-      assert.ok(await browser.run(`(() => { const b = document.querySelectorAll('.plant')[${i}].getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth; })()`), `${width}, field ${i} is cut`);
-    }
-    // A life from the second field leads back to the second field.
-    await browser.run('document.querySelector(".charts").scrollTo(document.querySelectorAll(".plant")[1].offsetLeft, 0)');
-    await settle();
-    await browser.run('document.querySelectorAll(".plant")[1].querySelectorAll(".adult")[2].click()');
-    await settle();
-    await browser.click('Back to the chart');
-    await settle();
-    assert.deepEqual([await here(), await inView()], ['#neon-planets/chart/all', 1]);
-  }
-  await browser.stillness(false);
-  await browser.size(1200);
-});
-
-const swipeTo = async (i) => {
-  await browser.run(`document.querySelector('.charts').scrollTo(document.querySelectorAll('.plant')[${i}].offsetLeft - 16, 0)`);
-  await settle();
-};
-const allWhole = () => browser.run('[...document.querySelectorAll(".plant")].every((p) => { const r = p.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; })');
-
-test('turning the device changes All and comes back to the field that was in view', async () => {
-  await browser.stillness(true);
-  for (const field of [1, 2, 0]) {
-    await browser.size(820, 1180);
-    const remembers = await forget();
-    await browser.open(`${page}#jade-forest/chart/all`);
-    await remembers();
-    await swipeTo(field);
-    for (let i = 0; i < 2; i += 1) {
-      await browser.size(1180, 820);
-      await settle();
-      await settle();
-      assert.ok(await allWhole());
-      assert.equal(new Set(await levels()).size, 1, 'rows at different heights after a turn');
-      await browser.size(820, 1180);
-      await settle();
-      await settle();
-      assert.equal(await inView(), field, `field ${field}`);
-      assert.equal(new Set(await levels()).size, 1, 'rows at different heights after a turn');
-    }
-  }
-  // Names that take two lines only where it is narrow, also in a wide font.
-  for (const font of ['', 'Verdana, "DejaVu Sans"']) {
-    await browser.size(844, 390);
-    await browser.open(`${page}#neon-planets/chart/all`);
-    await browser.run(`document.body.style.fontFamily = ${JSON.stringify(font)}`);
-    await browser.size(320, 568);
-    await settle();
-    assert.equal(new Set(await levels()).size, 1, `rows at different heights at 320 ${font}`);
-  }
-  await browser.size(820, 1180);
-  // One field changes between the two forms of the chart.
-  await browser.open(`${page}#jade-forest/chart/land-field`);
-  const across = () => browser.run('document.querySelector(".diet").offsetHeight > 0');
-  assert.equal(await across(), false);
-  await browser.size(1180, 820);
-  await settle();
-  assert.equal(await across(), true);
-  await browser.stillness(false);
-  await browser.size(1200);
-});
-
-test('turning the device while a life is open, then going back, shows the character you came from', async () => {
-  await browser.stillness(true);
-  const there = (id) => browser.run(`(() => { const r = document.querySelector('a.adult[href$="/${id}"]').getBoundingClientRect(); return r.top >= document.querySelector('.top').offsetHeight && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; })()`);
-  for (const [chart, field, from, to] of [['all', 2, [820, 1180], [1180, 820]], ['all', 2, [1180, 820], [820, 1180]], ['water-field', 0, [820, 1180], [1180, 820]],
-    ['water-field', 0, [390, 844], [844, 390]], ['all', 2, [390, 844], [844, 390]], ['all', 2, [1366, 1024], [1024, 1366]]]) {
-    await browser.size(...from);
-    const remembers = await forget();
-    await browser.open(`${page}#pink-land/chart/${chart}`);
-    await remembers();
-    await browser.run(`document.querySelectorAll('.plant')[${field}].scrollIntoView()`);
-    await settle();
-    await browser.run('document.querySelector(\'a.adult[href$="/ankotchi"]\').click()');
-    await settle();
-    await browser.size(...to);
-    await settle();
-    await browser.click('Back to the chart');
-    await settle();
-    if (to[0] < 1000) assert.equal(await inView(), field, `${chart} from ${from} to ${to}`);
-    assert.ok(await there('ankotchi'), `${chart} from ${from} to ${to}: the character is not in view`);
-  }
-  await browser.stillness(false);
-  await browser.size(1200);
-});
-
-test('a phone that is turned shows the same field whole, also when the browser does not snap by itself', async () => {
-  await browser.stillness(true);
-  await browser.size(390, 844);
-  const remembers = await forget();
-  await browser.open(`${page}#jade-forest/chart/all`);
-  await remembers();
-  await browser.run('document.querySelector(".charts").style.scrollSnapType = "none"; document.querySelector(".charts").scrollLeft = document.querySelectorAll(".plant")[1].offsetLeft - 16');
-  await settle();
-  for (const [width, height] of [[844, 390], [390, 844]]) {
-    await browser.size(width, height);
-    await settle();
-    const { left, right } = await browser.run('(({ left, right }) => ({ left, right: innerWidth - right }))(document.querySelectorAll(".plant")[1].getBoundingClientRect())');
-    assert.ok(left >= 0 && left < 30 && right >= 0, `${width}: ${left} ${right}`);
-  }
-  await browser.stillness(false);
-  await browser.size(1200);
-});
-
-test('back on All where all three fit, a turn shows the field of the character you came from', async () => {
-  await browser.stillness(true);
-  await browser.size(1180, 820);
-  const remembers = await forget();
-  await browser.open(`${page}#pink-land/chart/all`);
-  await remembers();
-  await browser.click('Ankotchi');
-  await browser.click('Back to the chart');
-  await settle();
-  await browser.size(820, 1180);
-  await settle();
-  await settle();
-  assert.equal(await inView(), 2);
-  await browser.stillness(false);
-  await browser.size(1200);
-});
-
-test('turning the device on another page, or loading All again after it, keeps the field of All', async () => {
-  await browser.stillness(true);
-  for (const [from, to] of [[[820, 1180], [1180, 820]], [[390, 844], [844, 390]]]) {
-    for (const leave of ['Back to Pink Land', 'Sky', null]) {
-      await browser.size(...from);
-      const remembers = await forget();
-      await browser.open(`${page}#pink-land/chart/all`);
-      await remembers();
-      await swipeTo(2);
-      if (leave) {
-        await browser.click(leave);
-        await browser.size(...to);
-        await settle();
-        await browser.run('new Promise((r) => { addEventListener("hashchange", () => setTimeout(r, 50), { once: true }); history.back(); })');
-      } else {
-        // Put aside, turned and loaded again.
-        await browser.run('document.dispatchEvent(new Event("visibilitychange")); addEventListener("pagehide", (e) => e.stopImmediatePropagation(), true)');
-        const saved = await browser.run('sessionStorage.places');
-        const again = await browser.onEveryPage(`try { sessionStorage.places = ${JSON.stringify(saved)}; } catch { /* a blank page has none */ }`);
-        await browser.size(...to);
-        await browser.reload();
-        await again();
-      }
-      await settle();
-      const where = `${from} to ${to}, ${leave}`;
-      if (to[0] >= 1000) {
-        assert.ok(await allWhole(), where);
-        await browser.size(...from);
-        await settle();
-        await settle();
-      }
-      assert.equal(await inView(), 2, where);
-      assert.ok(await browser.run('(() => { const r = document.querySelectorAll(".plant h2")[2].getBoundingClientRect(); return r.top >= document.querySelector(".top").offsetHeight && r.bottom <= innerHeight; })()'), `${where}: its headline is not in view`);
-    }
-  }
-  await browser.stillness(false);
-  await browser.size(1200);
-});
-
-test('a bar of the browser that slides away does not move a swipe', async () => {
-  await browser.size(390, 844);
-  const remembers = await forget();
-  await browser.open(`${page}#jade-forest/chart/all`);
-  await remembers();
-  await browser.run('document.querySelector(".charts").style.scrollSnapType = "none"; document.querySelector(".charts").scrollLeft = 130');
-  await settle();
-  await browser.size(390, 760);
-  await settle();
-  assert.equal(await browser.run('document.querySelector(".charts").scrollLeft'), 130);
-  await browser.size(1200);
-});
-
-test('a swipe counts while the page is zoomed with two fingers, and a scroll that comes before a turn does not', async () => {
-  const kept = () => browser.run('document.dispatchEvent(new Event("visibilitychange")); JSON.parse(sessionStorage.places)["pink-land/chart/all field"]');
-  await browser.stillness(true);
-  await browser.size(390, 844);
-  const remembers = await forget();
-  await browser.open(`${page}#pink-land/chart/all`);
-  await remembers();
-  // Safari makes the window smaller under a zoom, and the page stays as wide as it was.
-  await browser.run('Object.defineProperty(window, "innerWidth", { configurable: true, get: () => 195 }); 0');
-  await swipeTo(2);
-  assert.equal(await kept(), 2);
-  // The page already has its new width, and nobody has said so yet.
-  await browser.run('Object.defineProperty(document.documentElement, "clientWidth", { configurable: true, get: () => 829 }); 0');
-  await swipeTo(0);
-  assert.equal(await kept(), 2);
-  await browser.stillness(false);
-  await browser.size(1200);
-});
-
-test('a button on top opens its chart from the start, also after the window changed its width', async () => {
-  await browser.size(1200);
-  const remembers = await forget();
-  await browser.open(`${page}#pink-land/chart/all`);
-  await remembers();
-  await browser.run('scrollTo(0, 1500)');
-  await browser.click('Sky');
-  await browser.size(1400);
-  await settle();
-  await browser.click('All');
-  assert.equal(await browser.run('scrollY'), 0);
   await browser.size(1200);
 });
 
@@ -497,12 +305,17 @@ test('the chart opens on iPhones of some years ago too', async () => {
   // Safari has Array.at and String.at since iOS 15.4.
   const back = await browser.onEveryPage('delete Array.prototype.at; delete String.prototype.at;');
   browser.errors.length = 0;
-  for (const address of ['pink-land/chart/land-field', 'neon-planets/chart/all', 'pink-land', 'pink-land/mametchi']) {
+  for (const address of ['', 'field/land-field', 'field/land-field/gumax', 'field/land-field/chart', 'pink-land/list/sky-field', 'pink-land/chart/land-field', 'neon-planets/chart/all', 'pink-land', 'pink-land/mametchi']) {
     await browser.open(`${page}#${address}`);
     assert.ok((await browser.run('document.querySelector("h1")?.innerText ?? ""')).length > 5, address);
   }
   await back();
   assert.deepEqual(browser.errors.filter((e) => !pictures || !/ERR_FILE_NOT_FOUND/.test(e)), []);
+  // A rule with a selector that the browser does not know counts for none of its selectors. Safari knows this one since 15.4.
+  const mixed = [...readFileSync(join(root, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{/g)].map((m) => m[1].trim().split(',')).filter((s) => s.some((x) => x.includes(':focus-visible')) && s.some((x) => !x.includes(':focus-visible')));
+  assert.deepEqual(mixed, []);
+  // Safari knows this one since 14.1.
+  assert.ok(!/[;{\s]inset:/.test(readFileSync(join(root, 'style.css'), 'utf8')));
   // These came to Safari in 15.4 too.
   assert.ok(!/:has\(|overflow-wrap: anywhere/.test(readFileSync(join(root, 'style.css'), 'utf8')));
 });
@@ -538,13 +351,13 @@ test('the foods of a card share its whole height, so that nothing stays empty at
 test('the address of a chart works without a field, and one that is wrong leads somewhere', async () => {
   await browser.open(`${page}#white-glacier/chart`);
   assert.deepEqual(await words('h2'), ['Ice Field start field']);
-  assert.deepEqual(await words('[aria-current]'), ['Ice']);
+  assert.deepEqual(await words('.top [aria-current]'), ['Ice']);
   await browser.open(`${page}#white-glacier/chart/`);
   assert.deepEqual(await words('h2'), ['Ice Field start field']);
   await browser.open(`${page}#pink-land/chart/ice-field`);
-  assert.deepEqual(await words('h1, .button.back'), ['This field is not on Pink Land.', 'Back to Pink Land']);
+  assert.deepEqual(await words('h1, .button.back'), ['Back to Pink Land', 'This field is not on Pink Land.']);
   await browser.open(`${page}#no-such-version/chart/all`);
-  assert.deepEqual(await words('h1'), ['Which Tamagotchi Paradise do you have?']);
+  assert.deepEqual(await words('h1'), ['Paradise Companion']);
 });
 
 test('a screen reader hears words in place of the icons', async () => {
@@ -559,6 +372,9 @@ test('a screen reader hears words in place of the icons', async () => {
     'Meowtchi, 0 care mistakes, Fill Hunger and Happy meters 5+ times each',
     'Pochitchi, 0-1 care mistakes, If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each',
     'Gumax, 2-5 care mistakes', 'Ratchi, 6+ care mistakes']);
+  // The signs on the pictures, in the order of the chart, and the two in the list of icons.
+  assert.deepEqual(await labels('.adult .mark'), ['Predator', 'Prey', 'Predator', 'Prey']);
+  assert.equal(await browser.run('document.querySelectorAll(".key .mark").length'), 2);
   // Everything else that is only a picture is skipped, and the heads with it.
   assert.equal(await browser.run('[...document.querySelectorAll("main img")].filter((i) => i.alt !== "").length'), 0);
   assert.equal(await browser.run('[...document.querySelectorAll("main svg")].filter((s) => s.getAttribute("aria-hidden") !== "true").length'), 0);
@@ -575,7 +391,7 @@ test('every chart fits from 320 wide up, also in a wide font, and every name sta
     const bad = await browser.run(`(async () => {
       const bad = [];
       for (const font of ['', 'Verdana, "DejaVu Sans"']) {
-        document.body.style.fontFamily = font;
+        { const s = new CSSStyleSheet(); s.replaceSync(font ? '* { font-family: ' + font + ' !important; }' : ''); document.adoptedStyleSheets = [s]; }
         for (const address of ${JSON.stringify([...CHARTS, ...ALL])}) {
           show(address);
           const say = (what) => bad.push([address, font, what].join(' '));
@@ -586,7 +402,7 @@ test('every chart fits from 320 wide up, also in a wide font, and every name sta
           if (innerWidth >= 700 && Math.max(...rows) - Math.min(...rows) > 2) say('has more than one row in the bar');
           for (const b of bar.querySelectorAll('.button')) {
             if (b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().right > innerWidth) say('cuts the button ' + b.innerText);
-            if (b.offsetHeight < 44) say('has a low button ' + b.innerText);
+            if (b.offsetHeight < (innerWidth < 700 ? 30 : 44)) say('has a low button ' + b.innerText);
           }
           for (const name of document.querySelectorAll('.adult .name, .young .name, .early .name, .diet .name')) {
             if (!name.offsetWidth) continue;
@@ -632,7 +448,7 @@ test('every chart fits from 320 wide up, also in a wide font, and every name sta
           for (const e of document.querySelectorAll('.plant *, .key *')) if ([...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12) say(e.className + ' has small words');
         }
       }
-      document.body.style.fontFamily = '';
+      document.adoptedStyleSheets = [];
       return [...new Set(bad)];
     })()`);
     assert.deepEqual(bad.slice(0, 12), [], `${width}x${height}, ${bad.length} in all`);

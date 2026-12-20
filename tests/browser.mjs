@@ -24,18 +24,34 @@ async function until(what, check) {
   throw new Error(`Waited ten seconds for ${what}`);
 }
 
-export async function openBrowser() {
-  const program = places.find((p) => p && existsSync(p));
-  if (!program) throw new Error('No Chrome or Edge found. Set BROWSER_PATH to one.');
+// Four files start their browsers at the same moment, and a small machine that has just been switched on is slow with that.
+// A browser that does not come is closed, so that it holds nobody up, and another one is tried.
+async function start(program, tries = 3) {
   const profile = mkdtempSync(join(tmpdir(), 'tama-test-'));
   const child = spawn(program, [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
     '--no-first-run', '--no-default-browser-check', '--disable-extensions', 'about:blank',
   ], { stdio: 'ignore' });
-  const ended = new Promise((r) => child.once('exit', r));
-
+  let gone = false;
+  const ended = new Promise((r) => { child.once('exit', r); child.once('error', r); }).then(() => { gone = true; });
   const portFile = join(profile, 'DevToolsActivePort');
-  const port = await until('the browser to start', () => existsSync(portFile) && readFileSync(portFile, 'utf8').split('\n')[0]);
+  const latest = Date.now() + 30000;
+  while (!gone && Date.now() < latest) {
+    const port = existsSync(portFile) && readFileSync(portFile, 'utf8').split('\n')[0];
+    if (port) return { port, profile, ended };
+    await new Promise((r) => setTimeout(r, 25));
+  }
+  child.kill();
+  await ended;
+  rmSync(profile, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  if (tries > 1) return start(program, tries - 1);
+  throw new Error('The browser did not start, three times');
+}
+
+export async function openBrowser() {
+  const program = places.find((p) => p && existsSync(p));
+  if (!program) throw new Error('No Chrome or Edge found. Set BROWSER_PATH to one.');
+  const { port, profile, ended } = await start(program);
   const target = await until('a tab', async () => {
     const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
     return list.find((t) => t.type === 'page');
@@ -79,11 +95,14 @@ export async function openBrowser() {
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
     return r.result.value;
   };
+  // The letters come a moment after the page, and the app puts things in order once more then.
+  const letters = () => run('document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))))');
   return {
     errors,
     requests,
     run,
-    size: (width, height = 900) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }),
+    // Dots is how many dots of the screen one point has, 2 or 3 on a phone.
+    size: (width, height = 900, dots = 1) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dots, mobile: false }),
     // Asks for less motion or for dark colours, as a device set that way does, or ends that again.
     stillness: (on) => media('prefers-reduced-motion', on ? 'reduce' : ''),
     dark: (on) => media('prefers-color-scheme', on ? 'dark' : 'light'),
@@ -91,6 +110,13 @@ export async function openBrowser() {
       await send('Page.navigate', { url: 'about:blank' });
       await send('Page.navigate', { url });
       await until(url, () => run('document.readyState === "complete" && location.href !== "about:blank"').catch(() => false));
+      await letters();
+    },
+    // Asks the page something before its letters are there.
+    async openEarly(url, expression) {
+      await send('Page.navigate', { url });
+      await until(url, () => run('Boolean(document.querySelector("h1"))').catch(() => false));
+      return run(expression);
     },
     // Runs a line before the scripts of every page from now on. Gives back a function that ends this.
     async onEveryPage(source) {
@@ -101,6 +127,7 @@ export async function openBrowser() {
       await run('window.old = true');
       await send('Page.reload');
       await until('the page to load again', () => run('!window.old && document.readyState === "complete"').catch(() => false));
+      await letters();
       await run('new Promise((r) => setTimeout(r, 50))');
     },
     // Clicks the first link or button with this text and waits until the address has changed.

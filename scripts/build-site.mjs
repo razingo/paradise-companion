@@ -1,6 +1,6 @@
 // npm run site: puts the files of the website into the folder site, and nothing else.
 // With --drawn it leaves out the pictures, and the app shows drawings of its own.
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { placePicture } from './import.mjs';
 
@@ -32,6 +32,8 @@ if (missing.length) throw new Error(`Missing in images: ${missing.join(', ')}`);
 
 mkdirSync(site);
 for (const file of FILES) copyFileSync(new URL(file, root), new URL(file, site));
+// The letters, each with its licence.
+cpSync(new URL('fonts/', root), new URL('fonts/', site), { recursive: true });
 if (drawn) appendFileSync(new URL('data.js', site), 'window.TAMA.drawn = true;\n');
 else mkdirSync(new URL('images/', site));
 for (const name of pictures) copyFileSync(new URL(`images/${name}`, root), new URL(`images/${name}`, site));

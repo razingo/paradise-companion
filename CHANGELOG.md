@@ -1,5 +1,21 @@
 # Changelog
 
+## Version 1.3.0: new look
+
+- A welcome page with two ways in: choose your device, or check out a field or planet. On a wider screen it shows another field each time, with three of its characters.
+- A page for each field and planet with all its characters and the versions that have it. Buttons show only the prey, the neutral ones or the predators, and the growth chart of the field opens from there too.
+- Prey and predators have a sign of their own and a frame around their card. The growth chart shows the sign too.
+- The page of a version has two views, the list and the growth chart. Both have the same buttons on top: one for each field, and All.
+- New letters, the same on every device: Fredoka and M PLUS Rounded 1c, and Pixelify Sans for the name of the app.
+- The pictures of the characters and the fields are sharper.
+- A lightbulb in the top right corner of every page changes the look: light, dark or as the device has it. It takes the place of the button at the bottom.
+- A house on top of every page except the welcome page leads there.
+- The picture of each young form stands next to its name above its adults.
+- In the life of a special character a tap on one of its three young forms shows it at once, without passing the one in the middle.
+- The life of a character has no buttons for its four stages any more where all four stand next to each other.
+- Pages and cards pop up when they change. They hold still where the device asks for less motion.
+- The buttons of the bar are smaller on a phone.
+
 ## Version 1.2.0: growth chart
 
 - A growth chart for each field and planet of each version, from the baby to its adults. Open it from the picture of a field, and switch on top to another field or to all three.

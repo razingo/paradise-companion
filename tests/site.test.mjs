@@ -12,19 +12,21 @@ import { openBrowser } from './browser.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
 const PAGE = ['app.js', 'chart.js', 'data.js', 'drawings.js', 'icon.png', 'icon.svg', 'index.html', 'style.css'];
+const FONTS = ['fredoka-license.txt', 'fredoka.woff2', 'mplus-rounded-1c-400.woff2', 'mplus-rounded-1c-700.woff2', 'mplus-rounded-1c-license.txt', 'pixelify-sans-license.txt', 'pixelify-sans.woff2'];
+const LETTERS = ['Fredoka 300 700', 'MPLUS Rounded 1c 400', 'MPLUS Rounded 1c 700', 'Pixelify Sans 400 700'];
 
 // Builds in a copy of its own, so that the tests never touch the site folder of the project.
 function copyOfProject({ withPictures }) {
   const copy = mkdtempSync(join(tmpdir(), 'tama-site-'));
-  for (const f of [...PAGE, 'package.json', 'scripts', 'source', 'tests', 'README.md']) cpSync(join(root, f), join(copy, f), { recursive: true });
+  for (const f of [...PAGE, 'fonts', 'package.json', 'scripts', 'source', 'tests', 'README.md']) cpSync(join(root, f), join(copy, f), { recursive: true });
   if (withPictures) cpSync(join(root, 'images'), join(copy, 'images'), { recursive: true });
   return copy;
 }
 const build = (copy, ...options) => spawnSync(process.execPath, [join(copy, 'scripts/build-site.mjs'), ...options], { encoding: 'utf8' });
 const remove = (copy) => rmSync(copy, { recursive: true, force: true });
 
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp' };
-async function serve(folder) {
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+async function serve(folder, slow = 0) {
   const failed = [];
   const server = createServer((request, response) => {
     const path = new URL(request.url, 'http://x').pathname.replace('/paradise-companion/', '/').replace(/\/$/, '/index.html');
@@ -32,7 +34,10 @@ async function serve(folder) {
     if (!request.url.startsWith('/paradise-companion/') || !existsSync(file)) {
       failed.push(request.url);
       response.writeHead(404).end();
-    } else response.writeHead(200, { 'content-type': types[extname(file)] }).end(readFileSync(file));
+    } else {
+      const inside = readFileSync(file);
+      setTimeout(() => response.writeHead(200, { 'content-type': types[extname(file)] }).end(inside), file.endsWith('.woff2') ? slow : 0);
+    }
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
@@ -76,7 +81,8 @@ test('the website holds the app and its pictures, and nothing else', { skip: pic
     writeFileSync(join(copy, 'site/old.txt'), 'left from an earlier build');
     const done = build(copy);
     assert.equal(done.status, 0, done.stderr);
-    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, 'images'].sort());
+    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, 'fonts', 'images'].sort());
+    assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), FONTS);
     const names = readdirSync(join(copy, 'site/images'));
     // Characters, places, icons and foods.
     assert.equal(names.length, 176 + 9 + 36 + 87);
@@ -94,7 +100,8 @@ test('the website can be made with drawings only', async () => {
   try {
     const done = build(copy, '--drawn');
     assert.equal(done.status, 0, done.stderr);
-    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), PAGE);
+    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, 'fonts'].sort());
+    assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), FONTS);
     site = await serve(join(copy, 'site'));
     const seen = await lookAround(site);
     assert.equal(seen.faces, 0);
@@ -130,13 +137,53 @@ test('the page runs and loads nothing from elsewhere, and asks search engines to
       add('script', { src: 'https://example.invalid/a.js' });
       add('img', { src: 'https://example.invalid/a.png' });
       add('iframe', { src: 'https://example.invalid/' });
+      await new FontFace('Foreign', 'url(https://example.invalid/a.woff2)').load().catch(() => {});
       await fetch('https://example.invalid/').catch(() => {});
       await new Promise((r) => setTimeout(r, 100));
       return { stopped: stopped.sort(), foreign: window.foreign ?? null };
     })()`);
-    assert.deepEqual(stopped, { stopped: ['connect-src', 'frame-src', 'img-src', 'script-src-elem', 'script-src-elem'], foreign: null });
+    assert.deepEqual(stopped, { stopped: ['connect-src', 'font-src', 'frame-src', 'img-src', 'script-src-elem', 'script-src-elem'], foreign: null });
     assert.match(await browser.run('document.querySelector("meta[name=robots]").content'), /noindex/);
     assert.equal(await browser.run('document.querySelector("meta[name=referrer]").content'), 'no-referrer');
+  } finally { site?.stop(); remove(copy); }
+});
+
+test('the website brings its letters, and each with its licence', async () => {
+  const copy = copyOfProject({ withPictures: false });
+  let site;
+  try {
+    build(copy, '--drawn');
+    site = await serve(join(copy, 'site'));
+    await browser.open(`${site.url}#pink-land`);
+    assert.deepEqual(await browser.run('document.fonts.ready.then(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replaceAll(\'"\', "") + " " + f.weight).sort())'), LETTERS);
+    for (const name of FONTS.filter((f) => f.endsWith('.txt'))) assert.match(readFileSync(join(copy, 'site/fonts', name), 'utf8'), /^Copyright 20\d\d The (Fredoka|Pixelify Sans|Rounded M\+) Project Authors[\s\S]+SIL OPEN FONT LICENSE Version 1\.1/);
+  } finally { site?.stop(); remove(copy); }
+});
+
+test('letters that come late move nothing under somebody who reads, and otherwise the place is the right one', async () => {
+  const copy = copyOfProject({ withPictures: false });
+  let site;
+  try {
+    build(copy, '--drawn');
+    site = await serve(join(copy, 'site'), 400);
+    await browser.size(1200);
+    for (const reads of [false, true]) {
+      await browser.open('about:blank#x').catch(() => {});
+      const known = await browser.onEveryPage('if (location.hash) sessionStorage.places = JSON.stringify({ "pink-land/chart/all": 700 });');
+      const r = await browser.openEarly(`${site.url}#pink-land/chart/all`, `(async () => {
+        const late = document.fonts.status === 'loading';
+        if (${reads}) { dispatchEvent(new WheelEvent('wheel')); scrollTo(0, 300); }
+        await document.fonts.ready;
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+        const top = (e) => Math.round(e.getBoundingClientRect().top);
+        const level = new Set([...document.querySelectorAll('.plant')].map((p) => [...p.querySelectorAll('h2, .chart, .young, .foods h3, .meals')].map(top).join())).size;
+        return { late, level, place: scrollY, bar: document.documentElement.style.getPropertyValue('--bar') === document.querySelector('.top').offsetHeight + 'px' };
+      })()`);
+      await known();
+      if (reads) assert.ok(Math.abs(r.place - 300) < 60, `the page jumped to ${r.place}`);
+      else assert.equal(r.place, 700);
+      assert.deepEqual([r.late, r.level, r.bar], [true, 1, true]);
+    }
   } finally { site?.stop(); remove(copy); }
 });
 
