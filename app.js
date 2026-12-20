@@ -1,5 +1,6 @@
 // Draws the page for the address behind the #. Nothing is the welcome page. A version can have a character, or one of its
 // two views, list and chart, with a field. field/ and a name is the page of a field or planet, which has characters and a chart too.
+// calendar is the page of the calendar, see events.js.
 const GAP = 'not on the wiki';
 const WIKI = 'https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise';
 
@@ -109,13 +110,14 @@ function crowd() {
 }
 
 function startPage() {
-  const devices = TAMA.versions.map((v) => `<a class="version" data-version="${v.id}" href="#${v.id}">${scene(v.fields[0].name)}${stars}<i class="dial"></i><b>${safe(v.name)}</b></a>`).join('');
+  const devices = mineFirst().map((v) => `<div class="owner" data-version="${v.id}"><a class="version" data-version="${v.id}" href="#${v.id}">${scene(v.fields[0].name)}${stars}<i class="dial"></i><b>${safe(v.name)}</b></a>${tickBox(v)}</div>`).join('');
   const places = lands.map(({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${face(f.kid)}<b>${safe(f.name)}</b></a>`).join('');
   return `<div class="corner">${LAMP}</div>
     <header class="hello"><h1 tabindex="-1">Paradise Companion</h1><p>Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.</p>${crowd()}${stars}</header>
+    <a class="strip" id="strip" href="#calendar">${strip()}</a>
     <div class="switch"><button class="button" type="button" data-way="device">Your device</button><button class="button" type="button" data-way="place">Fields and planets</button></div>
     <div class="ways">
-      <section class="door" id="device"><h2>Choose your device</h2><nav class="versions">${devices}</nav></section>
+      <section class="door" id="device"><h2>Choose your device</h2><p class="hint">Tick the ones you have.</p><nav class="versions">${devices}</nav><p class="note" role="status"></p></section>
       <section class="door" id="place"><h2>Check out a field or planet</h2><nav class="lands">${places}</nav></section>
     </div>`;
 }
@@ -255,7 +257,8 @@ function show(address) {
   document.body.dataset.version = v ? v.id : '';
   let page = startPage();
   const from = places[`${address} from`];
-  if (land && third === 'chart') page = landChart(land);
+  if (address === 'calendar') page = calendarPage();
+  else if (land && third === 'chart') page = landChart(land);
   else if (land) page = third ? lifePage(v, third, from, land.f) : fieldPage(land);
   else if (v && second === 'chart') page = chartPage(v, third || undefined);
   else if (v && second === 'list') page = versionPage(v, third || undefined);
@@ -268,6 +271,7 @@ function show(address) {
   showLook();
   showWay();
   showRole(places[`${address} role`] ?? '');
+  showMine();
   arrangeBar();
   arrangeCharts();
 }
@@ -450,8 +454,9 @@ function keepPick() {
 }
 
 const readOn = new Date(`${TAMA.readOn}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-document.getElementById('bottom').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a>, the <a href="${WIKI}/Item_list">item list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p>
-  <p class="links"><a class="button" href="https://github.com/razingo/paradise-companion">Source on GitHub</a><a class="button" href="https://buymeacoffee.com/razingo" title="Buy me a coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm12 1h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 21h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></p>`;
+document.getElementById('keep').innerHTML = SAVE_PART;
+document.getElementById('bottom').innerHTML = `<p class="links"><a class="button" href="https://github.com/razingo/paradise-companion">Source on GitHub</a><a class="button" href="https://buymeacoffee.com/razingo" title="Buy me a coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm12 1h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 21h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></p>`;
+document.getElementById('facts').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a>, the <a href="${WIKI}/Item_list">item list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p>`;
 
 // The look follows the device until somebody picks one. The browser remembers the pick, where it allows that.
 const GLASS = 'M12 2.5a6.8 6.8 0 0 0-4 12.3c.7.6 1 1.2 1 2.2h6c0-1 .3-1.6 1-2.2a6.8 6.8 0 0 0-4-12.3z';
@@ -501,6 +506,7 @@ document.addEventListener('error', ({ target }) => {
     target.remove();
   }
   if (target.matches?.('img.scene')) target.outerHTML = drawnScene(target.dataset.place);
+  if (target.matches?.('.event img')) target.parentNode.outerHTML = drawnSign(target.parentNode.dataset.sign);
   if (target.matches?.('img.cell, img.meal')) target.outerHTML = drawnArt(target.classList[0], target.dataset.name);
 }, true);
 
@@ -582,6 +588,10 @@ function goTo(address, from, isLife, link) {
 }
 addEventListener('hashchange', follow);
 follow();
+startSave();
+
+// Tells Android the name and the icons for installing the app. A page opened as a file may not load this.
+if (location.protocol.startsWith('http')) document.head.append(Object.assign(document.createElement('link'), { rel: 'manifest', href: 'app.webmanifest' }));
 
 // The card with three young forms: the buttons follow the swipe, and what is not in view is left out for keyboard and screen reader.
 function showPick(i) {

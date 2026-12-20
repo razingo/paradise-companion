@@ -419,3 +419,11 @@ test('the bottom leads to the source and to the coffee page, and loads nothing f
   ]);
   assert.deepEqual(browser.requests.filter((u) => !/^(file|data|about):/.test(u)), []);
 });
+
+test('a tap leaves no coloured box of the browser on anything one can press', async () => {
+  for (const address of ['', '#calendar', '#pink-land', '#pink-land/chart/all', '#purple-sky/yayacorntchi']) {
+    await browser.open(page + address);
+    const coloured = await browser.run(`[...document.querySelectorAll('a, button, select, label')].filter((e) => getComputedStyle(e).webkitTapHighlightColor !== 'rgba(0, 0, 0, 0)').length`);
+    assert.equal(coloured, 0, address);
+  }
+});

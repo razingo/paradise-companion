@@ -96,11 +96,30 @@ export async function openBrowser() {
     return r.result.value;
   };
   // The letters come a moment after the page, and the app puts things in order once more then.
-  const letters = () => run('document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))))');
+  // Until the save has been read, the app hides what depends on it.
+  const letters = async () => {
+    await run('document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))))');
+    await until('the save to be read', () => run('!document.documentElement.classList.contains("waiting")'));
+  };
   return {
     errors,
     requests,
     run,
+    send,
+    port,
+    // From now on every page thinks it is this moment, such as '2026-12-20T10:30', and its clock goes on from there.
+    async clock(moment, zone = '') {
+      await send('Emulation.setTimezoneOverride', { timezoneId: zone });
+      const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `{
+        const Real = Date;
+        const ahead = new Real(${JSON.stringify(moment)}).getTime() - Real.now();
+        window.Date = class extends Real {
+          constructor(...parts) { if (parts.length) super(...parts); else super(Real.now() + ahead); }
+          static now() { return Real.now() + ahead; }
+        };
+      }` });
+      return () => send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    },
     // Dots is how many dots of the screen one point has, 2 or 3 on a phone.
     size: (width, height = 900, dots = 1) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dots, mobile: false }),
     // Asks for less motion or for dark colours, as a device set that way does, or ends that again.

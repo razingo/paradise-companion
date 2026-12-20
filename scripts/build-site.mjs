@@ -1,12 +1,12 @@
 // npm run site: puts the files of the website into the folder site, and nothing else.
 // With --drawn it leaves out the pictures, and the app shows drawings of its own.
-import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { placePicture } from './import.mjs';
 
 const root = new URL('../', import.meta.url);
 const site = new URL('site/', root);
-const FILES = ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'data.js', 'icon.svg', 'icon.png'];
+const FILES = ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'data.js', 'events.js', 'save.js', 'app.webmanifest', 'icon.svg', 'icon.png', 'icon-192.png', 'icon-512.png', 'icon-round.png'];
 
 async function pictureNames() {
   globalThis.window = {};
@@ -17,6 +17,7 @@ async function pictureNames() {
     if (key === 'picture' && value) names.add(value);
     return value;
   });
+  for (const [name] of readFileSync(new URL('events.js', root), 'utf8').matchAll(/event-[a-z-]+\.webp/g)) names.add(name);
   return [...names];
 }
 
