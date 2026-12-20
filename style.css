@@ -18,7 +18,8 @@
 html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 10px); }
 body { background: linear-gradient(160deg, var(--tint), var(--card) 45%, var(--tint)) fixed var(--tint); color: var(--ink); font: 16px/1.5 "MPLUS Rounded 1c", system-ui, -apple-system, Roboto, sans-serif; }
 main, footer { max-width: 1160px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
-footer { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+/* The end of the page leaves room for the drawer in the corner. */
+footer { padding-bottom: calc(max(14px, env(safe-area-inset-bottom)) + 60px); }
 /* What depends on the save, until it has been read. */
 .waiting .versions, .waiting .strip, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept { visibility: hidden; }
 a { color: var(--strong); }
@@ -90,6 +91,7 @@ ul { padding-left: 20px; }
 .check[aria-pressed="true"] { background: var(--cap); color: var(--on-cap); }
 .hint { color: var(--quiet); font-size: 14px; line-height: 1.4; }
 .door .hint { margin: -6px 0 10px; }
+@media (min-width: 900px) { .door-head { display: flex; align-items: baseline; gap: 12px; } .door .hint { margin: 0; } }
 .note:not(:empty) { margin-top: 12px; padding: 10px 12px; background: var(--card); border: 2px solid var(--strong); border-radius: 16px; font-size: 14px; line-height: 1.4; }
 .dial { position: relative; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--cap); border: 3px solid #fff; box-shadow: 0 1px 3px #0005; }
 .scene { object-fit: cover; }
@@ -125,11 +127,15 @@ ul { padding-left: 20px; }
 .events b { font-size: 16px; }
 .sheet { margin-top: 18px; padding: 12px; background: var(--card); border-radius: 24px; box-shadow: 0 3px 0 var(--edge); }
 .leaf { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.leaf h2 { white-space: nowrap; }
+@media (max-width: 359px) { .leaf h2 { font-size: 16px; } }
 .turned { transform: scaleX(-1); }
 .days, .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .days { margin-top: 10px; }
 .week { grid-column: 1 / -1; text-align: center; font-size: 13px; font-weight: 700; }
-.day { display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 54px; padding: 3px 0; font: inherit; font-size: 13px; color: inherit; background: var(--tint); border: 2px solid transparent; border-radius: 12px; cursor: pointer; }
+.day { display: flex; flex-direction: column; align-items: center; min-width: 0; height: 56px; padding: 3px 0; font: inherit; font-size: 13px; color: inherit; background: var(--tint); border: 2px solid transparent; border-radius: 12px; cursor: pointer; }
+/* The days of the months around. */
+.beyond { height: 56px; padding: 5px 0; font-size: 13px; font-style: normal; text-align: center; opacity: .4; }
 /* The days of something that lasts for weeks. */
 .long-one { background: #ffe0e2; }
 .dark .long-one { background: #6b2f3a; }
@@ -137,6 +143,11 @@ ul { padding-left: 20px; }
 .day[aria-pressed="true"] { background: var(--bar-strong); color: #fff; }
 .marks { display: flex; flex-wrap: wrap; justify-content: center; }
 .marks .event { width: 22px; height: 22px; }
+@media (max-width: 699px) {
+  .day, .beyond { height: 78px; }
+  /* Three signs on one day, such as a birthday on Christmas Day. */
+  .marks .event:first-child:nth-last-child(n + 3), .marks .event:first-child:nth-last-child(n + 3) ~ .event { width: 16px; height: 16px; }
+}
 .version .scene { position: absolute; right: 0; top: 0; width: 46%; height: 100%; object-position: 50% 46%; -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); }
 .star { position: absolute; width: 14px; height: 14px; color: #fff; filter: drop-shadow(0 0 2px #0003); animation: twinkle 2.4s ease-in-out infinite; pointer-events: none; }
 
@@ -198,13 +209,30 @@ ul { padding-left: 20px; }
 .swipe .form { flex: 0 0 100%; min-width: 0; margin: 0; border: 0; padding: 0 14px; scroll-snap-align: start; }
 .who { display: flex; align-items: center; gap: 10px; }
 .step .name { margin: 0; min-width: 0; font-size: 18px; color: inherit; }
-/* The footer: the save, the two links, and where the facts come from. Its buttons share a row, or two on a phone. */
-.foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 16px; background: var(--card); border-radius: 24px; box-shadow: 0 3px 0 var(--edge); font-size: 14px; }
-#keep, #bottom, .links { display: contents; }
+/* The footer: the save, and where the facts come from. */
+.foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 16px; background: var(--card); border-radius: 24px; box-shadow: 0 3px 0 var(--edge); font-size: 14px; }
+#keep { display: contents; }
 .save-head, .foot .hint, #kept, #facts { grid-column: 1 / -1; }
 .save-head { font: 600 20px/1.3 "Fredoka", "MPLUS Rounded 1c", system-ui, sans-serif; }
 .foot .button { font-size: 15px; }
 #facts { color: var(--quiet); border-top: 1px solid var(--edge); padding-top: 10px; }
+/* The two links in the lower right corner. */
+#bottom { position: fixed; z-index: 3; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px; }
+.links { display: none; flex-direction: column; align-items: flex-end; gap: 8px; }
+.links .button { position: relative; gap: 8px; padding: 4px 9px; white-space: nowrap; }
+.links [data-words]::after { content: attr(data-words); }
+.pull { display: grid; place-items: center; width: 44px; height: 44px; color: var(--on-cap); background: linear-gradient(var(--shine), #fff0 55%) var(--cap); border: 2px solid #ffffffb0; border-radius: 16px; box-shadow: 0 3px 0 var(--cap-edge), 0 4px 12px #0004; cursor: pointer; }
+.pull .sign { transform: rotate(90deg); transition: transform .2s; }
+.open .pull .sign { transform: rotate(-90deg); }
+.open .links { display: flex; }
+/* Beside the page both always show, and their words come like those of the lightbulb: to the left, or inside where there is room. */
+.lamp-out .links { display: flex; }
+.lamp-out .pull { display: none; }
+.lamp-out .links .button { gap: 0; }
+.lamp-out .links .words { position: absolute; right: calc(100% + 10px); padding: 5px 12px; background: var(--bar-strong); color: #fff; border-radius: 12px; box-shadow: 0 3px 8px #0005; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.lamp-out .links .button:focus-visible .words { opacity: 1; }
+.lamp-wide .links .words { position: static; max-width: 0; overflow: hidden; padding: 0; background: none; color: inherit; box-shadow: none; transition: max-width .25s, margin .25s, opacity 0s .25s; }
+.lamp-wide .links .button:focus-visible .words { max-width: 11em; margin-right: 8px; transition-delay: 0s; }
 .plain { min-height: 44px; padding: 0 2px; font: inherit; color: var(--strong); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .inset { margin-top: 10px; padding: 12px; background: var(--tint); border-radius: 16px; }
 .inset .button { margin-top: 10px; }
@@ -219,7 +247,6 @@ dialog:not([open]) { display: none; }
 dialog::backdrop { background: #33222c90; }
 dialog p, dialog ul { margin-top: 8px; }
 dialog div > .button { margin-top: 10px; }
-.links svg { width: 22px; height: 22px; }
 
 /* The growth chart. First as it is on a phone: four columns, with the conditions as bands between the rows. */
 .to-chart { position: absolute; left: 12px; top: 12px; gap: 8px; }
@@ -438,7 +465,7 @@ dialog div > .button { margin-top: 10px; }
 .fresh .version, .fresh .check, .fresh .land, .fresh .card, .fresh .field, .fresh .strip, .fresh .nextup, .sifted .version, .sifted .check, .sifted .land, .sifted .card { animation: pop .34s ease-out; }
 .fresh .step, .fresh .plant { animation: pop-large .34s ease-out; transform-origin: 50% 0; }
 .turning body, .turning h2, .turning h3, .turning h4, .turning p, .turning li, .turning b, .turning .card, .turning .step, .turning .meals, .turning .chart, .turning .needs span { transition: background-color .3s, color .3s; }
-@media (hover: hover) { .version:hover, .land:hover, a.card:hover { transform: translateY(-2px); } .button:hover { text-decoration: underline; } .lamp .button:hover { text-decoration: none; } .lamp .button:hover .words { opacity: 1; } .lamp-wide .lamp .button:hover .words { max-width: 9em; margin-right: 8px; transition-delay: 0s; } }
+@media (hover: hover) { .version:hover, .land:hover, a.card:hover { transform: translateY(-2px); } .button:hover { text-decoration: underline; } .lamp .button:hover { text-decoration: none; } .lamp .button:hover .words { opacity: 1; } .lamp-wide .lamp .button:hover .words { max-width: 9em; margin-right: 8px; transition-delay: 0s; } .links .button:hover { text-decoration: none; } .lamp-out .links .button:hover .words { opacity: 1; } .lamp-wide .links .button:hover .words { max-width: 11em; margin-right: 8px; transition-delay: 0s; } }
 /* Home and the way back are pictures with words where there is room, else the words are there for a screen reader. */
 @media (max-width: 1099px) { .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 /* All four steps of a life stand next to each other there. */
@@ -453,7 +480,6 @@ dialog div > .button { margin-top: 10px; }
 /* A phone shows one way in, and the buttons of the bar are a third smaller. They answer to a finger a little around them. */
 @media (max-width: 699px) {
   .ways { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
-  .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .switch { display: flex; }
   .door:not(.chosen), .crowd, .behind, .hello .star { display: none; }
   /* There is no room for the words of the lightbulb. They are only for a screen reader here. */

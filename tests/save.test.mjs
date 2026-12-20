@@ -40,6 +40,18 @@ test('the box to tick is big, beside the name, and says what it is for', async (
   assert.match(await s.said('#device'), /^Choose your device Tick the ones you have\. Pink Land/);
 });
 
+test('the words about ticking stand beside the headline on a computer, and below it on a phone', async () => {
+  for (const [width, beside] of [[390, false], [1000, true], [1200, true], [1600, true]]) {
+    await s.browser.size(width);
+    const r = await s.browser.run(`(() => {
+      const [head, words, other] = ['#device h2', '#device .hint', '#place h2'].map((e) => document.querySelector(e).getBoundingClientRect());
+      const lists = ['.versions', '.lands'].map((e) => Math.round(document.querySelector(e).getBoundingClientRect().top));
+      return { beside: words.left > head.right && words.top < head.bottom && words.bottom > head.top, oneLine: words.height < 30, level: lists[0] === lists[1] };
+    })()`);
+    assert.deepEqual(r, { beside, oneLine: true, level: beside }, String(width));
+  }
+});
+
 test('the calendar and the strip fit the ticked devices', async () => {
   const end = await s.browser.clock('2026-06-19T08:00', 'Europe/Warsaw');
   await s.browser.open(page);

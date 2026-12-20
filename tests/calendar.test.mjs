@@ -257,3 +257,40 @@ test('an event of a whole day has no hour, also where the clocks change at midni
   await openAt('2027-09-04T12:00', '#calendar', 'America/Santiago');
   assert.match(await said('.nextup'), /^Next event Tomorrow, Sunday 5 September 0 days/);
 });
+
+test('every month is equally high, so that nothing below it moves', async () => {
+  for (const width of [320, 390, 820, 1200]) {
+    await browser.size(width);
+    await openAt('2026-12-20T10:30');
+    // Christmas Day has three events then, the most a day can have.
+    await browser.run('change((s) => setEntry(s.entries, "birthday", "12-25"))');
+    const r = await browser.run(`(() => {
+      const out = { sheet: [], below: [], days: [], cut: 0, first: [] };
+      for (let i = 0; i < 16; i += 1) {
+        const box = document.querySelector('.sheet').getBoundingClientRect();
+        out.sheet.push(Math.round(box.height));
+        out.below.push(Math.round(document.getElementById('day').getBoundingClientRect().top + scrollY));
+        out.days.push(...[...document.querySelectorAll('.day, .beyond')].map((d) => Math.round(d.getBoundingClientRect().height)));
+        out.cut += [...document.querySelectorAll('.day')].filter((d) => d.scrollHeight > d.clientHeight + 1 || d.scrollWidth > d.clientWidth + 1).length;
+        if (i < 3) out.first.push(document.querySelectorAll('.day').length + document.querySelectorAll('.beyond').length);
+        document.querySelector('[data-leaf="1"]').click();
+      }
+      return { sheet: new Set(out.sheet).size, below: new Set(out.below).size, days: new Set(out.days).size, cut: out.cut, first: out.first };
+    })()`);
+    assert.deepEqual(r, { sheet: 1, below: 1, days: 1, cut: 0, first: [42, 42, 42] }, String(width));
+    await browser.run('change((s) => setEntry(s.entries, "birthday", ""))');
+  }
+  await browser.size(1200);
+});
+
+test('the days of the months around are only there to be seen', async () => {
+  await openAt('2027-02-10T10:30');
+  const r = await browser.run(`(() => {
+    const beyond = [...document.querySelectorAll('.beyond')];
+    return { text: beyond.map((b) => b.textContent).join(' '), hidden: beyond.every((b) => b.closest('[aria-hidden="true"]') && !b.matches('button')), events: document.querySelectorAll('.beyond .event').length };
+  })()`);
+  // 1 February 2027 is a Monday, and the month has 28 days.
+  assert.deepEqual(r, { text: '1 2 3 4 5 6 7 8 9 10 11 12 13 14', hidden: true, events: 0 });
+  await openAt('2026-12-20T10:30');
+  assert.equal(await browser.run('[...document.querySelectorAll(".beyond")].map((b) => b.textContent).join(" ")'), '30 1 2 3 4 5 6 7 8 9 10');
+});

@@ -114,9 +114,12 @@ function month() {
     const words = [...short, ...runs.filter((r) => r.event.until)].map((r) => r.event.name).join(', ');
     return `<button class="${look}" type="button" data-day="${i + 1}" aria-pressed="${sameDay(date, openDay)}" aria-label="${safe(`${i + 1} ${MONTHS[m]}${sameDay(date, now) ? ', today' : ''}${runs.length ? `: ${words}` : ''}`)}"><span>${i + 1}</span><span class="marks">${short.map((r) => eventSign(r.event)).join('')}</span></button>`;
   }).join('');
+  // Pale days of the months around fill six weeks, so that every month is equally high.
+  const last = new Date(y, m + 1, 0).getDate();
+  const around = (from, to) => Array.from({ length: to - from }, (_, i) => `<i class="beyond" aria-hidden="true">${new Date(y, m, from + i + 1).getDate()}</i>`).join('');
   const turn = (by, words) => `<button class="button" type="button" data-leaf="${by}" aria-label="${words} ${MONTHS[m]} ${y}">${by < 0 ? ARROW : ARROW.replace('class="sign"', 'class="sign turned"')}</button>`;
   return `<section class="sheet"><div class="leaf">${turn(-1, 'Month before')}<h2>${MONTHS[m]} ${y}</h2>${turn(1, 'Month after')}</div>
-      <div class="days"><div class="week" aria-hidden="true">${WEEK.map((w) => `<span>${w.slice(0, 2)}</span>`).join('')}</div>${'<i></i>'.repeat(weekday(openMonth))}${days}</div></section>`;
+      <div class="days"><div class="week" aria-hidden="true">${WEEK.map((w) => `<span>${w.slice(0, 2)}</span>`).join('')}</div>${around(-weekday(openMonth), 0)}${days}${around(last, 42 - weekday(openMonth))}</div></section>`;
 }
 // The events of the day that was chosen.
 function chosenDay() {
