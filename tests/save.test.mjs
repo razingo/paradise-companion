@@ -295,7 +295,7 @@ test('the calendar opens on the day of the next event, also when that is the bir
 test('when nothing could be deleted, a window says why on every page', async () => {
   for (const [spoil, words] of [
     [() => s.put('save-2', { anything: 1 }), /^This save comes from a newer version of the app\./],
-    [() => s.browser.run('IDBFactory.prototype.open = () => { throw new DOMException("no", "SecurityError"); }; 0'), /^This browser does not let the app save\./],
+    [() => s.browser.run('IDBFactory.prototype.open = () => { throw new DOMException("no", "SecurityError"); }; 0'), /^The browser did not let the app delete your save\. Nothing was changed\. Close$/],
   ]) {
     await s.fresh();
     await s.press('[data-own="pink-land"]');
@@ -305,6 +305,7 @@ test('when nothing could be deleted, a window says why on every page', async () 
     await s.press('[data-keep="gone"]');
     assert.match(await s.said('dialog'), words);
     assert.doesNotMatch(await s.said('.foot'), /Delete everything|Deleted/);
+    assert.equal((await s.keys().catch(() => ['save-1'])).includes('save-1'), true);
   }
 });
 

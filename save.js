@@ -256,7 +256,7 @@ const dateName = (date) => `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.
 const things = (many) => `${many} thing${many === 1 ? '' : 's'}`;
 // What a window says after something that should have been saved.
 const outcome = (words) => (trouble === 'newer' ? `<p id="window-head">${NOTES.newer}</p>` : `${words}${trouble ? `<p>${NOTES[trouble]}</p>` : ''}`);
-const sayTrouble = () => openWindow(`<p id="window-head">${NOTES[trouble]}</p>${closing()}`);
+const sayTrouble = (words = NOTES[trouble]) => openWindow(`<p id="window-head">${words}</p>${closing()}`);
 // Without the save nobody can say what an import would change or what belongs into a file.
 async function canWork() {
   if (!wasRead) await readAgain();
@@ -480,7 +480,7 @@ function deleteSave() {
     }
     showMine();
     toFooter();
-    if (trouble) sayTrouble();
+    if (trouble) sayTrouble(trouble === 'blocked' ? 'The browser did not let the app delete your save. Nothing was changed.' : undefined);
   });
 }
 
