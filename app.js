@@ -1,6 +1,6 @@
 // Draws the page for the address behind the #. Nothing is the welcome page. A version can have a character, or one of its
 // two views, list and chart, with a field. field/ and a name is the page of a field or planet, which has characters and a chart too.
-// calendar is the page of the calendar, see events.js.
+// all-fields has the characters of every field and planet. calendar is the page of the calendar, see events.js.
 const GAP = 'not on the wiki';
 const WIKI = 'https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise';
 
@@ -89,11 +89,19 @@ function shortNeeds({ hunger, happiness, sickness }) {
   return `<p class="needs"><span>Hunger <b>${safe(minutes(hunger))}</b></span> <span>Happiness <b>${safe(minutes(happiness))}</b></span> <span>Sickness <b>${safe(chance)}</b></span></p>`;
 }
 
-function card(adult, address) {
+// The picture of a character one can mark, with the heart at its left and the tick at its right. showMarks() shows the two.
+const HEART = '<path d="M12 20.5C2 13.5 3 5 8.300 5 10.200 5 11.400 6.200 12 7.400 12.600 6.200 13.800 5 15.700 5 21 5 22 13.500 12 20.500z" fill="currentColor"/>';
+const TICK = '<path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+const marked = (character, inside = '') => `<span class="pic">${face(character)}<i class="fav" role="img" aria-label="favourite" hidden>${sign(HEART)}</i><i class="had" role="img" aria-label="raised" hidden>${sign(TICK)}</i>${inside}</span>`;
+// On are the versions its tick counts for.
+const holds = (character, on) => `data-who="${character.id}" data-on="${on.join(' ')}" draggable="false"`;
+
+// On is missing for a character that cannot be marked.
+function card(adult, address, on) {
   const role = hunts(adult.role);
-  const inside = `${face(adult)}<div><b>${safe(adult.name)}</b>${role ? ` ${roleTag(adult.role)}` : ''}${shortNeeds(adult.needs)}${adult.get.length ? adult.get.map((g) => `<p>${safe(g)}</p>`).join('') : `<p>${GAP}</p>`}</div>`;
+  const inside = `${on ? marked(adult) : face(adult)}<div><b>${safe(adult.name)}</b>${role ? ` ${roleTag(adult.role)}` : ''}${shortNeeds(adult.needs)}${adult.get.length ? adult.get.map((g) => `<p>${safe(g)}</p>`).join('') : `<p>${GAP}</p>`}${on ? '<p class="elsewhere" hidden></p>' : ''}</div>`;
   const look = `class="card${role ? ` ${adult.role.toLowerCase()}` : ''}" data-kind="${adult.role ?? ''}"`;
-  return address ? `<a ${look} href="#${address}">${inside}</a>` : `<div ${look}>${inside}</div>`;
+  return address ? `<a ${look} href="#${address}" ${holds(adult, on)}>${inside}</a>` : `<div ${look}>${inside}</div>`;
 }
 
 // Every field and planet once, with the version that starts there. The planets where none starts come last.
@@ -109,6 +117,9 @@ function crowd() {
   return `<div class="behind">${scene(f.name)}</div><div class="crowd">${anyOf(adultsIn(v, f), 3).map(face).join('')}</div>`;
 }
 
+// The button All fields. Its field and its kid change, see playFields().
+const everyoneTile = () => '<a class="everyone" href="#all-fields"><span class="ground"></span><span class="ground"></span><span class="walker"></span><b>All fields</b></a>';
+
 function startPage() {
   const devices = mineFirst().map((v) => `<div class="owner" data-version="${v.id}"><a class="version" data-version="${v.id}" href="#${v.id}">${scene(v.fields[0].name)}${stars}<i class="dial"></i><b>${safe(v.name)}</b></a>${tickBox(v)}</div>`).join('');
   const places = lands.map(({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${face(f.kid)}<b>${safe(f.name)}</b></a>`).join('');
@@ -118,11 +129,9 @@ function startPage() {
     <div class="switch"><button class="button" type="button" data-way="device">Your device</button><button class="button" type="button" data-way="place">Fields and planets</button></div>
     <div class="ways">
       <section class="door" id="device"><div class="door-head"><h2>Choose your device</h2><p class="hint">Tick the ones you have.</p></div><nav class="versions">${devices}</nav><p class="note" role="status"></p></section>
-      <section class="door" id="place"><h2>Check out a field or planet</h2><nav class="lands">${places}</nav></section>
+      <section class="door" id="place"><h2>Check out a field or planet</h2><nav class="lands">${everyoneTile()}${places}</nav></section>
     </div>`;
 }
-
-const adultsOf = (v) => [...v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)), v.special.adult];
 
 // Whether a version starts with this field, or when it unlocks.
 function whenOpen(v, f) {
@@ -130,20 +139,48 @@ function whenOpen(v, f) {
   return f === v.fields[0] ? `<span class="tag">start ${kind}</span>` : `<span class="tag later">unlocks as ${safe(v.unlocks)}</span>`;
 }
 
-// The two views of a version, the list and the growth chart. Both have the same buttons for its fields.
+// The two views of a version, the list and the growth chart. Both have the same buttons for its fields. What stands below the
+// bar is a panel, which a swipe moves.
 const viewAddress = (v, view, id) => (view === 'list' && id === 'all' ? v.id : `${v.id}/${view}/${id}`);
 function views(v, view, id) {
   const tab = (to, picture, words) => `<a class="button tab" id="to-${to}" href="#${viewAddress(v, view, to)}"${to === id ? ' aria-current="page"' : ''}>${picture}${safe(words)}</a>`;
   const tabs = v.fields.map((f) => tab(placeId(f.name), icon(f.icon), shortPlace(f.name))).join('') + tab('all', THREE, 'All');
   const other = (to, words) => `<a class="button" href="#${viewAddress(v, to, id)}"${to === view ? ' aria-current="page"' : ''}>${words}</a>`;
-  return `${bar(safe(v.name), '', `<div class="jumps">${tabs}</div>`)}<nav class="views" aria-label="View">${other('list', 'List')}${other('chart', `${TREE}Growth chart`)}</nav>`;
+  return `${bar(safe(v.name), '', `<div class="jumps">${tabs}</div>`)}<div class="panel"><nav class="views" aria-label="View">${other('list', 'List')}${other('chart', `${TREE}Growth chart`)}</nav>`;
 }
 const notOn = (v) => bar(`This field is not on ${safe(v.name)}.`, backTo(v.id, v.name));
 
-// The characters of a field by their young form, and the special one. Base is the address their lives belong to.
+// How many of a list somebody has raised, with a line that fills, and the same in small next to the name of a field.
+const listed = (list, on) => `data-list="${list.map((a) => a.id).join(' ')}" data-on="${on.join(' ')}"`;
+const howMany = (list, on) => `<p class="far" ${listed(list, on)}><span>You raised <b></b> of ${list.length}</span><i><i></i></i></p>`;
+const howManyHere = (list, on) => `<p class="some" ${listed(list, on)}><b></b> of ${list.length} raised</p>`;
+// Only until somebody has marked one. The browser notes that apart from the save, as the save is read a moment too late and the
+// line would push the page down.
+let everMarked = false;
+try { everMarked = Boolean(localStorage['paradise-marked']); } catch { /* no storage */ }
+const hint = () => `<p class="hint hold-hint"${everMarked ? ' hidden' : ''}>Press and hold a character to mark it.</p>`;
+
+// Four buttons that show only some characters, and work together. The third and the fourth go on to the next with every tap.
+const KINDS = ['', 'Predator', 'Neutral', 'Prey'];
+const OPEN_BOX = '<path d="M5 5h14v14H5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="4 3"/>';
+const FILTER = `<div class="filter" role="group" aria-label="Show">${['all', 'favourite', 'raised', 'kind'].map((what) => `<button class="button" type="button" data-sift="${what}"></button>`).join('')}</div>`;
+const noSift = () => ({ favourite: false, raised: 0, kind: 0 });
+// Whether each button is pressed, and what stands in it.
+function siftButtons({ favourite: fav, raised: had, kind }) {
+  const steps = (many, now) => `<span class="steps-of">${Array.from({ length: many }, (_, i) => `<i${i === now - 1 ? ' class="now"' : ''}></i>`).join('')}</span>`;
+  const inside = (pictures, words, more = '') => `<span class="signs">${pictures.map(sign).join('')}</span><span class="label">${words}</span>${more}`;
+  return {
+    all: [!fav && !had && !kind, '<span class="label">All</span>'],
+    favourite: [fav, inside([HEART], 'Favourites')],
+    raised: [had > 0, inside([had === 2 ? OPEN_BOX : TICK], ['Raised or missing', 'Raised', 'Missing'][had], steps(2, had))],
+    kind: [kind > 0, inside(kind ? [ROLES[KINDS[kind]]] : [ROLES.Predator, ROLES.Prey], kind ? KINDS[kind] : 'Any kind', steps(3, kind))],
+  };
+}
+
+// The characters of a field by their young form, and the special one. On are the versions their ticks count for, base is the address their lives belong to.
 // H is the level of the headlines: on the page of a field no other one stands above them.
-function growing(v, f, base, h = 'h3') {
-  const cards = (adults) => `<div class="cards">${adults.map((a) => card(a, `${base}/${a.id}`)).join('')}</div>`;
+function growing(v, f, base, on, h = 'h3') {
+  const cards = (adults) => `<div class="cards">${adults.map((a) => card(a, `${base}/${a.id}`, a === v.special.adult ? [v.id] : on)).join('')}</div>`;
   const part = (head, adults) => `<section class="part">${head}${cards(adults)}</section>`;
   const special = f === v.fields[0] ? part(`<${h}>Special character, only on ${safe(v.name)}</${h}>`, [v.special.adult]) : '';
   return `${f.groups.map((g) => part(`<${h} class="from-young">${face(g.young)}<span>From ${safe(g.young.name)}</span></${h}>`, g.adults)).join('')}${special}`;
@@ -155,29 +192,40 @@ const TOGETHER = 'A predator and a prey cannot breed with each other on one devi
 function versionPage(v, id = 'all') {
   const some = v.fields.filter((f) => id === 'all' || placeId(f.name) === id);
   if (!some.length) return notOn(v);
-  const fields = some.map((f) => `<section><div class="field"><div class="view">${scene(f.name)}</div>${stars}${face(f.kid)}<h2 tabindex="-1">${safe(f.name)} ${whenOpen(v, f)}</h2></div>${growing(v, f, v.id)}</section>`);
+  const fields = some.map((f) => `<section><div class="field"><div class="view">${scene(f.name)}</div>${stars}${face(f.kid)}<h2 tabindex="-1">${safe(f.name)} ${whenOpen(v, f)}</h2>${howManyHere(adultsIn(v, f), [v.id])}</div>${growing(v, f, v.id, [v.id])}</section>`);
   const many = id === 'all' ? `${adultsOf(v).length} characters you can breed` : `${adultsIn(v, some[0]).length} characters you can breed ${safe(inPlace(some[0].name))}`;
   const apart = v.cannotBreed && id === 'all'
-    ? `<section><h2>Cannot breed</h2><p>You can raise this one, but it cannot breed with other adults.</p><div class="cards">${card(v.cannotBreed)}</div></section>`
+    ? `<section class="apart"><h2>Cannot breed</h2><p>You can raise this one, but it cannot breed with other adults.</p><div class="cards">${card(v.cannotBreed)}</div></section>`
     : '';
   return `${views(v, 'list', id)}
-    <p class="count">${many}. ${TOGETHER}</p>
+    ${howMany(adultsOf(v), [v.id])}${FILTER}
+    <p class="count">${many}. ${TOGETHER}</p>${hint()}
     ${fields.join('')}
-    ${apart}`;
+    ${apart}<p class="nobody" role="status"></p></div>`;
 }
 
 // A field or planet by itself. Its characters are the same on every version that has it.
 function fieldPage({ v, f }) {
   const here = `field/${placeId(f.name)}`;
   const everyone = adultsIn(v, f);
-  const button = (role, many) => `<button class="button" type="button" data-role="${role}">${role ? sign(ROLES[role]) : ''}<span>${role || 'All'} <b>${many}</b></span></button>`;
+  const ids = versionsWith(f.name).map((x) => x.id);
   const on = versionsWith(f.name).map((x) => `<a class="on" data-version="${x.id}" href="#${x.id}">${safe(x.name)}${f.name === x.fields[0].name ? ', start' : ''}</a>`).join(' ');
   return `${bar(safe(f.name))}
     <div class="field"><div class="view">${scene(f.name)}</div>${stars}${face(f.kid)}<a class="button to-chart" href="#${here}/chart">${TREE}Growth chart</a></div>
     <p class="count">${safe(f.name)} is on ${on}</p>
-    <div class="filter" role="group" aria-label="Show">${button('', everyone.length)}${Object.keys(ROLES).map((r) => button(r, everyone.filter((a) => a.role === r).length)).join('')}</div>
-    <p class="count">${TOGETHER}</p>
-    ${growing(v, f, here, 'h2')}
+    ${howMany(everyone, ids)}${FILTER}
+    <p class="count">${TOGETHER}</p>${hint()}
+    ${growing(v, f, here, ids, 'h2')}
+    <p class="nobody" role="status"></p>`;
+}
+
+// The characters of all fields and planets, small. A tick counts for every version a character lives on.
+function everyonePage() {
+  const tile = (a, base) => `<a class="tile" href="#${base}/${a.id}" ${holds(a, CHARACTERS.get(a.id).on)} data-kind="${a.role ?? ''}">${marked(a, mark(a.role))}<b>${safe(a.name)}</b></a>`;
+  const part = ({ v, f }) => `<section class="part"><div class="band">${scene(f.name)}${face(f.kid)}<h2>${safe(f.name)}</h2></div><div class="tiles">${adultsIn(v, f).map((a) => tile(a, `field/${placeId(f.name)}`)).join('')}</div></section>`;
+  return `${bar('All fields')}
+    ${howMany([...CHARACTERS.values()], TAMA.versions.map((v) => v.id))}${FILTER}${hint()}
+    ${lands.map(part).join('')}
     <p class="nobody" role="status"></p>`;
 }
 
@@ -219,7 +267,7 @@ function withOwners(place, young) {
 // From is the view it was opened from, and back leads there. Land is the field when that was the page of one.
 function lifePage(v, id, from, land) {
   const base = land ? `field/${placeId(land.name)}` : v.id;
-  const back = backTo(from ?? base, isChart(from) ? 'the chart' : (land ?? v).name);
+  const back = from === 'all-fields' ? backTo(from, 'All fields') : backTo(from ?? base, isChart(from) ? 'the chart' : (land ?? v).name);
   const special = v.special.adult.id === id;
   const places = v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults.map((adult) => ({ adult, youngs: [g.young], kid: f.kid }))));
   const found = special ? v.special : places.find((p) => p.adult.id === id && (!land || p.kid === land.kid));
@@ -233,9 +281,14 @@ function lifePage(v, id, from, land) {
     else if (on.length === 1) same = `${safe(land.name)} is only on ${safe(v.name)}.`;
     else same = `The same on ${listOf(on)}${apart ? ', apart from the note on the young form' : ''}.`;
   }
+  let on = [v.id];
+  if (land && !special) on = from === 'all-fields' ? CHARACTERS.get(id).on : versionsWith(land.name).map((x) => x.id);
+  const who = holds(life.adult, on);
+  const button = (what, picture, words) => `<button class="button ${what}" type="button" data-mark="${what}" ${who}>${sign(picture)}<span>${words}</span></button>`;
+  const mine = `<div class="mine">${button('fav', HEART, 'Favourite')}${button('had', TICK, on.length === 1 ? `Raised on ${safe(nameOf(on[0]))}` : 'Raised')}</div><p class="elsewhere" ${who} hidden></p>`;
   const step = (i, stage, inside) => `<section class="step" id="part-${i}"><h2 class="stage" tabindex="-1">${stage}</h2>${inside}</section>`;
   const jumps = ['Baby', 'Kid', 'Young', 'Adult'].map((s, i) => `<button class="button" type="button" data-jump="part-${i}">${s}</button>`).join('');
-  return `${bar(`The life of ${safe(life.adult.name)}`, back, `<div class="jumps stages">${jumps}</div>`)}${same && `<p class="count same">${same}</p>`}
+  return `${bar(`The life of ${safe(life.adult.name)}`, back, `<div class="jumps stages">${jumps}</div>`)}${mine}${same && `<p class="count same">${same}</p>`}
     <div class="steps">
       ${step(0, 'Baby', form(v.baby))}
       ${step(1, 'Kid', form(life.kid))}
@@ -250,7 +303,11 @@ const baseOf = (address) => address.match(/^(field\/)?[^/]*/)[0];
 const isChart = (address) => Boolean(address) && /^\/chart(\/|$)/.test(address.slice(baseOf(address).length));
 const isView = (address) => Boolean(address) && /^(\/(chart|list)(\/|$)|$)/.test(address.slice(baseOf(address).length));
 
+// The address of what is on the page, and the part of it below the bar that a swipe has brought along.
+let drawnAt = '';
+let brought = null;
 function show(address) {
+  drawnAt = address;
   const [first, second, third] = address.split('/');
   const land = first === 'field' ? lands.find((l) => placeId(l.f.name) === second) : undefined;
   const v = land ? land.v : TAMA.versions.find((x) => x.id === first);
@@ -258,22 +315,32 @@ function show(address) {
   let page = startPage();
   const from = places[`${address} from`];
   if (address === 'calendar') page = calendarPage();
+  else if (address === 'all-fields') page = everyonePage();
   else if (land && third === 'chart') page = landChart(land);
   else if (land) page = third ? lifePage(v, third, from, land.f) : fieldPage(land);
   else if (v && second === 'chart') page = chartPage(v, third || undefined);
   else if (v && second === 'list') page = versionPage(v, third || undefined);
   else if (v) page = second ? lifePage(v, second, from) : versionPage(v);
   document.getElementById('page').innerHTML = page;
-  // First of all, as older Safari keeps the height and tilt a move has when the page is first measured.
-  liven();
+  if (brought?.address === address) {
+    cleanSwipe();
+    document.querySelector('.panel').replaceWith(brought.panel);
+  } else {
+    brought = null;
+    if (sliding || swipe) cleanSwipe();
+    // First of all, as older Safari keeps the height and tilt a move has when the page is first measured.
+    liven();
+  }
   // One name on the card of the young forms, before the width is noted: a shorter page can lose its scrollbar.
   showPick(0);
   showLook();
   showWay();
-  showRole(places[`${address} role`] ?? '');
   showMine();
   arrangeBar();
   arrangeCharts();
+  playFields();
+  soften();
+  fetchAhead(address);
 }
 
 // What comes into view pops up, see style.css: all of a new page, or only what a button shows on this one.
@@ -285,30 +352,127 @@ function showWay() {
   document.querySelectorAll('.switch button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === way));
   document.querySelectorAll('.door').forEach((d) => d.classList.toggle('chosen', d.id === way));
 }
-// The characters of a field that are shown: all, or one kind.
-function showRole(role) {
-  if (!document.querySelector('.filter')) return;
-  document.querySelectorAll('[data-role]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.role === role));
-  for (const part of document.querySelectorAll('.part')) {
-    const cards = [...part.querySelectorAll('.card')];
-    for (const c of cards) c.hidden = Boolean(role) && c.dataset.kind !== role;
-    part.hidden = cards.every((c) => c.hidden);
+// The characters that the filter of a page shows. A version keeps its picks for all its fields, a field for itself.
+const siftOf = (address) => ({ ...noSift(), ...places[`${baseOf(address)} sift`] });
+function showSift(address) {
+  const sift = siftOf(address);
+  const buttons = siftButtons(sift);
+  document.querySelectorAll('#page .filter [data-sift]').forEach((b) => {
+    const [on, inside] = buttons[b.dataset.sift];
+    b.setAttribute('aria-pressed', on);
+    b.innerHTML = inside;
+  });
+  const { favourite: fav, raised: had, kind } = sift;
+  const fits = ({ dataset: { who, on, kind: is } }) => (!fav || isFavourite(who)) && (!had || (had === 1) === raisedOn(who, on.split(' ')).length > 0) && (!kind || is === KINDS[kind]);
+  // While a finger swipes there are two panels.
+  for (const root of document.querySelectorAll(document.querySelector('.panel') ? '.panel' : '#page')) {
+    for (const part of root.querySelectorAll('.part')) {
+      const all = [...part.querySelectorAll('[data-who]')];
+      for (const c of all) c.hidden = !fits(c);
+      part.hidden = all.every((c) => c.hidden);
+    }
+    // A field without anybody left goes, where others stand below it. Who cannot be marked is there only with all the others.
+    const fields = [...root.querySelectorAll('section')].filter((x) => x.querySelector('.field'));
+    for (const x of fields) x.hidden = fields.length > 1 && [...x.querySelectorAll('.part')].every((p) => p.hidden);
+    const apart = root.querySelector('.apart');
+    if (apart) apart.hidden = fav || had > 0 || kind > 0;
+    const none = [...root.querySelectorAll('.part')].every((p) => p.hidden);
+    let words = 'No character fits these buttons.';
+    if (fav && !had && !kind) words = 'No favourites here yet.';
+    if (!fav && !kind && had) words = had === 1 ? 'Nobody raised here yet.' : 'You have raised everybody here.';
+    root.querySelector('.nobody').textContent = none ? words : '';
   }
-  const none = [...document.querySelectorAll('.part')].every((p) => p.hidden);
-  document.querySelector('.nobody').textContent = none ? `No ${role.toLowerCase()} ${inPlace(document.querySelector('h1').textContent)}.` : '';
+}
+
+// Whether a tap of somebody is what changes the signs. A sign that comes with it pops up.
+let marking = false;
+// Shows on every picture, card and button what is marked, and how many are raised.
+function showMarks() {
+  for (const e of document.querySelectorAll('#page [data-who]')) {
+    const { who, on } = e.dataset;
+    const scope = on.split(' ');
+    const fav = isFavourite(who);
+    const everywhere = raisedOn(who);
+    const had = scope.some((v) => everywhere.includes(v));
+    const pic = e.querySelector('.pic');
+    if (pic) {
+      pic.classList.toggle('was', had);
+      for (const [what, is] of [['fav', fav], ['had', had]]) {
+        const x = pic.querySelector(`.${what}`);
+        x.classList.toggle('new', marking && is && (x.hidden || x.matches('.new')));
+        x.hidden = !is;
+      }
+    }
+    if (e.dataset.mark) e.setAttribute('aria-pressed', e.dataset.mark === 'fav' ? fav : had);
+    // Where one version counts, the line names the others. Where several do, it names all.
+    const line = e.matches('.elsewhere') ? e : e.querySelector('.elsewhere');
+    if (line) {
+      const others = scope.length === 1 ? everywhere.filter((v) => v !== scope[0]) : everywhere;
+      const words = e === line && had && scope.length === 1 ? 'Also raised' : 'Raised';
+      line.hidden = !others.length;
+      line.innerHTML = others.length ? `${sign(TICK)}<span>${words} on ${listOf(TAMA.versions.filter((v) => others.includes(v.id)))}</span>` : '';
+    }
+  }
+  for (const e of document.querySelectorAll('#page [data-list]')) {
+    const all = e.dataset.list.split(' ');
+    const on = e.dataset.on.split(' ');
+    const many = all.filter((id) => raisedOn(id, on).length).length;
+    e.querySelector('b').textContent = many;
+    const line = e.querySelector('i i');
+    if (line) line.style.width = `${(100 * many) / all.length}%`;
+  }
+  if (wasRead || trouble) {
+    const any = !noMarks();
+    if (any !== everMarked) {
+      everMarked = any;
+      try {
+        if (any) localStorage['paradise-marked'] = '1';
+        else localStorage.removeItem('paradise-marked');
+      } catch { /* no storage */ }
+    }
+    document.querySelectorAll('.hold-hint').forEach((e) => { e.hidden = any; });
+  }
+  if (document.querySelector('#page .filter')) showSift(drawnAt);
+}
+// What a part of the menu or a button of a life does. Where a character can be raised on several versions, a window asks which.
+function markOne(what, who, on) {
+  const fav = isFavourite(who);
+  const had = raisedOn(who, on).length > 0;
+  const marks = [];
+  if (what === 'fav') marks.push([favourite(who), !fav]);
+  if (on.length === 1) {
+    if (what === 'had') marks.push([raised(on[0], who), !had]);
+    if (what === 'both') marks.push([favourite(who), !(fav && had)], [raised(on[0], who), !(fav && had)]);
+  } else if (what === 'both' && !fav) marks.push([favourite(who), true]);
+  firstSave(() => {
+    if (marks.length) {
+      marking = true;
+      setMarks(marks).finally(() => { marking = false; });
+    }
+    if (on.length > 1 && what !== 'fav') askVersions(who, on);
+  });
 }
 document.addEventListener('click', ({ target }) => {
-  const button = target.closest?.('[data-role], .switch button, .version, .land');
+  const button = target.closest?.('[data-sift], [data-mark], .switch button, .version, .land, .everyone');
   if (!button) return;
-  if (button.matches('[data-role]')) {
-    places[`${shown} role`] = button.dataset.role;
-    popUp('sifted');
-    showRole(button.dataset.role);
+  if (button.dataset.mark) {
+    markOne(button.dataset.mark, button.dataset.who, button.dataset.on.split(' '));
     return;
   }
-  // A field opened from the welcome page shows all its characters.
-  if (button.matches('.land')) delete places[`${button.getAttribute('href').slice(1)} role`];
-  places.way = button.dataset.way ?? (button.matches('.land') ? 'place' : 'device');
+  if (button.dataset.sift) {
+    const sift = siftOf(drawnAt);
+    const what = button.dataset.sift;
+    if (what === 'favourite') sift.favourite = !sift.favourite;
+    if (what === 'raised') sift.raised = (sift.raised + 1) % 3;
+    if (what === 'kind') sift.kind = (sift.kind + 1) % KINDS.length;
+    places[`${baseOf(drawnAt)} sift`] = what === 'all' ? noSift() : sift;
+    popUp('sifted');
+    showSift(drawnAt);
+    return;
+  }
+  // A page opened from the welcome page shows everybody.
+  if (!button.dataset.way) delete places[`${button.getAttribute('href').slice(1)} sift`];
+  places.way = button.dataset.way ?? (button.matches('.version') ? 'device' : 'place');
   if (button.dataset.way) {
     popUp('sifted');
     showWay();
@@ -317,25 +481,33 @@ document.addEventListener('click', ({ target }) => {
 
 // Every star and every character moves in its own time, so that no two go in step.
 const between = (low, high) => low + Math.random() * (high - low);
-function liven() {
-  document.querySelectorAll('#page .star, #page .face').forEach((e) => {
+const either = () => (Math.random() < 0.5 ? -1 : 1);
+function liven(root = document.getElementById('page')) {
+  root.querySelectorAll('.star, .face').forEach((e) => {
     const isStar = e.matches('.star');
-    const seconds = isStar ? between(1.8, 3.6) : between(1.4, 2.6);
+    const seconds = isStar ? between(1.6, 4.6) : between(1.3, 3.4);
     e.style.animationDuration = `${seconds}s`;
     // A delay below zero starts in the middle of the move.
     e.style.animationDelay = `${-between(0, seconds)}s`;
-    if (isStar) {
-      placeStar(e);
-      return;
-    }
-    e.style.setProperty('--up', `${-between(3, 7)}px`);
-    e.style.setProperty('--tilt', `${between(2, 5) * (Math.random() < 0.5 ? -1 : 1)}deg`);
+    if (isStar) placeStar(e);
+    else shake(e);
   });
+}
+// How high a character goes, how far to the side and how much it leans. Now and then it hardly moves.
+function shake(e) {
+  const strong = Math.random() < 0.18 ? 0.3 : 1;
+  const way = either();
+  e.style.setProperty('--up', `${-between(2, 8) * strong}px`);
+  e.style.setProperty('--side', `${between(0, 2.5) * strong * way}px`);
+  e.style.setProperty('--tilt', `${between(1, 6) * strong * way}deg`);
+  e.style.setProperty('--back', `${between(0, 3) * strong * -way}deg`);
 }
 // Each of the three stars has its own part of the right half, so that they never lie on each other.
 function placeStar(star) {
   const nth = [...star.parentNode.querySelectorAll('.star')].indexOf(star);
-  const size = `${between(12, 19)}px`;
+  const size = `${between(9, 20)}px`;
+  star.style.setProperty('--glow', between(0.55, 1));
+  star.style.setProperty('--turn', `${between(0, 70) * either()}deg`);
   // On the header of the welcome page they keep to the right of the words.
   if (star.closest('.hello')) {
     Object.assign(star.style, { left: `${between(62, 68) + nth * 10}%`, top: `${between(8, 40)}%`, width: size, height: size });
@@ -346,9 +518,10 @@ function placeStar(star) {
   if (star.closest('.version')) top = Math.random() < 0.5 ? between(1, 8) : between(66, 72);
   Object.assign(star.style, { left: `${between(51, 62) + nth * 12.5}%`, top: `${top}%`, width: size, height: size });
 }
-// A star that has faded out comes back at another place.
+// A star that has faded out comes back at another place. A character is back where it began then, so its next move can differ.
 document.addEventListener('animationiteration', ({ target }) => {
   if (target.matches('.star')) placeStar(target);
+  else if (target.matches('.face')) shake(target);
 });
 
 // On a phone the lightbulb stands before the buttons of the page, which have a row of their own. Where there is room it comes
@@ -386,12 +559,14 @@ function arrangeCharts() {
   width = pageWidth();
   const charts = document.querySelector('.charts');
   for (const plant of document.querySelectorAll('.plant')) {
-    plant.classList.toggle('across', roomy.matches && !charts);
-    plant.classList.toggle('rows', roomy.matches && Boolean(charts));
+    // While a finger swipes, one chart and all three can be there together.
+    const among = Boolean(plant.closest('.charts'));
+    plant.classList.toggle('across', roomy.matches && !among);
+    plant.classList.toggle('rows', roomy.matches && among);
     plant.classList.toggle('columns', !roomy.matches);
   }
   // All three use the whole width of the window.
-  document.body.classList.toggle('broad', Boolean(charts));
+  if (!document.querySelector('.beside')) document.body.classList.toggle('broad', Boolean(charts));
   placeLamp();
   if (!charts) return;
   // The keyboard can move what is wider than the page.
@@ -408,6 +583,11 @@ function arrangeCharts() {
   const plants = [...charts.children];
   evenOut(plants.map((p) => p.querySelector('h2')));
   for (let i = 0; i < 4; i += 1) evenOut(plants.map((p) => p.querySelectorAll('.meals')[i]));
+  // The tile of Bbmarutchi lies across all three, between the charts and the foods, which leave it the room.
+  const tile = document.querySelector('.outsider');
+  if (!tile) return;
+  for (const p of plants) p.querySelector('.foods').style.marginTop = `${tile.offsetHeight + 28}px`;
+  tile.style.top = `${grids[0].getBoundingClientRect().bottom - tile.parentNode.getBoundingClientRect().top + 14}px`;
 }
 function evenOut(parts) {
   for (const p of parts) p.style.minHeight = '';
@@ -529,6 +709,401 @@ document.addEventListener('error', ({ target }) => {
   if (target.matches?.('img.cell, img.meal')) target.outerHTML = drawnArt(target.classList[0], target.dataset.name);
 }, true);
 
+// Press and hold a character, drag to a part of the menu, let go. Without dragging the menu stays, and a tap picks a part.
+const HOLD = 450;
+const menuArc = (from, to) => {
+  const at = (r, w) => `${(r * Math.cos((w * Math.PI) / 180)).toFixed(1)} ${(r * Math.sin((w * Math.PI) / 180)).toFixed(1)}`;
+  return `M${at(28, from)}A28 28 0 0 1 ${at(28, to)}L${at(104, to)}A104 104 0 0 0 ${at(104, from)}Z`;
+};
+let hold = null;
+let menu = null;
+// The click that comes after a hold opens nothing.
+let noClick = false;
+function openMenu({ card, x, y }) {
+  const { who, on } = card.dataset;
+  const versions = on.split(' ');
+  const fav = isFavourite(who);
+  // On several versions the window takes a tick away, so the part never says Remove there.
+  const had = versions.length === 1 && raisedOn(who, versions).length > 0;
+  const glyph = (picture, left, top, kind) => `<svg class="${kind}" x="${left - 13}" y="${top - 13}" width="26" height="26" viewBox="0 0 24 24">${picture}</svg>`;
+  const part = (what, is, from, to, inside, left, top, words) => `<g data-part="${what}"${is ? ' class="is"' : ''}><path class="area" d="${menuArc(from, to)}"/>${inside}<text x="${left}" y="${top}">${words}</text></g>`;
+  const box = document.body.appendChild(document.createElement('div'));
+  box.id = 'menu';
+  // The buttons on the page of a life do the same for the keyboard and for screen readers.
+  box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = `<svg viewBox="-108 -108 216 216">${part('both', fav && had, -148, -32, glyph(HEART, -15, -76, 'fav') + glyph(TICK, 15, -76, 'had'), 0, -46, fav && had ? 'Remove both' : 'Both')}${
+    part('fav', fav, 92, 208, glyph(HEART, -60, 22, 'fav'), -58, 50, fav ? 'Remove' : 'Favourite')}${
+    part('had', had, -28, 88, glyph(TICK, 60, 22, 'had'), 58, 50, had ? 'Remove' : 'Raised')}</svg>`;
+  const within = (value, size) => Math.min(Math.max(value, 112), size - 112);
+  menu = { box, who, on: versions, from: [x, y], x: within(x, pageWidth()), y: within(y, innerHeight), moved: false, over: '' };
+  Object.assign(box.firstElementChild.style, { left: `${menu.x}px`, top: `${menu.y}px` });
+}
+function closeMenu() {
+  const { box } = menu;
+  menu = null;
+  box.className = 'bye';
+  setTimeout(() => box.remove(), 170);
+}
+function overMenu(x, y) {
+  const way = (Math.atan2(y - menu.y, x - menu.x) * 180) / Math.PI;
+  const reach = Math.hypot(x - menu.x, y - menu.y);
+  menu.over = '';
+  if (reach > 26 && reach < 130) {
+    if (way > -150 && way < -30) menu.over = 'both';
+    else menu.over = way >= -30 && way < 90 ? 'had' : 'fav';
+  }
+  menu.box.querySelectorAll('[data-part]').forEach((p) => p.classList.toggle('over', p.dataset.part === menu.over));
+}
+function letGo() {
+  if (!hold) return;
+  clearTimeout(hold.timer);
+  hold.card.classList.remove('pressed');
+  hold = null;
+}
+addEventListener('pointerdown', (event) => {
+  noClick = false;
+  if (menu) {
+    noClick = true;
+    menu.moved = true;
+    overMenu(event.clientX, event.clientY);
+    return;
+  }
+  letGo();
+  const card = event.target.closest?.('#page a[data-who]');
+  if (!card || event.button !== 0 || !event.isPrimary) return;
+  hold = { card, x: event.clientX, y: event.clientY };
+  card.classList.add('pressed');
+  hold.timer = setTimeout(() => {
+    const held = hold;
+    letGo();
+    if (!held.card.isConnected) return;
+    noClick = true;
+    openMenu(held);
+  }, HOLD);
+});
+addEventListener('pointermove', ({ clientX: x, clientY: y }) => {
+  // A finger that moves before the menu is there scrolls or swipes.
+  if (hold && Math.hypot(x - hold.x, y - hold.y) > 10) letGo();
+  if (!menu) return;
+  if (Math.hypot(x - menu.from[0], y - menu.from[1]) > 12) menu.moved = true;
+  overMenu(x, y);
+});
+addEventListener('pointerup', () => {
+  letGo();
+  if (!menu?.moved) return;
+  const { over, who, on } = menu;
+  closeMenu();
+  if (over) markOne(over, who, on);
+});
+addEventListener('pointercancel', () => {
+  letGo();
+  if (menu) closeMenu();
+});
+// A click of the keyboard has no pointer before it and always counts.
+addEventListener('click', (event) => {
+  if (!noClick || !event.detail) return;
+  noClick = false;
+  event.preventDefault();
+  event.stopPropagation();
+}, true);
+// While the menu is there the page does not scroll, and the phone's own menu for links stays away.
+document.addEventListener('touchmove', (event) => { if (menu && event.cancelable) event.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', (event) => { if (menu || (hold && event.pointerType !== 'mouse')) event.preventDefault(); });
+document.addEventListener('dragstart', (event) => { if (event.target.closest?.('[data-who]')) event.preventDefault(); });
+document.addEventListener('keydown', ({ key }) => { if (key === 'Escape' && menu) closeMenu(); });
+addEventListener('hashchange', () => {
+  letGo();
+  if (menu) closeMenu();
+});
+
+// A swipe with a finger leads to the next field of a version, or to the other way in on the welcome page of a phone. Both pages
+// lie next to each other and move with the finger. One that starts at the edge of the screen belongs to the browser.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let swipe = null;
+let sliding = false;
+// The part that moves, and for each side how to draw what lies there and what to do when it has arrived.
+function swipeParts() {
+  const panel = document.querySelector('.panel');
+  const tabs = [...document.querySelectorAll('.top .tab')];
+  if (panel) {
+    const now = tabs.findIndex((t) => t.matches('[aria-current]'));
+    const to = (tab) => tab && {
+      draw() {
+        const address = tab.getAttribute('href').slice(1);
+        const [id, view, which] = address.split('/');
+        const v = TAMA.versions.find((x) => x.id === id);
+        const there = document.createElement('div');
+        there.innerHTML = view === 'chart' ? chartPage(v, which) : versionPage(v, which);
+        const next = there.querySelector('.panel');
+        panel.after(next);
+        liven(next);
+        showMarks();
+        return { next, address };
+      },
+      // It stays where it is until the new page takes it in, see show().
+      arrive({ next, address }) {
+        for (const part of ['', ' field', ' width']) delete places[`${address}${part}`];
+        brought = { address, panel: next };
+        location.hash = `#${address}`;
+      },
+    };
+    return { moving: panel, left: to(tabs[now - 1]), right: to(tabs[now + 1]) };
+  }
+  const doors = [...document.querySelectorAll('.door')];
+  if (!doors.length || !narrow.matches) return null;
+  const now = doors.findIndex((d) => d.matches('.chosen'));
+  const to = (door) => door && {
+    draw: () => ({ next: door }),
+    arrive() {
+      places.way = door.id;
+      cleanSwipe();
+      showWay();
+    },
+  };
+  return { moving: doors[now], left: to(doors[now - 1]), right: to(doors[now + 1]) };
+}
+const slideTo = (x) => {
+  swipe.parts.moving.style.transform = `translate3d(${x}px, 0, 0)`;
+  if (swipe.there) swipe.there.next.style.transform = `translate3d(${x + swipe.side * swipe.width}px, 0, 0)`;
+};
+function takeAway() {
+  if (!swipe.there) return;
+  const { next } = swipe.there;
+  next.classList.remove('beside');
+  next.removeAttribute('style');
+  if (next.matches('.panel')) next.remove();
+  swipe.there = null;
+  swipe.way = null;
+}
+// Puts the next page beside this one, with its top right below the bar.
+function bringNext(side) {
+  if (swipe.side === side) return;
+  takeAway();
+  swipe.side = side;
+  const way = side > 0 ? swipe.parts.right : swipe.parts.left;
+  if (!way) return;
+  swipe.way = way;
+  swipe.there = way.draw();
+  const { next } = swipe.there;
+  const { moving } = swipe.parts;
+  // All three charts use more of a wide window than other pages, see .broad.
+  const main = document.getElementById('page');
+  const wide = next.matches('.panel') ? Math.min(pageWidth(), next.querySelector('.charts') ? 1840 : 1160) : main.offsetWidth;
+  const edge = parseFloat(getComputedStyle(main).paddingLeft);
+  Object.assign(next.style, { top: `${Math.max(moving.offsetTop, scrollY + swipe.bar)}px`, left: `${(pageWidth() - wide) / 2 + edge}px`, width: `${wide - 2 * edge}px` });
+  next.classList.add('beside');
+  arrangeCharts();
+  soften();
+}
+function cleanSwipe() {
+  document.documentElement.classList.remove('sliding');
+  // What has arrived is taken in by show(), anything else that was brought goes.
+  if (swipe && brought) {
+    brought.panel.classList.remove('beside');
+    brought.panel.removeAttribute('style');
+  } else if (swipe) takeAway();
+  swipe?.parts.moving.removeAttribute('style');
+  swipe = null;
+  sliding = false;
+}
+function endSwipe(arrives) {
+  if (arrives) {
+    const { way, there, bar: high, parts: { moving } } = swipe;
+    const top = moving.offsetTop - high;
+    way.arrive(there);
+    if (!sliding && scrollY > top) scrollTo(0, top);
+    return;
+  }
+  cleanSwipe();
+  arrangeCharts();
+}
+document.addEventListener('touchstart', (event) => {
+  if (sliding) return;
+  // A second finger ends it.
+  if (swipe?.on) endSwipe(false);
+  swipe = null;
+  const [finger] = event.touches;
+  if (event.touches.length > 1 || finger.clientX < 24 || finger.clientX > pageWidth() - 24 || (window.visualViewport?.scale ?? 1) > 1.01) return;
+  if (event.target.closest?.('.charts, .swipe, .top, dialog, footer, #bottom')) return;
+  const parts = swipeParts();
+  if (parts) swipe = { parts, x: finger.clientX, y: finger.clientY, width: pageWidth(), bar: document.querySelector('.top')?.offsetHeight ?? 0, on: false, side: 0, dx: 0, speed: 0, last: [finger.clientX, event.timeStamp] };
+}, { passive: true });
+document.addEventListener('touchmove', (event) => {
+  if (!swipe || sliding) return;
+  const [finger] = event.touches;
+  const dx = finger.clientX - swipe.x;
+  const dy = finger.clientY - swipe.y;
+  if (!swipe.on) {
+    if (menu || event.touches.length > 1 || !event.cancelable || (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx))) {
+      swipe = null;
+      return;
+    }
+    if (Math.abs(dx) < 10) return;
+    swipe.on = true;
+    document.documentElement.classList.add('sliding');
+  }
+  event.preventDefault();
+  const passed = event.timeStamp - swipe.last[1];
+  if (passed > 0) {
+    swipe.speed = 0.5 * swipe.speed + (0.5 * (finger.clientX - swipe.last[0])) / passed;
+    swipe.last = [finger.clientX, event.timeStamp];
+  }
+  swipe.dx = dx;
+  if (still.matches || !dx) return;
+  bringNext(dx < 0 ? 1 : -1);
+  // Past the last one it gives way a little.
+  slideTo(swipe.there ? dx : dx / 4);
+}, { passive: false });
+function swipeDone(event) {
+  if (!swipe || sliding) return;
+  if (!swipe.on) {
+    swipe = null;
+    return;
+  }
+  // A finger that rested before it let go does not throw the page any further.
+  const speed = event.timeStamp - swipe.last[1] > 80 ? 0 : swipe.speed;
+  const reach = swipe.dx + speed * 180;
+  const far = event.type === 'touchend' && Math.abs(reach) > swipe.width / 3;
+  if (still.matches && far) bringNext(reach < 0 ? 1 : -1);
+  const { side, there } = swipe;
+  const arrives = far && Boolean(there) && reach * side < 0;
+  sliding = true;
+  if (still.matches) {
+    endSwipe(arrives);
+    return;
+  }
+  const goal = arrives ? -side * swipe.width : 0;
+  const way = Math.abs(goal - (there ? swipe.dx : swipe.dx / 4));
+  const time = Math.min(360, Math.max(140, way / Math.max(Math.abs(speed), 0.9)));
+  const { moving } = swipe.parts;
+  for (const e of [moving, there?.next]) if (e) e.style.transition = `transform ${time}ms cubic-bezier(.2, .7, .3, 1)`;
+  slideTo(goal);
+  // Not every browser reports the end of a move, for example when the page is put aside.
+  const mine = swipe;
+  const done = () => {
+    if (swipe === mine && !brought) endSwipe(arrives);
+  };
+  moving.addEventListener('transitionend', ({ target }) => { if (target === moving) done(); });
+  setTimeout(done, time + 60);
+}
+for (const kind of ['touchend', 'touchcancel']) document.addEventListener(kind, swipeDone);
+// Turned or made wider, the pages beside each other no longer fit.
+addEventListener('resize', () => { if (swipe?.on && !brought && swipe.width !== pageWidth()) endSwipe(false); });
+// Somebody who has made the page larger with two fingers moves it to all sides.
+const noteZoom = () => document.documentElement.classList.toggle('zoomed', (window.visualViewport?.scale ?? 1) > 1.01);
+window.visualViewport?.addEventListener('resize', noteZoom);
+noteZoom();
+
+// The button All fields: a field fades in, its kid jumps up from the bottom, stays a moment and walks out to the right. The next
+// field comes only when the kid is out of sight. All of it rests while nobody sees the button.
+let playing = 0;
+async function playFields() {
+  playing += 1;
+  const turn = playing;
+  const tile = document.querySelector('.everyone');
+  if (!tile) return;
+  const walker = tile.querySelector('.walker');
+  const order = anyOf(lands, lands.length);
+  const put = (ground, { f }) => { ground.innerHTML = scene(f.name); };
+  let [now, after] = tile.querySelectorAll('.ground');
+  put(now, order[0]);
+  now.classList.add('in');
+  if (still.matches || !walker.animate) {
+    walker.innerHTML = face(order[0].f.kid);
+    walker.classList.add('there');
+    return;
+  }
+  const pause = (ms) => new Promise((yes) => { setTimeout(yes, ms); });
+  const loaded = async (box) => { await box.querySelector('img')?.decode?.().catch(() => {}); };
+  // Waits until somebody can see the button. False when the page is gone.
+  const seen = async () => {
+    while (turn === playing) {
+      const box = tile.getBoundingClientRect();
+      if (!document.hidden && box.width && box.bottom > 0 && box.top < innerHeight) return true;
+      await pause(400);
+    }
+    return false;
+  };
+  const at = (x, y, lean = 0) => ({ transform: `translate(${x}px, ${y}px) rotate(${lean}deg)` });
+  const move = (frames, duration, easing = 'linear') => walker.animate(frames, { duration, easing, fill: 'forwards' }).finished.catch(() => {});
+  for (let i = 0; await seen(); i += 1) {
+    const land = order[i % order.length];
+    if (i) {
+      put(after, land);
+      await loaded(after);
+      after.classList.add('in');
+      now.classList.remove('in');
+      [now, after] = [after, now];
+    }
+    await pause(2000);
+    walker.innerHTML = face(land.f.kid);
+    await loaded(walker);
+    if (!(await seen())) return;
+    const lean = between(2, 5) * either();
+    walker.classList.add('there');
+    await move([at(0, 110), { ...at(0, -between(8, 14)), offset: 0.6, easing: 'ease-in' }, { ...at(0, 3), offset: 0.85 }, at(0, 0)], 750, 'cubic-bezier(.2, .7, .4, 1)');
+    await move([at(0, 0), at(0, -5, lean), at(0, 0), at(0, -4, -lean), at(0, 0)], between(2100, 2700), 'ease-in-out');
+    const way = tile.clientWidth - walker.offsetLeft + 12;
+    const paces = 2 * Math.max(3, Math.round(way / 34));
+    await move(Array.from({ length: paces + 1 }, (_, n) => at((way * n) / paces, n % 2 ? -6 : 0, n % 2 ? 5 : 0)), Math.min(3000, way * 8));
+    walker.classList.remove('there');
+  }
+}
+
+// A picture that takes its time: until it is there its field shows its colours and a character a soft shape, and then it fades in.
+// One that is there at once just stands there.
+function soften() {
+  const late = [...document.querySelectorAll('#page img.face, #page img.scene')].filter((i) => !i.complete);
+  if (!late.length) return;
+  setTimeout(() => {
+    for (const i of late) {
+      if (!i.isConnected || i.complete) continue;
+      i.classList.add('coming');
+      if (i.matches('.scene')) i.style.setProperty('--ground', SCENES[i.dataset.place]?.[0] ?? '#bfe9fb');
+    }
+  }, 60);
+}
+document.addEventListener('load', ({ target }) => {
+  if (!target.matches?.('img.coming')) return;
+  target.classList.remove('coming');
+  if (!still.matches) target.animate?.([{ opacity: 0.25 }, { opacity: getComputedStyle(target).opacity }], { duration: 380, easing: 'ease-out' });
+}, true);
+
+// The pictures somebody will probably need next, one after the other while nothing else is going on. Not when the device asks to
+// save data, and not for a page opened as a file.
+let ahead = 0;
+const fetched = new Set();
+async function fetchAhead(address) {
+  ahead += 1;
+  const turn = ahead;
+  const line = navigator.connection;
+  if (TAMA.drawn || !location.protocol.startsWith('http') || line?.saveData || /2g/.test(line?.effectiveType ?? '')) return;
+  if (document.readyState !== 'complete') await new Promise((yes) => { addEventListener('load', yes, { once: true }); });
+  await queue;
+  const ofField = (f) => [`${placeId(f.name)}.webp`, f.kid.picture, ...f.groups.flatMap((g) => [g.young.picture, ...g.adults.map((a) => a.picture)])];
+  const base = baseOf(address);
+  let fields = TAMA.versions.find((v) => v.id === base)?.fields ?? lands.filter((l) => base === `field/${placeId(l.f.name)}`).map((l) => l.f);
+  // From the welcome page it goes on with the devices somebody has.
+  if (!address) fields = TAMA.versions.filter((v) => hasDevice(v.id)).slice(0, 2).flatMap((v) => v.fields);
+  const waits = () => [...document.querySelectorAll('#page img.coming')].some((i) => {
+    const box = i.getBoundingClientRect();
+    return box.width > 0 && box.bottom > 0 && box.top < innerHeight;
+  });
+  for (const name of new Set(fields.flatMap(ofField).filter(Boolean))) {
+    // What the page itself still waits for goes first.
+    while (turn === ahead && waits()) await new Promise((yes) => { setTimeout(yes, 200); });
+    if (turn !== ahead) return;
+    if (fetched.has(name)) continue;
+    fetched.add(name);
+    await new Promise((yes) => {
+      const picture = new Image();
+      picture.onload = yes;
+      picture.onerror = yes;
+      picture.src = `images/${encodeURIComponent(name)}`;
+    });
+  }
+}
+
 // A version and a chart keep their place, so that Back leads to the character you came from, with the keyboard too.
 // The tab remembers the places while it is open. Without storage the browser does what it can by itself.
 let places = {};
@@ -561,7 +1136,7 @@ function follow() {
   if (from !== null) {
     remember(from);
     // Only a view leads to a life. With the buttons of the browser one can come from anywhere, and the view from before counts.
-    if (isLife && near && isView(from)) places[`${address} from`] = from;
+    if (isLife && (near || from === 'all-fields') && isView(from)) places[`${address} from`] = from;
   }
   popUp('');
   show(address);
@@ -569,7 +1144,7 @@ function follow() {
   if (from !== null) {
     // To the other view, to another field in the same one, or back from a life.
     if (near && !isLife && isView(from)) link = document.querySelector(`${isChart(address) === isChart(from) ? '.tab' : '.views a'}[aria-current]`) ?? document.querySelector('.to-chart');
-    else if (near && !isLife) link = document.querySelector(`#page a[href="#${CSS.escape(from)}"]`);
+    else if (!isLife && (near || (address === 'all-fields' && places[`${from} from`] === address))) link = document.querySelector(`#page a[href="#${CSS.escape(from)}"]`);
     // The filter of a field may hide the character one comes back from.
     if (link?.closest('[hidden]')) link = null;
     (link || document.querySelector('h1')).focus({ preventScroll: true });
@@ -577,7 +1152,8 @@ function follow() {
   const land = () => goTo(address, from, isLife, link);
   land();
   // The first page is simply there. One that pops up is measured and put in its place before it starts to move.
-  if (from !== null) popUp('fresh');
+  if (from !== null && !brought) popUp('fresh');
+  brought = null;
   if (from === null) {
     letters.then(() => {
       arrangeBar();
@@ -634,6 +1210,17 @@ document.addEventListener('click', ({ target }) => {
   card.scrollLeft = card.children[pick.dataset.pick].offsetLeft;
 });
 
+// The food sign above a young form leads to the table of its foods, which lights up for a moment.
+function toFoods(from) {
+  const plant = from.closest('.plant');
+  const table = plant.querySelectorAll('.foods .meals')[[...plant.querySelectorAll('.short')].indexOf(from)];
+  table.focus({ preventScroll: true });
+  table.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start', inline: 'nearest' });
+  table.classList.remove('found');
+  void table.offsetWidth;
+  table.classList.add('found');
+}
+
 // A button of the bar leads to its part, and the keyboard goes on from there. A button to a view opens it from the start.
 document.addEventListener('click', ({ target }) => {
   const view = target.closest?.('.to-chart, .tab, .views a')?.getAttribute('href').slice(1);
@@ -642,6 +1229,7 @@ document.addEventListener('click', ({ target }) => {
     delete places[`${view} field`];
     delete places[`${view} width`];
   }
+  if (target.closest?.('.short')) toFoods(target.closest('.short'));
   const jump = target.closest?.('[data-jump]');
   if (!jump) return;
   const part = document.getElementById(jump.dataset.jump);

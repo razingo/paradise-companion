@@ -1,7 +1,8 @@
-// What somebody ticks and enters: their devices and their birthday. It is kept in this browser (IndexedDB) and goes nowhere else,
+// What somebody ticks, marks and enters: their devices, their birthday, their favourites and the characters they raised. It is kept in this browser (IndexedDB) and goes nowhere else,
 // apart from the file that Export Save gives.
 //
-// A save is { app, format, entries }. Each entry has a name such as "birthday" or "device/pink-land", a value, and the time of its
+// A save is { app, format, entries }. Each entry has a name such as "birthday", "device/pink-land", "favourite/meowtchi" or
+// "raised/pink-land/meowtchi", a value, and the time of its
 // last change. An entry that is taken away stays, with false or an empty text, so that the time of that is known too.
 // What this version does not know is kept as it is. A change that older versions would read wrongly gets a new format and a
 // record of its own, save-2, and every later version goes on reading save-1 and its files (tests/saves).
@@ -22,13 +23,34 @@ const isName = (name) => name.length <= 120 && /^[a-z0-9]+([-/][a-z0-9]+)*$/.tes
 const daysIn = (month) => new Date(2028, month, 0).getDate();
 const isBirthday = (x) => /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(x) && Number(x.slice(3)) <= daysIn(Number(x.slice(0, 2)));
 const isDevice = (name) => name.startsWith('device/') && TAMA.versions.some((v) => `device/${v.id}` === name);
-const isKnown = (name) => name === 'birthday' || isDevice(name);
+// Every character one can mark, with the versions it lives on. A favourite counts once, a raised one for its version.
+const adultsOf = (v) => [...v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)), v.special.adult];
+const CHARACTERS = new Map();
+for (const v of TAMA.versions) {
+  for (const a of adultsOf(v)) {
+    if (!CHARACTERS.has(a.id)) CHARACTERS.set(a.id, { id: a.id, name: a.name, on: [] });
+    CHARACTERS.get(a.id).on.push(v.id);
+  }
+}
+const favourite = (id) => `favourite/${id}`;
+const raised = (version, id) => `raised/${version}/${id}`;
+const MARKS = new Set([...CHARACTERS.values()].flatMap(({ id, on }) => [favourite(id), ...on.map((v) => raised(v, id))]));
+const isKnown = (name) => name === 'birthday' || isDevice(name) || MARKS.has(name);
 function isEntry(name, x) {
   if (!isName(name) || !isObject(x) || !Number.isSafeInteger(x.at) || x.at < 0) return false;
   if (name === 'birthday') return x.value === '' || (typeof x.value === 'string' && isBirthday(x.value));
-  if (isDevice(name)) return typeof x.value === 'boolean';
+  if (isDevice(name) || MARKS.has(name)) return typeof x.value === 'boolean';
   return typeof x.value === 'boolean' || Number.isSafeInteger(x.value) || (typeof x.value === 'string' && x.value.length <= 200);
 }
+
+// The undo of an import belongs to the tab that made it, until the site is closed. Only loading the page again keeps it.
+let visit = '';
+try {
+  // Safari before version 15 only has the old way to ask.
+  const [how] = performance.getEntriesByType('navigation');
+  if (how ? how.type !== 'reload' : performance.navigation?.type !== 1) sessionStorage.removeItem('imported');
+  visit = sessionStorage.imported ?? '';
+} catch { /* no storage */ }
 
 // What the page shows. Here is what belongs to this browser alone: the undo, the last export, and whether the warning was seen.
 const blank = () => ({ app: APP, format: FORMAT, entries: {} });
@@ -46,6 +68,8 @@ const valueOf = (name) => {
 };
 const hasDevice = (id) => valueOf(`device/${id}`) === true;
 const myDevices = () => TAMA.versions.map((v) => v.id).filter(hasDevice);
+const isFavourite = (id) => valueOf(favourite(id)) === true;
+const raisedOn = (id, on = CHARACTERS.get(id)?.on ?? []) => on.filter((v) => valueOf(raised(v, id)) === true);
 const myBirthday = () => valueOf('birthday') || '';
 // Always later than the change before it, also with a clock that went back.
 function setEntry(entries, name, value) {
@@ -187,6 +211,22 @@ function startSave() {
 }
 
 const setDevice = (id, on) => change((s) => setEntry(s.entries, `device/${id}`, on));
+// Marks characters: a list of names and whether they are on. Where the pages have no place for the words, a window says once that
+// nothing can be saved.
+let saidTrouble = false;
+const setMarks = (marks) => change((s) => { for (const [name, on] of marks) setEntry(s.entries, name, on); }).then(() => {
+  if (!trouble || saidTrouble) return;
+  // The window with the versions says it itself, and no other one is taken away.
+  const box = document.getElementById('window');
+  if (box?.hasAttribute('open')) {
+    saidTrouble = Boolean(box.querySelector('.note'));
+    return;
+  }
+  saidTrouble = true;
+  sayTrouble();
+});
+// Whether nobody has been marked yet, not even for a moment.
+const noMarks = () => !Object.keys(save.entries).some((name) => MARKS.has(name));
 
 // The list of devices on the welcome page. The ones somebody has come first when it opens, and stay where they are after a tick.
 const mineFirst = () => [...TAMA.versions].sort((a, b) => hasDevice(b.id) - hasDevice(a.id));
@@ -240,10 +280,12 @@ const NOTES = {
 // Shows on the page what is saved.
 function showMine() {
   document.querySelectorAll('.check').forEach((b) => b.setAttribute('aria-pressed', hasDevice(b.dataset.own)));
+  document.querySelectorAll('[data-raised]').forEach((b) => b.setAttribute('aria-pressed', valueOf(b.dataset.raised) === true));
   document.querySelectorAll('.note').forEach((n) => { n.textContent = NOTES[trouble]; });
   showBirthday();
   showKept();
   showEvents();
+  showMarks();
 }
 
 // The part of the footer with the save. What is asked or told there: "delete", "deleted" or "nothing" to export.
@@ -265,6 +307,7 @@ async function canWork() {
   return false;
 }
 const closing = (words = 'Close') => `<div class="row">${choice('close', words)}</div>`;
+const canUndo = (h) => Boolean(h.undo && visit && h.undo.visit === visit);
 function showKept() {
   const box = document.getElementById('kept');
   const used = document.activeElement?.closest?.('#kept [data-keep]')?.dataset.keep;
@@ -275,9 +318,9 @@ function showKept() {
   if (told === 'delete') {
     parts.push(`<div class="inset"><p><b>Delete everything you have saved in this browser?</b> This cannot be undone here. With a save file you exported earlier you can bring it back.${unread.length ? ' The save that could not be read is deleted too.' : ''}</p><div class="row">${choice('gone', 'Delete')}${choice('no', 'Cancel')}</div></div>`);
   }
-  if (told === 'deleted') parts.push('<div class="inset" role="status"><p><b>Deleted.</b> Your birthday and your devices are no longer saved in this browser.</p></div>');
+  if (told === 'deleted') parts.push('<div class="inset" role="status"><p><b>Deleted.</b> Nothing you ticked or entered is saved in this browser any more.</p></div>');
   if (unread.length) parts.push(`<div class="inset"><p>Your save could not be read. The app has kept it and started a new one. If you have a save file, import it.</p>${choice('unread', 'Export the unreadable save')}</div>`);
-  if (here.undo) parts.push(`<div class="inset"><p>You used a save file. The app can go back to how it was before.</p>${choice('undo', 'Undo')}</div>`);
+  if (canUndo(here)) parts.push(`<div class="inset undo"><p>You used a save file. The app can go back to how it was before.</p>${choice('undo', 'Undo')}</div>`);
   box.innerHTML = parts.join('');
   if (used) box.querySelector(`[data-keep="${used}"]`)?.focus({ preventScroll: true });
 }
@@ -294,6 +337,7 @@ function openWindow(inside) {
       keepAway();
     });
   }
+  box.className = '';
   box.innerHTML = inside;
   if (box.open) box.querySelector('button').focus();
   else if (box.showModal) box.showModal();
@@ -378,15 +422,22 @@ async function readFile(file) {
   return { entries, saved: Number.isNaN(saved.getTime()) ? '' : dateName(saved) };
 }
 
-// What is different between the app and a file. An import makes the app the same as the file. What only a newer version knows is
-// not shown one by one: it comes along when the file has it later or the app does not have it, and nothing of it goes away.
+// The lines of the table, in groups: the birthday, the devices, the favourites, and the raised ones of each version.
+const GROUPS = [
+  ['Your birthday', ['birthday']],
+  ['Your devices', TAMA.versions.map((v) => `device/${v.id}`)],
+  ['Favourites', [...CHARACTERS.keys()].map(favourite)],
+  ...TAMA.versions.map((v) => [`Raised on ${v.name}`, adultsOf(v).map((a) => raised(v.id, a.id))]),
+];
+// What is different between the app and a file. What only a newer version knows is not shown one by one: it comes along when the
+// file has it later or the app does not have it, and nothing of it goes away.
 function compare(entries, file) {
   const theirs = new Map(file.entries);
   const valid = (name) => {
     const entry = own(entries, name);
     return entry && isEntry(name, entry) ? entry : null;
   };
-  const known = ['birthday', ...TAMA.versions.map((v) => `device/${v.id}`)]
+  const known = GROUPS.flatMap(([, names]) => names)
     .map((name) => ({ name, app: valid(name)?.value || '', file: theirs.get(name)?.value || '' })).filter((r) => r.app !== r.file);
   const foreign = file.entries.filter(([name, entry]) => {
     const mine = valid(name);
@@ -399,50 +450,109 @@ const birthdayName = (value) => `${Number(value.slice(3))} ${MONTHS[Number(value
 let offered = null;
 // What the table has shown. Only that may be overwritten.
 let compared = '';
+// The side that is ticked for each line, "app" or "file", and which button asks whether it is meant: "app", "custom" or "file".
+let sides = new Map();
+let asked = '';
+const lineName = (name) => {
+  if (name === 'birthday') return 'Day and month';
+  return name.startsWith('device/') ? nameOf(name.slice(7)) : CHARACTERS.get(name.split('/').pop()).name;
+};
 function showOffer() {
   const { known, foreign } = compare(save.entries, offered);
   compared = JSON.stringify([known, foreign]);
+  asked = '';
   if (!known.length && !foreign.length) {
     openWindow(`<p id="window-head">The app and the save file are the same. There is nothing to import.</p>${closing()}`);
     return;
   }
-  const cell = (name, value) => {
+  // When the table comes again, the lines that are still there keep their side.
+  sides = new Map(known.map(({ name }) => [name, sides.get(name) ?? 'file']));
+  const words = (name, value) => {
     if (name === 'birthday') return value ? birthdayName(value) : 'Not entered';
-    return value ? `<span class="yes">${CHECK}Ticked</span>` : 'Not ticked';
+    return value ? 'Yes' : 'No';
   };
-  const rows = known.map((r) => `<tr><th scope="row">${r.name === 'birthday' ? 'Your birthday' : safe(nameOf(r.name.slice(7)))}</th><td>${cell(r.name, r.app)}</td><td>${cell(r.name, r.file)}</td></tr>`).join('');
+  const box = (lines, side, what, about) => `<button class="pickbox" type="button" role="checkbox" data-side="${side}" data-lines="${lines.join(' ')}" aria-label="${safe(`${about}, ${side === 'app' ? 'in the app' : 'in the save file'}: ${what}`)}"><i>${CHECK}</i>${what}</button>`;
+  const rows = GROUPS.map(([title, names]) => {
+    const lines = known.filter((r) => names.includes(r.name));
+    if (!lines.length) return '';
+    const all = lines.map((r) => r.name);
+    const both = (side) => (lines.length > 1 ? box(all, side, 'all', title) : '');
+    const head = title === 'Your birthday' ? '' : `<tr class="group"><th scope="rowgroup">${safe(title)}</th><td>${both('app')}</td><td>${both('file')}</td></tr>`;
+    return `<tbody>${head}${lines.map((r) => {
+      const name = head ? lineName(r.name) : title;
+      return `<tr><th scope="row">${safe(name)}</th><td>${box([r.name], 'app', words(r.name, r.app), name)}</td><td>${box([r.name], 'file', words(r.name, r.file), name)}</td></tr>`;
+    }).join('')}</tbody>`;
+  }).join('');
   const one = foreign.length === 1;
   openWindow(`<h2 id="window-head">The app and the save file are different</h2>
-    <table><thead><tr><td></td><th scope="col">In the app<small>now</small></th><th scope="col">In the save file${offered.saved && `<small>${offered.saved}</small>`}</th></tr></thead><tbody>${rows}</tbody>
-    <tfoot><tr><td></td><td>${choice('close', 'Cancel')}<small>Keep the app as it is</small></td><td>${choice('yes', 'Continue')}<small>Overwrite the app data with the save file.</small></td></tr></tfoot></table>
-    ${foreign.length ? `<p class="hint">The save file also has ${foreign.length} thing${one ? '' : 's'} for a newer version of the app. ${one ? 'It is' : 'They are'} kept for later.</p>` : ''}`);
+    ${known.length ? `<p class="hint">To pick by yourself, tick for each line what you want to have, then tap Load Custom.</p>
+    <div class="scroller"><table><thead><tr><td></td><th scope="col">In the app<small>now</small></th><th scope="col">In the save file${offered.saved && `<small>${offered.saved}</small>`}</th></tr></thead>${rows}</table></div>` : ''}
+    ${foreign.length ? `<p class="hint">The save file also has ${foreign.length} thing${one ? '' : 's'} for a newer version of the app. ${one ? 'It is' : 'They are'} kept for later.</p>` : ''}
+    <div id="choose"></div>`);
+  document.getElementById('window').className = 'tall';
+  showSides();
+}
+// The ticks, and below the table the three buttons or the question whether it is meant.
+const ASKS = { app: 'Keep the app as it is?', custom: 'Take what you ticked?', file: 'Overwrite the app data with the save file?' };
+function showSides() {
+  document.querySelectorAll('#window [data-side]').forEach((b) => {
+    b.setAttribute('aria-checked', b.dataset.lines.split(' ').every((name) => sides.get(name) === b.dataset.side));
+    // Nothing changes under the question.
+    b.disabled = Boolean(asked);
+  });
+  const button = (what, words, more) => `<div>${choice(what, words)}<small>${more}</small></div>`;
+  document.getElementById('choose').innerHTML = asked
+    ? `<div class="inset" role="group" aria-labelledby="asks"><p id="asks"><b>${ASKS[asked]}</b></p><div class="row">${choice('yes', 'Confirm')}${choice('back', 'Cancel')}</div></div>`
+    : `<div class="three-ways">${button('ask-app', 'Cancel', 'Keep the app as it is.')}${sides.size ? button('ask-custom', 'Load Custom', 'Take what you ticked.') : ''}${button('ask-file', 'Continue', 'Overwrite the app data with the save file.')}</div>`;
+}
+const tickAll = (side) => { for (const name of sides.keys()) sides.set(name, side); };
+function ask(what) {
+  if (!offered) return;
+  if (what !== 'custom') tickAll(what);
+  asked = what;
+  showSides();
+  document.querySelector('#window [data-keep="yes"]').focus();
 }
 async function offer(file) {
   if (!(await canWork())) return;
   offered = await readFile(file);
+  sides = new Map();
   if (offered.problem) openWindow(`<p id="window-head">${offered.problem}</p><div class="row">${choice('close', 'Close')}</div>`);
   else showOffer();
 }
 function importNow() {
   // A second tap on the same button finds nothing to import any more.
   if (!offered) return;
-  const [file, shownThen] = [offered, compared];
+  const [file, shownThen, taken, custom] = [offered, compared, new Map(sides), asked === 'custom'];
   offered = null;
   let changed = false;
+  let nothing = false;
+  const mark = `${Date.now()}-${Math.random()}`;
   change((s, h) => {
-    const undo = { before: {}, after: {} };
+    const undo = { before: {}, after: {}, visit: mark };
     const theirs = new Map(file.entries);
     const { known, foreign } = compare(s.entries, file);
     changed = JSON.stringify([known, foreign]) !== shownThen;
     if (changed) return;
+    const lines = known.filter(({ name }) => taken.get(name) === 'file');
+    // What was there before can still be undone then.
+    nothing = !lines.length && !foreign.length;
+    if (nothing) return;
     const note = (name, put) => {
       undo.before[name] = own(s.entries, name) ?? null;
       put();
       undo.after[name] = s.entries[name].at;
     };
-    for (const { name, file: value } of known) note(name, () => setEntry(s.entries, name, value || (name === 'birthday' ? '' : false)));
+    for (const { name, file: value } of lines) {
+      note(name, () => {
+        setEntry(s.entries, name, value || (name === 'birthday' ? '' : false));
+        // What a newer version has written to the same entry comes along.
+        s.entries[name] = { ...theirs.get(name), ...s.entries[name] };
+      });
+    }
     for (const [name] of foreign) note(name, () => { s.entries[name] = theirs.get(name); });
     h.undo = undo;
+    visit = mark;
   }).then(() => {
     // Another tab was faster. The table comes again with what is different now.
     if (changed && trouble !== 'newer') {
@@ -450,13 +560,25 @@ function importNow() {
       showOffer();
       return;
     }
-    openWindow(`${outcome('<p id="window-head"><b>Done.</b> The app is now the same as the save file.</p>')}<div class="row">${trouble === 'newer' ? '' : choice('undo', 'Undo')}${choice('close', 'Close')}</div>`);
+    if (nothing) {
+      openWindow(`<p id="window-head">Nothing was changed.</p>${closing()}`);
+      return;
+    }
+    try { sessionStorage.imported = visit; } catch { /* no storage */ }
+    showKept();
+    openWindow(`${outcome(`<p id="window-head"><b>Done.</b> ${custom ? 'The app now has what you ticked.' : 'The app is now the same as the save file.'}</p>`)}<div class="row">${trouble === 'newer' ? '' : choice('undo', 'Undo')}${choice('close', 'Close')}</div>`);
   });
 }
 // Puts back what the import has changed, apart from what somebody has changed since.
+let undoing = false;
 function undoImport() {
+  // A second tap on the same button.
+  if (undoing) return;
+  undoing = true;
+  let can = false;
   change((s, h) => {
-    if (!h.undo) return;
+    can = canUndo(h);
+    if (!can) return;
     for (const [name, at] of Object.entries(h.undo.after)) {
       if (own(s.entries, name)?.at !== at) continue;
       if (h.undo.before[name]) s.entries[name] = h.undo.before[name];
@@ -464,9 +586,21 @@ function undoImport() {
     }
     h.undo = null;
   }).then(() => {
+    undoing = false;
+    // Another tab has imported since, and its import cannot be undone here.
+    if (!can && !trouble) {
+      openWindow(`<p id="window-head">Nothing was changed.</p>${closing()}`);
+      return;
+    }
     openWindow(outcome('<p id="window-head"><b>Undone.</b> The app is as it was before.</p>') + closing());
     undone = true;
   });
+}
+
+// The window that asks on which versions somebody has raised a character. A tap counts at once.
+function askVersions(id, on) {
+  const rows = on.map((v) => `<button class="toy" type="button" data-version="${v}" data-raised="${raised(v, id)}" aria-pressed="${raisedOn(id, [v]).length > 0}"><span>${safe(nameOf(v))}</span><i>${CHECK}</i></button>`).join('');
+  openWindow(`<h2 id="window-head">On which versions have you raised ${safe(CHARACTERS.get(id).name)}?</h2><div class="toys-list">${rows}</div><p class="note" role="status">${NOTES[trouble]}</p>${closing('Done')}`);
 }
 
 function deleteSave() {
@@ -495,6 +629,7 @@ function deleteSave() {
 
 // Closes the window and leaves everything as it was.
 function keepAway() {
+  offered = null;
   afterWarning = null;
   choosing = null;
   closeWindow();
@@ -504,7 +639,11 @@ const PRESSED = {
   export: exportSave,
   import: () => document.getElementById('file').click(),
   unread: () => exportFile({ app: APP, unreadable: unread }, fileName('unreadable-save')),
-  yes: () => firstSave(importNow),
+  'ask-app': () => ask('app'),
+  'ask-custom': () => ask('custom'),
+  'ask-file': () => ask('file'),
+  back: () => { asked = ''; showSides(); document.querySelector('#window [data-keep="ask-app"]').focus(); },
+  yes: () => (asked === 'app' ? keepAway() : firstSave(importNow)),
   undo: undoImport,
   delete: () => { told = 'delete'; showKept(); document.querySelector('[data-keep="no"]').focus(); },
   gone: deleteSave,
@@ -519,8 +658,17 @@ const PRESSED = {
   'not-now': keepAway,
 };
 document.addEventListener('click', ({ target }) => {
-  const button = target.closest?.('[data-keep], [data-own]');
+  const button = target.closest?.('[data-keep], [data-own], [data-side], [data-raised]');
   if (!button) return;
+  if (button.dataset.side) {
+    for (const name of button.dataset.lines.split(' ')) sides.set(name, button.dataset.side);
+    showSides();
+    return;
+  }
+  if (button.dataset.raised) {
+    setMarks([[button.dataset.raised, button.getAttribute('aria-pressed') !== 'true']]);
+    return;
+  }
   if (button.dataset.own) {
     // The other way round from what the box shows, whatever has been read since.
     const on = button.getAttribute('aria-pressed') !== 'true';

@@ -202,7 +202,7 @@ test('the save can be deleted after one more question, and the look stays', asyn
   assert.deepEqual(await s.ticked(), ['pink-land']);
   await s.press('[data-keep="delete"]');
   await s.press('[data-keep="gone"]');
-  assert.match(await s.said('.foot'), /Deleted\. Your birthday and your devices are no longer saved in this browser\./);
+  assert.match(await s.said('.foot'), /Deleted\. Nothing you ticked or entered is saved in this browser any more\./);
   assert.deepEqual([await s.ticked(), await s.keys(), await s.browser.run('localStorage["paradise-look"]')], [[], [], 'dark']);
   await s.browser.run('localStorage.clear()');
 });

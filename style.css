@@ -15,13 +15,14 @@
 
 * { box-sizing: border-box; margin: 0; }
 /* A pressed button moves by itself. The browser lays no coloured box over it. */
-html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 10px); }
+/* The scrollbar stays, so that nothing changes its size when a page gets short. */
+html { overflow-y: scroll; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 10px); }
 body { background: linear-gradient(160deg, var(--tint), var(--card) 45%, var(--tint)) fixed var(--tint); color: var(--ink); font: 16px/1.5 "MPLUS Rounded 1c", system-ui, -apple-system, Roboto, sans-serif; }
 main, footer { max-width: 1160px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
 /* The end of the page leaves room for the drawer in the corner. */
 footer { padding-bottom: calc(max(14px, env(safe-area-inset-bottom)) + 60px); }
 /* What depends on the save, until it has been read. */
-.waiting .versions, .waiting .strip, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept { visibility: hidden; }
+.waiting .versions, .waiting .strip, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept, .waiting .far, .waiting .some { visibility: hidden; }
 a { color: var(--strong); }
 h1:focus, h2:focus { outline: none; }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -37,7 +38,31 @@ ul { padding-left: 20px; }
 .top > * { flex: none; }
 .top h1 { flex: 1 1 0; font-size: 22px; min-width: 0; overflow-wrap: break-word; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; background: linear-gradient(var(--shine), #fff0 55%) var(--cap); color: var(--on-cap); font-size: inherit; font-weight: 600; line-height: 1.15; text-align: center; text-decoration: none; border: 2px solid #ffffffb0; box-shadow: 0 3px 0 var(--cap-edge); border-radius: 16px; padding: 4px 14px; cursor: pointer; transition: transform .15s, box-shadow .15s; }
-.version:active, .land:active, .strip:active, a.card:active { transform: scale(.97); }
+.version:active, .land:active, .everyone:active, .strip:active, a.card:active, .tile:active { transform: scale(.97); }
+/* A character that is held gives way until the menu comes. The phone does not open its own menu and marks no words. */
+a[data-who] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ease-out; }
+#menu { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; background: #33222c55; touch-action: none; animation: veil .2s; }
+#menu > svg { position: absolute; width: 216px; height: 216px; margin: -108px 0 0 -108px; overflow: visible; filter: drop-shadow(0 6px 12px #0007); animation: menu-in .24s cubic-bezier(.25, 1.35, .45, 1); }
+#menu.bye { opacity: 0; pointer-events: none; transition: opacity .16s; }
+#menu.bye > svg { transform: scale(.8); transition: transform .16s ease-in; }
+#menu g { transition: transform .16s cubic-bezier(.3, 1.4, .5, 1); cursor: pointer; }
+#menu .area { fill: var(--card); stroke: var(--edge); stroke-width: 2; transition: fill .12s; }
+#menu .is .area { fill: var(--tint); }
+#menu text { fill: var(--ink); font: 600 13px "Fredoka", "MPLUS Rounded 1c", system-ui, sans-serif; text-anchor: middle; }
+#menu .fav { color: #d02c66; }
+#menu .had { color: var(--strong); }
+#menu .over { transform: scale(1.08); }
+#menu .over .area { fill: var(--bar-strong); }
+#menu .over text { fill: #fff; }
+#menu .over svg { color: #fff; }
+/* The next page of a swipe lies beside this one, and nothing scrolls sideways by it. */
+.panel { display: flow-root; }
+/* The browser scrolls up and down there, and leaves the way to the sides to the app. The charts of All keep both. */
+.panel, .door { touch-action: pan-y pinch-zoom; }
+.zoomed .panel, .zoomed .door { touch-action: auto; }
+.sliding { overflow-x: hidden; }
+.beside { position: absolute; z-index: 1; }
 .button:active, .pick:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--cap-edge); }
 .top .jumps { display: flex; gap: 8px; flex: 0 1 auto; }
 .sign { width: 22px; height: 22px; flex: none; }
@@ -82,7 +107,16 @@ ul { padding-left: 20px; }
 .land .scene { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .land .face { position: absolute; right: 8px; top: 8px; width: 58px; height: 58px; }
 .land b { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 12px; background: linear-gradient(110deg, var(--shell) 40%, var(--light)); font-size: 18px; line-height: 1.2; }
-.land:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.land:last-child:nth-child(even) { grid-column: 1 / -1; }
+/* All fields: one field after the other, each with its kid. What moves stays inside. */
+.everyone { position: relative; display: block; grid-column: 1 / -1; height: 120px; overflow: hidden; background: var(--light); color: var(--on); text-decoration: none; border-radius: 24px; box-shadow: 0 4px 0 var(--edge); transition: transform .15s; }
+.ground { position: absolute; left: 0; right: 0; top: 0; bottom: 0; opacity: 0; transition: opacity 1s; }
+.ground.in { opacity: 1; }
+.ground .scene { display: block; width: 100%; height: 100%; object-position: 50% 46%; }
+.walker { position: absolute; right: 22%; bottom: 32px; width: 66px; height: 66px; visibility: hidden; }
+.walker.there { visibility: visible; }
+.everyone .face { display: block; width: 66px; height: 66px; animation: none; }
+.everyone b { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 12px; background: linear-gradient(110deg, var(--shell) 40%, var(--light)); font: 600 18px/1.2 "Fredoka", "MPLUS Rounded 1c", system-ui, sans-serif; }
 .version { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; min-height: 72px; background: linear-gradient(110deg, var(--shell) 35%, var(--light)); color: var(--on); text-decoration: none; border-radius: 28px; box-shadow: inset 0 2px 0 #ffffff80, 0 4px 0 var(--edge); padding: 10px 16px; transition: transform .15s; }
 .owner { position: relative; }
 .version b { position: relative; margin-right: 64px; font-size: 20px; }
@@ -176,15 +210,61 @@ ul { padding-left: 20px; }
 .card.prey, .card.predator { box-shadow: inset 0 0 0 3px var(--sign), 0 3px 0 var(--edge); }
 .mark { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border: 2px solid var(--card); border-radius: 50%; background: var(--sign); color: #fff; }
 .mark .sign { width: 14px; height: 14px; }
-.adult .mark { position: absolute; left: calc(50% + 10px); top: 0; }
 .gap { margin-top: 12px; }
 
 /* The page of a field: the versions that have it, and the buttons for one kind. */
 .on { display: inline-block; margin: 3px 0; padding: 4px 11px; background: linear-gradient(110deg, var(--shell) 40%, var(--light)); color: var(--on); font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: none; border-radius: 11px; }
-.filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.filter .button { gap: 6px; }
-.filter b { font-family: "MPLUS Rounded 1c", system-ui, sans-serif; font-size: 15px; }
-.card[hidden], .part[hidden] { display: none; }
+/* The four buttons have one size, whatever they show. */
+.filter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 720px; margin-top: 12px; }
+.filter .button { flex-direction: column; gap: 1px; height: 70px; padding: 4px 2px; overflow: hidden; font-size: 15px; line-height: 1.1; }
+.signs { display: flex; justify-content: center; }
+.signs .sign { width: 18px; height: 18px; }
+.filter .label { display: flex; align-items: center; justify-content: center; min-height: 2.2em; }
+.steps-of { display: flex; gap: 4px; height: 6px; }
+.steps-of i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .35; }
+.steps-of .now { opacity: 1; }
+.card[hidden], .tile[hidden], .part[hidden], .panel section[hidden] { display: none; }
+
+/* How many are raised, on top of a page and next to the name of a field. */
+.far { display: flex; align-items: center; gap: 10px; max-width: 720px; padding: 12px 4px 0; }
+.far span { white-space: nowrap; }
+.far b { font: 600 18px/1.2 "Fredoka", "MPLUS Rounded 1c", system-ui, sans-serif; }
+.far > i { flex: 1; height: 14px; overflow: hidden; background: var(--card); border: 2px solid var(--edge); border-radius: 8px; }
+.far > i > i { display: block; width: 0; height: 100%; background: var(--cap); transition: width .3s; }
+.some { position: relative; margin-left: 6px; padding: 2px 10px; background: var(--chip); border-radius: 12px; box-shadow: 0 3px 0 var(--edge); font-size: 14px; line-height: 1.5; white-space: nowrap; }
+.hold-hint { padding: 8px 4px 0; }
+.hold-hint[hidden], .elsewhere[hidden], .pic i[hidden] { display: none; }
+
+/* The signs of a character: the heart at the left, the tick at the right, prey and predator below. A raised one is a little grey. */
+.pic { position: relative; display: block; flex: none; align-self: flex-start; }
+.pic .face { display: block; }
+.pic > i, .pic > .mark { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--card); border-radius: 50%; }
+.pic > i { top: -4px; }
+.pic > i .sign, .tick .sign { width: 14px; height: 14px; }
+.pic > .fav { left: -6px; background: #d02c66; color: #fff; }
+.pic > .had { right: -6px; }
+.pic > .had, .tick { background: var(--cap); color: var(--on-cap); }
+.tick { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; }
+.pic > .mark { left: -6px; bottom: -3px; }
+.was .face { opacity: .45; filter: grayscale(.6); }
+.pic > .new { animation: sign-in .3s cubic-bezier(.3, 1.6, .5, 1); }
+.elsewhere { display: flex; align-items: center; gap: 5px; color: var(--quiet); font-size: 13px; line-height: 1.3; }
+.elsewhere .sign { width: 15px; height: 15px; }
+/* The two buttons of a life. */
+.mine { display: flex; flex-wrap: wrap; gap: 8px; max-width: 520px; margin: 14px auto 0; }
+.mine .button { flex: 1 1 130px; gap: 8px; }
+.mine .fav[aria-pressed="true"] { background: #d02c66; }
+.mine + .elsewhere { justify-content: center; margin-top: 8px; font-size: 14px; }
+
+/* All fields: small cards below the picture of each field. */
+.band { position: relative; display: flex; align-items: center; height: 72px; margin: 20px 0 8px; overflow: hidden; border-radius: 22px; }
+.band .scene { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-position: 50% 45%; }
+.part .band h2 { position: relative; margin: 0 0 0 12px; padding: 4px 14px; background: var(--chip); border-radius: 14px; font-size: 18px; }
+.band .face { position: absolute; right: 14px; bottom: 5px; width: 56px; height: 56px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 10px 2px 8px; background: var(--card); color: inherit; border-radius: 18px; box-shadow: 0 3px 0 var(--edge); font-size: 13px; line-height: 1.2; text-align: center; text-decoration: none; overflow-wrap: break-word; transition: transform .15s; }
+.tile .pic, .adult .pic { align-self: center; }
+.tile .face { width: 62px; height: 62px; }
 .from-young { display: flex; align-items: center; gap: 8px; }
 .from-young .face { width: 48px; height: 48px; }
 .views { display: flex; gap: 8px; max-width: 520px; margin: 14px auto 0; }
@@ -236,6 +316,9 @@ ul { padding-left: 20px; }
 .plain { min-height: 44px; padding: 0 2px; font: inherit; color: var(--strong); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .inset { margin-top: 10px; padding: 12px; background: var(--tint); border-radius: 16px; }
 .inset .button { margin-top: 10px; }
+.undo { display: flex; align-items: center; gap: 12px; }
+.undo p { flex: 1; }
+.undo .button { margin: 0; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .row .button, .inset .row .button { flex: 1 1 120px; margin: 0; }
 .box { margin-top: 18px; padding: 14px; background: var(--card); border-radius: 22px; box-shadow: 0 3px 0 var(--edge); }
@@ -250,13 +333,37 @@ dialog p { margin-top: 8px; }
 dialog table { width: 100%; margin-top: 10px; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 1.3; }
 dialog th, dialog td { padding: 8px 5px; text-align: left; vertical-align: top; }
 dialog thead th { font-family: "Fredoka", "MPLUS Rounded 1c", system-ui, sans-serif; font-size: 15px; }
-dialog tr > :last-child, dialog thead th { background: var(--tint); }
+dialog tr > :last-child { background: var(--tint); }
 dialog tbody tr { border-top: 1px solid var(--edge); }
 dialog small { display: block; font: 400 12px/1.3 "MPLUS Rounded 1c", system-ui, sans-serif; color: var(--quiet); }
-dialog tfoot small { margin-top: 8px; }
-dialog tfoot .button { width: 100%; padding: 4px 6px; }
-.yes { display: flex; align-items: center; gap: 4px; font-weight: 700; }
-.yes svg { width: 16px; height: 16px; flex: none; }
+/* A long table moves by itself, so that the buttons below it stay in view. */
+dialog.tall[open] { display: flex; flex-direction: column; }
+.tall > * { flex: none; }
+.tall > .scroller { flex: 0 1 auto; min-height: 120px; }
+.scroller { max-height: 440px; margin-top: 8px; overflow-y: auto; overscroll-behavior: contain; }
+.scroller table { margin: 0; }
+.scroller thead th, .scroller thead td { position: sticky; top: 0; z-index: 1; background: var(--card); }
+.scroller thead tr > :last-child { background: var(--tint); }
+.scroller tbody th { vertical-align: middle; }
+.scroller tbody td { padding: 2px 4px; }
+dialog .group th { padding-top: 12px; font: 600 15px/1.3 "Fredoka", "MPLUS Rounded 1c", system-ui, sans-serif; }
+.pickbox { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 44px; padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.pickbox i { flex: none; width: 24px; height: 24px; padding: 2px; color: transparent; border: 2px solid var(--strong); border-radius: 7px; }
+.pickbox svg, .toy svg { display: block; width: 100%; height: 100%; }
+.pickbox[aria-checked="true"] { font-weight: 700; }
+.pickbox[aria-checked="true"] i { background: var(--bar-strong); color: #fff; }
+.pickbox:disabled { color: inherit; opacity: .6; cursor: default; }
+.three-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; margin-top: 12px; }
+.three-ways .button { width: 100%; padding: 4px; font-size: 15px; }
+.three-ways small { margin-top: 8px; }
+/* One button for each version. */
+.toys-list { display: grid; gap: 8px; margin-top: 12px; }
+.toy { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 5px 8px 5px 16px; background: linear-gradient(110deg, var(--shell) 35%, var(--light)); color: var(--on); font: 600 17px/1.2 "Fredoka", "MPLUS Rounded 1c", system-ui, sans-serif; border: 0; border-radius: 20px; cursor: pointer; }
+.toy i { width: 40px; height: 40px; padding: 5px; background: #ffffffc0; color: transparent; border: 3px solid #fff; border-radius: 13px; box-shadow: 0 0 0 2px #33222c80; }
+.toy[aria-pressed="true"] i { background: var(--cap); color: var(--on-cap); }
+/* A picture that is not there yet: the colours of its field, or a soft shape. */
+img.scene.coming { background: linear-gradient(var(--ground) 55%, #ffffff60 100%), var(--ground); }
+img.face.coming { background: radial-gradient(circle, var(--edge) 48%, transparent 50%); opacity: .5; filter: none; }
 
 /* The growth chart. First as it is on a phone: four columns, with the conditions as bands between the rows. */
 .to-chart { position: absolute; left: 12px; top: 12px; gap: 8px; }
@@ -296,9 +403,19 @@ dialog tfoot .button { width: 100%; padding: 4px 6px; }
 .aside p b { display: block; font-size: 13px; }
 .aside::before { content: ''; position: absolute; left: 21px; bottom: 100%; height: 18px; border-left: 3px dashed var(--strong); }
 .diet { display: none; }
-.short { position: relative; background: var(--tint); border: 2px solid var(--strong); border-radius: 10px; margin-top: 14px; padding: 1px 8px; }
+.short { position: relative; display: grid; place-items: center; min-width: 44px; min-height: 44px; margin-top: 6px; padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.short > span { display: block; padding: 1px 8px; background: var(--tint); border: 2px solid var(--strong); border-radius: 10px; box-shadow: 0 2px 0 var(--edge); transition: transform .15s; }
+.short:active > span { transform: scale(.94); }
+.found { animation: found 1.4s ease-out; }
+.meals:focus { outline: none; }
+.meals:focus-visible { outline: 3px solid var(--strong); outline-offset: 2px; }
+/* Below the three charts of All and as wide as they are. arrangeCharts() says how high it stands. */
+.all-charts { position: relative; }
+.outsider { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 14px; background: var(--card); border-radius: 22px; box-shadow: 0 3px 0 var(--edge); font-size: 14px; line-height: 1.35; }
+.outsider p { max-width: 46em; }
+.outsider b { font-size: 16px; }
 .short .meal { display: block; width: 24px; height: 24px; }
-.short::before { content: ''; position: absolute; left: 50%; bottom: 100%; height: 16px; border-left: 3px solid var(--strong); }
+.short::before { content: ''; position: absolute; left: 50%; bottom: calc(100% - 7px); height: 16px; border-left: 3px solid var(--strong); }
 .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; padding: 3px 6px; background: var(--tint); border-radius: 12px; }
 .head small { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 3px; font-size: 12px; }
 .head small span { white-space: nowrap; }
@@ -464,18 +581,23 @@ dialog tfoot .button { width: 100%; padding: 4px 6px; }
 .dark body { background: var(--tint); }
 /* This button lies on the picture of a field, which stays light. */
 .dark .to-chart:focus-visible { outline-color: #33222c; }
+.dark .was .face { filter: grayscale(.6) drop-shadow(0 0 1px #fffa); }
 .dark .face, .dark .event, .dark .cell, .dark .meal, .dark .way, .dark .toys { filter: drop-shadow(0 0 1px #fffa) drop-shadow(0 0 1px #fff6); }
 
-@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: var(--glow, 1); transform: scale(1) rotate(var(--turn, 0deg)); } }
 @keyframes drift { from { transform: scale(1.12) translateX(-3%); } to { transform: scale(1.12) translateX(3%); } }
-@keyframes bob { 50% { transform: translateY(var(--up, -5px)) rotate(var(--tilt, 3deg)); } }
+@keyframes bob { 45% { transform: translate(var(--side, 0px), var(--up, -5px)) rotate(var(--tilt, 3deg)); } 78% { transform: rotate(var(--back, 0deg)); } }
+@keyframes found { 0%, 60% { box-shadow: 0 0 0 4px var(--strong); } 100% { box-shadow: 0 3px 0 var(--edge); } }
+@keyframes sign-in { from { transform: scale(0); } }
+@keyframes veil { from { opacity: 0; } }
+@keyframes menu-in { from { opacity: 0; transform: scale(.35); } }
 /* What comes into view pops up. What is as high as a page grows only a little, from its top, so that it does not jump. */
 @keyframes pop { 0% { opacity: 0; transform: scale(.85); } 65% { opacity: 1; transform: scale(1.03); } }
 @keyframes pop-large { 0% { opacity: 0; transform: scale(.95); } 65% { opacity: 1; transform: scale(1.008); } }
-.fresh .version, .fresh .check, .fresh .land, .fresh .card, .fresh .field, .fresh .strip, .fresh .nextup, .sifted .version, .sifted .check, .sifted .land, .sifted .card { animation: pop .34s ease-out; }
+.fresh .version, .fresh .check, .fresh .land, .fresh .everyone, .fresh .tile, .fresh .band, .fresh .card, .fresh .field, .fresh .strip, .fresh .nextup, .sifted .version, .sifted .check, .sifted .land, .sifted .everyone, .sifted .tile, .sifted .card { animation: pop .34s ease-out; }
 .fresh .step, .fresh .plant { animation: pop-large .34s ease-out; transform-origin: 50% 0; }
 .turning body, .turning h2, .turning h3, .turning h4, .turning p, .turning li, .turning b, .turning .card, .turning .step, .turning .meals, .turning .chart, .turning .needs span { transition: background-color .3s, color .3s; }
-@media (hover: hover) { .version:hover, .land:hover, a.card:hover { transform: translateY(-2px); } .button:hover { text-decoration: underline; } .lamp .button:hover { text-decoration: none; } .lamp .button:hover .words { opacity: 1; } .lamp-wide .lamp .button:hover .words { max-width: 9em; margin-right: 8px; transition-delay: 0s; } .links .button:hover { text-decoration: none; } .lamp-out .links .button:hover .words { opacity: 1; } .lamp-wide .links .button:hover .words { max-width: 11em; margin-right: 8px; transition-delay: 0s; } }
+@media (hover: hover) { .version:hover, .land:hover, .everyone:hover, a.card:hover, .tile:hover { transform: translateY(-2px); } .button:hover { text-decoration: underline; } .lamp .button:hover { text-decoration: none; } .lamp .button:hover .words { opacity: 1; } .lamp-wide .lamp .button:hover .words { max-width: 9em; margin-right: 8px; transition-delay: 0s; } .links .button:hover { text-decoration: none; } .lamp-out .links .button:hover .words { opacity: 1; } .lamp-wide .links .button:hover .words { max-width: 11em; margin-right: 8px; transition-delay: 0s; } }
 /* Home and the way back are pictures with words where there is room, else the words are there for a screen reader. */
 @media (max-width: 1099px) { .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 /* All four steps of a life stand next to each other there. */
@@ -486,7 +608,7 @@ dialog tfoot .button { width: 100%; padding: 4px 6px; }
 /* The longest name of a planet takes two lines and leaves the kid its room. */
 @media (max-width: 899px) { .land b { font-size: 15px; } }
 @media (max-width: 1099px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 699px) { .cards { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 19px; } .top .jumps { flex: 1 0 100%; } .jumps .button { flex: 1 1 auto; min-width: min-content; } .filter .button { flex: 1 1 40%; padding: 4px 8px; } }
+@media (max-width: 699px) { .cards { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 19px; } .top .jumps { flex: 1 0 100%; } .jumps .button { flex: 1 1 auto; min-width: min-content; } .filter { gap: 6px; } .filter .button { font-size: clamp(11px, 3.3vw, 15px); } }
 /* A phone shows one way in, and the buttons of the bar are a third smaller. They answer to a finger a little around them. */
 @media (max-width: 699px) {
   .ways { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
@@ -508,8 +630,8 @@ dialog tfoot .button { width: 100%; padding: 4px 6px; }
   .top .tab .cell { width: 17px; height: 17px; }
 }
 @media (max-width: 619px) { .steps { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 22px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .version:hover, .land:hover, a.card:hover, .button:active, .pick:active, .version:active, .land:active, .strip:active, a.card:active { transform: none; } }
-@media (max-width: 359px) { .land b { font-size: 13px; padding: 4px 10px; } .card { padding: 12px 10px; gap: 8px; } .card .face { width: 56px; height: 56px; } .needs { gap: 4px; } .needs span { font-size: 11px; } .top h1 { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .version:hover, .land:hover, .everyone:hover, a.card:hover, .tile:hover, .button:active, .pick:active, .version:active, .land:active, .everyone:active, .strip:active, a.card:active, .tile:active, a.pressed { transform: none; } }
+@media (max-width: 359px) { .filter .button { padding: 4px 0; font-size: 10px; } .land b { font-size: 13px; padding: 4px 10px; } .card { padding: 12px 10px; gap: 8px; } .card .face { width: 56px; height: 56px; } .needs { gap: 4px; } .needs span { font-size: 11px; } .top h1 { font-size: 16px; } }
 @media (max-width: 699px) { .field .face { width: 76px; height: 76px; right: 12px; bottom: 52px; } .field { height: 164px; } }
 @media (max-width: 389px) { .jumps .tab + .tab { margin-left: -3px; } }
 @media (max-width: 359px) { .early { padding: 10px 4px; gap: 4px; } .early .name { padding: 2px 4px; } .takes { margin: 0 2px; padding: 4px 1px; } }

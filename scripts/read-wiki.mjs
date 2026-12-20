@@ -4,7 +4,12 @@
 const fileKey = (name) => name.trim().replace(/_/g, ' ');
 const PLACEHOLDER = 'Placeholder.png';
 const filesIn = (text) => [...text.matchAll(/\[\[File:([^\]|]+)/g)].map((m) => fileKey(m[1]));
-const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// What people mark is saved under these ids. The wiki's new name for something old gets the old id, see source/same-as.json.
+let sameAs = {};
+const slug = (name) => {
+  const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return Object.hasOwn(sameAs, id) ? sameAs[id] : id;
+};
 
 function plain(text) {
   return text
@@ -323,7 +328,8 @@ function readGame(section, lasts, foods, icons) {
   return { baby, fields, specials, cannotBreed };
 }
 
-export function readParadise(list, article, items) {
+export function readParadise(list, article, items, same = {}) {
+  sameAs = same;
   const lasts = readLifespans(list);
   const foods = new Map();
   const icons = readCareIcons(list);

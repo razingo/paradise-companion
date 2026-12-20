@@ -50,8 +50,27 @@ function choosePictures(value) {
   return copy;
 }
 
+// Every version with every character that can be marked on it, such as pink-land/meowtchi.
+const placesOf = ({ versions }) => versions.flatMap((v) => [...v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)), v.special.adult].map((a) => `${v.id}/${a.id}`));
+
+// Stops when a place people may have marked is missing, or when one is new and not in the list yet.
+export function checkPlaces(data, { places, gone }) {
+  const now = placesOf(data);
+  const all = [...places, ...gone];
+  const parts = [
+    ['Missing on the wiki', places.filter((p) => !now.includes(p))],
+    ['New on the wiki', now.filter((p) => !places.includes(p))],
+    ['Stands twice in the list', all.filter((p, i) => all.indexOf(p) !== i)],
+    ['Twice on the wiki', now.filter((p, i) => now.indexOf(p) !== i)],
+  ].filter(([, found]) => found.length);
+  if (!parts.length) return;
+  throw new Error(`source/places.json does not fit the wiki any more. Nothing is written.\n${parts.map(([what, found]) => `${what}: ${found.join(', ')}`).join('\n')}\nFor a new name of an old character or version add a line to source/same-as.json, such as "newtchi": "oldtchi". Otherwise add what is new at the end of places, and move what is missing to gone.`);
+}
+
+const readSource = (name) => JSON.parse(readFileSync(new URL(`source/${name}.json`, root), 'utf8'));
+
 export function dataFile({ list, article, items }, { version, readOn }) {
-  const out = { version, readOn, ...choosePictures(readParadise(list, article, items)) };
+  const out = { version, readOn, ...choosePictures(readParadise(list, article, items, readSource('same-as'))) };
   return `// Written by npm run import. Do not change it by hand.\nwindow.TAMA = ${JSON.stringify(out, null, 1)};\n`;
 }
 
@@ -66,6 +85,7 @@ async function run() {
   }
   if (fresh) readOn = new Date().toLocaleDateString('sv');
   // Everything is read before anything is written, so a page that cannot be read changes nothing.
+  checkPlaces(readParadise(texts['character-list'], texts.article, texts['item-list'], readSource('same-as')), readSource('places'));
   const data = dataFile({ list: texts['character-list'], article: texts.article, items: texts['item-list'] }, { version, readOn });
   if (fresh) {
     for (const name of Object.keys(pages)) writeFileSync(new URL(`source/${name}.txt`, root), texts[name]);

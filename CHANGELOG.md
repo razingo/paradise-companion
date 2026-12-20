@@ -1,5 +1,20 @@
 # Changelog
 
+## Version 1.5.0: favourites and raised characters
+
+- Mark a character as a favourite or as raised: press and hold it, drag to a part of the menu and let go. The page of its life has buttons for both.
+- Raised counts for each version. A card says when you have raised the character on another one.
+- Numbers show how many you have raised on each version and field.
+- Buttons show only your favourites, the raised or missing ones, and the predators, neutral ones or prey, now on the page of a version too.
+- All fields on the welcome page opens the characters of all fields and planets together.
+- The growth chart marks the characters you have raised.
+- Import Save names every character that is different. Take the whole file, or pick line by line with Load Custom.
+- The box with Undo after an import is smaller and goes away when you close the app.
+- With a finger you can swipe between the fields and All on the page of a version, and between the two ways in on the welcome page of a phone.
+- Pictures fade in when they are loaded, in place of popping up, and the ones you will probably need next are fetched ahead.
+- On All of the growth chart Bbmarutchi stands once, in one tile below the three charts.
+- A tap on the food sign above a young form in the growth chart leads to the table of its foods.
+
 ## Version 1.4.0: event calendar and your save
 
 - A calendar with the events of the toy. It counts down to the next one, says what is on now and shows every month with its events.
