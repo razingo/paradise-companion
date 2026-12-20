@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 1.5.2: words of the menu
+
+- Holding a character no longer selects the words of the menu, and the phone no longer offers to copy them.
+
 ## Version 1.5.1: holding and swiping on Android
 
 - The menu for marking a character stays open on Android.

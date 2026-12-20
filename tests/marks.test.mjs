@@ -137,6 +137,30 @@ test("the menu comes with the phone's own long press, also when that is earlier,
   assert.equal(await run(`(() => { const f = document.querySelector('${MEOW.replaceAll("'", '"')} .face').getBoundingClientRect(); closeMenu(); document.querySelector('#menu').remove(); return document.elementFromPoint(f.left + f.width / 2, f.top + f.height / 2).matches('img, svg, svg *'); })()`), false);
 });
 
+test('a finger that holds selects no words, neither on the card nor in the menu that comes under it', async () => {
+  await s.browser.size(390, 800);
+  await s.browser.open(`${page}#pink-land`);
+  const [x, y] = await middle(MEOW);
+  // Whether the browser may begin to select at an element.
+  const begins = (q) => run(`(() => { const e = new Event('selectstart', { bubbles: true, cancelable: true }); document.querySelector(${JSON.stringify(q)}).dispatchEvent(e); return !e.defaultPrevented; })()`);
+  assert.equal(await begins('.count'), true, 'elsewhere one can select');
+  // Words that were selected before do not stay so under the menu, with the phone's offer to copy them.
+  await run('getSelection().selectAllChildren(document.querySelector(".count")); 0');
+  assert.ok((await run('getSelection().toString()')).length > 10);
+  await touch('touchStart', x, y);
+  assert.deepEqual([await begins('.count'), await begins('.card b')], [false, false], 'while a finger holds a character');
+  assert.ok(await menuThere());
+  assert.equal(await run('getSelection().toString()'), '');
+  assert.deepEqual([await begins('#menu text'), await begins('.count')], [false, false]);
+  await touch('touchCancel');
+  assert.equal(await begins('#menu text'), false, 'the menu stays after the phone took the finger over');
+  // Even with everything selected the words of the menu and of the cards are not among it.
+  const all = await run('(() => { getSelection().selectAllChildren(document.body); const t = getSelection().toString(); getSelection().removeAllRanges(); return [t.includes("Both"), t.includes("Meowtchi"), t.includes("characters you can breed")]; })()');
+  assert.deepEqual(all, [false, false, true]);
+  await run('closeMenu(); new Promise((r) => setTimeout(r, 200))');
+  assert.equal(await begins('.count'), true, 'and after it again');
+});
+
 test('a short tap opens the life, a finger that moves scrolls, and the mouse can hold too', async () => {
   await s.browser.size(390, 800);
   await s.browser.open(`${page}#pink-land`);

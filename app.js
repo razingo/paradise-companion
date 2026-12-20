@@ -751,6 +751,8 @@ function openMenu({ card, x, y }) {
   const had = versions.length === 1 && raisedOn(who, versions).length > 0;
   const glyph = (picture, left, top, kind) => `<svg class="${kind}" x="${left - 13}" y="${top - 13}" width="26" height="26" viewBox="0 0 24 24">${picture}</svg>`;
   const part = (what, is, from, to, inside, left, top, words) => `<g data-part="${what}"${is ? ' class="is"' : ''}><path class="area" d="${menuArc(from, to)}"/>${inside}<text x="${left}" y="${top}">${words}</text></g>`;
+  // Words that are selected already would keep the phone's offer to copy them above the menu.
+  getSelection()?.removeAllRanges();
   const box = document.body.appendChild(document.createElement('div'));
   box.id = 'menu';
   // The buttons on the page of a life do the same for the keyboard and for screen readers.
@@ -847,6 +849,8 @@ document.addEventListener('contextmenu', (event) => {
   // The phone's long press can be shorter than the one here.
   if (!menu) heldLong();
 });
+// A long press of the phone would select a word, such as one of the menu that has just come under the finger.
+document.addEventListener('selectstart', (event) => { if (menu || hold?.finger) event.preventDefault(); });
 document.addEventListener('dragstart', (event) => { if (event.target.closest?.('[data-who]')) event.preventDefault(); });
 document.addEventListener('keydown', ({ key }) => { if (key === 'Escape' && menu) closeMenu(); });
 addEventListener('hashchange', () => {
