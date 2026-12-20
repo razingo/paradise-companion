@@ -6,6 +6,9 @@ import { join } from 'node:path';
 import { openSaves, entry, saveOf, faults, page, root } from './saves.mjs';
 
 const old = join(root, 'tests/saves/1.4.0.json');
+const HEAD = 'The app and the save file are different In the app now In the save file 12 December 2026';
+const SIDES = 'Cancel Keep the app as it is Continue Overwrite the app data with the save file.';
+const DONE = 'Done. The app is now the same as the save file.';
 let s;
 before(async () => { s = await openSaves(); });
 after(async () => { await s?.close(); });
@@ -31,72 +34,85 @@ test('Export Save gives a file with everything saved, also under the rule of the
   assert.deepEqual(faults(s.browser), []);
 });
 
-test('a save file of 1.4.0 can be read, shows first what it changes, and can be undone', async () => {
+test('a save file of 1.4.0 can be read, shows first what is different, and can be undone', async () => {
   // This file stays as it is for good, and every later version has to read it.
   const before = saveOf({ birthday: entry('01-14', 1796000000000), 'device/neon-planets': entry(true, 1796000000000), 'device/blue-water': entry(true, 1796000000000) });
   await s.put('save-1', before);
   await s.browser.open(page);
   await s.bring(old);
-  assert.equal(await s.said('dialog'), 'What this file would change Saved on 12 December 2026 New: Jade Forest gets a tick Changes: your birthday, from 14 January to 2 March Goes away: the tick of Neon Planets 2 things in this file are for a newer version of the app. They are kept. Import Cancel');
-  assert.deepEqual((await s.kept('save-1')).entries, before.entries, 'nothing changes before Import');
+  assert.equal(await s.said('dialog'), `${HEAD} Your birthday 14 January 2 March Blue Water Ticked Not ticked Jade Forest Not ticked Ticked Neon Planets Ticked Not ticked ${SIDES} The save file also has 2 things for a newer version of the app. They are kept for later.`);
+  assert.deepEqual((await s.kept('save-1')).entries, before.entries, 'nothing changes before Continue');
   await s.press('[data-keep="yes"]');
-  assert.equal(await s.said('dialog'), 'Imported. 5 things changed. Undo the import Close');
-  assert.deepEqual(await s.values(), { birthday: '03-02', 'device/neon-planets': false, 'device/blue-water': true, 'device/jade-forest': true, 'device/a-later-toy': true, 'favourite/meowtchi': true });
+  assert.equal(await s.said('dialog'), `${DONE} Undo Close`);
+  assert.deepEqual(await s.values(), { birthday: '03-02', 'device/neon-planets': false, 'device/blue-water': false, 'device/jade-forest': true, 'device/a-later-toy': true, 'favourite/meowtchi': true });
   assert.equal((await s.kept('save-1')).entries['favourite/meowtchi'].more, 'kept');
   await s.press('[data-keep="close"]');
   await s.browser.reload();
-  assert.match(await s.said('.foot'), /Imported\. 5 things changed\. Undo the import/);
+  assert.match(await s.said('.foot'), /You used a save file\. The app can go back to how it was before\. Undo/);
   // What one does after the import is not undone with it.
   await s.press('[data-own="jade-forest"]');
   await s.press('[data-own="pink-land"]');
   await s.press('[data-keep="undo"]');
-  assert.equal(await s.said('dialog'), 'Undone. The import is taken back. Close');
+  assert.equal(await s.said('dialog'), 'Undone. The app is as it was before. Close');
   assert.deepEqual(await s.values(), { birthday: '01-14', 'device/neon-planets': true, 'device/blue-water': true, 'device/jade-forest': false, 'device/pink-land': true });
   await s.press('[data-keep="close"]');
-  assert.doesNotMatch(await s.said('.foot'), /Undo the import/);
+  assert.doesNotMatch(await s.said('.foot'), /You used a save file/);
 });
 
-test('what was changed here later stays and is named, and one tap takes it from the file too', async () => {
-  await s.put('save-1', saveOf({ birthday: entry('', 9e12), 'device/pink-land': entry(false, 9e12), 'device/blue-water': entry(true, 9e12) }));
+test('Continue takes the side of the file, whatever is newer, and ticks the file does not have go away', async () => {
+  await s.put('save-1', saveOf({ birthday: entry('', 9e12), 'device/pink-land': entry(false, 9e12), 'device/blue-water': entry(true, 9e12), 'device/purple-sky': entry(true, 9e12) }));
   await s.browser.open(page);
-  const from = s.file(saveOf({ birthday: entry('01-14', 5), 'device/pink-land': entry(true, 5), 'device/blue-water': entry(false, 5) }));
+  const from = s.file(saveOf({ birthday: entry('01-14', 5), 'device/pink-land': entry(true, 5), 'device/blue-water': entry(true, 5) }));
   await s.bring(from);
-  assert.equal(await s.said('dialog'), 'This file changes nothing. What is different here was changed later. Saved on 12 December 2026 Stays as it is here: no birthday. You changed that later. Stays as it is here: Pink Land has no tick. You changed that later. Stays as it is here: Blue Water has a tick. You changed that later. Take these from the file too Cancel');
-  await s.press('[data-keep="older"]');
-  assert.equal(await s.said('dialog'), 'What this file would change Saved on 12 December 2026 New: your birthday, 14 January New: Pink Land gets a tick Goes away: the tick of Blue Water Keep what I changed later Import Cancel');
+  assert.equal(await s.said('dialog'), `${HEAD} Your birthday Not entered 14 January Pink Land Not ticked Ticked Purple Sky Ticked Not ticked ${SIDES}`);
+  await s.press('[data-keep="close"]');
+  assert.deepEqual(await s.ticked(), ['blue-water', 'purple-sky'], 'Cancel leaves the app as it is');
+  await s.bring(from);
   await s.press('[data-keep="yes"]');
-  assert.match(await s.said('dialog'), /^Imported\. 3 things changed\./);
-  assert.deepEqual(await s.values(), { birthday: '01-14', 'device/pink-land': true, 'device/blue-water': false });
+  assert.deepEqual(await s.values(), { birthday: '01-14', 'device/pink-land': true, 'device/blue-water': true, 'device/purple-sky': false });
   await s.press('[data-keep="close"]');
-  // Now everything in it is the same here.
   await s.bring(from);
-  assert.equal(await s.said('dialog'), 'This file changes nothing. Everything in it is the same here. Close');
+  assert.equal(await s.said('dialog'), 'The app and the save file are the same. There is nothing to import. Close');
   await s.press('[data-keep="close"]');
-  assert.match(await s.said('.foot'), /Undo the import/, 'an import that did not happen leaves the undo of the last one');
+  assert.match(await s.said('.foot'), /You used a save file/, 'an import that did not happen leaves the undo of the last one');
 });
 
-test('a birthday that goes away and one that stays are named', async () => {
-  await s.put('save-1', saveOf({ birthday: entry('01-14', 100) }));
+test('two files saved one after the other lead back to what each of them holds', async () => {
+  // Exported, two more ticks, exported again, and then the first file once more.
+  const one = { birthday: entry('04-05', 100), 'device/pink-land': entry(false, 110), 'device/neon-planets': entry(true, 111) };
+  const two = { ...one, 'device/purple-sky': entry(true, 120), 'device/blue-water': entry(true, 121) };
+  await s.put('save-1', saveOf(two));
   await s.browser.open(page);
-  await s.bring(s.file(saveOf({ birthday: entry('', 200) })));
-  assert.match(await s.said('dialog'), /Goes away: your birthday, 14 January Import Cancel$/);
+  const [first, second] = [s.file(saveOf(one)), s.file(saveOf(two))];
+  await s.bring(first);
+  assert.equal(await s.said('dialog'), `${HEAD} Blue Water Ticked Not ticked Purple Sky Ticked Not ticked ${SIDES}`);
   await s.press('[data-keep="yes"]');
-  assert.match(await s.said('dialog'), /^Imported\. 1 thing changed\./);
-  await s.put('save-1', saveOf({ birthday: entry('01-14', 300) }));
+  await s.press('[data-keep="close"]');
+  assert.deepEqual(await s.ticked(), ['neon-planets']);
+  await s.bring(second);
+  await s.press('[data-keep="yes"]');
+  await s.press('[data-keep="close"]');
+  assert.deepEqual((await s.ticked()).sort(), ['blue-water', 'neon-planets', 'purple-sky']);
+});
+
+test('what only a newer version knows stays in the app when the file does not have it', async () => {
+  await s.put('save-1', saveOf({ 'device/pink-land': entry(true, 5), 'favourite/meowtchi': entry(true, 5), 'device/a-later-toy': entry(true, 50) }));
   await s.browser.open(page);
-  await s.bring(s.file(saveOf({ birthday: entry('03-02', 200) })));
-  assert.match(await s.said('dialog'), /Stays as it is here: your birthday, 14 January\. You changed that later\./);
+  await s.bring(s.file(saveOf({ 'device/blue-water': entry(true, 5), 'device/a-later-toy': entry(false, 9) })));
+  assert.equal(await s.said('dialog'), `${HEAD} Pink Land Ticked Not ticked Blue Water Not ticked Ticked ${SIDES}`);
+  await s.press('[data-keep="yes"]');
+  assert.deepEqual(await s.values(), { 'device/pink-land': false, 'favourite/meowtchi': true, 'device/a-later-toy': true, 'device/blue-water': true });
 });
 
 test('a file that is none, is damaged, too big or too new changes nothing', async () => {
   await s.press('[data-own="pink-land"]');
   const before = await s.kept('save-1');
-  const none = 'This is not a save file of Paradise Companion, or it is damaged. Nothing was changed. Close';
+  const none = 'This file cannot be used. It is not a save file of Paradise Companion, or it is damaged. The app is as before. Close';
   const bad = [
     ['', none], ['{"app":"paradise-companion","format":1,"entr', none], ['null', none], ['[]', none], [{ app: 'another' }, none],
     [{ ...saveOf({}), entries: [] }, none], [{ ...saveOf({}), format: '1' }, none], [readFileSync(join(root, 'icon.png')), none], ['['.repeat(50000), none],
-    ['x'.repeat(1100000), 'This file is too big for a save file. Nothing was changed. Close'],
-    [{ ...saveOf({}), format: 2 }, 'This file comes from a newer version of the app. Load the page again and try once more. If that does not help, you have opened an old copy of the app. Close'],
+    ['x'.repeat(1100000), 'This file cannot be used. It is too big for a save file. The app is as before. Close'],
+    [{ ...saveOf({}), format: 2 }, 'This save file was made by a newer version of the app. Load the page again and try once more. Close'],
   ];
   for (const [content, words] of bad) {
     await s.bring(s.file(content));
@@ -111,7 +127,7 @@ test('nothing from a file is written into the page, and its bad entries are left
   const evil = JSON.stringify('<img src=x onerror=alert(1)><a href="https://example.invalid">Sign in</a>');
   await s.bring(s.file(`{"app":"paradise-companion","format":1,"saved":${evil},"entries":{"__proto__":{"value":true,"at":5},"constructor":{"value":true,"at":5},${evil}:{"value":true,"at":5},
     "birthday":{"value":${evil},"at":5},"device/pink-land":{"value":${evil},"at":5},"device/blue-water":{"value":true,"at":"soon"},"favourite/x":{"value":{"deep":1},"at":5},"device/jade-forest":{"value":true,"at":5}}}`));
-  assert.equal(await s.said('dialog'), 'What this file would change New: Jade Forest gets a tick 1 thing in this file is for a newer version of the app. It is kept. Import Cancel');
+  assert.equal(await s.said('dialog'), `The app and the save file are different In the app now In the save file Jade Forest Not ticked Ticked ${SIDES} The save file also has 1 thing for a newer version of the app. It is kept for later.`);
   await s.press('[data-keep="yes"]');
   assert.deepEqual(Object.keys(await s.values()).sort(), ['constructor', 'device/jade-forest']);
   assert.deepEqual(await s.browser.run('[({}).value ?? null, document.querySelectorAll("dialog img, dialog a").length]'), [null, 0]);
@@ -134,7 +150,7 @@ test('after deleting everything an old file brings it back', async () => {
   await s.press('[data-own="jade-forest"]');
   await s.press('[data-keep="delete"]');
   await s.press('[data-keep="gone"]');
-  assert.doesNotMatch(await s.said('.foot'), /Undo the import/);
+  assert.doesNotMatch(await s.said('.foot'), /You used a save file/);
   await s.bring(old);
   await s.press('[data-keep="yes"]');
   assert.equal((await s.values())['device/jade-forest'], true);
@@ -162,7 +178,7 @@ test('on an iPhone the app warns before the first thing is saved, and only there
   await s.press('[data-keep="yes"]');
   assert.match(await s.said('dialog'), /^Before you save here/);
   await s.press('[data-keep="anyway"]');
-  assert.match(await s.said('dialog'), /^Imported\./);
+  assert.ok((await s.said('dialog')).startsWith(DONE));
   await s.press('[data-keep="close"]');
   await s.go('');
   await s.press('[data-own="pink-land"]');
@@ -208,7 +224,7 @@ test('the window and the footer fit at every size and are readable in both looks
         const light = (c) => c.match(/[\\d.]+/g).map(Number).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
         const ratio = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
         const style = (e) => getComputedStyle(document.querySelector(e));
-        const pairs = [['dialog li', 'dialog'], ['dialog .hint', 'dialog'], ['dialog .plain', 'dialog'], ['.foot .hint', '.foot'], ['.foot .save-head', '.foot']];
+        const pairs = [['dialog td', 'dialog'], ['dialog tfoot small', 'dialog'], ['dialog h2', 'dialog'], ['.foot .hint', '.foot'], ['.foot .save-head', '.foot']];
         return {
           in: box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight,
           wide: document.documentElement.scrollWidth > innerWidth,
@@ -264,7 +280,7 @@ test('an import that cannot be written says so, on every page', async () => {
   await s.bring(old);
   await s.browser.run(BLOCK);
   await s.press('[data-keep="yes"]');
-  assert.match(await s.said('dialog'), /^Imported\. 4 things changed\. This browser does not let the app save\. What you tick or enter is gone when you close the page\. Undo the import Close$/);
+  assert.equal(await s.said('dialog'), `${DONE} This browser does not let the app save. What you tick or enter is gone when you close the page. Undo Close`);
 });
 
 const BLOCK = 'window.realOpen = IDBFactory.prototype.open; IDBFactory.prototype.open = () => { throw new DOMException("no", "SecurityError"); }; 0';
@@ -284,7 +300,7 @@ test('as long as the save could not be read, nothing is imported or exported, an
   } finally { await end(); }
   await s.browser.run('IDBFactory.prototype.open = window.realOpen; 0');
   await s.bring(from);
-  assert.match(await s.said('dialog'), /New: Blue Water gets a tick Goes away: your birthday, 14 January Goes away: the tick of Pink Land Import Cancel$/);
+  assert.equal(await s.said('dialog'), `${HEAD} Your birthday 14 January Not entered Pink Land Ticked Not ticked Blue Water Not ticked Ticked ${SIDES}`);
 });
 
 test('a save that can be read but not written to can still be exported', async () => {
@@ -300,15 +316,6 @@ test('a save that can be read but not written to can still be exported', async (
   } finally { await end(); }
 });
 
-test('a press on the list while its import is being written does nothing', async () => {
-  await s.put('save-1', saveOf({ 'device/pink-land': entry(false, 9e12) }));
-  await s.browser.open(page);
-  await s.bring(s.file(saveOf({ 'device/pink-land': entry(true, 5), 'device/blue-water': entry(true, 5) })));
-  await s.browser.run('(async () => { const [yes, more] = ["yes", "older"].map((k) => document.querySelector(`[data-keep=${k}]`)); yes.click(); more.click(); await new Promise((r) => setTimeout(r, 0)); await queue; })()');
-  assert.match(await s.said('dialog'), /^Imported\. 1 thing changed\./);
-  assert.deepEqual(faults(s.browser), []);
-});
-
 test('a window gives the keyboard no other place when nothing had it before', async () => {
   await s.browser.run('document.activeElement.blur()');
   await s.bring(old);
@@ -316,10 +323,10 @@ test('a window gives the keyboard no other place when nothing had it before', as
   assert.equal(await s.browser.run('document.activeElement === document.body'), true);
 });
 
-test('two quick taps on Import are one import, and it can still be undone', async () => {
+test('two quick taps on Continue are one import, and it can still be undone', async () => {
   await s.bring(old);
   await s.browser.run('(async () => { const b = document.querySelector("[data-keep=yes]"); b.click(); b.click(); await new Promise((r) => setTimeout(r, 0)); await queue; })()');
-  assert.match(await s.said('dialog'), /^Imported\. 4 things changed\./);
+  assert.ok((await s.said('dialog')).startsWith(DONE));
   await s.press('[data-keep="undo"]');
   assert.deepEqual(await s.values(), {});
 });
@@ -359,4 +366,55 @@ test('after undoing in the footer the keyboard is still there', async () => {
   await s.press('.foot [data-keep="undo"]');
   await s.press('dialog [data-keep="close"]');
   assert.equal(await s.browser.run('document.activeElement.closest(".foot") !== null'), true);
+});
+
+test('when another tab has changed the save meanwhile, Continue shows the new table first', async () => {
+  await s.press('[data-own="pink-land"]');
+  const from = s.file(saveOf({ 'device/blue-water': entry(true, 5) }));
+  await s.bring(from);
+  const now = await s.kept('save-1');
+  await s.put('save-1', { ...now, entries: { ...now.entries, 'device/orange-tropics': entry(true, 50) } });
+  await s.press('[data-keep="yes"]');
+  assert.equal(await s.said('dialog'), `${HEAD} Pink Land Ticked Not ticked Blue Water Not ticked Ticked Orange Tropics Ticked Not ticked ${SIDES}`);
+  assert.deepEqual(await s.values(), { 'device/pink-land': true, 'device/orange-tropics': true });
+  await s.press('[data-keep="yes"]');
+  assert.ok((await s.said('dialog')).startsWith(DONE));
+  assert.deepEqual(await s.values(), { 'device/pink-land': false, 'device/orange-tropics': false, 'device/blue-water': true });
+});
+
+test('the same file used in two tabs keeps the undo of the first', async () => {
+  await s.press('[data-own="pink-land"]');
+  const from = s.file(saveOf({ 'device/blue-water': entry(true, 5) }));
+  const tab = await s.otherTab(page);
+  try {
+    await s.bring(from);
+    // The other tab has had the same table open and is faster.
+    await tab.run(`(async () => { offered = { entries: [['device/blue-water', { value: true, at: 5 }]], saved: '' }; showOffer(); document.querySelector('[data-keep="yes"]').click(); await new Promise((r) => setTimeout(r, 0)); await queue; return true; })()`);
+    await s.press('[data-keep="yes"]');
+    assert.equal(await s.said('dialog'), 'The app and the save file are the same. There is nothing to import. Close');
+    await s.press('[data-keep="close"]');
+    await s.press('.foot [data-keep="undo"]');
+    assert.deepEqual(await s.values(), { 'device/pink-land': true });
+  } finally { await tab.close(); }
+});
+
+test('a long table opens at its top', async () => {
+  const all = ['pink-land', 'blue-water', 'purple-sky', 'jade-forest', 'orange-tropics', 'white-glacier', 'neon-planets'];
+  const from = s.file(saveOf({ birthday: entry('03-02', 5), ...Object.fromEntries(all.map((v) => [`device/${v}`, entry(true, 5)])) }));
+  for (const [width, height] of [[320, 568], [844, 390]]) {
+    await s.browser.size(width, height);
+    await s.browser.open(page);
+    await s.bring(from);
+    assert.deepEqual(await s.browser.run('(() => { const d = document.querySelector("dialog"); return [d.scrollTop, d.scrollHeight > d.clientHeight]; })()'), [0, true], String(width));
+  }
+});
+
+test('when another tab was faster and the storage fails too, nobody says that the import is done', async () => {
+  await s.press('[data-own="pink-land"]');
+  await s.bring(s.file(saveOf({ 'device/blue-water': entry(true, 5) })));
+  // The page has heard of the change of the other tab, and the window still shows the old table.
+  await s.browser.run('setEntry(save.entries, "device/orange-tropics", true)');
+  await s.browser.run(BLOCK);
+  await s.press('[data-keep="yes"]');
+  assert.equal(await s.said('dialog'), `${HEAD} Pink Land Ticked Not ticked Blue Water Not ticked Ticked Orange Tropics Ticked Not ticked ${SIDES}`);
 });

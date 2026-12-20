@@ -10,6 +10,7 @@
 - On an iPhone or iPad the app says before the first save why it is safer on the Home Screen.
 - The site can be installed as an app on Android.
 - A tapped button no longer flashes blue on a phone.
+- The links to the source and the coffee page stand in the lower right corner, in a small drawer where there is no room beside the page.
 
 ## Version 1.3.0: new look
 

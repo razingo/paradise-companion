@@ -2,7 +2,7 @@
 // apart from the file that Export Save gives.
 //
 // A save is { app, format, entries }. Each entry has a name such as "birthday" or "device/pink-land", a value, and the time of its
-// last change. An entry that is taken away stays, with false or an empty text, so that an older file does not bring it back.
+// last change. An entry that is taken away stays, with false or an empty text, so that the time of that is known too.
 // What this version does not know is kept as it is. A change that older versions would read wrongly gets a new format and a
 // record of its own, save-2, and every later version goes on reading save-1 and its files (tests/saves).
 const APP = 'paradise-companion';
@@ -190,7 +190,8 @@ const setDevice = (id, on) => change((s) => setEntry(s.entries, `device/${id}`, 
 
 // The list of devices on the welcome page. The ones somebody has come first when it opens, and stay where they are after a tick.
 const mineFirst = () => [...TAMA.versions].sort((a, b) => hasDevice(b.id) - hasDevice(a.id));
-const tickBox = (v) => `<button class="check" type="button" data-own="${v.id}" aria-pressed="${hasDevice(v.id)}" aria-label="I have ${safe(v.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const tickBox = (v) => `<button class="check" type="button" data-own="${v.id}" aria-pressed="${hasDevice(v.id)}" aria-label="I have ${safe(v.name)}">${CHECK}</button>`;
 function putMineFirst() {
   const list = document.querySelector('.versions');
   if (list) for (const v of mineFirst()) list.append(list.querySelector(`.owner[data-version="${v.id}"]`));
@@ -253,7 +254,6 @@ const link = (what, words) => `<button class="plain" type="button" data-keep="${
 const SAVE_PART = `<p class="save-head" id="keep-head">Your save</p><p class="hint">What you tick or enter in this app is saved only in this browser on this device. Export Save gives you a copy as a file, which you can also import on another device.</p>
   ${choice('export', 'Export Save')}${choice('import', 'Import Save')}<input type="file" id="file" accept=".json,application/json,.txt,text/plain" hidden>`;
 const dateName = (date) => `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
-const things = (many) => `${many} thing${many === 1 ? '' : 's'}`;
 // What a window says after something that should have been saved.
 const outcome = (words) => (trouble === 'newer' ? `<p id="window-head">${NOTES.newer}</p>` : `${words}${trouble ? `<p>${NOTES[trouble]}</p>` : ''}`);
 const sayTrouble = (words = NOTES[trouble]) => openWindow(`<p id="window-head">${words}</p>${closing()}`);
@@ -265,7 +265,6 @@ async function canWork() {
   return false;
 }
 const closing = (words = 'Close') => `<div class="row">${choice('close', words)}</div>`;
-const imported = () => `<p><b>Imported.</b> ${things(here.undo.many)} changed.</p>${choice('undo', 'Undo the import')}`;
 function showKept() {
   const box = document.getElementById('kept');
   const used = document.activeElement?.closest?.('#kept [data-keep]')?.dataset.keep;
@@ -278,12 +277,12 @@ function showKept() {
   }
   if (told === 'deleted') parts.push('<div class="inset" role="status"><p><b>Deleted.</b> Your birthday and your devices are no longer saved in this browser.</p></div>');
   if (unread.length) parts.push(`<div class="inset"><p>Your save could not be read. The app has kept it and started a new one. If you have a save file, import it.</p>${choice('unread', 'Export the unreadable save')}</div>`);
-  if (here.undo) parts.push(`<div class="inset">${imported()}</div>`);
+  if (here.undo) parts.push(`<div class="inset"><p>You used a save file. The app can go back to how it was before.</p>${choice('undo', 'Undo')}</div>`);
   box.innerHTML = parts.join('');
   if (used) box.querySelector(`[data-keep="${used}"]`)?.focus({ preventScroll: true });
 }
 
-// A window on top of the page. Closing it in any way is the same as its last button.
+// A window on top of the page. Closing it in any way leaves everything as it was.
 function openWindow(inside) {
   let box = document.getElementById('window');
   if (!box) {
@@ -299,6 +298,8 @@ function openWindow(inside) {
   if (box.open) box.querySelector('button').focus();
   else if (box.showModal) box.showModal();
   else box.setAttribute('open', '');
+  // The button in use may stand at the end of a long table, which is read from its top.
+  box.scrollTop = 0;
 }
 // For the keyboard, when the button that was pressed is gone and nothing else is in use.
 let undone = false;
@@ -365,63 +366,58 @@ function exportSave() {
 
 // Reads a file that somebody gives. It is checked entry by entry, and what is wrong in it is left out.
 async function readFile(file) {
-  if (file.size > BIGGEST_FILE) return { problem: 'This file is too big for a save file. Nothing was changed.' };
+  if (file.size > BIGGEST_FILE) return { problem: 'This file cannot be used. It is too big for a save file. The app is as before.' };
   let x = null;
   try { x = JSON.parse(await file.text()); } catch { /* not a save file */ }
-  if (isObject(x) && x.app === APP && Number.isSafeInteger(x.format) && x.format > FORMAT) return { problem: 'This file comes from a newer version of the app. Load the page again and try once more. If that does not help, you have opened an old copy of the app.' };
-  if (!isSave(x)) return { problem: 'This is not a save file of Paradise Companion, or it is damaged. Nothing was changed.' };
+  if (isObject(x) && x.app === APP && Number.isSafeInteger(x.format) && x.format > FORMAT) return { problem: 'This save file was made by a newer version of the app. Load the page again and try once more.' };
+  if (!isSave(x)) return { problem: 'This file cannot be used. It is not a save file of Paradise Companion, or it is damaged. The app is as before.' };
   const now = Date.now();
   // A time more than a day ahead counts as now. Otherwise nothing could ever be later.
   const entries = Object.entries(x.entries).filter(([name, e]) => isEntry(name, e)).map(([name, e]) => [name, { ...e, at: e.at > now + 864e5 ? now : e.at }]);
   const saved = typeof x.saved === 'string' ? new Date(x.saved) : new Date(NaN);
-  return { entries, saved: Number.isNaN(saved.getTime()) ? '' : `Saved on ${dateName(saved)}` };
+  return { entries, saved: Number.isNaN(saved.getTime()) ? '' : dateName(saved) };
 }
 
-// What a file would change: the later change wins, entry by entry. What is empty on one side and missing on the other is the same.
+// What is different between the app and a file. An import makes the app the same as the file. What only a newer version knows is
+// not shown one by one: it comes along when the file has it later or the app does not have it, and nothing of it goes away.
 function compare(entries, file) {
-  return file.entries.map(([name, theirs]) => {
-    const mine = own(entries, name);
-    const from = mine && isEntry(name, mine) ? mine : null;
-    const same = from ? from.value === theirs.value : isKnown(name) && !theirs.value;
-    const wins = !from || theirs.at > from.at || (theirs.at === from.at && String(theirs.value) > String(from.value));
-    return { name, theirs, from, same, wins };
-  }).filter((r) => !r.same);
+  const theirs = new Map(file.entries);
+  const valid = (name) => {
+    const entry = own(entries, name);
+    return entry && isEntry(name, entry) ? entry : null;
+  };
+  const known = ['birthday', ...TAMA.versions.map((v) => `device/${v.id}`)]
+    .map((name) => ({ name, app: valid(name)?.value || '', file: theirs.get(name)?.value || '' })).filter((r) => r.app !== r.file);
+  const foreign = file.entries.filter(([name, entry]) => {
+    const mine = valid(name);
+    return !isKnown(name) && (!mine || (mine.value !== entry.value && entry.at > mine.at));
+  });
+  return { known, foreign };
 }
 const birthdayName = (value) => `${Number(value.slice(3))} ${MONTHS[Number(value.slice(0, 2)) - 1]}`;
-// The line for one of them, and the group it stands in.
-function lineOf({ name, theirs, from }, taken) {
-  const line = (group, head, words) => ({ group, html: `<li><b>${head}:</b> ${words}</li>` });
-  const before = from?.value;
-  if (name === 'birthday') {
-    if (!taken) return line(3, 'Stays as it is here', `${before ? `your birthday, ${birthdayName(before)}` : 'no birthday'}. You changed that later.`);
-    if (before && theirs.value) return line(1, 'Changes', `your birthday, from ${birthdayName(before)} to ${birthdayName(theirs.value)}`);
-    return theirs.value ? line(0, 'New', `your birthday, ${birthdayName(theirs.value)}`) : line(2, 'Goes away', `your birthday, ${birthdayName(before)}`);
-  }
-  const device = safe(nameOf(name.slice(7)));
-  if (!taken) return line(3, 'Stays as it is here', `${device} has ${before ? 'a' : 'no'} tick. You changed that later.`);
-  return theirs.value ? line(0, 'New', `${device} gets a tick`) : line(2, 'Goes away', `the tick of ${device}`);
-}
 
 let offered = null;
-let older = false;
+// What the table has shown. Only that may be overwritten.
+let compared = '';
 function showOffer() {
-  const rows = compare(save.entries, offered);
-  const known = rows.filter((r) => isKnown(r.name));
-  const later = known.filter((r) => !r.wins);
-  const foreign = rows.filter((r) => !isKnown(r.name) && r.wins).length;
-  const changes = rows.some((r) => r.wins) || (older && later.length > 0);
-  if (!changes && !later.length) {
-    openWindow(`<h2 id="window-head">This file changes nothing.</h2><p>Everything in it is the same here.</p><div class="row">${choice('close', 'Close')}</div>`);
+  const { known, foreign } = compare(save.entries, offered);
+  compared = JSON.stringify([known, foreign]);
+  if (!known.length && !foreign.length) {
+    openWindow(`<p id="window-head">The app and the save file are the same. There is nothing to import.</p>${closing()}`);
     return;
   }
-  const lines = known.map((r) => lineOf(r, r.wins || older)).sort((a, b) => a.group - b.group).map((l) => l.html).join('');
-  openWindow(`<h2 id="window-head">${changes ? 'What this file would change' : 'This file changes nothing.'}</h2>${changes ? '' : '<p>What is different here was changed later.</p>'}
-    ${offered.saved && `<p class="hint">${offered.saved}</p>`}${lines && `<ul>${lines}</ul>`}
-    ${foreign ? `<p class="hint">${things(foreign)} in this file ${foreign === 1 ? 'is' : 'are'} for a newer version of the app. ${foreign === 1 ? 'It is' : 'They are'} kept.</p>` : ''}
-    ${later.length ? link('older', older ? 'Keep what I changed later' : 'Take these from the file too') : ''}<div class="row">${changes ? choice('yes', 'Import') : ''}${choice('close', 'Cancel')}</div>`);
+  const cell = (name, value) => {
+    if (name === 'birthday') return value ? birthdayName(value) : 'Not entered';
+    return value ? `<span class="yes">${CHECK}Ticked</span>` : 'Not ticked';
+  };
+  const rows = known.map((r) => `<tr><th scope="row">${r.name === 'birthday' ? 'Your birthday' : safe(nameOf(r.name.slice(7)))}</th><td>${cell(r.name, r.app)}</td><td>${cell(r.name, r.file)}</td></tr>`).join('');
+  const one = foreign.length === 1;
+  openWindow(`<h2 id="window-head">The app and the save file are different</h2>
+    <table><thead><tr><td></td><th scope="col">In the app<small>now</small></th><th scope="col">In the save file${offered.saved && `<small>${offered.saved}</small>`}</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td></td><td>${choice('close', 'Cancel')}<small>Keep the app as it is</small></td><td>${choice('yes', 'Continue')}<small>Overwrite the app data with the save file.</small></td></tr></tfoot></table>
+    ${foreign.length ? `<p class="hint">The save file also has ${foreign.length} thing${one ? '' : 's'} for a newer version of the app. ${one ? 'It is' : 'They are'} kept for later.</p>` : ''}`);
 }
 async function offer(file) {
-  older = false;
   if (!(await canWork())) return;
   offered = await readFile(file);
   if (offered.problem) openWindow(`<p id="window-head">${offered.problem}</p><div class="row">${choice('close', 'Close')}</div>`);
@@ -430,19 +426,32 @@ async function offer(file) {
 function importNow() {
   // A second tap on the same button finds nothing to import any more.
   if (!offered) return;
-  const [file, all, now] = [offered, older, Date.now()];
+  const [file, shownThen] = [offered, compared];
   offered = null;
+  let changed = false;
   change((s, h) => {
-    const undo = { before: {}, after: {}, many: 0 };
-    for (const { name, theirs, from, wins } of compare(s.entries, file)) {
-      if (!wins && !(all && isKnown(name))) continue;
+    const undo = { before: {}, after: {} };
+    const theirs = new Map(file.entries);
+    const { known, foreign } = compare(s.entries, file);
+    changed = JSON.stringify([known, foreign]) !== shownThen;
+    if (changed) return;
+    const note = (name, put) => {
       undo.before[name] = own(s.entries, name) ?? null;
-      s.entries[name] = wins ? theirs : { ...theirs, at: Math.max(now, from.at + 1) };
+      put();
       undo.after[name] = s.entries[name].at;
-      undo.many += 1;
-    }
+    };
+    for (const { name, file: value } of known) note(name, () => setEntry(s.entries, name, value || (name === 'birthday' ? '' : false)));
+    for (const [name] of foreign) note(name, () => { s.entries[name] = theirs.get(name); });
     h.undo = undo;
-  }).then(() => openWindow(outcome(here.undo ? `<p id="window-head"><b>Imported.</b> ${things(here.undo.many)} changed.</p>` : '') + (trouble === 'newer' ? '' : choice('undo', 'Undo the import')) + closing()));
+  }).then(() => {
+    // Another tab was faster. The table comes again with what is different now.
+    if (changed && trouble !== 'newer') {
+      offered = file;
+      showOffer();
+      return;
+    }
+    openWindow(`${outcome('<p id="window-head"><b>Done.</b> The app is now the same as the save file.</p>')}<div class="row">${trouble === 'newer' ? '' : choice('undo', 'Undo')}${choice('close', 'Close')}</div>`);
+  });
 }
 // Puts back what the import has changed, apart from what somebody has changed since.
 function undoImport() {
@@ -455,7 +464,7 @@ function undoImport() {
     }
     h.undo = null;
   }).then(() => {
-    openWindow(outcome('<p id="window-head"><b>Undone.</b> The import is taken back.</p>') + closing());
+    openWindow(outcome('<p id="window-head"><b>Undone.</b> The app is as it was before.</p>') + closing());
     undone = true;
   });
 }
@@ -495,11 +504,6 @@ const PRESSED = {
   export: exportSave,
   import: () => document.getElementById('file').click(),
   unread: () => exportFile({ app: APP, unreadable: unread }, fileName('unreadable-save')),
-  older: () => {
-    if (!offered) return;
-    older = !older;
-    showOffer();
-  },
   yes: () => firstSave(importNow),
   undo: undoImport,
   delete: () => { told = 'delete'; showKept(); document.querySelector('[data-keep="no"]').focus(); },
