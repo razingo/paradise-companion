@@ -134,6 +134,6 @@ function chartPage(v, id = placeId(v.fields[0].name)) {
   const fields = v.fields.filter((f) => id === 'all' || placeId(f.name) === id);
   if (!fields.length) return notOn(v);
   const charts = fields.map((f) => fieldChart(v, f, id !== 'all')).join('');
-  return `${views(v, 'chart', id)}${hint()}
+  return `${views(v, 'chart', id)}${hint()}</div><div class="panel">
     ${id === 'all' ? `<div class="all-charts"><div class="charts" role="region" aria-labelledby="to-all">${charts}</div>${v.cannotBreed ? aside(v.cannotBreed, 'outsider') : ''}</div><div class="key together">${key(v, fields)}</div>` : charts}</div>`;
 }

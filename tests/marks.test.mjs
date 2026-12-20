@@ -101,6 +101,42 @@ test('without dragging the menu stays, and a tap picks a part or closes it', asy
   assert.deepEqual([await run('Boolean(menu)'), await run('location.hash'), Object.keys(await s.values()).length], [false, '#pink-land', 1]);
 });
 
+test('when the phone takes the finger over, the menu stays, and a tap picks a part or closes it', async () => {
+  await s.browser.size(390, 800);
+  await s.browser.open(`${page}#pink-land`);
+  const [x, y] = await middle(MEOW);
+  // Android ends a long press for the page with this. So it is taken over right after the menu has opened.
+  const taken = async () => { await touch('touchStart', x, y); assert.ok(await menuThere()); await touch('touchCancel'); await run('new Promise((r) => setTimeout(r, 300))'); };
+  const tap = async (dx, dy) => { const [cx, cy] = await run('[menu.x, menu.y]'); await touch('touchStart', cx + dx, cy + dy); await touch('touchEnd'); await settled(); };
+  await taken();
+  assert.ok(await run('Boolean(menu)'), 'the menu is gone');
+  await tap(60, 40);
+  assert.deepEqual([await s.values(), await run('Boolean(menu)'), await run('location.hash')], [{ 'raised/pink-land/meowtchi': true }, false, '#pink-land']);
+  await taken();
+  await tap(0, 160);
+  assert.deepEqual([await run('Boolean(menu)'), Object.keys(await s.values()).length, await run('location.hash')], [false, 1, '#pink-land']);
+  // A finger that is taken over for scrolling, before the menu is there, opens none.
+  await touch('touchStart', x, y);
+  await touch('touchCancel');
+  await run('new Promise((r) => setTimeout(r, 600))');
+  assert.equal(await run('Boolean(menu)'), false);
+});
+
+test("the menu comes with the phone's own long press, also when that is earlier, and the phone opens none of its own", async () => {
+  await s.browser.size(390, 800);
+  await s.browser.open(`${page}#pink-land`);
+  const [x, y] = await middle(MEOW);
+  await touch('touchStart', x, y);
+  // What Android sends at that moment, to the element under the finger.
+  const r = await run(`(() => { const e = new PointerEvent('contextmenu', { bubbles: true, cancelable: true, pointerType: 'touch', clientX: ${x}, clientY: ${y} }); const under = document.elementFromPoint(${x}, ${y}); under.dispatchEvent(e); return [e.defaultPrevented, Boolean(menu), Boolean(under.closest('a[data-who]'))]; })()`);
+  assert.deepEqual(r, [true, true, true]);
+  await touch('touchCancel');
+  await run('new Promise((r) => setTimeout(r, 600))');
+  assert.deepEqual(await run('[Boolean(menu), document.querySelectorAll("#menu").length]'), [true, 1]);
+  // A long press on the picture is one on the character, not on an image the phone has a menu for.
+  assert.equal(await run(`(() => { const f = document.querySelector('${MEOW.replaceAll("'", '"')} .face').getBoundingClientRect(); closeMenu(); document.querySelector('#menu').remove(); return document.elementFromPoint(f.left + f.width / 2, f.top + f.height / 2).matches('img, svg, svg *'); })()`), false);
+});
+
 test('a short tap opens the life, a finger that moves scrolls, and the mouse can hold too', async () => {
   await s.browser.size(390, 800);
   await s.browser.open(`${page}#pink-land`);
@@ -123,6 +159,13 @@ test('a short tap opens the life, a finger that moves scrolls, and the mouse can
   await mouse('mousePressed', x, y, 'right');
   assert.equal(await run('Boolean(hold)'), false);
   await mouse('mouseReleased', x, y, 'right');
+  // So does the control key on a Mac, where a browser may not say that it was the mouse.
+  await mouse('mousePressed', x, y);
+  assert.deepEqual(await run(`(() => { const e = new MouseEvent('contextmenu', { bubbles: true, cancelable: true }); document.querySelector('${MEOW.replaceAll("'", '"')}').dispatchEvent(e); return [e.defaultPrevented, Boolean(menu)]; })()`), [false, false]);
+  // And the menu of the app does not come on top of it, while the button counts as pressed.
+  await run('new Promise((r) => setTimeout(r, 600))');
+  assert.equal(await run('Boolean(menu)'), false);
+  await mouse('mouseReleased', x, y + 300);
   await mouse('mouseMoved', x, y);
   await mouse('mousePressed', x, y);
   assert.ok(await menuThere());
@@ -309,7 +352,9 @@ test('the buttons of the filter keep one size, whatever they show, on every page
       await s.browser.open(page + address);
       const r = await run(`(() => {
         const look = () => [...document.querySelectorAll('.filter button')].map((b) => { const q = b.getBoundingClientRect(); const cut = [...b.querySelectorAll('.label, .signs, .steps-of')].some((x) => { const y = x.getBoundingClientRect(); return x.scrollWidth > x.clientWidth + 1 || y.right > q.right + 1 || y.bottom > q.bottom || y.top < q.top; }); return [q.left, q.top, q.width, q.height].map(Math.round).join() + (cut ? ' cut' : ''); }).join(' | ');
-        const below = () => Math.round(document.querySelector('.filter').nextElementSibling.getBoundingClientRect().top);
+        const filter = document.querySelector('.filter');
+        // On the page of a version the filter is the last of the parts that stay during a swipe.
+        const below = () => Math.round((filter.nextElementSibling ?? filter.parentNode.nextElementSibling).getBoundingClientRect().top);
         const seen = new Set([look() + below()]);
         for (const what of ['favourite', 'raised', 'raised', 'raised', 'kind', 'kind', 'kind', 'kind', 'all']) { document.querySelector('[data-sift="' + what + '"]').click(); seen.add(look() + below()); }
         return [...seen];

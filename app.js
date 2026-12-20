@@ -139,14 +139,14 @@ function whenOpen(v, f) {
   return f === v.fields[0] ? `<span class="tag">start ${kind}</span>` : `<span class="tag later">unlocks as ${safe(v.unlocks)}</span>`;
 }
 
-// The two views of a version, the list and the growth chart. Both have the same buttons for its fields. What stands below the
-// bar is a panel, which a swipe moves.
+// The two views of a version, the list and the growth chart. Both have the same buttons for its fields. Below the bar
+// stand the upper parts, which are the same for every field, and then a panel, which a swipe moves.
 const viewAddress = (v, view, id) => (view === 'list' && id === 'all' ? v.id : `${v.id}/${view}/${id}`);
 function views(v, view, id) {
   const tab = (to, picture, words) => `<a class="button tab" id="to-${to}" href="#${viewAddress(v, view, to)}"${to === id ? ' aria-current="page"' : ''}>${picture}${safe(words)}</a>`;
   const tabs = v.fields.map((f) => tab(placeId(f.name), icon(f.icon), shortPlace(f.name))).join('') + tab('all', THREE, 'All');
   const other = (to, words) => `<a class="button" href="#${viewAddress(v, to, id)}"${to === view ? ' aria-current="page"' : ''}>${words}</a>`;
-  return `${bar(safe(v.name), '', `<div class="jumps">${tabs}</div>`)}<div class="panel"><nav class="views" aria-label="View">${other('list', 'List')}${other('chart', `${TREE}Growth chart`)}</nav>`;
+  return `${bar(safe(v.name), '', `<div class="jumps">${tabs}</div>`)}<div class="upper"><nav class="views" aria-label="View">${other('list', 'List')}${other('chart', `${TREE}Growth chart`)}</nav>`;
 }
 const notOn = (v) => bar(`This field is not on ${safe(v.name)}.`, backTo(v.id, v.name));
 
@@ -198,7 +198,7 @@ function versionPage(v, id = 'all') {
     ? `<section class="apart"><h2>Cannot breed</h2><p>You can raise this one, but it cannot breed with other adults.</p><div class="cards">${card(v.cannotBreed)}</div></section>`
     : '';
   return `${views(v, 'list', id)}
-    ${howMany(adultsOf(v), [v.id])}${FILTER}
+    ${howMany(adultsOf(v), [v.id])}${FILTER}</div><div class="panel">
     <p class="count">${many}. ${TOGETHER}</p>${hint()}
     ${fields.join('')}
     ${apart}<p class="nobody" role="status"></p></div>`;
@@ -308,6 +308,10 @@ let drawnAt = '';
 let brought = null;
 function show(address) {
   drawnAt = address;
+  if (brought?.address === address) {
+    takeIn(address);
+    return;
+  }
   const [first, second, third] = address.split('/');
   const land = first === 'field' ? lands.find((l) => placeId(l.f.name) === second) : undefined;
   const v = land ? land.v : TAMA.versions.find((x) => x.id === first);
@@ -322,15 +326,10 @@ function show(address) {
   else if (v && second === 'list') page = versionPage(v, third || undefined);
   else if (v) page = second ? lifePage(v, second, from) : versionPage(v);
   document.getElementById('page').innerHTML = page;
-  if (brought?.address === address) {
-    cleanSwipe();
-    document.querySelector('.panel').replaceWith(brought.panel);
-  } else {
-    brought = null;
-    if (sliding || swipe) cleanSwipe();
-    // First of all, as older Safari keeps the height and tilt a move has when the page is first measured.
-    liven();
-  }
+  brought = null;
+  if (sliding || swipe) cleanSwipe();
+  // First of all, as older Safari keeps the height and tilt a move has when the page is first measured.
+  liven();
   // One name on the card of the young forms, before the width is noted: a shorter page can lose its scrollbar.
   showPick(0);
   showLook();
@@ -341,6 +340,25 @@ function show(address) {
   playFields();
   soften();
   fetchAhead(address);
+  drawAhead();
+}
+// A swipe has brought another field of the same version. The bar and the upper parts stay, and only lead elsewhere now.
+function takeIn(address) {
+  const before = panelNow();
+  cleanSwipe();
+  before.remove();
+  const tabs = [...document.querySelectorAll('.top .tab')];
+  for (const t of tabs) {
+    if (t.getAttribute('href') === `#${address}`) t.setAttribute('aria-current', 'page');
+    else t.removeAttribute('aria-current');
+  }
+  const [id, , which = 'all'] = address.split('/');
+  const v = TAMA.versions.find((x) => x.id === id);
+  document.querySelectorAll('.views a').forEach((a, i) => { a.href = `#${viewAddress(v, i ? 'chart' : 'list', which)}`; });
+  arrangeCharts();
+  soften();
+  fetchAhead(address);
+  drawAhead();
 }
 
 // What comes into view pops up, see style.css: all of a new page, or only what a button shows on this one.
@@ -555,19 +573,24 @@ const roomy = matchMedia('(min-width: 1000px)');
 const pageWidth = () => document.documentElement.clientWidth;
 let field = 0;
 let width = 0;
-function arrangeCharts() {
-  width = pageWidth();
-  const charts = document.querySelector('.charts');
-  for (const plant of document.querySelectorAll('.plant')) {
-    // While a finger swipes, one chart and all three can be there together.
-    const among = Boolean(plant.closest('.charts'));
-    plant.classList.toggle('across', roomy.matches && !among);
-    plant.classList.toggle('rows', roomy.matches && among);
+// The panel one sees. On a touch screen the ones next to it lie there too, see drawAhead().
+const panelNow = () => document.querySelector('.panel:not(.beside)');
+const chartsNow = () => (panelNow() ?? document).querySelector('.charts');
+// Next is the panel of a field beside this one.
+function arrangeCharts(next) {
+  if (!next) width = pageWidth();
+  const part = next ?? panelNow() ?? document;
+  const charts = part.querySelector('.charts');
+  for (const plant of part.querySelectorAll('.plant')) {
+    plant.classList.toggle('across', roomy.matches && !charts);
+    plant.classList.toggle('rows', roomy.matches && Boolean(charts));
     plant.classList.toggle('columns', !roomy.matches);
   }
   // All three use the whole width of the window.
-  if (!document.querySelector('.beside')) document.body.classList.toggle('broad', Boolean(charts));
-  placeLamp();
+  if (!next) {
+    document.body.classList.toggle('broad', Boolean(charts));
+    placeLamp();
+  }
   if (!charts) return;
   // The keyboard can move what is wider than the page.
   if (roomy.matches) charts.removeAttribute('tabindex');
@@ -584,7 +607,7 @@ function arrangeCharts() {
   evenOut(plants.map((p) => p.querySelector('h2')));
   for (let i = 0; i < 4; i += 1) evenOut(plants.map((p) => p.querySelectorAll('.meals')[i]));
   // The tile of Bbmarutchi lies across all three, between the charts and the foods, which leave it the room.
-  const tile = document.querySelector('.outsider');
+  const tile = part.querySelector('.outsider');
   if (!tile) return;
   for (const p of plants) p.querySelector('.foods').style.marginTop = `${tile.offsetHeight + 28}px`;
   tile.style.top = `${grids[0].getBoundingClientRect().bottom - tile.parentNode.getBoundingClientRect().top + 14}px`;
@@ -596,20 +619,20 @@ function evenOut(parts) {
   for (const p of parts) p.style.minHeight = `${tallest}px`;
 }
 function watchField() {
-  const charts = document.querySelector('.charts');
+  const charts = chartsNow();
   // While the device turns, the page scrolls by itself. The field from before counts then. Where all three fit, none is the one.
   if (!charts || roomy.matches || width !== pageWidth()) return;
   const box = charts.getBoundingClientRect();
   field = Math.max(0, [...charts.children].filter((p) => p.getBoundingClientRect().left < box.left + box.width / 2).length - 1);
 }
 function showField() {
-  const charts = document.querySelector('.charts');
+  const charts = chartsNow();
   const part = charts?.children[field];
   if (part && !roomy.matches) charts.scrollLeft = part.offsetLeft - charts.firstElementChild.offsetLeft;
 }
 // After a turn the page is another one, so the field is shown from its top.
 function showFieldAnew() {
-  document.querySelector('.charts')?.scrollIntoView();
+  chartsNow()?.scrollIntoView();
   showField();
 }
 addEventListener('scroll', watchField, true);
@@ -619,6 +642,7 @@ function keepWidth() {
   arrangeCharts();
   showField();
   keepPick();
+  drawAhead();
 }
 addEventListener('resize', keepWidth);
 roomy.addEventListener('change', () => {
@@ -771,16 +795,17 @@ addEventListener('pointerdown', (event) => {
   letGo();
   const card = event.target.closest?.('#page a[data-who]');
   if (!card || event.button !== 0 || !event.isPrimary) return;
-  hold = { card, x: event.clientX, y: event.clientY };
+  hold = { card, x: event.clientX, y: event.clientY, finger: event.pointerType !== 'mouse' };
   card.classList.add('pressed');
-  hold.timer = setTimeout(() => {
-    const held = hold;
-    letGo();
-    if (!held.card.isConnected) return;
-    noClick = true;
-    openMenu(held);
-  }, HOLD);
+  hold.timer = setTimeout(heldLong, HOLD);
 });
+function heldLong() {
+  const held = hold;
+  letGo();
+  if (!held?.card.isConnected) return;
+  noClick = true;
+  openMenu(held);
+}
 addEventListener('pointermove', ({ clientX: x, clientY: y }) => {
   // A finger that moves before the menu is there scrolls or swipes.
   if (hold && Math.hypot(x - hold.x, y - hold.y) > 10) letGo();
@@ -795,9 +820,13 @@ addEventListener('pointerup', () => {
   closeMenu();
   if (over) markOne(over, who, on);
 });
+// Android takes the finger over after a long press, and nothing more is heard of it then. The menu stays, and a tap picks a part.
 addEventListener('pointercancel', () => {
   letGo();
-  if (menu) closeMenu();
+  if (!menu) return;
+  menu.moved = false;
+  menu.over = '';
+  menu.box.querySelectorAll('.over').forEach((p) => p.classList.remove('over'));
 });
 // A click of the keyboard has no pointer before it and always counts.
 addEventListener('click', (event) => {
@@ -808,7 +837,16 @@ addEventListener('click', (event) => {
 }, true);
 // While the menu is there the page does not scroll, and the phone's own menu for links stays away.
 document.addEventListener('touchmove', (event) => { if (menu && event.cancelable) event.preventDefault(); }, { passive: false });
-document.addEventListener('contextmenu', (event) => { if (menu || (hold && event.pointerType !== 'mouse')) event.preventDefault(); });
+document.addEventListener('contextmenu', (event) => {
+  if (!menu && !hold?.finger) {
+    // The browser shows its own menu to a mouse.
+    letGo();
+    return;
+  }
+  event.preventDefault();
+  // The phone's long press can be shorter than the one here.
+  if (!menu) heldLong();
+});
 document.addEventListener('dragstart', (event) => { if (event.target.closest?.('[data-who]')) event.preventDefault(); });
 document.addEventListener('keydown', ({ key }) => { if (key === 'Escape' && menu) closeMenu(); });
 addEventListener('hashchange', () => {
@@ -821,29 +859,97 @@ addEventListener('hashchange', () => {
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let swipe = null;
 let sliding = false;
+// The panel of another field of the version. It is not part of the page yet.
+function drawPanel(address) {
+  const [id, view, which] = address.split('/');
+  const v = TAMA.versions.find((x) => x.id === id);
+  const there = document.createElement('div');
+  there.innerHTML = view === 'chart' ? chartPage(v, which) : versionPage(v, which);
+  const panel = there.querySelector('.panel');
+  liven(panel);
+  return panel;
+}
+// Lays a panel over this one, where nobody sees or reaches it. Only a screen of it counts, so that the page gets no longer by it.
+function layBeside(next) {
+  next.classList.add('beside');
+  next.inert = true;
+  next.setAttribute('aria-hidden', 'true');
+  putBeside(next, panelNow().offsetTop);
+  panelNow().after(next);
+  showMarks();
+  arrangeCharts(next);
+  soften();
+}
+// It ends where the page ends, so that the page gets no longer.
+function putBeside(next, top) {
+  // All three charts use more of a wide window than other pages, see .broad.
+  const wide = Math.min(pageWidth(), next.querySelector('.charts') ? 1840 : 1160);
+  const edge = parseFloat(getComputedStyle(document.getElementById('page')).paddingLeft);
+  const end = Math.max(document.body.offsetHeight, document.documentElement.clientHeight);
+  const high = Math.min(Math.max(innerHeight, screen.height), end - top);
+  Object.assign(next.style, { top: `${top}px`, left: `${(pageWidth() - wide) / 2 + edge}px`, width: `${wide - 2 * edge}px`, height: `${high}px` });
+}
+// Laying out and painting a page takes a phone longer than a finger waits. So the fields next to this one lie there ready, drawn
+// while nothing else is going on. Only a finger swipes, so other devices do without.
+const ready = new Map();
+let drawing = 0;
+function drawAhead() {
+  drawing += 1;
+  const turn = drawing;
+  for (const panel of ready.values()) panel.remove();
+  ready.clear();
+  // An older browser without inert would let the keyboard in there. It draws the next page when the finger comes.
+  if (!navigator.maxTouchPoints || !('inert' in HTMLElement.prototype) || still.matches || !panelNow()) return;
+  const tabs = [...document.querySelectorAll('.top .tab')];
+  const now = tabs.findIndex((t) => t.matches('[aria-current]'));
+  const todo = [tabs[now + 1], tabs[now - 1]].filter(Boolean).map((t) => t.getAttribute('href').slice(1));
+  // Not longer than a second, as a phone can be busy for long.
+  const quiet = (what) => (window.requestIdleCallback ? requestIdleCallback(what, { timeout: 1000 }) : setTimeout(what, 200));
+  const work = () => {
+    if (turn !== drawing) return;
+    // A finger on the page goes first.
+    if (swipe || sliding || hold || menu) {
+      setTimeout(() => quiet(work), 300);
+      return;
+    }
+    const address = todo.shift();
+    if (!address) return;
+    const next = drawPanel(address);
+    ready.set(address, next);
+    layBeside(next);
+    quiet(work);
+  };
+  quiet(work);
+}
+// What lies ready follows the page when that gets longer or shorter, or starts at another height.
+function followPage() {
+  if (swipe?.on || sliding || !panelNow()) return;
+  for (const next of ready.values()) putBeside(next, panelNow().offsetTop);
+}
+if (window.ResizeObserver) new ResizeObserver(followPage).observe(document.body);
+addEventListener('resize', followPage);
 // The part that moves, and for each side how to draw what lies there and what to do when it has arrived.
 function swipeParts() {
-  const panel = document.querySelector('.panel');
+  const panel = panelNow();
   const tabs = [...document.querySelectorAll('.top .tab')];
   if (panel) {
     const now = tabs.findIndex((t) => t.matches('[aria-current]'));
     const to = (tab) => tab && {
       draw() {
         const address = tab.getAttribute('href').slice(1);
-        const [id, view, which] = address.split('/');
-        const v = TAMA.versions.find((x) => x.id === id);
-        const there = document.createElement('div');
-        there.innerHTML = view === 'chart' ? chartPage(v, which) : versionPage(v, which);
-        const next = there.querySelector('.panel');
-        panel.after(next);
-        liven(next);
-        showMarks();
+        const next = ready.get(address) ?? drawPanel(address);
+        if (!next.isConnected) layBeside(next);
+        // Right below the bar, also when somebody has scrolled down.
+        putBeside(next, Math.max(panel.offsetTop, scrollY + swipe.bar));
         return { next, address };
       },
       // It stays where it is until the new page takes it in, see show().
       arrive({ next, address }) {
-        for (const part of ['', ' field', ' width']) delete places[`${address}${part}`];
+        for (const part of [' field', ' width']) delete places[`${address}${part}`];
+        // Where the upper parts are in view they stay so. Else the new page has its top right below the bar.
+        places[address] = Math.min(scrollY, panel.offsetTop - swipe.bar);
         brought = { address, panel: next };
+        ready.delete(address);
         location.hash = `#${address}`;
       },
     };
@@ -853,7 +959,13 @@ function swipeParts() {
   if (!doors.length || !narrow.matches) return null;
   const now = doors.findIndex((d) => d.matches('.chosen'));
   const to = (door) => door && {
-    draw: () => ({ next: door }),
+    draw() {
+      const now = doors.find((d) => d.matches('.chosen'));
+      Object.assign(door.style, { top: `${Math.max(now.offsetTop, scrollY + swipe.bar)}px`, left: `${now.offsetLeft}px`, width: `${now.offsetWidth}px` });
+      door.classList.add('beside');
+      soften();
+      return { next: door };
+    },
     arrive() {
       places.way = door.id;
       cleanSwipe();
@@ -866,16 +978,26 @@ const slideTo = (x) => {
   swipe.parts.moving.style.transform = `translate3d(${x}px, 0, 0)`;
   if (swipe.there) swipe.there.next.style.transform = `translate3d(${x + swipe.side * swipe.width}px, 0, 0)`;
 };
+// A panel that lies ready goes back to where nobody sees it, any other one goes.
 function takeAway() {
   if (!swipe.there) return;
-  const { next } = swipe.there;
-  next.classList.remove('beside');
-  next.removeAttribute('style');
-  if (next.matches('.panel')) next.remove();
+  const { next, address } = swipe.there;
+  next.classList.remove('comes');
+  next.style.transform = '';
+  next.style.transition = '';
+  if (next.matches('.door')) clearBeside(next);
+  else if (ready.get(address) !== next) next.remove();
+  else putBeside(next, swipe.parts.moving.offsetTop);
   swipe.there = null;
   swipe.way = null;
 }
-// Puts the next page beside this one, with its top right below the bar.
+function clearBeside(next) {
+  next.classList.remove('beside', 'comes');
+  next.inert = false;
+  next.removeAttribute('aria-hidden');
+  next.removeAttribute('style');
+}
+// Shows the next page beside this one.
 function bringNext(side) {
   if (swipe.side === side) return;
   takeAway();
@@ -884,23 +1006,13 @@ function bringNext(side) {
   if (!way) return;
   swipe.way = way;
   swipe.there = way.draw();
-  const { next } = swipe.there;
-  const { moving } = swipe.parts;
-  // All three charts use more of a wide window than other pages, see .broad.
-  const main = document.getElementById('page');
-  const wide = next.matches('.panel') ? Math.min(pageWidth(), next.querySelector('.charts') ? 1840 : 1160) : main.offsetWidth;
-  const edge = parseFloat(getComputedStyle(main).paddingLeft);
-  Object.assign(next.style, { top: `${Math.max(moving.offsetTop, scrollY + swipe.bar)}px`, left: `${(pageWidth() - wide) / 2 + edge}px`, width: `${wide - 2 * edge}px` });
-  next.classList.add('beside');
-  arrangeCharts();
-  soften();
+  swipe.there.next.classList.add('comes');
 }
 function cleanSwipe() {
   document.documentElement.classList.remove('sliding');
   // What has arrived is taken in by show(), anything else that was brought goes.
   if (swipe && brought) {
-    brought.panel.classList.remove('beside');
-    brought.panel.removeAttribute('style');
+    clearBeside(brought.panel);
   } else if (swipe) takeAway();
   swipe?.parts.moving.removeAttribute('style');
   swipe = null;
@@ -926,7 +1038,7 @@ document.addEventListener('touchstart', (event) => {
   if (event.touches.length > 1 || finger.clientX < 24 || finger.clientX > pageWidth() - 24 || (window.visualViewport?.scale ?? 1) > 1.01) return;
   if (event.target.closest?.('.charts, .swipe, .top, dialog, footer, #bottom')) return;
   const parts = swipeParts();
-  if (parts) swipe = { parts, x: finger.clientX, y: finger.clientY, width: pageWidth(), bar: document.querySelector('.top')?.offsetHeight ?? 0, on: false, side: 0, dx: 0, speed: 0, last: [finger.clientX, event.timeStamp] };
+  if (parts) swipe = { parts, x: finger.clientX, y: finger.clientY, width: pageWidth(), bar: document.querySelector('.top')?.offsetHeight ?? 0, on: false, side: 0, dx: 0, lead: 0, speed: 0, last: [finger.clientX, event.timeStamp] };
 }, { passive: true });
 document.addEventListener('touchmove', (event) => {
   if (!swipe || sliding) return;
@@ -941,6 +1053,14 @@ document.addEventListener('touchmove', (event) => {
     if (Math.abs(dx) < 10) return;
     swipe.on = true;
     document.documentElement.classList.add('sliding');
+    event.preventDefault();
+    // The page starts to move from here on, and does not jump after the finger.
+    Object.assign(swipe, { x: finger.clientX, lead: dx, last: [finger.clientX, event.timeStamp], speed: dx / Math.max(event.timeStamp - swipe.last[1], 16) });
+    if (!still.matches) {
+      bringNext(dx < 0 ? 1 : -1);
+      slideTo(0);
+    }
+    return;
   }
   event.preventDefault();
   const passed = event.timeStamp - swipe.last[1];
@@ -962,7 +1082,7 @@ function swipeDone(event) {
   }
   // A finger that rested before it let go does not throw the page any further.
   const speed = event.timeStamp - swipe.last[1] > 80 ? 0 : swipe.speed;
-  const reach = swipe.dx + speed * 180;
+  const reach = swipe.dx + swipe.lead + speed * 180;
   const far = event.type === 'touchend' && Math.abs(reach) > swipe.width / 3;
   if (still.matches && far) bringNext(reach < 0 ? 1 : -1);
   const { side, there } = swipe;
@@ -1086,6 +1206,7 @@ async function fetchAhead(address) {
   // From the welcome page it goes on with the devices somebody has.
   if (!address) fields = TAMA.versions.filter((v) => hasDevice(v.id)).slice(0, 2).flatMap((v) => v.fields);
   const waits = () => [...document.querySelectorAll('#page img.coming')].some((i) => {
+    if (i.closest('.beside')) return false;
     const box = i.getBoundingClientRect();
     return box.width > 0 && box.bottom > 0 && box.top < innerHeight;
   });
@@ -1114,7 +1235,7 @@ try {
 function remember(address) {
   places[address] = scrollY;
   places[`${address} width`] = width;
-  if (document.querySelector('.charts')) places[`${address} field`] = field;
+  if (chartsNow()) places[`${address} field`] = field;
 }
 function keepPlace() {
   remember(shown);
@@ -1169,7 +1290,7 @@ function goTo(address, from, isLife, link) {
   // A life opened with a click starts at the top.
   if (from !== null || history.scrollRestoration === 'manual') scrollTo(0, from !== null && isLife ? 0 : places[address] ?? 0);
   // The field of the character you came from, or the one that was in view.
-  const charts = document.querySelector('.charts');
+  const charts = chartsNow();
   const own = charts ? [...charts.children].indexOf(link?.closest('.plant')) : -1;
   field = own >= 0 ? own : places[`${address} field`] ?? 0;
   const before = places[`${address} width`];

@@ -40,6 +40,7 @@ ul { padding-left: 20px; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; background: linear-gradient(var(--shine), #fff0 55%) var(--cap); color: var(--on-cap); font-size: inherit; font-weight: 600; line-height: 1.15; text-align: center; text-decoration: none; border: 2px solid #ffffffb0; box-shadow: 0 3px 0 var(--cap-edge); border-radius: 16px; padding: 4px 14px; cursor: pointer; transition: transform .15s, box-shadow .15s; }
 .version:active, .land:active, .everyone:active, .strip:active, a.card:active, .tile:active { transform: scale(.97); }
 /* A character that is held gives way until the menu comes. The phone does not open its own menu and marks no words. */
+a[data-who] .face { pointer-events: none; }
 a[data-who] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ease-out; }
 #menu { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; background: #33222c55; touch-action: none; animation: veil .2s; }
@@ -57,12 +58,18 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 #menu .over text { fill: #fff; }
 #menu .over svg { color: #fff; }
 /* The next page of a swipe lies beside this one, and nothing scrolls sideways by it. */
-.panel { display: flow-root; }
+.upper, .panel { display: flow-root; }
 /* The browser scrolls up and down there, and leaves the way to the sides to the app. The charts of All keep both. */
-.panel, .door { touch-action: pan-y pinch-zoom; }
-.zoomed .panel, .zoomed .door { touch-action: auto; }
+.upper, .panel, .door { touch-action: pan-y pinch-zoom; }
+.zoomed .upper, .zoomed .panel, .zoomed .door { touch-action: auto; }
 .sliding { overflow-x: hidden; }
-.beside { position: absolute; z-index: 1; }
+/* While the pages move, and on one that waits for its turn, nothing moves by itself. */
+.sliding .face, .sliding .star, .sliding .scene, .beside .face, .beside .star, .beside .scene { animation-play-state: paused; }
+.beside .card, .beside .plant { animation: none; }
+.beside { position: absolute; z-index: 1; overflow: hidden; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.beside.comes { opacity: 1; }
+.door.beside.comes { display: block; }
+@media (pointer: coarse) { .panel { will-change: transform; } }
 .button:active, .pick:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--cap-edge); }
 .top .jumps { display: flex; gap: 8px; flex: 0 1 auto; }
 .sign { width: 22px; height: 22px; flex: none; }
