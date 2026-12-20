@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readParadise } from '../scripts/read-wiki.mjs';
-import { dataFile, pictureReport } from '../scripts/import.mjs';
+import { checkPlaces, dataFile, pictureReport } from '../scripts/import.mjs';
 
 const read = (name) => readFileSync(new URL(`../source/${name}.txt`, import.meta.url), 'utf8');
 const list = read('character-list');
@@ -392,4 +392,45 @@ test('the import names the characters without a picture, and the files that are 
   assert.equal(pictureReport(data('a.webp'), ['a.webp', 'land-field.webp']), 'Characters without a picture on the wiki: none. Missing in images: none.');
   assert.equal(pictureReport(data(null), []), 'Characters without a picture on the wiki: Madeuptchi. Missing in images: land-field.webp.');
   assert.equal(pictureReport(data('a.webp'), null), 'Characters without a picture on the wiki: none. There is no images folder, so the app shows drawings.');
+});
+
+// What people mark is saved under the version and the character, such as pink-land/meowtchi. No place may get lost or change unseen.
+const source = (f) => JSON.parse(readFileSync(new URL(`../source/${f}.json`, import.meta.url), 'utf8'));
+const renamed = (text, from, to) => text.replaceAll(from, to);
+
+test('every place of a character stands in the list of places, and none is gone from it', () => {
+  const { places, gone } = source('places');
+  assert.equal(places.length, 343);
+  assert.equal(new Set([...places, ...gone]).size, places.length + gone.length);
+  assert.ok(places.includes('pink-land/meowtchi') && places.includes('neon-planets/mimimimitchi'));
+  // Bbmarutchi cannot be marked.
+  assert.ok(!places.some((p) => p.endsWith('/bbmarutchi')));
+  assert.doesNotThrow(() => checkPlaces(data, source('places')));
+  const shown = readFileSync(new URL('../data.js', import.meta.url), 'utf8');
+  assert.doesNotThrow(() => checkPlaces(JSON.parse(shown.slice(shown.indexOf('{'), shown.lastIndexOf(';'))), source('places')));
+});
+
+test('the import stops when the wiki has renamed, lost or added a character, and names it', () => {
+  const now = (changed) => () => checkPlaces(readParadise(changed, article, items), source('places'));
+  assert.throws(now(renamed(list, 'Meowtchi', 'Nyantchi')), (e) => /Missing[^\n]*pink-land\/meowtchi/.test(e.message) && /New[^\n]*pink-land\/nyantchi/.test(e.message) && e.message.includes('same-as.json'));
+  const { places, gone } = source('places');
+  assert.throws(() => checkPlaces(data, { places: places.filter((p) => p !== 'jade-forest/mametchi'), gone }), /New[^\n]*jade-forest\/mametchi/);
+  assert.throws(() => checkPlaces(data, { places: [...places, 'jade-forest/oldtchi'], gone }), /Missing[^\n]*jade-forest\/oldtchi/);
+  assert.doesNotThrow(() => checkPlaces(data, { places, gone: [...gone, 'jade-forest/oldtchi'] }));
+  // One that came back belongs into the list again.
+  assert.throws(() => checkPlaces(data, { places: places.filter((p) => p !== 'jade-forest/mametchi'), gone: ['jade-forest/mametchi'] }), /jade-forest\/mametchi/);
+  assert.throws(() => checkPlaces(data, { places: [...places, places[0]], gone }), /twice[^\n]*pink-land/);
+});
+
+test('a renamed character or version keeps its old place when it stands in same-as', () => {
+  const other = renamed(list, 'Meowtchi', 'Nyantchi');
+  // The form of the tropics has the name in its own.
+  const same = { nyantchi: 'meowtchi', 'tropical-nyantchi': 'tropical-meowtchi' };
+  const after = readParadise(other, article, items, same);
+  assert.doesNotThrow(() => checkPlaces(after, source('places')));
+  const one = after.versions[0].fields[0].groups.flatMap((g) => g.adults).find((a) => a.id === 'meowtchi');
+  assert.equal(one.name, 'Nyantchi');
+  const toy = readParadise(list, renamed(article, 'Pink Land', 'Rose Land'), items, { 'rose-land': 'pink-land' });
+  assert.deepEqual([toy.versions[0].id, toy.versions[0].name], ['pink-land', 'Rose Land']);
+  assert.doesNotThrow(() => checkPlaces(toy, source('places')));
 });

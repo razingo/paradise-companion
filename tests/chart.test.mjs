@@ -64,7 +64,7 @@ test('the chart of the Land Field on Pink Land, read by hand from the wiki', asy
     'A type of food. 5 points make one icon. Only the newest 4 icons stay, and the type with the most of them counts',
     'Hunger filled to the top. 5+ means 5 times or more', 'Happiness filled to the top. 5+ means 5 times or more',
     'A care mistake: a call not answered within 15 minutes, counted from the kid stage on', 'Connect with another version',
-    'Prey. Cannot breed with a predator on one device', 'Predator. Cannot breed with a prey on one device',
+    'Prey. Cannot breed with a predator on one device', 'Predator. Cannot breed with a prey on one device', 'You have raised it',
   ]);
 });
 
@@ -502,4 +502,64 @@ test('a condition the wiki does not have or words in another way stands under th
     await browser.run('new Promise((r) => setTimeout(r, 300))');
     assert.deepEqual(await browser.run('[document.querySelectorAll("main .chart img").length, document.querySelectorAll("main .chart svg.cell").length > 10, document.querySelectorAll("main .chart svg.meal").length > 10]'), [0, true, true]);
   } finally { rmSync(copy, { recursive: true, force: true }); }
+});
+
+test('on All Bbmarutchi stands once, in one tile as wide as the three charts, between them and the foods', async () => {
+  for (const [width, height] of [[320, 568], [390, 844], [1000, 800], [1400, 900]]) {
+    await browser.size(width, height);
+    for (const version of ['pink-land', 'white-glacier', 'neon-planets']) {
+      await browser.open(`${page}#${version}/chart/all`);
+      const r = await browser.run(`(() => {
+        const box = (e) => e.getBoundingClientRect();
+        const all = (q) => [...document.querySelectorAll(q)];
+        const tile = document.querySelector('.outsider');
+        if (!tile) return { many: 0, inside: all('.early .aside').length };
+        const [t, charts] = [box(tile), box(document.querySelector('.charts'))];
+        const wide = innerWidth >= 1000;
+        return { many: all('.outsider, .early .aside').length, inside: all('.early .aside').length, words: tile.innerText.includes('Bbmarutchi') && tile.innerText.includes('Cannot breed'),
+          below: all('.chart').every((c) => box(c).bottom <= t.top), above: all('.charts .foods').every((f) => box(f).top >= t.bottom), close: t.top - box(all('.chart')[0]).bottom < 30,
+          wide: wide ? Math.abs(t.width - charts.width) < 2 : t.width > document.documentElement.clientWidth - 40, cut: tile.scrollWidth > tile.clientWidth };
+      })()`);
+      assert.deepEqual(r, version === 'neon-planets' ? { many: 0, inside: 0 } : { many: 1, inside: 0, words: true, below: true, above: true, close: true, wide: true, cut: false }, `${version} ${width}`);
+    }
+  }
+  // It stays where it is while one swipes to the next chart, and after the device was turned.
+  await browser.size(390, 844);
+  await browser.open(`${page}#pink-land/chart/all`);
+  const left = () => browser.run('document.querySelector(".outsider").getBoundingClientRect().left');
+  const before = await left();
+  await browser.run('document.querySelector(".charts").scrollLeft = 360; new Promise((r) => setTimeout(r, 100))');
+  assert.equal(await left(), before);
+  await browser.size(844, 390);
+  assert.ok(await browser.run('(() => { const t = document.querySelector(".outsider").getBoundingClientRect(); return [...document.querySelectorAll(".chart")].every((c) => c.getBoundingClientRect().bottom <= t.top) && [...document.querySelectorAll(".charts .foods")].every((f) => f.getBoundingClientRect().top >= t.bottom); })()'));
+  // The chart of one field keeps it.
+  await browser.open(`${page}#pink-land/chart/land-field`);
+  assert.equal(await browser.run('document.querySelectorAll(".early .aside").length'), 1);
+  await browser.size(1200);
+});
+
+test('a tap on the food sign above a young form leads to the table with its foods', async () => {
+  for (const [width, address] of [[390, '#pink-land/chart/land-field'], [390, '#pink-land/chart/all'], [1200, '#pink-land/chart/all'], [390, '#field/land-field/chart']]) {
+    await browser.size(width, 800);
+    // The soft way there is tried once, the others go at once.
+    await browser.stillness(address !== '#pink-land/chart/land-field');
+    await browser.open(page + address);
+    const many = await browser.run('document.querySelectorAll(".short").length');
+    assert.equal(many, address.endsWith('all') ? 12 : 4);
+    for (const i of address.endsWith('all') ? [0, 3, 5] : [0, 1, 2, 3]) {
+      const r = await browser.run(`(async () => {
+        scrollTo(0, 0);
+        const sign = document.querySelectorAll('.short')[${i}];
+        const plant = sign.closest('.plant');
+        sign.click();
+        // Until the page has come to rest.
+        for (let last = -1, n = 0; n < 200 && last !== scrollY; n += 1) { last = scrollY; await new Promise((r) => setTimeout(r, 60)); }
+        const table = document.activeElement; const b = table.getBoundingClientRect(); const bar = document.querySelector('.top').getBoundingClientRect().bottom;
+        return { table: table.matches('.meals'), same: table.closest('.plant') === plant, type: table.querySelector('.type').innerText.replace(/^most /, '').trim(), sign: sign.getAttribute('aria-label').replace(/^most /, ''), seen: b.top >= bar && b.top < innerHeight - 60, big: sign.offsetHeight >= 44 && sign.offsetWidth >= 44 };
+      })()`);
+      assert.deepEqual([r.table, r.same, r.type.toLowerCase(), r.seen, r.big], [true, true, r.sign.toLowerCase(), true, true], `${address} ${width} ${i}`);
+    }
+  }
+  await browser.stillness(false);
+  await browser.size(1200);
 });

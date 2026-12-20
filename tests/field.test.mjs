@@ -30,7 +30,8 @@ const idOf = (name) => name.toLowerCase().replaceAll(' ', '-');
 const words = (selector) => browser.run(`[...document.querySelectorAll(${JSON.stringify(selector)})].filter((e) => e.offsetHeight).map((e) => e.innerText.replace(/\\s+/g, ' ').trim())`);
 const here = () => browser.run('location.hash');
 const cards = () => browser.run('[...document.querySelectorAll(".card")].filter((c) => c.offsetHeight).map((c) => c.querySelector("b").innerText)');
-const pick = (role) => browser.run(`document.querySelector('[data-role="${role}"]').click()`);
+// The fourth button of the filter goes on with every tap.
+const pick = (role) => browser.run(`(() => { const b = document.querySelector('[data-sift="kind"]'); for (let i = 0; i < 4 && b.querySelector('.label').innerText !== ${JSON.stringify(role)}; i += 1) b.click(); })()`);
 
 test('each field and planet shows all its characters, the versions that have it and how many are prey, neutral or predator', async () => {
   await browser.size(1200);
@@ -39,7 +40,7 @@ test('each field and planet shows all its characters, the versions that have it 
     assert.deepEqual(await words('h1'), [name]);
     const on = await words('.on');
     assert.deepEqual([...on].sort(), versions.map((v, i) => (i === 0 && special ? `${v}, start` : v)).sort(), name);
-    assert.deepEqual(await words('.filter button'), [`All ${all}`, `Prey ${prey}`, `Neutral ${neutral}`, `Predator ${predator}`], name);
+    assert.deepEqual(await words('.filter button'), ['All', 'Favourites', 'Raised or missing', 'Any kind'], name);
     assert.equal((await cards()).length, all, name);
     assert.deepEqual((await words('.part h2')).filter((h) => h.startsWith('Special')), special ? [`Special character, only on ${versions[0]}`] : [], name);
     if (special) assert.ok((await cards()).includes(special), name);
@@ -48,8 +49,8 @@ test('each field and planet shows all its characters, the versions that have it 
       await pick(role);
       assert.equal((await cards()).length, many, `${name} ${role}`);
       assert.deepEqual(await words('.card .role'), role === 'Neutral' ? [] : Array(many).fill(role), `${name} ${role}`);
-      assert.deepEqual(await words('.nobody'), many ? [] : [`No ${role.toLowerCase()} on ${name}.`], `${name} ${role}`);
-      assert.deepEqual(await browser.run('[...document.querySelectorAll("[data-role]")].filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.role)'), [role]);
+      assert.deepEqual(await words('.nobody'), many ? [] : ['No character fits these buttons.'], `${name} ${role}`);
+      assert.deepEqual(await browser.run('[...document.querySelectorAll("[data-sift]")].filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.innerText.trim())'), [role]);
       // No headline stands over nothing.
       assert.ok(await browser.run('[...document.querySelectorAll(".part")].every((p) => !p.offsetHeight || [...p.querySelectorAll(".card")].some((c) => c.offsetHeight))'), name);
     }
@@ -266,8 +267,8 @@ test('an empty cell on the wiki is shown as a gap on the life, not as neutral', 
     await browser.open(`${url}#pink-land/meowtchi`);
     assert.ok((await words('.step'))[3].includes('Prey or predator: not on the wiki'));
     await browser.open(`${url}#field/land-field`);
-    assert.deepEqual(await words('.filter button'), ['All 17', 'Prey 2', 'Neutral 12', 'Predator 2']);
     await pick('Neutral');
+    assert.equal((await cards()).length, 12);
     assert.ok(!(await cards()).includes('Meowtchi'));
   } finally { rmSync(copy, { recursive: true, force: true }); }
 });

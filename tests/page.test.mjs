@@ -39,7 +39,7 @@ test('the welcome page has the name, a welcome and both ways in', async () => {
   const ways = await browser.run('[...document.querySelectorAll(".door")].map((d) => [d.querySelector("h2").innerText, [...d.querySelectorAll("nav a")].map((a) => a.innerText.trim())])');
   assert.deepEqual(ways, [
     ['Choose your device', ['Pink Land', 'Blue Water', 'Purple Sky', 'Jade Forest', 'Orange Tropics', 'White Glacier', 'Neon Planets']],
-    ['Check out a field or planet', ['Land Field', 'Water Field', 'Sky Field', 'Forest Field', 'Tropical Field', 'Ice Field', 'Cosmic Planet', 'New Tamagotchi Planet', 'Tamagotchi Planet']],
+    ['Check out a field or planet', ['All fields', 'Land Field', 'Water Field', 'Sky Field', 'Forest Field', 'Tropical Field', 'Ice Field', 'Cosmic Planet', 'New Tamagotchi Planet', 'Tamagotchi Planet']],
   ]);
 });
 
@@ -91,7 +91,9 @@ test('the place is kept when the tab is put aside, and when the browser allows n
   await browser.open(`${page}#blue-water`);
   await browser.run('scrollTo(0, 1500)');
   await browser.reload();
-  assert.equal(await browser.run('scrollY'), 1500);
+  // Without storage the browser does it by itself, and is off by a line at some heights.
+  const place = await browser.run('scrollY');
+  assert.ok(Math.abs(place - 1500) <= 25, String(place));
   await allow();
 });
 

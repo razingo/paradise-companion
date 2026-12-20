@@ -229,8 +229,9 @@ test('a page you go to pops up, the first one does not, and nothing has to wait 
 test('the filter and the two ways in pop up what they show, and the look changes softly', async () => {
   await browser.size(1200, 800);
   await browser.open(`${page}#field/land-field`);
-  await browser.run('document.querySelector("[data-role=Prey]").click()');
-  await browser.run('document.querySelector("[data-role=Neutral]").click()');
+  // The predators, and then the neutral ones.
+  await browser.run('document.querySelector("[data-sift=kind]").click()');
+  await browser.run('document.querySelector("[data-sift=kind]").click()');
   const r = await pops('.card');
   assert.ok(r.many === 13 && r.longest <= 400, JSON.stringify(r));
   await browser.size(390, 800);
@@ -251,9 +252,11 @@ test('the filter and the two ways in pop up what they show, and the look changes
 
 test('the filter moves the cards and not the picture of the field, also on the first page of a visit', async () => {
   await browser.open(`${page}#field/land-field`);
-  await browser.run('document.querySelector("[data-role=Prey]").click()');
+  // The tab still knows the picks of the test before.
+  await browser.run('document.querySelector("[data-sift=all]").click()');
+  await browser.run('document.querySelector("[data-sift=kind]").click()');
   assert.deepEqual([(await pops('.field')).many, (await pops('.card')).many > 0], [0, true]);
-  await browser.run('document.querySelector("[data-role=Neutral]").click()');
+  await browser.run('document.querySelector("[data-sift=kind]").click()');
   assert.deepEqual([(await pops('.field')).many, (await pops('.card')).many], [0, 13]);
 });
 
@@ -264,7 +267,7 @@ test('with less motion nothing pops up and nothing changes slowly', async () => 
     await browser.click(to);
     assert.equal(await browser.run('document.getAnimations().length'), 0, to);
   }
-  await browser.run('document.querySelector("[data-role=Prey]").click(); document.querySelector("#look").click()');
+  await browser.run('document.querySelector("[data-sift=kind]").click(); document.querySelector("#look").click()');
   assert.equal(await browser.run('document.getAnimations().length'), 0);
   await browser.run('localStorage.clear()');
   await browser.stillness(false);
@@ -312,6 +315,22 @@ test('every character bobs and every star twinkles in its own time', async () =>
   })()`);
   assert.equal(await browser.run('document.querySelectorAll("svg.face").length'), before.length);
   assert.deepEqual(await times('.face'), before);
+});
+
+test('no move of a character or a star is like the one before', async () => {
+  await browser.size(1200);
+  for (const [address, what, names] of [['#pink-land', '.face', ['--up', '--side', '--tilt', '--back']], ['', '.version .star', ['--glow', '--turn']]]) {
+    await browser.open(page + address);
+    const r = await browser.run(`(() => {
+      const e = document.querySelector('${what}');
+      const now = () => ${JSON.stringify(names)}.map((n) => e.style.getPropertyValue(n)).join();
+      const seen = new Set([now()]);
+      for (let i = 0; i < 5; i += 1) { e.dispatchEvent(new Event('animationiteration', { bubbles: true })); seen.add(now()); }
+      const times = [...document.querySelectorAll('${what}')].map((x) => parseFloat(getComputedStyle(x).animationDuration));
+      return { seen: seen.size, spread: Math.max(...times) - Math.min(...times) > 1 };
+    })()`);
+    assert.deepEqual(r, { seen: 6, spread: true }, what);
+  }
 });
 
 test('a star comes back at another place after each twinkle, stays on its button and keeps off the name', async () => {
