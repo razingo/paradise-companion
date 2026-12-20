@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 1.5.1: holding and swiping on Android
+
+- The menu for marking a character stays open on Android.
+- When you swipe from field to field, the buttons and numbers on top stay where they are, and only what is below them moves.
+- Swiping starts without a jump and no longer halts while the next field is drawn.
+
 ## Version 1.5.0: favourites and raised characters
 
 - Mark a character as a favourite or as raised: press and hold it, drag to a part of the menu and let go. The page of its life has buttons for both.
