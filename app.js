@@ -114,7 +114,7 @@ function startPage() {
   const places = lands.map(({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${face(f.kid)}<b>${safe(f.name)}</b></a>`).join('');
   return `<div class="corner">${LAMP}</div>
     <header class="hello"><h1 tabindex="-1">Paradise Companion</h1><p>Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.</p>${crowd()}${stars}</header>
-    <a class="strip" id="strip" href="#calendar">${strip()}</a>
+    <a class="strip" id="strip" href="#calendar"></a>
     <div class="switch"><button class="button" type="button" data-way="device">Your device</button><button class="button" type="button" data-way="place">Fields and planets</button></div>
     <div class="ways">
       <section class="door" id="device"><h2>Choose your device</h2><p class="hint">Tick the ones you have.</p><nav class="versions">${devices}</nav><p class="note" role="status"></p></section>

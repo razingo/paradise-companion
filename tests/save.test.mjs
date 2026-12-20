@@ -227,3 +227,119 @@ test('a tab that comes back into view shows what has been saved since', async ()
   await s.browser.run('document.dispatchEvent(new Event("visibilitychange")); new Promise((r) => setTimeout(r, 0)).then(() => queue)');
   assert.deepEqual(await s.ticked(), ['neon-planets']);
 });
+
+const ROOM = 'IDBObjectStore.prototype.put = window.real; 0';
+const comeBack = () => s.browser.run('document.dispatchEvent(new Event("visibilitychange")); new Promise((r) => setTimeout(r, 0)).then(() => queue)');
+
+test('what could not be written stays told when the tab comes back, and is written as soon as that works', async () => {
+  // The storage can be read, but has no room for a save.
+  await s.browser.run('window.real = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function (x, name) { if (name === "save-1") throw new DOMException("full", "QuotaExceededError"); return window.real.call(this, x, name); }; 0');
+  await s.press('[data-own="pink-land"]');
+  await comeBack();
+  assert.ok((await s.said('#device')).endsWith(NOT_SAVED));
+  assert.deepEqual(await s.ticked(), ['pink-land']);
+  await s.browser.run(ROOM);
+  await comeBack();
+  assert.deepEqual(await s.values(), { 'device/pink-land': true });
+  assert.doesNotMatch(await s.said('#device'), /does not let/);
+});
+
+test('a storage that never answers is told like one that is blocked', async () => {
+  const end = await s.browser.onEveryPage('IDBFactory.prototype.open = () => ({});');
+  try {
+    await s.browser.open(page);
+    await s.browser.run('document.querySelector("[data-own=pink-land]").click()');
+    await s.browser.run('new Promise((r) => { const t = setInterval(() => { if (document.querySelector(".note").textContent) { clearInterval(t); r(); } }, 50); setTimeout(r, 12000); })');
+    assert.ok((await s.said('#device')).endsWith(NOT_SAVED));
+    assert.deepEqual(await s.ticked(), ['pink-land']);
+  } finally { await end(); }
+});
+
+test('after deleting, the next tick ends the message, and the keyboard stays in the footer', async () => {
+  await s.press('[data-own="pink-land"]');
+  await s.press('[data-keep="delete"]');
+  await s.press('[data-keep="gone"]');
+  assert.equal(await s.browser.run('document.activeElement.dataset.keep'), 'export');
+  await s.press('[data-own="blue-water"]');
+  assert.doesNotMatch(await s.said('.foot'), /Deleted/);
+  assert.deepEqual(await s.values(), { 'device/blue-water': true });
+});
+
+test('a tick in the same moment as deleting is kept', async () => {
+  await s.press('[data-own="pink-land"]');
+  await s.press('[data-keep="delete"]');
+  await s.browser.run('(async () => { document.querySelector("[data-keep=gone]").click(); document.querySelector("[data-own=blue-water]").click(); await new Promise((r) => setTimeout(r, 0)); await queue; })()');
+  assert.deepEqual(await s.values(), { 'device/blue-water': true });
+  assert.deepEqual(await s.ticked(), ['blue-water']);
+});
+
+test('when a newer version has saved since, nothing is deleted and the app says so', async () => {
+  await s.press('[data-own="pink-land"]');
+  await s.press('[data-keep="delete"]');
+  await s.put('save-2', { anything: 1 });
+  await s.press('[data-keep="gone"]');
+  assert.doesNotMatch(await s.said('.foot'), /Deleted/);
+  assert.match(await s.said('#device'), /This save comes from a newer version of the app/);
+  assert.deepEqual((await s.keys()).filter((k) => k.startsWith('save-')), ['save-1', 'save-2']);
+});
+
+test('the calendar opens on the day of the next event, also when that is the birthday', async () => {
+  const end = await s.browser.clock('2026-03-01T08:00', 'Europe/Warsaw');
+  await s.put('save-1', saveOf({ birthday: entry('03-02', 5) }));
+  await s.browser.open(`${page}#calendar`);
+  await end();
+  assert.match(await s.said('.picked'), /^Monday 2 March Your birthday/);
+  assert.equal(await s.said('.day[aria-pressed="true"]'), '2');
+});
+
+test('when nothing could be deleted, a window says why on every page', async () => {
+  for (const [spoil, words] of [
+    [() => s.put('save-2', { anything: 1 }), /^This save comes from a newer version of the app\./],
+    [() => s.browser.run('IDBFactory.prototype.open = () => { throw new DOMException("no", "SecurityError"); }; 0'), /^This browser does not let the app save\./],
+  ]) {
+    await s.fresh();
+    await s.press('[data-own="pink-land"]');
+    await s.browser.open(`${page}#pink-land`);
+    await s.press('[data-keep="delete"]');
+    await spoil();
+    await s.press('[data-keep="gone"]');
+    assert.match(await s.said('dialog'), words);
+    assert.doesNotMatch(await s.said('.foot'), /Delete everything|Deleted/);
+  }
+});
+
+test('a slow deletion does not take the keyboard from where one has gone', async () => {
+  await s.press('[data-own="pink-land"]');
+  await s.press('[data-keep="delete"]');
+  await s.browser.run('(async () => { document.querySelector("[data-keep=gone]").click(); document.querySelector("#strip").focus(); await new Promise((r) => setTimeout(r, 0)); await queue; })()');
+  assert.equal(await s.browser.run('document.activeElement.id'), 'strip');
+});
+
+test('a storage that answers late loses nothing', async () => {
+  await s.put('save-1', saveOf({ 'device/neon-planets': entry(true, 5) }));
+  const end = await s.browser.onEveryPage(`{ const open = IDBFactory.prototype.open; window.wait = 4000;
+    IDBFactory.prototype.open = function (...a) { const made = open.apply(this, a); let f; made.addEventListener('success', () => setTimeout(() => f(), window.wait)); Object.defineProperty(made, 'onsuccess', { set(x) { f = x; } }); return made; }; }`);
+  try {
+    await s.browser.open(page);
+    await s.browser.run('document.querySelector("[data-own=pink-land]").click(); new Promise((r) => setTimeout(r, 500))');
+    await s.browser.run('window.wait = 0; queue.then(() => readAgain())');
+    assert.deepEqual(await s.values(), { 'device/neon-planets': true, 'device/pink-land': true });
+    assert.deepEqual((await s.ticked()).sort(), ['neon-planets', 'pink-land']);
+  } finally { await end(); }
+});
+
+test('on a slow storage a tap does what the box shows, and what is saved shows as soon as it is read', async () => {
+  await s.put('save-1', saveOf({ 'device/pink-land': entry(true, 5) }));
+  const end = await s.browser.onEveryPage(`{ const open = IDBFactory.prototype.open;
+    IDBFactory.prototype.open = function (...a) { const made = open.apply(this, a); let f; made.addEventListener('success', () => setTimeout(() => f(), 800)); Object.defineProperty(made, 'onsuccess', { set(x) { f = x; } }); return made; }; }`);
+  try {
+    await s.browser.open(page);
+    const box = 'document.querySelector("[data-own=pink-land]").getAttribute("aria-pressed")';
+    // Between the reading and the try of writing.
+    await s.browser.run('new Promise((r) => { const t = setInterval(() => { if (valueOf("device/pink-land")) { clearInterval(t); r(); } }, 5); setTimeout(r, 4000); })');
+    const before = await s.browser.run(box);
+    await s.press('[data-own="pink-land"]');
+    assert.equal((await s.values())['device/pink-land'], before !== 'true');
+    assert.equal(before, 'true');
+  } finally { await end(); }
+});

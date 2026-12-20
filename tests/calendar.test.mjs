@@ -227,3 +227,33 @@ test('every event has its picture, and a drawing where that is missing', async (
   assert.equal(Object.keys(r).length, 12);
   for (const [name, found] of Object.entries(r)) assert.deepEqual(found, [0, true], name);
 });
+
+test('a second that passes leaves the numbers of the countdown where they are', async () => {
+  // A press of the mouse that begins on a number and ends on another element is no click.
+  await openAt('2026-12-20T10:30', '');
+  const r = await browser.run('(async () => { const parts = [...document.querySelectorAll(".clock b")]; await new Promise((r) => setTimeout(r, 1300)); return [parts.length, parts.filter((p) => p.isConnected).length]; })()');
+  assert.deepEqual(r, [3, 3]);
+});
+
+test('nothing is drawn anew, and so read out again, when nothing has changed', async () => {
+  await openAt('2026-12-20T10:30');
+  const r = await browser.run(`(() => {
+    const before = ['.nextup', '.sheet', '.picked'].map((s) => document.querySelector(s));
+    showEvents();
+    const same = before.map((e) => e.isConnected);
+    document.querySelector('[data-leaf="1"]').click();
+    return { same, month: before[1].isConnected, day: before[2].isConnected, button: document.activeElement.getAttribute('aria-label'), live: document.querySelector('.picked').closest('[role=status]').id };
+  })()`);
+  assert.deepEqual(r, { same: [true, true, true], month: false, day: true, button: 'Month after January 2027', live: 'day' });
+});
+
+test('a day within something that lasts for weeks says so', async () => {
+  await openAt('2026-12-20T10:30');
+  assert.equal(await browser.run('document.querySelector(\'[data-day="2"]\').getAttribute("aria-label")'), '2 December: Santaclautchi in space');
+  assert.equal(await browser.run('document.querySelector(\'[data-day="26"]\').getAttribute("aria-label")'), '26 December');
+});
+
+test('an event of a whole day has no hour, also where the clocks change at midnight', async () => {
+  await openAt('2027-09-04T12:00', '#calendar', 'America/Santiago');
+  assert.match(await said('.nextup'), /^Next event Tomorrow, Sunday 5 September 0 days/);
+});

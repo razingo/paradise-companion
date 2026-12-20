@@ -66,19 +66,23 @@ const eventRow = (e, when = '') => `<li>${eventSign(e)}<div><b>${safe(e.name)}</
 const clock = (start, parts) => `<div class="clock" data-to="${start.getTime()}" data-parts="${parts}"></div>`;
 function fillClock(box) {
   let left = Math.max(0, Math.floor((box.dataset.to - Date.now()) / 1000));
-  const parts = [['day', 86400], ['h', 3600], ['min', 60], ['s', 1]].slice(0, box.dataset.parts).map(([word, seconds]) => {
+  const parts = [['day', 86400], ['h', 3600], ['min', 60], ['s', 1]].slice(0, box.dataset.parts);
+  if (!box.children.length) box.innerHTML = parts.map(() => '<span><b></b> <i></i></span>').join(' ');
+  // Only the words change. A number that goes away under a press of the mouse would take the click with it.
+  parts.forEach(([word, seconds], i) => {
     const many = Math.floor(left / seconds);
     left -= many * seconds;
-    return `<span><b>${many}</b> ${word === 'day' && many !== 1 ? 'days' : word}</span>`;
+    const [number, unit] = box.children[i].children;
+    number.textContent = many;
+    unit.textContent = word === 'day' && many !== 1 ? 'days' : word;
   });
-  box.innerHTML = parts.join(' ');
 }
 
 const myEvents = () => eventsFor(myDevices(), myBirthday());
 const headOf = (next) => `Next event${next.events.length > 1 ? 's' : ''}`;
-function startName(start, now) {
+function startName({ start, events }, now) {
   const near = sameDay(start, now) ? 'Today, ' : sameDay(start, dayAfter(now)) ? 'Tomorrow, ' : '';
-  return `${near}${dayName(start)}${start.getHours() ? `, ${hourName(start.getHours())}` : ''}`;
+  return `${near}${dayName(start)}${events[0].from ? `, ${hourName(events[0].from)}` : ''}`;
 }
 // The strip on the welcome page.
 function strip() {
@@ -89,10 +93,10 @@ function strip() {
 function soon() {
   const now = new Date();
   const next = nextUp(now, myEvents());
-  const until = ({ event, end }) => (event.until ? `until ${event.until} ${MONTHS[event.month - 1]}` : `today${event.to ? ` until ${hourName(end.getHours())}` : ''}`);
+  const until = ({ event }) => (event.until ? `until ${event.until} ${MONTHS[event.month - 1]}` : `today${event.to ? ` until ${hourName(event.to)}` : ''}`);
   const on = onNow(now, myEvents());
   const rows = next.events.map((e) => `<div class="one">${eventSign(e)}<div><h2>${safe(e.name)}</h2>${eventTag(e)}<p>${safe(e.text)}</p></div></div>`).join('');
-  return `<section class="nextup"><small>${headOf(next)}</small><p class="when">${startName(next.start, now)}</p>${clock(next.start, 4)}${rows}</section>
+  return `<section class="nextup"><small>${headOf(next)}</small><p class="when">${startName(next, now)}</p>${clock(next.start, 4)}${rows}</section>
     ${on.length ? `<section class="onnow"><h2>On now</h2><ul class="events">${on.map((r) => eventRow(r.event, until(r))).join('')}</ul></section>` : ''}`;
 }
 
@@ -108,38 +112,50 @@ function month() {
     const short = runs.filter((r) => !r.event.until);
     const look = `day${sameDay(date, now) ? ' today' : ''}${short.length < runs.length ? ' long-one' : ''}`;
     const words = [...short, ...runs.filter((r) => r.event.until)].map((r) => r.event.name).join(', ');
-    return `<button class="${look}" type="button" data-day="${i + 1}" aria-pressed="${sameDay(date, openDay)}" aria-label="${safe(`${i + 1} ${MONTHS[m]}${sameDay(date, now) ? ', today' : ''}${short.length ? `: ${words}` : ''}`)}"><span>${i + 1}</span><span class="marks">${short.map((r) => eventSign(r.event)).join('')}</span></button>`;
+    return `<button class="${look}" type="button" data-day="${i + 1}" aria-pressed="${sameDay(date, openDay)}" aria-label="${safe(`${i + 1} ${MONTHS[m]}${sameDay(date, now) ? ', today' : ''}${runs.length ? `: ${words}` : ''}`)}"><span>${i + 1}</span><span class="marks">${short.map((r) => eventSign(r.event)).join('')}</span></button>`;
   }).join('');
+  const turn = (by, words) => `<button class="button" type="button" data-leaf="${by}" aria-label="${words} ${MONTHS[m]} ${y}">${by < 0 ? ARROW : ARROW.replace('class="sign"', 'class="sign turned"')}</button>`;
+  return `<section class="sheet"><div class="leaf">${turn(-1, 'Month before')}<h2>${MONTHS[m]} ${y}</h2>${turn(1, 'Month after')}</div>
+      <div class="days"><div class="week" aria-hidden="true">${WEEK.map((w) => `<span>${w.slice(0, 2)}</span>`).join('')}</div>${'<i></i>'.repeat(weekday(openMonth))}${days}</div></section>`;
+}
+// The events of the day that was chosen.
+function chosenDay() {
   const hours = ({ event }) => (event.from ? (event.to ? `${hourName(event.from)} to ${hourName(event.to)}` : `at ${hourName(event.from)}`) : '');
   const runs = runsOn(openDay, myEvents());
-  const turn = (by, words) => `<button class="button" type="button" data-leaf="${by}" aria-label="${words}">${by < 0 ? ARROW : ARROW.replace('class="sign"', 'class="sign turned"')}</button>`;
-  return `<section class="sheet"><div class="leaf">${turn(-1, 'Month before')}<h2>${MONTHS[m]} ${y}</h2>${turn(1, 'Month after')}</div>
-      <div class="days"><div class="week" aria-hidden="true">${WEEK.map((w) => `<span>${w.slice(0, 2)}</span>`).join('')}</div>${'<i></i>'.repeat(weekday(openMonth))}${days}</div></section>
-    <section class="picked" role="status"><h2>${dayName(openDay)}</h2>${runs.length ? `<ul class="events">${runs.map((r) => eventRow(r.event, hours(r))).join('')}</ul>` : '<p>No event on this day.</p>'}</section>`;
+  return `<section class="picked"><h2>${dayName(openDay)}</h2>${runs.length ? `<ul class="events">${runs.map((r) => eventRow(r.event, hours(r))).join('')}</ul>` : '<p>No event on this day.</p>'}</section>`;
 }
 // Opens on this month, with the day of the next event, or today when that is in another month.
-function calendarPage() {
+function openOnNext() {
   const now = new Date();
   const { start } = nextUp(now, myEvents());
   openMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   openDay = start.getMonth() === now.getMonth() ? dayAfter(start, 0) : dayAfter(now, 0);
-  return `${bar('Calendar')}<div id="soon">${soon()}</div><div id="month">${month()}</div>${birthdayBox()}`;
+  showEvents();
+}
+// showEvents() fills it.
+function calendarPage() {
+  openOnNext();
+  return `${bar('Calendar')}<div id="soon"></div><div id="month"></div><div id="day" role="status"></div>${birthdayBox()}`;
 }
 
-// Draws again what depends on the moment, the devices and the birthday. The button in use stays in use.
+// Draws what depends on the moment, the devices and the birthday, where it has changed. The button in use stays in use.
 let turnsAt = 0;
 function showEvents() {
   const now = new Date();
   const draw = (id, inside) => {
     const box = document.getElementById(id);
     if (!box) return;
+    const html = inside();
+    if (box.drawn === html) return;
+    box.drawn = html;
     const { leaf: turned, day } = box.contains(document.activeElement) ? document.activeElement.dataset : {};
-    box.innerHTML = inside();
+    box.innerHTML = html;
     if (turned || day) box.querySelector(turned ? `[data-leaf="${turned}"]` : `[data-day="${day}"]`)?.focus({ preventScroll: true });
   };
   draw('strip', strip);
   draw('soon', soon);
   draw('month', month);
+  draw('day', chosenDay);
   runClocks();
   // Something starts or ends then, or today becomes yesterday.
   turnsAt = Math.min(nextUp(now, myEvents()).start, dayAfter(now), ...onNow(now, myEvents()).map((r) => r.end));

@@ -20,7 +20,7 @@ body { background: linear-gradient(160deg, var(--tint), var(--card) 45%, var(--t
 main, footer { max-width: 1160px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
 footer { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
 /* What depends on the save, until it has been read. */
-.waiting .versions, .waiting .strip, .waiting #soon, .waiting #month, .waiting #birthday, .waiting #kept { visibility: hidden; }
+.waiting .versions, .waiting .strip, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept { visibility: hidden; }
 a { color: var(--strong); }
 h1:focus, h2:focus { outline: none; }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -106,6 +106,7 @@ ul { padding-left: 20px; }
 .strip b, .events b, .nextup .when, .clock b { font-family: "Fredoka", "MPLUS Rounded 1c", system-ui, sans-serif; font-weight: 600; }
 .clock { display: flex; gap: 8px; }
 .clock span { flex: 1 1 0; max-width: 110px; padding: 6px 2px; background: #fffffff0; color: #33222c; border-radius: 14px; text-align: center; font-size: 13px; line-height: 1.2; }
+.clock i { font-style: normal; }
 .clock b { display: block; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .strip .clock { gap: 4px; }
 .strip .clock span { flex: none; min-width: 38px; padding: 4px 3px; background: var(--tint); color: inherit; font-size: 11px; }

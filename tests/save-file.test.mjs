@@ -230,3 +230,133 @@ test('a window gives the place of the keyboard back, and Escape cancels', async 
   assert.deepEqual(await s.browser.run('[document.querySelector("dialog[open]"), document.activeElement.dataset.keep]'), [null, 'import']);
   assert.deepEqual(await s.values(), {});
 });
+
+const NEWER = 'This save comes from a newer version of the app. Load the page again. If that does not help, you have opened an old copy of the app. Close';
+test('with a save of a newer version nothing is imported or exported, and the app says why', async () => {
+  await s.put('save-2', { anything: 1 });
+  await s.browser.open(page);
+  await s.bring(old);
+  assert.equal(await s.said('dialog'), NEWER);
+  await s.press('[data-keep="close"]');
+  await s.press('[data-keep="export"]');
+  assert.equal(await s.said('dialog'), NEWER);
+  await s.press('[data-keep="close"]');
+  // The storage fails after that. The save is still there, so nobody may say that there is nothing.
+  await s.browser.run(BLOCK);
+  await s.browser.run('document.dispatchEvent(new Event("visibilitychange")); new Promise((r) => setTimeout(r, 0)).then(() => queue)');
+  await s.press('[data-keep="export"]');
+  assert.equal(await s.said('dialog'), BLOCKED);
+  await s.press('[data-keep="close"]');
+  await s.browser.run('IDBFactory.prototype.open = window.realOpen; 0');
+  // It can also come while the window of an import is open.
+  await s.empty();
+  await s.browser.open(page);
+  await s.bring(old);
+  await s.put('save-2', { anything: 1 });
+  await s.press('[data-keep="yes"]');
+  assert.equal(await s.said('dialog'), NEWER);
+  assert.deepEqual(await s.keys(), ['save-2']);
+  assert.deepEqual(faults(s.browser), []);
+});
+
+test('an import that cannot be written says so, on every page', async () => {
+  await s.browser.open(`${page}#pink-land`);
+  await s.bring(old);
+  await s.browser.run(BLOCK);
+  await s.press('[data-keep="yes"]');
+  assert.match(await s.said('dialog'), /^Imported\. 4 things changed\. This browser does not let the app save\. What you tick or enter is gone when you close the page\. Undo the import Close$/);
+});
+
+const BLOCK = 'window.realOpen = IDBFactory.prototype.open; IDBFactory.prototype.open = () => { throw new DOMException("no", "SecurityError"); }; 0';
+const BLOCKED = 'This browser does not let the app save. What you tick or enter is gone when you close the page. Close';
+test('as long as the save could not be read, nothing is imported or exported, and afterwards the window names everything', async () => {
+  await s.put('save-1', saveOf({ birthday: entry('01-14', 5), 'device/pink-land': entry(true, 5) }));
+  const from = s.file(saveOf({ birthday: entry('', 9), 'device/pink-land': entry(false, 9), 'device/blue-water': entry(true, 9) }));
+  const end = await s.browser.onEveryPage(BLOCK);
+  try {
+    await s.browser.open(page);
+    await s.bring(from);
+    assert.equal(await s.said('dialog'), BLOCKED);
+    await s.press('[data-keep="close"]');
+    await s.press('[data-keep="export"]');
+    assert.equal(await s.said('dialog'), BLOCKED);
+    await s.press('[data-keep="close"]');
+  } finally { await end(); }
+  await s.browser.run('IDBFactory.prototype.open = window.realOpen; 0');
+  await s.bring(from);
+  assert.match(await s.said('dialog'), /New: Blue Water gets a tick Goes away: your birthday, 14 January Goes away: the tick of Pink Land Import Cancel$/);
+});
+
+test('a save that can be read but not written to can still be exported', async () => {
+  await s.browser.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: s.folder });
+  await s.put('save-1', saveOf({ 'device/pink-land': entry(true, 5) }));
+  const end = await s.browser.onEveryPage('IDBObjectStore.prototype.put = () => { throw new DOMException("full", "QuotaExceededError"); }; HTMLAnchorElement.prototype.click = function () { window.gave = this.download; };');
+  try {
+    await s.browser.open(page);
+    assert.deepEqual(await s.ticked(), ['pink-land']);
+    assert.match(await s.said('#device'), /does not let the app save/);
+    await s.press('[data-keep="export"]');
+    assert.match(await s.browser.run('window.gave'), /^paradise-save-/);
+  } finally { await end(); }
+});
+
+test('a press on the list while its import is being written does nothing', async () => {
+  await s.put('save-1', saveOf({ 'device/pink-land': entry(false, 9e12) }));
+  await s.browser.open(page);
+  await s.bring(s.file(saveOf({ 'device/pink-land': entry(true, 5), 'device/blue-water': entry(true, 5) })));
+  await s.browser.run('(async () => { const [yes, more] = ["yes", "older"].map((k) => document.querySelector(`[data-keep=${k}]`)); yes.click(); more.click(); await new Promise((r) => setTimeout(r, 0)); await queue; })()');
+  assert.match(await s.said('dialog'), /^Imported\. 1 thing changed\./);
+  assert.deepEqual(faults(s.browser), []);
+});
+
+test('a window gives the keyboard no other place when nothing had it before', async () => {
+  await s.browser.run('document.activeElement.blur()');
+  await s.bring(old);
+  await s.browser.run('document.querySelector("dialog [data-keep=close]").click()');
+  assert.equal(await s.browser.run('document.activeElement === document.body'), true);
+});
+
+test('two quick taps on Import are one import, and it can still be undone', async () => {
+  await s.bring(old);
+  await s.browser.run('(async () => { const b = document.querySelector("[data-keep=yes]"); b.click(); b.click(); await new Promise((r) => setTimeout(r, 0)); await queue; })()');
+  assert.match(await s.said('dialog'), /^Imported\. 4 things changed\./);
+  await s.press('[data-keep="undo"]');
+  assert.deepEqual(await s.values(), {});
+});
+
+test('a share sheet that never ends does not hold up the next tick', () => onIphone(async () => {
+  const end = await s.browser.onEveryPage(`Object.defineProperty(navigator, 'standalone', { get: () => true }); navigator.canShare = () => true; navigator.share = () => new Promise(() => {});`);
+  try {
+    await s.browser.open(page);
+    await s.press('[data-own="pink-land"]');
+    await s.browser.run('document.querySelector("[data-keep=export]").click()');
+    const wrote = await s.browser.run('(async () => { document.querySelector("[data-own=blue-water]").click(); return Promise.race([queue.then(() => true), new Promise((r) => setTimeout(() => r(false), 2000))]); })()');
+    assert.equal(wrote, true);
+    assert.deepEqual(await s.values(), { 'device/pink-land': true, 'device/blue-water': true });
+  } finally { await end(); }
+}));
+
+test('Export Save waits for a storage that is slow, and a tick ends its message', async () => {
+  await s.browser.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: s.folder });
+  await s.press('[data-keep="export"]');
+  assert.match(await s.said('.foot'), /There is nothing to export yet\./);
+  await s.press('[data-own="pink-land"]');
+  assert.doesNotMatch(await s.said('.foot'), /There is nothing to export yet/);
+  const end = await s.browser.onEveryPage(`{ const open = IDBFactory.prototype.open; window.slow = new Promise((r) => { window.goOn = r; });
+    IDBFactory.prototype.open = function (...a) { const made = open.apply(this, a); let f; made.addEventListener('success', () => slow.then(() => f())); Object.defineProperty(made, 'onsuccess', { set(x) { f = x; } }); return made; }; }`);
+  try {
+    await s.browser.open(page);
+    await s.browser.run('document.querySelector("[data-keep=export]").click(); goOn(); new Promise((r) => setTimeout(r, 300)).then(() => queue)');
+    assert.match(await s.said('.foot'), /You last used Export Save today\./);
+  } finally { await end(); }
+});
+
+test('after undoing in the footer the keyboard is still there', async () => {
+  await s.bring(old);
+  await s.press('[data-keep="yes"]');
+  await s.press('[data-keep="close"]');
+  await s.browser.run('document.querySelector(".foot [data-keep=undo]").focus()');
+  await s.press('.foot [data-keep="undo"]');
+  await s.press('dialog [data-keep="close"]');
+  assert.equal(await s.browser.run('document.activeElement.closest(".foot") !== null'), true);
+});

@@ -37,6 +37,8 @@ let here = {};
 let unread = [];
 // "blocked" when the browser does not let the app save, "newer" when a newer version has made the save.
 let trouble = '';
+// Whether the save has been read and this version knows it.
+let wasRead = false;
 
 const valueOf = (name) => {
   const entry = own(save.entries, name);
@@ -58,7 +60,13 @@ function openStorage() {
     if (leaving) throw new Error('On the way to the https address');
     const request = indexedDB.open(APP, 1);
     request.onupgradeneeded = () => request.result.createObjectStore('kept');
-    request.onsuccess = () => yes(request.result);
+    // Some browsers never answer at times. Then it counts as blocked.
+    let late = false;
+    setTimeout(() => {
+      late = true;
+      no(new Error('The storage did not answer'));
+    }, 3000);
+    request.onsuccess = () => (late ? request.result.close() : yes(request.result));
     request.onerror = () => no(request.error);
   });
 }
@@ -106,6 +114,7 @@ let queue = Promise.resolve();
 let unwritten = [];
 function takeOver(found) {
   trouble = found.newer ? 'newer' : '';
+  wasRead = !found.newer;
   ({ save, here, unread } = found.newer ? { ...found, save: blank() } : found);
   if (found.newer) unwritten = [];
   for (const edit of unwritten) edit(save, here);
@@ -123,7 +132,7 @@ async function write() {
       store.put(now.here, 'here');
       return now;
     });
-    unwritten = unwritten.slice(edits.length);
+    unwritten = unwritten.filter((edit) => !edits.includes(edit));
     takeOver(found);
     others?.postMessage('changed');
     // Asks the browser not to delete the save when it runs short of space. Nobody has to wait for the answer.
@@ -132,6 +141,7 @@ async function write() {
   showMine();
 }
 function change(edit) {
+  told = '';
   if (trouble !== 'newer') {
     edit(save, here);
     unwritten.push(edit);
@@ -143,15 +153,17 @@ function change(edit) {
 // Reads what is there, and tries whether the browser lets the app write.
 async function read() {
   try {
-    takeOver(await inStorage((store, kept) => {
-      const now = readAll(store, kept);
-      if (!now.newer) {
+    takeOver(await inStorage(readAll));
+    showMine();
+    if (wasRead) {
+      await inStorage((store) => {
         store.put(1, 'probe');
         store.delete('probe');
-      }
-      return now;
-    }));
+      });
+    }
   } catch { trouble = 'blocked'; }
+  // What could not be written before may work now.
+  if (trouble !== 'blocked') await write();
 }
 function readAgain() {
   queue = queue.then(read).then(showMine);
@@ -166,7 +178,10 @@ function startSave() {
   const ready = () => pageRoot.classList.remove('waiting');
   setTimeout(ready, 500);
   readAgain().then(() => {
-    if (!touched) putMineFirst();
+    if (!touched) {
+      putMineFirst();
+      openOnNext();
+    }
     ready();
   });
 }
@@ -239,6 +254,17 @@ const SAVE_PART = `<p class="save-head" id="keep-head">Your save</p><p class="hi
   ${choice('export', 'Export Save')}${choice('import', 'Import Save')}<input type="file" id="file" accept=".json,application/json,.txt,text/plain" hidden>`;
 const dateName = (date) => `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
 const things = (many) => `${many} thing${many === 1 ? '' : 's'}`;
+// What a window says after something that should have been saved.
+const outcome = (words) => (trouble === 'newer' ? `<p id="window-head">${NOTES.newer}</p>` : `${words}${trouble ? `<p>${NOTES[trouble]}</p>` : ''}`);
+const sayTrouble = () => openWindow(`<p id="window-head">${NOTES[trouble]}</p>${closing()}`);
+// Without the save nobody can say what an import would change or what belongs into a file.
+async function canWork() {
+  if (!wasRead) await readAgain();
+  if (wasRead) return true;
+  sayTrouble();
+  return false;
+}
+const closing = (words = 'Close') => `<div class="row">${choice('close', words)}</div>`;
 const imported = () => `<p><b>Imported.</b> ${things(here.undo.many)} changed.</p>${choice('undo', 'Undo the import')}`;
 function showKept() {
   const box = document.getElementById('kept');
@@ -274,10 +300,17 @@ function openWindow(inside) {
   else if (box.showModal) box.showModal();
   else box.setAttribute('open', '');
 }
+// For the keyboard, when the button that was pressed is gone and nothing else is in use.
+let undone = false;
+function toFooter() {
+  if (document.activeElement === document.body) document.querySelector('[data-keep="export"]').focus({ preventScroll: true });
+}
 function closeWindow() {
   const box = document.getElementById('window');
   if (box?.close) box.close();
   else box?.removeAttribute('open');
+  if (undone) toFooter();
+  undone = false;
 }
 
 // On an iPhone or iPad the browser may delete the save after a while, so the app says so before the first one.
@@ -315,14 +348,18 @@ const fileName = (kind) => {
   return `paradise-${kind}-${[now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-')}.json`;
 };
 function exportSave() {
+  // The share sheet only opens right after the tap, so nothing waits here when the save is there.
+  if (!wasRead) {
+    canWork().then((can) => { if (can) exportSave(); });
+    return;
+  }
   told = Object.keys(save.entries).length ? '' : 'nothing';
   showKept();
   if (told) return;
-  queue = Promise.all([exportFile({ ...save, saved: new Date().toISOString() }, fileName('save')), queue]).then(([done]) => {
-    if (!done) return undefined;
+  // Nothing waits for this: a share sheet can stay open for long.
+  exportFile({ ...save, saved: new Date().toISOString() }, fileName('save')).then((done) => {
     const now = Date.now();
-    unwritten.push((s, h) => { h.exported = now; });
-    return write();
+    if (done) change((s, h) => { h.exported = now; });
   });
 }
 
@@ -385,12 +422,16 @@ function showOffer() {
 }
 async function offer(file) {
   older = false;
+  if (!(await canWork())) return;
   offered = await readFile(file);
   if (offered.problem) openWindow(`<p id="window-head">${offered.problem}</p><div class="row">${choice('close', 'Close')}</div>`);
   else showOffer();
 }
 function importNow() {
+  // A second tap on the same button finds nothing to import any more.
+  if (!offered) return;
   const [file, all, now] = [offered, older, Date.now()];
+  offered = null;
   change((s, h) => {
     const undo = { before: {}, after: {}, many: 0 };
     for (const { name, theirs, from, wins } of compare(s.entries, file)) {
@@ -401,7 +442,7 @@ function importNow() {
       undo.many += 1;
     }
     h.undo = undo;
-  }).then(() => openWindow(`<div id="window-head">${imported()}</div><div class="row">${choice('close', 'Close')}</div>`));
+  }).then(() => openWindow(outcome(here.undo ? `<p id="window-head"><b>Imported.</b> ${things(here.undo.many)} changed.</p>` : '') + (trouble === 'newer' ? '' : choice('undo', 'Undo the import')) + closing()));
 }
 // Puts back what the import has changed, apart from what somebody has changed since.
 function undoImport() {
@@ -413,19 +454,33 @@ function undoImport() {
       else delete s.entries[name];
     }
     h.undo = null;
-  }).then(() => openWindow(`<p id="window-head"><b>Undone.</b> The import is taken back.</p><div class="row">${choice('close', 'Close')}</div>`));
+  }).then(() => {
+    openWindow(outcome('<p id="window-head"><b>Undone.</b> The import is taken back.</p>') + closing());
+    undone = true;
+  });
 }
 
 function deleteSave() {
+  // What somebody ticks from now on belongs to the new save.
+  const old = [...unwritten];
   queue = queue.then(async () => {
     try {
-      await inStorage((store, kept) => { if (!readAll(store, kept).newer) store.clear(); });
-      unwritten = [];
-      ({ save, here, unread } = { save: blank(), here: {}, unread: [] });
-      told = 'deleted';
+      const { newer } = await inStorage((store, kept) => {
+        const now = readAll(store, kept);
+        if (!now.newer) store.clear();
+        return now;
+      });
+      unwritten = unwritten.filter((edit) => !old.includes(edit));
+      takeOver({ newer, save: blank(), here: {}, unread: [] });
+      told = newer || unwritten.length ? '' : 'deleted';
       others?.postMessage('changed');
-    } catch { trouble = 'blocked'; }
+    } catch {
+      trouble = 'blocked';
+      told = '';
+    }
     showMine();
+    toFooter();
+    if (trouble) sayTrouble();
   });
 }
 
@@ -440,7 +495,11 @@ const PRESSED = {
   export: exportSave,
   import: () => document.getElementById('file').click(),
   unread: () => exportFile({ app: APP, unreadable: unread }, fileName('unreadable-save')),
-  older: () => { older = !older; showOffer(); },
+  older: () => {
+    if (!offered) return;
+    older = !older;
+    showOffer();
+  },
   yes: () => firstSave(importNow),
   undo: undoImport,
   delete: () => { told = 'delete'; showKept(); document.querySelector('[data-keep="no"]').focus(); },
@@ -458,8 +517,11 @@ const PRESSED = {
 document.addEventListener('click', ({ target }) => {
   const button = target.closest?.('[data-keep], [data-own]');
   if (!button) return;
-  if (button.dataset.own) firstSave(() => setDevice(button.dataset.own, !hasDevice(button.dataset.own)));
-  else PRESSED[button.dataset.keep]();
+  if (button.dataset.own) {
+    // The other way round from what the box shows, whatever has been read since.
+    const on = button.getAttribute('aria-pressed') !== 'true';
+    firstSave(() => setDevice(button.dataset.own, on));
+  } else PRESSED[button.dataset.keep]();
 });
 document.addEventListener('change', ({ target }) => {
   if (target.matches?.('#birthday select')) chooseBirthday(target);
