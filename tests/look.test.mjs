@@ -419,3 +419,95 @@ test('the bottom leads to the source and to the coffee page, and loads nothing f
   ]);
   assert.deepEqual(browser.requests.filter((u) => !/^(file|data|about):/.test(u)), []);
 });
+
+test('a tap leaves no coloured box of the browser on anything one can press', async () => {
+  for (const address of ['', '#calendar', '#pink-land', '#pink-land/chart/all', '#purple-sky/yayacorntchi']) {
+    await browser.open(page + address);
+    const coloured = await browser.run(`[...document.querySelectorAll('a, button, select, label')].filter((e) => getComputedStyle(e).webkitTapHighlightColor !== 'rgba(0, 0, 0, 0)').length`);
+    assert.equal(coloured, 0, address);
+  }
+});
+
+// The two links in the lower right corner.
+const corner = () => browser.run(`(() => {
+  const box = (e) => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
+  const links = [...document.querySelectorAll('#bottom .button')].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility === 'visible');
+  const pull = document.querySelector('.pull');
+  const main = document.querySelector('main').getBoundingClientRect();
+  return { links: links.map(box), pull: pull.getClientRects().length ? box(pull) : null, open: pull.getAttribute('aria-expanded'), page: main.right, width: document.documentElement.clientWidth, height: innerHeight,
+    words: links.map((l) => { const w = l.querySelector('.words'); return Number(getComputedStyle(w).opacity) > 0.9 && w.getBoundingClientRect().width > 60; }) };
+})()`);
+
+test('beside the page the two links stand in the lower right corner, and their words come like those of the lightbulb', async () => {
+  for (const width of [1320, 1700]) {
+    await browser.size(width);
+    for (const address of ['', '#calendar', '#pink-land']) {
+      await browser.open(page + address);
+      for (const down of [false, true]) {
+        if (down) await browser.run('scrollTo(0, document.documentElement.scrollHeight)');
+        const r = await corner();
+        const where = `${width} ${address} ${JSON.stringify(r)}`;
+        assert.equal(r.pull, null, where);
+        assert.equal(r.links.length, 2, where);
+        assert.ok(r.links.every((l) => l.width >= 44 && l.width < 50 && l.height >= 44 && l.left >= r.page - 1 && l.right <= r.width && l.bottom <= r.height), where);
+        assert.ok(r.height - Math.max(...r.links.map((l) => l.bottom)) < 30, where);
+        assert.deepEqual(r.words, [false, false], where);
+      }
+      for (const i of [0, 1]) {
+        await browser.run(`document.querySelectorAll('#bottom .button')[${i}].focus({ focusVisible: true }); new Promise((r) => setTimeout(r, 450))`);
+        const r = await corner();
+        assert.deepEqual(r.words, [i === 0, i === 1], `${width} ${address}`);
+      }
+      await browser.run('document.activeElement.blur()');
+    }
+  }
+  await browser.size(1200);
+});
+
+test('where there is no room beside the page, a small drawer in the corner holds the two links', async () => {
+  for (const [width, address] of [[320, ''], [390, '#calendar'], [820, '#pink-land'], [1200, ''], [1700, '#pink-land/chart/all']]) {
+    await browser.size(width, 700);
+    await browser.open(page + address);
+    const shut = await corner();
+    const where = `${width} ${address} ${JSON.stringify(shut)}`;
+    assert.deepEqual([shut.links.length, shut.open], [0, 'false'], where);
+    assert.ok(shut.pull.width >= 44 && shut.pull.height >= 44 && shut.width - shut.pull.right < 24 && shut.height - shut.pull.bottom < 24, where);
+    await browser.run('document.querySelector(".pull").click(); new Promise((r) => setTimeout(r, 300))');
+    const open = await corner();
+    assert.deepEqual([open.links.length, open.open, open.words], [2, 'true', [true, true]], where);
+    assert.ok(open.links.every((l) => l.left >= 0 && l.right <= open.width && l.top >= 0 && l.bottom <= open.pull.top && l.height >= 44), where);
+    // A press beside it, or Escape, closes it again.
+    await browser.run('document.querySelector("h1").click()');
+    assert.equal((await corner()).links.length, 0, where);
+    await browser.run('document.querySelector(".pull").click(); document.querySelector("#bottom .button").focus()');
+    for (const type of ['rawKeyDown', 'keyUp']) await browser.send('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    assert.deepEqual([(await corner()).links.length, await browser.run('document.activeElement.className')], [0, 'pull'], where);
+    // At the end of the page it covers no words and no button.
+    const covered = await browser.run(`(() => { scrollTo(0, document.documentElement.scrollHeight); const p = document.querySelector('.pull').getBoundingClientRect(); const f = document.querySelector('.foot').getBoundingClientRect(); return f.bottom > p.top; })()`);
+    assert.equal(covered, false, where);
+  }
+  await browser.size(1200);
+});
+
+test('the drawer closes on the way back and with a finger beside it, and the keyboard goes from its button to the links', async () => {
+  await browser.size(390, 700);
+  await browser.open(page);
+  await browser.run('location.hash = "calendar"; new Promise((r) => setTimeout(r, 60))');
+  const open = () => browser.run('document.getElementById("links").getClientRects().length > 0');
+  await browser.run('document.querySelector(".pull").click()');
+  assert.equal(await open(), true);
+  await browser.run('history.back(); new Promise((r) => setTimeout(r, 150))');
+  assert.equal(await open(), false);
+  // Safari on an iPhone tells the page about a finger on plain words, but not always about a click.
+  for (const kind of ['pointerdown', 'touchstart']) {
+    await browser.run('document.querySelector(".pull").click()');
+    await browser.run(`document.querySelector('#bottom .button').dispatchEvent(new Event('${kind}', { bubbles: true }))`);
+    assert.equal(await open(), true, kind);
+    await browser.run(`document.querySelector('.hello p').dispatchEvent(new Event('${kind}', { bubbles: true }))`);
+    assert.equal(await open(), false, kind);
+  }
+  await browser.run('document.querySelector(".pull").focus(); document.querySelector(".pull").click()');
+  await browser.tab();
+  assert.equal(await browser.run('document.activeElement.innerText.trim()'), 'Source on GitHub');
+  await browser.size(1200);
+});

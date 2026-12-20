@@ -11,7 +11,7 @@ import { openBrowser } from './browser.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
-const PAGE = ['app.js', 'chart.js', 'data.js', 'drawings.js', 'icon.png', 'icon.svg', 'index.html', 'style.css'];
+const PAGE = ['app.js', 'app.webmanifest', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg', 'index.html', 'save.js', 'style.css'];
 const FONTS = ['fredoka-license.txt', 'fredoka.woff2', 'mplus-rounded-1c-400.woff2', 'mplus-rounded-1c-700.woff2', 'mplus-rounded-1c-license.txt', 'pixelify-sans-license.txt', 'pixelify-sans.woff2'];
 const LETTERS = ['Fredoka 300 700', 'MPLUS Rounded 1c 400', 'MPLUS Rounded 1c 700', 'Pixelify Sans 400 700'];
 
@@ -25,7 +25,7 @@ function copyOfProject({ withPictures }) {
 const build = (copy, ...options) => spawnSync(process.execPath, [join(copy, 'scripts/build-site.mjs'), ...options], { encoding: 'utf8' });
 const remove = (copy) => rmSync(copy, { recursive: true, force: true });
 
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 async function serve(folder, slow = 0) {
   const failed = [];
   const server = createServer((request, response) => {
@@ -41,7 +41,12 @@ async function serve(folder, slow = 0) {
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
-  return { url: `http://127.0.0.1:${port}/paradise-companion/`, failed, stop: () => { server.closeAllConnections(); server.close(); } };
+  return { url: `http://127.0.0.1:${port}/paradise-companion/`, failed, stop: () => {
+    // The page goes first. It would still ask for the file of the app, and the next test would get the error.
+    browser.send('Page.navigate', { url: 'about:blank' });
+    server.closeAllConnections();
+    server.close();
+  } };
 }
 
 let browser;
@@ -55,7 +60,7 @@ async function lookAround(site) {
   browser.errors.length = 0;
   browser.requests.length = 0;
   const seen = { faces: 0, drawings: 0 };
-  for (const address of ['', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', ...CHARTS]) {
+  for (const address of ['', '#calendar', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', ...CHARTS]) {
     await browser.open(site.url + address);
     const found = await browser.run(`(async () => {
       const pictures = [...document.querySelectorAll('main img')];
@@ -84,8 +89,8 @@ test('the website holds the app and its pictures, and nothing else', { skip: pic
     assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, 'fonts', 'images'].sort());
     assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), FONTS);
     const names = readdirSync(join(copy, 'site/images'));
-    // Characters, places, icons and foods.
-    assert.equal(names.length, 176 + 9 + 36 + 87);
+    // Characters, places, icons, foods and events.
+    assert.equal(names.length, 176 + 9 + 36 + 87 + 6);
     assert.ok(names.every((n) => n.endsWith('.webp')));
     site = await serve(join(copy, 'site'));
     const seen = await lookAround(site);
@@ -195,9 +200,33 @@ test('the Home Screen gets a name and an icon of 180 points', () => {
   assert.deepEqual([icon.readUInt32BE(16), icon.readUInt32BE(20)], [180, 180]);
 });
 
+test('Android can install the site as an app, with its name and its icons', async () => {
+  const copy = copyOfProject({ withPictures: false });
+  let site;
+  try {
+    build(copy, '--drawn');
+    site = await serve(join(copy, 'site'));
+    browser.errors.length = 0;
+    await browser.open(`${site.url}#pink-land`);
+    const { url, errors, data } = await browser.send('Page.getAppManifest');
+    assert.equal(url, `${site.url}app.webmanifest`);
+    assert.deepEqual(errors, []);
+    const app = JSON.parse(data);
+    assert.deepEqual([app.name, app.short_name, app.display, new URL(app.start_url, url).href, new URL(app.scope, url).href], ['Paradise Companion', 'Paradise Companion', 'standalone', site.url, site.url]);
+    assert.deepEqual(app.icons.map((i) => [i.sizes, i.purpose]), [['192x192', 'any'], ['512x512', 'any'], ['512x512', 'maskable']]);
+    for (const { src, sizes } of app.icons) {
+      const icon = readFileSync(join(copy, 'site', src));
+      assert.equal(`${icon.readUInt32BE(16)}x${icon.readUInt32BE(20)}`, sizes, src);
+    }
+    assert.deepEqual((await browser.send('Page.getInstallabilityErrors')).installabilityErrors, []);
+    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(site.failed.filter((u) => !u.endsWith('favicon.ico')), []);
+  } finally { site?.stop(); remove(copy); }
+});
+
 const git = existsSync(join(root, '.git')) ? false : 'this copy has no git';
-test('the source holds no picture but the icon', { skip: git }, () => {
+test('the source holds no picture but the icons', { skip: git }, () => {
   const files = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
-  assert.deepEqual(files.filter((f) => /\.(webp|png|jpe?g|gif|avif|bmp|ico|svg)$/i.test(f) || f.startsWith('images')), ['icon.png', 'icon.svg']);
+  assert.deepEqual(files.filter((f) => /\.(webp|png|jpe?g|gif|avif|bmp|ico|svg)$/i.test(f) || f.startsWith('images')), ['icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg']);
   assert.equal(execFileSync('git', ['check-ignore', 'images/x.webp', 'site/x'], { cwd: root, encoding: 'utf8' }).trim().split('\n').length, 2);
 });

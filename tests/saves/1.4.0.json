@@ -1,0 +1,13 @@
+{
+ "app": "paradise-companion",
+ "format": 1,
+ "saved": "2026-12-12T09:00:00.000Z",
+ "entries": {
+  "birthday": { "value": "03-02", "at": 1797000000000 },
+  "device/jade-forest": { "value": true, "at": 1797000001000 },
+  "device/neon-planets": { "value": false, "at": 1797000002000 },
+  "device/a-later-toy": { "value": true, "at": 1797000003000 },
+  "favourite/meowtchi": { "value": true, "at": 1797000004000, "more": "kept" }
+ },
+ "later": { "kept": true }
+}

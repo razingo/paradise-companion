@@ -1,5 +1,17 @@
 # Changelog
 
+## Version 1.4.0: event calendar and your save
+
+- A calendar with the events of the toy. It counts down to the next one, says what is on now and shows every month with its events.
+- The welcome page shows the next event too. A tap on it opens the calendar.
+- Tick the devices you have on the welcome page. They come first from then on, and the calendar shows only the events that fit them.
+- Your birthday stands in the calendar once you have entered it.
+- Birthday and devices are saved in your browser and nowhere else. Export Save and Import Save take them to another device as a file.
+- On an iPhone or iPad the app says before the first save why it is safer on the Home Screen.
+- The site can be installed as an app on Android.
+- A tapped button no longer flashes blue on a phone.
+- The links to the source and the coffee page stand in the lower right corner, in a small drawer where there is no room beside the page.
+
 ## Version 1.3.0: new look
 
 - A welcome page with two ways in: choose your device, or check out a field or planet. On a wider screen it shows another field each time, with three of its characters.
