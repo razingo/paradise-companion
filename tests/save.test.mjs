@@ -200,3 +200,30 @@ test('the site leads to its https address, and a copy does not', async () => {
   assert.equal(await leads('http://razingo.github.io/paradise-companion/#pink-land'), 'https://razingo.github.io/paradise-companion/#pink-land');
   for (const other of ['https://razingo.github.io/paradise-companion/', 'http://127.0.0.1:8080/paradise-companion/', 'http://localhost/', 'file:///C:/x.github.io/index.html', 'http://192.168.0.2/x.github.io/']) assert.equal(await leads(other), '', other);
 });
+
+test('what depends on the save stays hidden until it has been read, and not for longer than half a second', async () => {
+  await s.put('save-1', saveOf({ 'device/neon-planets': entry(true, 5) }));
+  for (const [late, longest] of [[150, 450], [1500, 900]]) {
+    const end = await s.browser.onEveryPage(`{ const open = IDBFactory.prototype.open;
+      IDBFactory.prototype.open = function (...a) { const made = open.apply(this, a); const go = (e) => setTimeout(() => made.later(e), ${late}); Object.defineProperty(made, 'onsuccess', { set(f) { this.later = f; this.addEventListener('success', go); } }); return made; };
+      window.seen = []; const start = performance.now();
+      const look = () => { const list = document.querySelector('.versions'); if (list) seen.push([getComputedStyle(list).visibility, list.querySelector('.version').dataset.version, performance.now() - start]); requestAnimationFrame(look); }; look(); }`);
+    try {
+      await s.browser.open(page);
+      await s.browser.run('new Promise((r) => setTimeout(r, 1700))');
+      const seen = await s.browser.run('seen');
+      assert.equal(seen[0][0], 'hidden');
+      const first = seen.find(([look]) => look === 'visible');
+      assert.ok(first[2] < longest, `shown after ${first[2]} ms`);
+      // The list stands in its final order as soon as it is seen, when the save comes in time.
+      if (late < 500) assert.equal(first[1], 'neon-planets');
+    } finally { await end(); }
+  }
+});
+
+test('a tab that comes back into view shows what has been saved since', async () => {
+  await s.put('save-1', saveOf({ 'device/neon-planets': entry(true, 5) }));
+  assert.deepEqual(await s.ticked(), []);
+  await s.browser.run('document.dispatchEvent(new Event("visibilitychange")); new Promise((r) => setTimeout(r, 0)).then(() => queue)');
+  assert.deepEqual(await s.ticked(), ['neon-planets']);
+});
