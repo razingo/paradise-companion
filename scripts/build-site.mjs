@@ -6,7 +6,7 @@ import { placePicture } from './import.mjs';
 
 const root = new URL('../', import.meta.url);
 const site = new URL('site/', root);
-const FILES = ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'data.js', 'events.js', 'save.js', 'lab.js', 'app.webmanifest', 'icon.svg', 'icon.png', 'icon-192.png', 'icon-512.png', 'icon-round.png'];
+const FILES = ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'data.js', 'events.js', 'save.js', 'lab.js', 'privacy.js', 'app.webmanifest', 'icon.svg', 'icon.png', 'icon-192.png', 'icon-512.png', 'icon-round.png'];
 
 async function pictureNames() {
   globalThis.window = {};

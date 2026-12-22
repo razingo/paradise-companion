@@ -1,0 +1,30 @@
+// The page on privacy: what stays in the browser, who delivers the site, and how to remove everything. Whoever changes what the app
+// stores or sends changes this page too, and the date at its end.
+const PRIVACY_DATE = '2026-12-23';
+
+function privacyPage() {
+  const part = (head, ...inside) => `<section class="box"><h2>${head}</h2>${inside.join('')}</section>`;
+  const p = (words) => `<p>${words}</p>`;
+  const out = (address, words) => p(`<a href="${address}">${words}</a>`);
+  return `${bar('Privacy')}<div class="privacy">
+    <p>Paradise Companion has no accounts, no advertising, no cookies and no tracking scripts. What you tick, enter or set is stored in your browser only.</p>
+    ${part('Stored in your browser',
+      p('Your birthday, your devices, your favourites, the characters you have raised and the selected look, each with the time of the last change. An entry you have taken back remains marked as removed, with the time. In addition: the date of the last Export Save, the information needed to undo an import, a save that could not be read, and technical notes such as your position on a page.'),
+      p('The app does not transmit any of this. Delete my save, at the bottom of every page, removes what you ticked, entered and set. To remove everything, delete the data of this site in the settings of your browser.'),
+      p('A file created with Export Save can be read by anyone who has it.'))}
+    ${part('Removing your data', `<ol>
+        <li>Remove my data, below, deletes everything the app has stored in this browser: your save, the look and the technical notes.</li>
+        <li>Every browser, every device and the app on a Home Screen has data of its own. Repeat this there.</li>
+        <li>The app cannot reach files you created with Export Save. Delete them yourself, also copies you have sent to others.</li>
+        <li>For a save at the old address, delete the data of razingo.github.io in the settings of your browser. Until 30 December 2026 you can also delete it on the page there.</li>
+      </ol><div class="row">${choice('remove', 'Remove my data')}</div>`)}
+    ${part('Hosting',
+      p('This site is delivered by Cloudflare. For this purpose Cloudflare processes your IP address, the type of your browser and the files requested. The operator of this site can see usage statistics, such as the number of requests from each country. For requests that the security features of Cloudflare have blocked or flagged, the operator can also see the IP address, the country, the type of browser and the page requested, for up to 31 days.'),
+      out('https://www.cloudflare.com/privacypolicy/', 'Privacy policy of Cloudflare'))}
+    ${part('The old address',
+      p('The app was previously at razingo.github.io, which is delivered by GitHub. GitHub records the IP addresses of visitors there for security reasons. A save stored under the old address stays in your browser until you delete the data of that site in the settings of your browser. Until 30 December 2026 you can also delete it on the page there.'),
+      out('https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages', 'GitHub on the data collected by GitHub Pages'))}
+    ${part('External links', p('The app links to other sites, such as the Tamagotchi Wiki, GitHub and Buy Me a Coffee. They receive data only when you open them. The app does not tell them which page you came from.'))}
+    ${part('Contact', p('Questions about privacy: <a href="mailto:contact@mk-compute.com">contact@mk-compute.com</a>'))}
+    <p class="hint">Last updated: ${dayOf(PRIVACY_DATE)}</p></div>`;
+}

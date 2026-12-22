@@ -662,6 +662,32 @@ function deleteSave() {
   });
 }
 
+const REMOVE = `<h2 id="window-head">Remove your data from this browser?</h2><p>This deletes your birthday, your devices, your favourites, the characters you have raised, the look and the technical notes. Files you have exported are not deleted. Without such a file you cannot get your save back.</p>
+  <div class="row">${choice('remove-all', 'Remove')}${choice('close', 'Cancel')}</div>`;
+// Everything the app has stored, also a save of a newer version. What other pages of the same address have stored stays.
+function removeAll() {
+  queue = queue.then(async () => {
+    try {
+      await inStorage((store) => { store.clear(); });
+      unwritten = [];
+      firstTime = false;
+      takeOver({ newer: false, save: blank(), here: {}, unread: [] });
+      told = '';
+      others?.postMessage('changed');
+    } catch {
+      sayTrouble('The browser did not let the app delete your save. Nothing was changed.');
+      return;
+    }
+    showMine();
+    places = {};
+    try {
+      for (const name of Object.keys(localStorage)) if (name.startsWith('paradise-')) localStorage.removeItem(name);
+      for (const name of ['places', 'imported']) sessionStorage.removeItem(name);
+    } catch { /* no storage */ }
+    openWindow(`<p id="window-head"><b>Removed.</b> The app has deleted everything it had stored in this browser.</p>${closing()}`);
+  });
+}
+
 // Closes the window and leaves everything as it was.
 function keepAway() {
   offered = null;
@@ -689,6 +715,8 @@ const PRESSED = {
     change((s, h) => { h.warned = true; });
     then();
   },
+  remove: () => { openWindow(REMOVE); document.querySelector('#window [data-keep="close"]').focus(); },
+  'remove-all': removeAll,
   close: keepAway,
   'not-now': keepAway,
 };

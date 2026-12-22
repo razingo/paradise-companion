@@ -11,7 +11,7 @@ import { openBrowser } from './browser.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
-const PAGE = ['app.js', 'app.webmanifest', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg', 'index.html', 'lab.js', 'save.js', 'style.css'];
+const PAGE = ['app.js', 'app.webmanifest', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg', 'index.html', 'lab.js', 'privacy.js', 'save.js', 'style.css'];
 const FONTS = ['fredoka-license.txt', 'fredoka.woff2', 'mplus-rounded-1c-400.woff2', 'mplus-rounded-1c-700.woff2', 'mplus-rounded-1c-license.txt', 'pixelify-sans-license.txt', 'pixelify-sans.woff2'];
 const LETTERS = ['Fredoka 300 700', 'MPLUS Rounded 1c 400', 'MPLUS Rounded 1c 700', 'Pixelify Sans 400 700'];
 
@@ -60,7 +60,7 @@ async function lookAround(site) {
   browser.errors.length = 0;
   browser.requests.length = 0;
   const seen = { faces: 0, drawings: 0 };
-  for (const address of ['', '#calendar', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', '#neon-planets/zatchi', '#my-lab', ...CHARTS]) {
+  for (const address of ['', '#calendar', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', '#neon-planets/zatchi', '#my-lab', '#privacy', ...CHARTS]) {
     await browser.open(site.url + address);
     const found = await browser.run(`(async () => {
       const pictures = [...document.querySelectorAll('main img')];

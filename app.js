@@ -1,7 +1,7 @@
 // Draws the page for the address behind the #. Nothing is the welcome page. A version can have a character, or one of its
 // two views, list and chart, with a field. field/ and a name is the page of a field or planet, which has characters and a chart too.
 // all-fields has the characters of every field and planet. calendar is the page of the calendar, see events.js,
-// and my-lab the one of My Lab Tamagotchi, see lab.js.
+// my-lab the one of My Lab Tamagotchi, see lab.js, and privacy the one on privacy, see privacy.js.
 const GAP = 'not on the wiki';
 const WIKI = 'https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise';
 
@@ -323,6 +323,7 @@ function show(address) {
   let page = startPage();
   const from = openedFrom;
   if (address === 'calendar') page = calendarPage();
+  else if (address === 'privacy') page = privacyPage();
   else if (address === 'all-fields') page = everyonePage();
   else if (address === LAB.id) page = labPage();
   else if (land && third === 'chart') page = landChart(land);
@@ -686,7 +687,7 @@ document.addEventListener('keydown', ({ key }) => {
   openLinks(false);
   links.querySelector('.pull').focus();
 });
-document.getElementById('facts').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a>, the <a href="${WIKI}/Item_list">item list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p>`;
+document.getElementById('facts').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a>, the <a href="${WIKI}/Item_list">item list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p><p><a class="last" href="#privacy">Privacy</a></p>`;
 
 // The look follows the device until somebody picks one. The pick belongs to the save. The browser remembers a copy of it, which is there
 // before the save has been read, so that a dark page does not come up light. It is written at once, the save a moment later.
