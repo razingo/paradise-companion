@@ -1,5 +1,15 @@
 # Changelog
 
+## Version 1.6.0: My Lab Tamagotchi
+
+- My Lab Tamagotchi stands among the devices and has a page of its own.
+- The page shows who can come in Tama Search: 8 places, the 4 foods of each, and the rare characters.
+- It has the 22 new characters. They also stand at the end of their planet on Neon Planets, on the page of the planet and on All fields, and each has the page of its life. What nobody knows yet, such as their needs, is shown as a gap.
+- A table shows what each version can do together with My Lab, and the steps to connect are there too.
+- Tips tell what decides who you get and how many.
+- All small cards have the same size, on My Lab, Neon Planets and All fields.
+- Tick My Lab as your device, and mark the 22 as favourites and as raised. They are counted apart from the 49 of Neon Planets. While My Lab is not ticked, Missing leaves them out.
+
 ## Version 1.5.2: words of the menu
 
 - Holding a character no longer selects the words of the menu, and the phone no longer offers to copy them.

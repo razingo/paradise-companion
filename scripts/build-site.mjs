@@ -6,13 +6,14 @@ import { placePicture } from './import.mjs';
 
 const root = new URL('../', import.meta.url);
 const site = new URL('site/', root);
-const FILES = ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'data.js', 'events.js', 'save.js', 'app.webmanifest', 'icon.svg', 'icon.png', 'icon-192.png', 'icon-512.png', 'icon-round.png'];
+const FILES = ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'data.js', 'events.js', 'save.js', 'lab.js', 'app.webmanifest', 'icon.svg', 'icon.png', 'icon-192.png', 'icon-512.png', 'icon-round.png'];
 
 async function pictureNames() {
   globalThis.window = {};
   await import(new URL('data.js', root));
   const names = new Set();
   for (const version of window.TAMA.versions) for (const { name } of version.fields) names.add(placePicture(name));
+  names.add(placePicture(window.TAMA.myLab.name));
   JSON.stringify(window.TAMA, (key, value) => {
     if (key === 'picture' && value) names.add(value);
     return value;

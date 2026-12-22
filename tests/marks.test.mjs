@@ -288,7 +288,7 @@ test('where several versions have a field, a window asks on which of them, and a
 test('All fields shows everybody in small, counts each once, and its window has every version', async () => {
   await s.browser.size(390, 800);
   await openWith(['raised/neon-planets/mametchi', 'favourite/mametchi', 'raised/pink-land/gumax'], '#all-fields');
-  assert.deepEqual(await run('[document.querySelectorAll(".tile").length, document.querySelectorAll(".band").length, new Set([...document.querySelectorAll(".tile")].map((t) => t.dataset.who)).size]'), [151, 9, 129]);
+  assert.deepEqual(await run('[document.querySelectorAll(".tile").length, document.querySelectorAll(".band").length, new Set([...document.querySelectorAll(".tile")].map((t) => t.dataset.who)).size]'), [151 + 22, 9, 129 + 22]);
   assert.equal(await s.said('.far'), 'You raised 2 of 129');
   // Mametchi lives in the Land Field and on the Tamagotchi Planet, and has its signs under both.
   for (const at of ['land-field', 'tamagotchi-planet']) assert.deepEqual(await signs(`a[href="#field/${at}/mametchi"]`), ['favourite', 'raised'], at);
@@ -310,7 +310,7 @@ test('All fields shows everybody in small, counts each once, and its window has 
   // Opened from the welcome page it starts with everybody.
   await run('location.hash = ""; new Promise((r) => setTimeout(r, 80))');
   await run('document.querySelector(".everyone").click(); new Promise((r) => setTimeout(r, 80))');
-  assert.equal((await shownCards()).length, 151);
+  assert.equal((await shownCards()).length, 151 + 22);
   assert.deepEqual(faults(s.browser), []);
 });
 
@@ -374,6 +374,8 @@ test('the buttons of the filter keep one size, whatever they show, on every page
     await s.browser.size(width, 800);
     for (const address of width === 320 || width === 1200 ? pages : ['#neon-planets', '#all-fields']) {
       await s.browser.open(page + address);
+      // From the top, as an earlier visit may have left the page further down. A page with nobody left is short and would pull it up.
+      await run('scrollTo(0, 0)');
       const r = await run(`(() => {
         const look = () => [...document.querySelectorAll('.filter button')].map((b) => { const q = b.getBoundingClientRect(); const cut = [...b.querySelectorAll('.label, .signs, .steps-of')].some((x) => { const y = x.getBoundingClientRect(); return x.scrollWidth > x.clientWidth + 1 || y.right > q.right + 1 || y.bottom > q.bottom || y.top < q.top; }); return [q.left, q.top, q.width, q.height].map(Math.round).join() + (cut ? ' cut' : ''); }).join(' | ');
         const filter = document.querySelector('.filter');

@@ -58,7 +58,9 @@ const drawnSign = (id) => `<svg class="event" viewBox="0 0 32 32" shape-renderin
 const eventSign = ({ id, pictures }) => (pictures && !TAMA.drawn
   ? `<span class="event${pictures.length > 1 ? ' pair' : ''}" data-sign="${id}">${pictures.map((p) => `<img src="images/${p}" alt="">`).join('')}</span>`
   : drawnSign(id));
-const nameOf = (id) => TAMA.versions.find((v) => v.id === id)?.name ?? '';
+// The devices somebody can have: the seven versions, and My Lab.
+const DEVICES = [...TAMA.versions, TAMA.myLab];
+const nameOf = (id) => DEVICES.find((v) => v.id === id)?.name ?? '';
 const eventTag = ({ only, not }) => (only || not ? ` <span class="tag later">${only ? 'only' : 'not'} on ${safe(nameOf(only ?? not))}</span>` : '');
 const eventRow = (e, when = '') => `<li>${eventSign(e)}<div><b>${safe(e.name)}</b>${eventTag(e)}${when && `<small>${when}</small>`}<p>${safe(e.text)}</p></div></li>`;
 

@@ -9,14 +9,14 @@ after(async () => { await s?.close(); });
 beforeEach(() => s.fresh());
 
 test('a ticked device stays ticked, comes first the next time, and opens its version as before', async () => {
-  assert.deepEqual(await s.order(), VERSIONS);
+  assert.deepEqual(await s.order(), [...VERSIONS, 'my-lab']);
   await s.press('[data-own="jade-forest"]');
   await s.press('[data-own="neon-planets"]');
-  assert.deepEqual(await s.order(), VERSIONS, 'nothing moves away under the finger');
+  assert.deepEqual(await s.order(), [...VERSIONS, 'my-lab'], 'nothing moves away under the finger');
   assert.equal(await s.browser.run('location.hash'), '');
   await s.browser.reload();
   const first = ['jade-forest', 'neon-planets'];
-  assert.deepEqual(await s.order(), [...first, ...VERSIONS.filter((v) => !first.includes(v))]);
+  assert.deepEqual(await s.order(), [...first, ...VERSIONS.filter((v) => !first.includes(v)), 'my-lab']);
   assert.deepEqual(await s.ticked(), first);
   await s.press('[data-own="jade-forest"]');
   await s.browser.reload();

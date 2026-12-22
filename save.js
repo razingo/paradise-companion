@@ -22,7 +22,7 @@ const isSave = (x) => isObject(x) && x.app === APP && x.format === FORMAT && isO
 const isName = (name) => name.length <= 120 && /^[a-z0-9]+([-/][a-z0-9]+)*$/.test(name);
 const daysIn = (month) => new Date(2028, month, 0).getDate();
 const isBirthday = (x) => /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(x) && Number(x.slice(3)) <= daysIn(Number(x.slice(0, 2)));
-const isDevice = (name) => name.startsWith('device/') && TAMA.versions.some((v) => `device/${v.id}` === name);
+const isDevice = (name) => name.startsWith('device/') && DEVICES.some((v) => `device/${v.id}` === name);
 // Every character one can mark, with the versions it lives on. A favourite counts once, a raised one for its version.
 const adultsOf = (v) => [...v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)), v.special.adult];
 const CHARACTERS = new Map();
@@ -32,6 +32,8 @@ for (const v of TAMA.versions) {
     CHARACTERS.get(a.id).on.push(v.id);
   }
 }
+// The new ones of My Lab, each on the version that can raise it.
+for (const { id, name, on } of TAMA.myLab.newcomers) CHARACTERS.set(id, { id, name, on: [on], guest: true });
 const favourite = (id) => `favourite/${id}`;
 const raised = (version, id) => `raised/${version}/${id}`;
 const MARKS = new Set([...CHARACTERS.values()].flatMap(({ id, on }) => [favourite(id), ...on.map((v) => raised(v, id))]));
@@ -229,7 +231,7 @@ const setMarks = (marks) => change((s) => { for (const [name, on] of marks) setE
 const noMarks = () => !Object.keys(save.entries).some((name) => MARKS.has(name));
 
 // The list of devices on the welcome page. The ones somebody has come first when it opens, and stay where they are after a tick.
-const mineFirst = () => [...TAMA.versions].sort((a, b) => hasDevice(b.id) - hasDevice(a.id));
+const mineFirst = () => [...DEVICES].sort((a, b) => hasDevice(b.id) - hasDevice(a.id));
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const tickBox = (v) => `<button class="check" type="button" data-own="${v.id}" aria-pressed="${hasDevice(v.id)}" aria-label="I have ${safe(v.name)}">${CHECK}</button>`;
 function putMineFirst() {
@@ -425,9 +427,9 @@ async function readFile(file) {
 // The lines of the table, in groups: the birthday, the devices, the favourites, and the raised ones of each version.
 const GROUPS = [
   ['Your birthday', ['birthday']],
-  ['Your devices', TAMA.versions.map((v) => `device/${v.id}`)],
+  ['Your devices', DEVICES.map((v) => `device/${v.id}`)],
   ['Favourites', [...CHARACTERS.keys()].map(favourite)],
-  ...TAMA.versions.map((v) => [`Raised on ${v.name}`, adultsOf(v).map((a) => raised(v.id, a.id))]),
+  ...TAMA.versions.map((v) => [`Raised on ${v.name}`, [...adultsOf(v), ...TAMA.myLab.newcomers.filter((n) => n.on === v.id)].map((a) => raised(v.id, a.id))]),
 ];
 // What is different between the app and a file. What only a newer version knows is not shown one by one: it comes along when the
 // file has it later or the app does not have it, and nothing of it goes away.

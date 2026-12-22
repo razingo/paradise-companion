@@ -371,7 +371,7 @@ test('a star comes back at another place after each twinkle, stays on its button
       }
       return { many: stars.length, moved, allIn, off, seen: seen < 0.05 };
     })()`);
-    assert.deepEqual(r, { many: 21, moved: 105, allIn: true, off: true, seen: true });
+    assert.deepEqual(r, { many: 24, moved: 120, allIn: true, off: true, seen: true });
   }
 });
 

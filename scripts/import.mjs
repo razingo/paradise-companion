@@ -1,10 +1,10 @@
 // Reads the saved wiki copies and writes data.js. With --fetch it gets new copies from the wiki first.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { readParadise } from './read-wiki.mjs';
+import { readParadise, readSearch } from './read-wiki.mjs';
 
 const root = new URL('../', import.meta.url);
-const pages = { 'character-list': 'Tamagotchi_Paradise/Character_list', 'item-list': 'Tamagotchi_Paradise/Item_list', article: 'Tamagotchi_Paradise' };
+const pages = { 'character-list': 'Tamagotchi_Paradise/Character_list', 'item-list': 'Tamagotchi_Paradise/Item_list', article: 'Tamagotchi_Paradise', 'my-lab-list': 'My_Lab_Tamagotchi/Character_list' };
 
 async function fetchPage(page) {
   const query = new URLSearchParams({ action: 'parse', page, prop: 'wikitext', format: 'json', formatversion: '2' });
@@ -26,7 +26,7 @@ export const placePicture = (place) => `${place.toLowerCase().replaceAll(' ', '-
 export function pictureReport(data, files) {
   const { versions, ...rest } = JSON.parse(data.slice(data.indexOf('{'), data.lastIndexOf(';')));
   const none = new Set();
-  const named = new Set(versions.flatMap((v) => v.fields.map((f) => placePicture(f.name))));
+  const named = new Set([...versions.flatMap((v) => v.fields), ...(rest.myLab ? [rest.myLab] : [])].map((f) => placePicture(f.name)));
   JSON.stringify({ versions, ...rest }, (key, value) => {
     if (value && typeof value === 'object' && 'picture' in value) (value.picture ? named.add(value.picture) : none.add(value.name));
     return value;
@@ -51,7 +51,10 @@ function choosePictures(value) {
 }
 
 // Every version with every character that can be marked on it, such as pink-land/meowtchi.
-const placesOf = ({ versions }) => versions.flatMap((v) => [...v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)), v.special.adult].map((a) => `${v.id}/${a.id}`));
+const placesOf = ({ versions, myLab }) => [
+  ...versions.flatMap((v) => [...v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)), v.special.adult].map((a) => `${v.id}/${a.id}`)),
+  ...(myLab?.newcomers ?? []).map((n) => `${n.on}/${n.id}`),
+];
 
 // Stops when a place people may have marked is missing, or when one is new and not in the list yet.
 export function checkPlaces(data, { places, gone }) {
@@ -69,8 +72,16 @@ export function checkPlaces(data, { places, gone }) {
 
 const readSource = (name) => JSON.parse(readFileSync(new URL(`source/${name}.json`, root), 'utf8'));
 
-export function dataFile({ list, article, items }, { version, readOn }) {
-  const out = { version, readOn, ...choosePictures(readParadise(list, article, items, readSource('same-as'))) };
+// Everything the app knows from the wiki, and from source/my-lab.json what the wiki does not have.
+export function readAll({ list, article, items, search }) {
+  const same = readSource('same-as');
+  const paradise = readParadise(list, article, items, same);
+  return { ...paradise, myLab: readSearch(search, paradise, readSource('my-lab'), same) };
+}
+
+export function dataFile(texts, { version, readOn, myLab }) {
+  const out = { version, readOn, ...choosePictures(readAll(texts)) };
+  out.myLab.readOn = myLab;
   return `// Written by npm run import. Do not change it by hand.\nwindow.TAMA = ${JSON.stringify(out, null, 1)};\n`;
 }
 
@@ -78,18 +89,19 @@ async function run() {
   const texts = {};
   const { version } = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
   const dateFile = new URL('source/read-on.json', root);
-  let { readOn } = JSON.parse(readFileSync(dateFile, 'utf8'));
+  let { readOn, myLab } = JSON.parse(readFileSync(dateFile, 'utf8'));
   const fresh = process.argv.includes('--fetch');
   for (const [name, page] of Object.entries(pages)) {
     texts[name] = fresh ? await fetchPage(page) : readFileSync(new URL(`source/${name}.txt`, root), 'utf8');
   }
-  if (fresh) readOn = new Date().toLocaleDateString('sv');
+  if (fresh) readOn = myLab = new Date().toLocaleDateString('sv');
   // Everything is read before anything is written, so a page that cannot be read changes nothing.
-  checkPlaces(readParadise(texts['character-list'], texts.article, texts['item-list'], readSource('same-as')), readSource('places'));
-  const data = dataFile({ list: texts['character-list'], article: texts.article, items: texts['item-list'] }, { version, readOn });
+  const read = { list: texts['character-list'], article: texts.article, items: texts['item-list'], search: texts['my-lab-list'] };
+  checkPlaces(readAll(read), readSource('places'));
+  const data = dataFile(read, { version, readOn, myLab });
   if (fresh) {
     for (const name of Object.keys(pages)) writeFileSync(new URL(`source/${name}.txt`, root), texts[name]);
-    writeFileSync(dateFile, `{ "readOn": "${readOn}" }\n`);
+    writeFileSync(dateFile, `{ "readOn": "${readOn}", "myLab": "${myLab}" }\n`);
   }
   writeFileSync(new URL('data.js', root), data);
 
