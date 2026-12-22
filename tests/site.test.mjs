@@ -19,7 +19,7 @@ const LETTERS = ['Fredoka 300 700', 'MPLUS Rounded 1c 400', 'MPLUS Rounded 1c 70
 // Builds in a copy of its own, so that the tests never touch the site folder of the project.
 function copyOfProject({ withPictures }) {
   const copy = mkdtempSync(join(tmpdir(), 'tama-site-'));
-  for (const f of [...PAGE, 'fonts', 'package.json', 'scripts', 'source', 'tests', 'README.md']) cpSync(join(root, f), join(copy, f), { recursive: true });
+  for (const f of [...PAGE, 'fonts', 'package.json', 'scripts', 'source', 'tests', 'old-address', 'README.md']) cpSync(join(root, f), join(copy, f), { recursive: true });
   if (withPictures) cpSync(join(root, 'images'), join(copy, 'images'), { recursive: true });
   return copy;
 }
@@ -115,6 +115,27 @@ test('the website can be made with drawings only', async () => {
     const seen = await lookAround(site);
     assert.equal(seen.faces, 0);
     assert.ok(seen.drawings > 200);
+  } finally { site?.stop(); remove(copy); }
+});
+
+test('for a try the page of the old address can stand at the start, with the app beside it', async () => {
+  const copy = copyOfProject({ withPictures: false });
+  let site;
+  try {
+    const done = build(copy, '--drawn', '--try-old-address');
+    assert.equal(done.status, 0, done.stderr);
+    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), ['_headers', 'app', 'index.html', 'moved.css', 'moved.js']);
+    assert.deepEqual(readdirSync(join(copy, 'site/app')).sort(), [...PAGE.filter((f) => f !== '_headers'), 'fonts'].sort());
+    site = await serve(join(copy, 'site'));
+    browser.errors.length = 0;
+    // The save of the app beside it is the one that the page finds.
+    await browser.open(`${site.url}app/`);
+    await browser.run('document.querySelector(\'[data-own="pink-land"]\').click(); new Promise((r) => setTimeout(r, 0)).then(() => queue)');
+    await browser.open(site.url);
+    assert.match(await browser.run('new Promise((r) => setTimeout(r, 200)).then(() => document.body.innerText)'), /You have a save here\./);
+    assert.equal(await browser.run('document.querySelector("a.button").href'), 'https://paradise-companion.mk-compute.com/app/');
+    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(site.failed.filter((u) => !u.endsWith('favicon.ico')), []);
   } finally { site?.stop(); remove(copy); }
 });
 

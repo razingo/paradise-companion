@@ -45,6 +45,11 @@ test('the website goes to Cloudflare only, after the tests, from main, with the 
   assert.match(online.split('\n      - ').at(-1), /secrets\.CLOUDFLARE_API_TOKEN[\s\S]+wrangler deploy/);
 });
 
+test('the page of the old address comes along only for a try that somebody starts by hand', () => {
+  assert.match(site(), /workflow_dispatch:\n {4}inputs:\n {6}try_old_address:\n[\s\S]*?type: boolean\n {8}default: false\n/);
+  assert.match(site(), /TRY: \$\{\{ inputs\.try_old_address && '--try-old-address' \|\| '' \}\}/);
+});
+
 test('the upload tool is the version of the lock file, and none of its packages runs a script of its own', () => {
   const { dependencies } = JSON.parse(read('deploy/package.json'));
   assert.deepEqual(Object.keys(dependencies), ['wrangler']);
