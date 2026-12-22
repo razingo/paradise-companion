@@ -13,8 +13,8 @@ const FORMAT = 1;
 const RECORD = `save-${FORMAT}`;
 const BIGGEST_FILE = 1000000;
 
-// GitHub also answers without https, and a browser keeps a save of its own for that address. So the site leads to https first.
-const secureAddress = (address) => (/^http:\/\/[^/]+\.github\.io\//.test(address) ? address.replace('http:', 'https:') : '');
+// A browser keeps a save of its own for the address without https. So the site leads to https first.
+const secureAddress = (address) => (/^http:\/\/paradise-companion\.mk-compute\.com\//.test(address) ? address.replace('http:', 'https:') : '');
 const leaving = secureAddress(location.href);
 if (leaving) location.replace(leaving);
 

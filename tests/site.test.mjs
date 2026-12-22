@@ -8,10 +8,11 @@ import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openBrowser } from './browser.mjs';
+import { headerRules } from './headers.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
-const PAGE = ['app.js', 'app.webmanifest', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg', 'index.html', 'lab.js', 'privacy.js', 'save.js', 'style.css'];
+const PAGE = ['_headers', 'app.js', 'app.webmanifest', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg', 'index.html', 'lab.js', 'privacy.js', 'save.js', 'style.css'];
 const FONTS = ['fredoka-license.txt', 'fredoka.woff2', 'mplus-rounded-1c-400.woff2', 'mplus-rounded-1c-700.woff2', 'mplus-rounded-1c-license.txt', 'pixelify-sans-license.txt', 'pixelify-sans.woff2'];
 const LETTERS = ['Fredoka 300 700', 'MPLUS Rounded 1c 400', 'MPLUS Rounded 1c 700', 'Pixelify Sans 400 700'];
 
@@ -26,22 +27,25 @@ const build = (copy, ...options) => spawnSync(process.execPath, [join(copy, 'scr
 const remove = (copy) => rmSync(copy, { recursive: true, force: true });
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
-async function serve(folder, slow = 0) {
+// Gives the files out as Cloudflare does: at the root of the address, with the headers that _headers names for each.
+async function serve(folder, slow = 0, withHeaders = true) {
   const failed = [];
+  const rules = withHeaders ? headerRules(readFileSync(join(folder, '_headers'), 'utf8')) : [];
   const server = createServer((request, response) => {
-    const path = new URL(request.url, 'http://x').pathname.replace('/paradise-companion/', '/').replace(/\/$/, '/index.html');
-    const file = join(folder, decodeURIComponent(path));
-    if (!request.url.startsWith('/paradise-companion/') || !existsSync(file)) {
+    const { pathname } = new URL(request.url, 'http://x');
+    const file = join(folder, decodeURIComponent(pathname.replace(/\/$/, '/index.html')));
+    const headers = Object.assign({}, ...rules.filter((r) => r.path === '/*' || r.path === pathname).map((r) => r.headers));
+    if (!existsSync(file)) {
       failed.push(request.url);
-      response.writeHead(404).end();
+      response.writeHead(404, headers).end();
     } else {
       const inside = readFileSync(file);
-      setTimeout(() => response.writeHead(200, { 'content-type': types[extname(file)] }).end(inside), file.endsWith('.woff2') ? slow : 0);
+      setTimeout(() => response.writeHead(200, { ...headers, 'content-type': types[extname(file)] }).end(inside), file.endsWith('.woff2') ? slow : 0);
     }
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
-  return { url: `http://127.0.0.1:${port}/paradise-companion/`, failed, stop: () => {
+  return { url: `http://127.0.0.1:${port}/`, failed, stop: () => {
     // The page goes first. It would still ask for the file of the app, and the next test would get the error.
     browser.send('Page.navigate', { url: 'about:blank' });
     server.closeAllConnections();
@@ -129,28 +133,32 @@ test('a missing picture or a misspelled option stops the build and leaves no web
 
 test('the page runs and loads nothing from elsewhere, and asks search engines to stay away', async () => {
   const copy = copyOfProject({ withPictures: false });
-  let site;
-  try {
-    build(copy, '--drawn');
-    site = await serve(join(copy, 'site'));
-    await browser.open(site.url);
-    const stopped = await browser.run(`(async () => {
-      const stopped = [];
-      document.addEventListener('securitypolicyviolation', (e) => stopped.push(e.effectiveDirective));
-      const add = (tag, set) => document.body.append(Object.assign(document.createElement(tag), set));
-      add('script', { textContent: 'window.foreign = 1' });
-      add('script', { src: 'https://example.invalid/a.js' });
-      add('img', { src: 'https://example.invalid/a.png' });
-      add('iframe', { src: 'https://example.invalid/' });
-      await new FontFace('Foreign', 'url(https://example.invalid/a.woff2)').load().catch(() => {});
-      await fetch('https://example.invalid/').catch(() => {});
-      await new Promise((r) => setTimeout(r, 100));
-      return { stopped: stopped.sort(), foreign: window.foreign ?? null };
-    })()`);
-    assert.deepEqual(stopped, { stopped: ['connect-src', 'font-src', 'frame-src', 'img-src', 'script-src-elem', 'script-src-elem'], foreign: null });
-    assert.match(await browser.run('document.querySelector("meta[name=robots]").content'), /noindex/);
-    assert.equal(await browser.run('document.querySelector("meta[name=referrer]").content'), 'no-referrer');
-  } finally { site?.stop(); remove(copy); }
+  build(copy, '--drawn');
+  // The rule of the page has to do on its own, as a copy opened from a folder has no other. Online the header stops everything once more.
+  for (const withHeaders of [false, true]) {
+    const site = await serve(join(copy, 'site'), 0, withHeaders);
+    try {
+      await browser.open(site.url);
+      const stopped = await browser.run(`(async () => {
+        const stopped = [];
+        document.addEventListener('securitypolicyviolation', (e) => stopped.push(e.effectiveDirective));
+        const add = (tag, set) => document.body.append(Object.assign(document.createElement(tag), set));
+        add('script', { textContent: 'window.foreign = 1' });
+        add('script', { src: 'https://example.invalid/a.js' });
+        add('img', { src: 'https://example.invalid/a.png' });
+        add('iframe', { src: 'https://example.invalid/' });
+        await new FontFace('Foreign', 'url(https://example.invalid/a.woff2)').load().catch(() => {});
+        await fetch('https://example.invalid/').catch(() => {});
+        await new Promise((r) => setTimeout(r, 100));
+        return { stopped: stopped.sort(), foreign: window.foreign ?? null };
+      })()`);
+      const once = ['connect-src', 'font-src', 'frame-src', 'img-src', 'script-src-elem', 'script-src-elem'];
+      assert.deepEqual(stopped, { stopped: withHeaders ? [...once, ...once].sort() : once, foreign: null });
+      assert.match(await browser.run('document.querySelector("meta[name=robots]").content'), /noindex/);
+      assert.equal(await browser.run('document.querySelector("meta[name=referrer]").content'), 'no-referrer');
+    } finally { site.stop(); }
+  }
+  remove(copy);
 });
 
 test('the website brings its letters, and each with its licence', async () => {

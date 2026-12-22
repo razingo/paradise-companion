@@ -1,4 +1,4 @@
-# Tests every pull request. After a merge into main it also puts the website online.
+# Tests every pull request. After a merge into main it also puts the website online, at Cloudflare.
 name: Site
 on:
   pull_request:
@@ -31,11 +31,7 @@ jobs:
     concurrency: site
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    environment: cloudflare
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -60,9 +56,11 @@ jobs:
             off) npm run site -- --drawn ;;
             *) echo "Set the variable PICTURES to on or off."; exit 1 ;;
           esac
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: site
-          retention-days: 1
-      - id: deploy
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - run: npm ci --ignore-scripts --prefix deploy
+      # The key can only change this one website.
+      - name: Put it online
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: deploy/node_modules/.bin/wrangler deploy

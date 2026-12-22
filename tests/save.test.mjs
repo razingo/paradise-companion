@@ -208,8 +208,8 @@ test('the save can be deleted after one more question, and the look goes with it
 
 test('the site leads to its https address, and a copy does not', async () => {
   const leads = (address) => s.browser.run(`secureAddress(${JSON.stringify(address)})`);
-  assert.equal(await leads('http://razingo.github.io/paradise-companion/#pink-land'), 'https://razingo.github.io/paradise-companion/#pink-land');
-  for (const other of ['https://razingo.github.io/paradise-companion/', 'http://127.0.0.1:8080/paradise-companion/', 'http://localhost/', 'file:///C:/x.github.io/index.html', 'http://192.168.0.2/x.github.io/']) assert.equal(await leads(other), '', other);
+  assert.equal(await leads('http://paradise-companion.mk-compute.com/#pink-land'), 'https://paradise-companion.mk-compute.com/#pink-land');
+  for (const other of ['https://paradise-companion.mk-compute.com/', 'http://paradise-companion.mk-compute.com.example/', 'http://127.0.0.1:8080/paradise-companion/', 'http://localhost/', 'file:///C:/paradise-companion.mk-compute.com/index.html', 'http://192.168.0.2/paradise-companion.mk-compute.com/']) assert.equal(await leads(other), '', other);
 });
 
 test('what depends on the save stays hidden until it has been read, and not for longer than half a second', async () => {
