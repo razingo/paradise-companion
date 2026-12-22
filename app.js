@@ -1,6 +1,7 @@
 // Draws the page for the address behind the #. Nothing is the welcome page. A version can have a character, or one of its
 // two views, list and chart, with a field. field/ and a name is the page of a field or planet, which has characters and a chart too.
-// all-fields has the characters of every field and planet. calendar is the page of the calendar, see events.js.
+// all-fields has the characters of every field and planet. calendar is the page of the calendar, see events.js,
+// and my-lab the one of My Lab Tamagotchi, see lab.js.
 const GAP = 'not on the wiki';
 const WIKI = 'https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise';
 
@@ -1259,6 +1260,9 @@ const letters = Promise.all(['600 16px "Fredoka"', '400 16px "Pixelify Sans"', '
 let touched = false;
 for (const kind of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(kind, () => { touched = true; }, { once: true, passive: true });
 let shown = null;
+// The link one has just tapped. With the buttons of the browser there is none.
+let tapped = null;
+document.addEventListener('click', ({ target }) => { tapped = target.closest?.('a')?.getAttribute('href') ?? null; });
 function follow() {
   const address = location.hash.slice(1);
   const from = shown;
@@ -1267,8 +1271,9 @@ function follow() {
   if (from !== null) {
     remember(from);
     // Only a view leads to a life. With the buttons of the browser one can come from anywhere, and the view from before counts.
-    if (isLife && (near || from in LISTS) && isView(from)) places[`${address} from`] = from;
+    if (isLife && (near || (from in LISTS && tapped === `#${address}`)) && isView(from)) places[`${address} from`] = from;
   }
+  tapped = null;
   popUp('');
   show(address);
   let link = null;

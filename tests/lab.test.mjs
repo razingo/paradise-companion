@@ -2,8 +2,11 @@
 // The names, foods and planets were read by hand from the wiki and from source/my-lab.json.
 import { after, before, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { faults, openSaves, page, VERSIONS } from './saves.mjs';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { faults, openSaves, page, root, VERSIONS } from './saves.mjs';
 
+const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
 let s;
 before(async () => { s = await openSaves(); });
 after(async () => { await s?.close(); });
@@ -81,6 +84,47 @@ test('a life opened from My Lab leads back to the same place and the same charac
     await run('history.back(); new Promise((r) => setTimeout(r, 150))');
     assert.ok(await run(`Boolean(document.activeElement.closest('${part}'))`), part);
   }
+});
+
+test('a visit to My Lab in between does not change where a life leads back to', async () => {
+  for (const [from, words] of [['#neon-planets', 'Back to Neon Planets'], ['#field/cosmic-planet', 'Back to Cosmic Planet'], ['#all-fields', 'Back to All fields']]) {
+    await goTo(from);
+    await run('document.querySelector(\'.guests a[href$="/zatchi"]\').click(); new Promise((r) => setTimeout(r, 80))');
+    for (const link of ['#page > .notice a', 'section.box a']) {
+      await run(`document.querySelector(${JSON.stringify(link)}).click(); new Promise((r) => setTimeout(r, 80))`);
+      assert.equal(await run('location.hash'), '#my-lab');
+      await run('history.back(); new Promise((r) => setTimeout(r, 150))');
+      assert.deepEqual([await s.said('h1'), await s.said('.back')], ['The life of Zatchi', words], `${from} ${link}`);
+    }
+  }
+});
+
+test('a character opened from My Lab can be raised on every version that has it', async () => {
+  await goTo('#my-lab');
+  await run('document.querySelector(\'#search-land-field a[href="#field/land-field/mametchi"]\').click(); new Promise((r) => setTimeout(r, 80))');
+  assert.equal(await s.said('.mine'), 'Favourite Raised');
+  await s.press('[data-mark="had"]');
+  assert.equal(await s.said('dialog'), 'On which versions have you raised Mametchi? Pink Land Blue Water Purple Sky Jade Forest Neon Planets Done');
+});
+
+test('the parts to open under Connect have the ring of the keyboard, open and closed', async () => {
+  await goTo('#my-lab');
+  const ring = () => run('(() => { const c = getComputedStyle(document.activeElement); return [document.activeElement.matches(".fold summary:focus-visible"), c.outlineStyle !== "none" && parseFloat(c.outlineWidth) >= 2]; })()');
+  await run('document.querySelector("#lab-connect h2").focus()');
+  await s.browser.tab();
+  assert.deepEqual(await ring(), [true, true], 'closed');
+  await run('document.activeElement.click()');
+  assert.equal(await run('document.activeElement.parentNode.open'), true);
+  assert.deepEqual(await ring(), [true, true], 'open');
+});
+
+test('the pictures of the lab and of the 22 have dots enough', { skip: pictures }, async () => {
+  await goTo('#my-lab');
+  const r = await run(`(async () => {
+    const side = async (n) => { const i = new Image(); i.src = 'images/' + n; await i.decode(); return Math.max(i.naturalWidth, i.naturalHeight); };
+    return [LAB.newcomers.length, Math.min(...await Promise.all(LAB.newcomers.map((n) => side(n.picture)))), await side('my-lab-tamagotchi.webp')];
+  })()`);
+  assert.ok(r[0] === 22 && r[1] >= 180 && r[2] >= 1536, String(r));
 });
 
 test('the 22 stand on My Lab under the planet where one raises them', async () => {
