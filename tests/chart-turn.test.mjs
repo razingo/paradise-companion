@@ -117,22 +117,22 @@ test('turning the device changes All and comes back to the field that was in vie
 test('turning the device while a life is open, then going back, shows the character you came from', async () => {
   await browser.stillness(true);
   const there = (id) => browser.run(`(() => { const r = document.querySelector('a.adult[href$="/${id}"]').getBoundingClientRect(); return r.top >= document.querySelector('.top').offsetHeight && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; })()`);
-  for (const [chart, field, from, to] of [['all', 2, [820, 1180], [1180, 820]], ['all', 2, [1180, 820], [820, 1180]], ['water-field', 0, [820, 1180], [1180, 820]],
-    ['water-field', 0, [390, 844], [844, 390]], ['all', 2, [390, 844], [844, 390]], ['all', 2, [1366, 1024], [1024, 1366]]]) {
+  for (const [chart, field, from, to] of [['all', 2, [820, 1180], [1180, 820]], ['all', 2, [1180, 820], [820, 1180]], ['sky-field', 0, [820, 1180], [1180, 820]],
+    ['sky-field', 0, [390, 844], [844, 390]], ['all', 2, [390, 844], [844, 390]], ['all', 2, [1366, 1024], [1024, 1366]]]) {
     await browser.size(...from);
     const remembers = await forget();
     await browser.open(`${page}#pink-land/chart/${chart}`);
     await remembers();
     await browser.run(`document.querySelectorAll('.plant')[${field}].scrollIntoView()`);
     await settle();
-    await browser.run('document.querySelector(\'a.adult[href$="/ankotchi"]\').click()');
+    await browser.run('document.querySelector(\'a.adult[href$="/tentotchi"]\').click()');
     await settle();
     await browser.size(...to);
     await settle();
     await browser.click('Back to the chart');
     await settle();
     if (to[0] < 1000) assert.equal(await inView(), field, `${chart} from ${from} to ${to}`);
-    assert.ok(await there('ankotchi'), `${chart} from ${from} to ${to}: the character is not in view`);
+    assert.ok(await there('tentotchi'), `${chart} from ${from} to ${to}: the character is not in view`);
   }
   await browser.stillness(false);
   await browser.size(1200);
@@ -162,7 +162,7 @@ test('back on All where all three fit, a turn shows the field of the character y
   const remembers = await forget();
   await browser.open(`${page}#pink-land/chart/all`);
   await remembers();
-  await browser.click('Ankotchi');
+  await browser.click('Tentotchi');
   await browser.click('Back to the chart');
   await settle();
   await browser.size(820, 1180);
@@ -176,7 +176,7 @@ test('back on All where all three fit, a turn shows the field of the character y
 test('turning the device on another page, or loading All again after it, keeps the field of All', async () => {
   await browser.stillness(true);
   for (const [from, to] of [[[820, 1180], [1180, 820]], [[390, 844], [844, 390]]]) {
-    for (const leave of ['List', 'Sky', null]) {
+    for (const leave of ['List', 'Water', null]) {
       await browser.size(...from);
       const remembers = await forget();
       await browser.open(`${page}#pink-land/chart/all`);

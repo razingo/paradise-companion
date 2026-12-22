@@ -17,9 +17,9 @@ before(async () => { browser = await openBrowser(); });
 after(async () => { await browser?.close(); });
 
 const PLACES = {
-  'pink-land': ['land-field', 'sky-field', 'water-field'],
-  'blue-water': ['water-field', 'land-field', 'sky-field'],
-  'purple-sky': ['sky-field', 'water-field', 'land-field'],
+  'pink-land': ['land-field', 'water-field', 'sky-field'],
+  'blue-water': ['water-field', 'sky-field', 'land-field'],
+  'purple-sky': ['sky-field', 'land-field', 'water-field'],
   'jade-forest': ['forest-field', 'land-field', 'water-field'],
   'orange-tropics': ['tropical-field', 'ice-field', 'forest-field'],
   'white-glacier': ['ice-field', 'tropical-field', 'forest-field'],
@@ -86,7 +86,7 @@ test('the list of foods says for each one how to get it', async () => {
 
 test('Neon Planets speaks of planets and of the Galaxy Level, and has Cereal on one of them', async () => {
   await browser.open(`${page}#neon-planets/chart/tamagotchi-planet`);
-  assert.deepEqual(await words('h2'), ['Tamagotchi Planet unlocks as the Tama Galaxy levels up']);
+  assert.deepEqual(await words('h2'), ['Tamagotchi Planet unlocks at Galaxy Level 6']);
   assert.deepEqual(await words('.early .takes'), ['4 one for every 15 minutes on Tamagotchi Planet']);
   assert.equal(await browser.run('document.querySelectorAll(".aside, .special").length'), 0);
   const list = (await words('.lists'))[0];
@@ -285,10 +285,10 @@ test('on a computer All shows the three charts next to each other, all rows at o
     }
   }
   await browser.open(`${page}#pink-land/chart/all`);
-  assert.deepEqual(await words('h2'), ['Land Field', 'Sky Field', 'Water Field']);
+  assert.deepEqual(await words('h2'), ['Land Field', 'Water Field', 'Sky Field']);
   assert.deepEqual((await words('.together li')).slice(0, 4).map((w) => w.split('. Only')[0]), [
-    'One for every 15 minutes the baby spends in the Land Field', 'One for every 15 minutes the baby spends in the Sky Field',
-    'One for every 15 minutes the baby spends in the Water Field', 'A type of food. 5 points make one icon']);
+    'One for every 15 minutes the baby spends in the Land Field', 'One for every 15 minutes the baby spends in the Water Field',
+    'One for every 15 minutes the baby spends in the Sky Field', 'A type of food. 5 points make one icon']);
   await browser.size(1200);
 });
 

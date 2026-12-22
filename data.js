@@ -417,7 +417,404 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 1
+    },
+    {
+     "name": "Water Field",
+     "icon": "bubble",
+     "kid": {
+      "id": "water-kid",
+      "name": "Water Kid",
+      "lasts": "24-28 hours",
+      "needs": {
+       "hunger": "Decreases by one every 45 minutes",
+       "happiness": "Decreases by one every 20 minutes",
+       "sickness": "35% chance after a care mistake"
+      },
+      "get": [
+       "Raise Babymarutchi in the Water Field",
+       "Evolution is prompted when there are 4 bubble icons in its Tama Cells"
+      ],
+      "picture": "water-kid.webp"
+     },
+     "groups": [
+      {
+       "young": {
+        "id": "glide-young",
+        "name": "Glide Young",
+        "lasts": "24 hours",
+        "needs": {
+         "hunger": "Decreases by one every 60 minutes",
+         "happiness": "Decreases by one every 30 minutes",
+         "sickness": "35% chance after a care mistake"
+        },
+        "get": [
+         "Raise a Water Kid in the Water Field",
+         "Have majority Seafood icons in its Tama Cells"
+        ],
+        "picture": "glide-young.webp",
+        "field": "Water Field",
+        "species": "Glide",
+        "sprite": "GlideYoung Paradise Field sprite.png",
+        "foods": {
+         "type": "Seafood",
+         "also": null,
+         "list": [
+          "Seafood",
+          "Fried Fish",
+          "Shellfish",
+          "Grilled Shellfish"
+         ]
+        },
+        "noDiet": false,
+        "note": []
+       },
+       "adults": [
+        {
+         "id": "irukatchi",
+         "name": "Irukatchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 70 minutes",
+          "happiness": "Drops by one every 60 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0 care mistakes",
+          "Fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "irukatchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "kametchi",
+         "name": "Kametchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 80 minutes",
+          "happiness": "Drops by one every 70 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0-1 care mistakes",
+          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "kametchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "kujiratchi",
+         "name": "Kujiratchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 90 minutes",
+          "happiness": "Drops by one every 80 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "2-5 care mistakes"
+         ],
+         "picture": "kujiratchi-paradise.webp",
+         "role": "Predator"
+        },
+        {
+         "id": "uruotchi",
+         "name": "Uruotchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 40 minutes",
+          "happiness": "Drops by one every 90 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "6+ care mistakes"
+         ],
+         "picture": "uruotchi-paradise.webp",
+         "role": "Neutral"
+        }
+       ]
+      },
+      {
+       "young": {
+        "id": "leap-young",
+        "name": "Leap Young",
+        "lasts": "24 hours",
+        "needs": {
+         "hunger": "Decreases by one every 60 minutes",
+         "happiness": "Decreases by one every 30 minutes",
+         "sickness": "35% chance after a care mistake"
+        },
+        "get": [
+         "Raise a Water Kid in the Water Field",
+         "Have majority Seaweed icons in its Tama Cells"
+        ],
+        "picture": "leap-young.webp",
+        "field": "Water Field",
+        "species": "Leap",
+        "sprite": "LeapYoung Paradise Field sprite.png",
+        "foods": {
+         "type": "Seaweed",
+         "also": null,
+         "list": [
+          "Green Seaweed",
+          "Red Seaweed",
+          "Seaweed Salad"
+         ]
+        },
+        "noDiet": false,
+        "note": []
+       },
+       "adults": [
+        {
+         "id": "axolopatchi",
+         "name": "Axolopatchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 60 minutes",
+          "happiness": "Drops by one every 80 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0 care mistakes",
+          "Fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "axolopatchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "imoritchi",
+         "name": "Imoritchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 50 minutes",
+          "happiness": "Drops by one every 60 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0-1 care mistakes",
+          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "imoritchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "kawazutchi",
+         "name": "Kawazutchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 40 minutes",
+          "happiness": "Drops by one every 70 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "2-5 care mistakes"
+         ],
+         "picture": "kawazutchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "beavertchi",
+         "name": "Beavertchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 90 minutes",
+          "happiness": "Drops by one every 30 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "6+ care mistakes"
+         ],
+         "picture": "beavertchi-paradise.webp",
+         "role": "Neutral"
+        }
+       ]
+      },
+      {
+       "young": {
+        "id": "paddle-young",
+        "name": "Paddle Young",
+        "lasts": "24 hours",
+        "needs": {
+         "hunger": "Decreases by one every 60 minutes",
+         "happiness": "Decreases by one every 30 minutes",
+         "sickness": "35% chance after a care mistake"
+        },
+        "get": [
+         "Raise a Water Kid in the Water Field",
+         "Have majority Plankton icons in its Tama Cells"
+        ],
+        "picture": "paddle-young.webp",
+        "field": "Water Field",
+        "species": "Paddle",
+        "sprite": "PaddleYoung Paradise Field sprite.png",
+        "foods": {
+         "type": "Plankton",
+         "also": null,
+         "list": [
+          "Meal Shrimp",
+          "Meal Plankton",
+          "Plankton Dumplings"
+         ]
+        },
+        "noDiet": false,
+        "note": []
+       },
+       "adults": [
+        {
+         "id": "tachutchi",
+         "name": "Tachutchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 60 minutes",
+          "happiness": "Drops by one every 70 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0 care mistakes",
+          "Fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "tachutchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "sharktchi",
+         "name": "Sharktchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 90 minutes",
+          "happiness": "Drops by one every 20 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0-1 care mistakes",
+          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "sharktchi-paradise.webp",
+         "role": "Predator"
+        },
+        {
+         "id": "ankotchi",
+         "name": "Ankotchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 50 minutes",
+          "happiness": "Drops by one every 60 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "2-5 care mistakes"
+         ],
+         "picture": "ankotchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "otototchi",
+         "name": "Otototchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 60 minutes",
+          "happiness": "Drops by one every 30 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "6+ care mistakes"
+         ],
+         "picture": "otototchi-paradise.webp",
+         "role": "Prey"
+        }
+       ]
+      },
+      {
+       "young": {
+        "id": "float-young",
+        "name": "Float Young",
+        "lasts": "24 hours",
+        "needs": {
+         "hunger": "Decreases by one every 60 minutes",
+         "happiness": "Decreases by one every 30 minutes",
+         "sickness": "35% chance after a care mistake"
+        },
+        "get": [
+         "Appears if a Water Kid's diet is indeterminate"
+        ],
+        "picture": "float-young.webp",
+        "field": "Water Field",
+        "species": "Float",
+        "sprite": "FloatYoung Paradise Field sprite.png",
+        "foods": null,
+        "noDiet": true,
+        "note": [
+         "Cannot evolve into Mermarintchi"
+        ]
+       },
+       "adults": [
+        {
+         "id": "kuraratchi",
+         "name": "Kuraratchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 40 minutes",
+          "happiness": "Drops by one every 90 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0 care mistakes",
+          "Fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "kuraratchi-paradise.webp",
+         "role": "Prey"
+        },
+        {
+         "id": "mendakotchi",
+         "name": "Mendakotchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 50 minutes",
+          "happiness": "Drops by one every 80 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0-1 care mistakes",
+          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "mendakotchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "amefuratchi",
+         "name": "Amefuratchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 70 minutes",
+          "happiness": "Drops by one every 80 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "2-5 care mistakes"
+         ],
+         "picture": "amefuratchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "gusokutchi",
+         "name": "Gusokutchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 80 minutes",
+          "happiness": "Drops by one every 40 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "6+ care mistakes"
+         ],
+         "picture": "gusokutchi-paradise.webp",
+         "role": "Neutral"
+        }
+       ]
+      }
+     ],
+     "level": 4
     },
     {
      "name": "Sky Field",
@@ -816,402 +1213,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
-    },
-    {
-     "name": "Water Field",
-     "icon": "bubble",
-     "kid": {
-      "id": "water-kid",
-      "name": "Water Kid",
-      "lasts": "24-28 hours",
-      "needs": {
-       "hunger": "Decreases by one every 45 minutes",
-       "happiness": "Decreases by one every 20 minutes",
-       "sickness": "35% chance after a care mistake"
-      },
-      "get": [
-       "Raise Babymarutchi in the Water Field",
-       "Evolution is prompted when there are 4 bubble icons in its Tama Cells"
-      ],
-      "picture": "water-kid.webp"
-     },
-     "groups": [
-      {
-       "young": {
-        "id": "glide-young",
-        "name": "Glide Young",
-        "lasts": "24 hours",
-        "needs": {
-         "hunger": "Decreases by one every 60 minutes",
-         "happiness": "Decreases by one every 30 minutes",
-         "sickness": "35% chance after a care mistake"
-        },
-        "get": [
-         "Raise a Water Kid in the Water Field",
-         "Have majority Seafood icons in its Tama Cells"
-        ],
-        "picture": "glide-young.webp",
-        "field": "Water Field",
-        "species": "Glide",
-        "sprite": "GlideYoung Paradise Field sprite.png",
-        "foods": {
-         "type": "Seafood",
-         "also": null,
-         "list": [
-          "Seafood",
-          "Fried Fish",
-          "Shellfish",
-          "Grilled Shellfish"
-         ]
-        },
-        "noDiet": false,
-        "note": []
-       },
-       "adults": [
-        {
-         "id": "irukatchi",
-         "name": "Irukatchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 70 minutes",
-          "happiness": "Drops by one every 60 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0 care mistakes",
-          "Fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "irukatchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "kametchi",
-         "name": "Kametchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 80 minutes",
-          "happiness": "Drops by one every 70 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0-1 care mistakes",
-          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "kametchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "kujiratchi",
-         "name": "Kujiratchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 90 minutes",
-          "happiness": "Drops by one every 80 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "2-5 care mistakes"
-         ],
-         "picture": "kujiratchi-paradise.webp",
-         "role": "Predator"
-        },
-        {
-         "id": "uruotchi",
-         "name": "Uruotchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 40 minutes",
-          "happiness": "Drops by one every 90 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "6+ care mistakes"
-         ],
-         "picture": "uruotchi-paradise.webp",
-         "role": "Neutral"
-        }
-       ]
-      },
-      {
-       "young": {
-        "id": "leap-young",
-        "name": "Leap Young",
-        "lasts": "24 hours",
-        "needs": {
-         "hunger": "Decreases by one every 60 minutes",
-         "happiness": "Decreases by one every 30 minutes",
-         "sickness": "35% chance after a care mistake"
-        },
-        "get": [
-         "Raise a Water Kid in the Water Field",
-         "Have majority Seaweed icons in its Tama Cells"
-        ],
-        "picture": "leap-young.webp",
-        "field": "Water Field",
-        "species": "Leap",
-        "sprite": "LeapYoung Paradise Field sprite.png",
-        "foods": {
-         "type": "Seaweed",
-         "also": null,
-         "list": [
-          "Green Seaweed",
-          "Red Seaweed",
-          "Seaweed Salad"
-         ]
-        },
-        "noDiet": false,
-        "note": []
-       },
-       "adults": [
-        {
-         "id": "axolopatchi",
-         "name": "Axolopatchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 60 minutes",
-          "happiness": "Drops by one every 80 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0 care mistakes",
-          "Fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "axolopatchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "imoritchi",
-         "name": "Imoritchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 50 minutes",
-          "happiness": "Drops by one every 60 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0-1 care mistakes",
-          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "imoritchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "kawazutchi",
-         "name": "Kawazutchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 40 minutes",
-          "happiness": "Drops by one every 70 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "2-5 care mistakes"
-         ],
-         "picture": "kawazutchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "beavertchi",
-         "name": "Beavertchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 90 minutes",
-          "happiness": "Drops by one every 30 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "6+ care mistakes"
-         ],
-         "picture": "beavertchi-paradise.webp",
-         "role": "Neutral"
-        }
-       ]
-      },
-      {
-       "young": {
-        "id": "paddle-young",
-        "name": "Paddle Young",
-        "lasts": "24 hours",
-        "needs": {
-         "hunger": "Decreases by one every 60 minutes",
-         "happiness": "Decreases by one every 30 minutes",
-         "sickness": "35% chance after a care mistake"
-        },
-        "get": [
-         "Raise a Water Kid in the Water Field",
-         "Have majority Plankton icons in its Tama Cells"
-        ],
-        "picture": "paddle-young.webp",
-        "field": "Water Field",
-        "species": "Paddle",
-        "sprite": "PaddleYoung Paradise Field sprite.png",
-        "foods": {
-         "type": "Plankton",
-         "also": null,
-         "list": [
-          "Meal Shrimp",
-          "Meal Plankton",
-          "Plankton Dumplings"
-         ]
-        },
-        "noDiet": false,
-        "note": []
-       },
-       "adults": [
-        {
-         "id": "tachutchi",
-         "name": "Tachutchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 60 minutes",
-          "happiness": "Drops by one every 70 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0 care mistakes",
-          "Fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "tachutchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "sharktchi",
-         "name": "Sharktchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 90 minutes",
-          "happiness": "Drops by one every 20 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0-1 care mistakes",
-          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "sharktchi-paradise.webp",
-         "role": "Predator"
-        },
-        {
-         "id": "ankotchi",
-         "name": "Ankotchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 50 minutes",
-          "happiness": "Drops by one every 60 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "2-5 care mistakes"
-         ],
-         "picture": "ankotchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "otototchi",
-         "name": "Otototchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 60 minutes",
-          "happiness": "Drops by one every 30 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "6+ care mistakes"
-         ],
-         "picture": "otototchi-paradise.webp",
-         "role": "Prey"
-        }
-       ]
-      },
-      {
-       "young": {
-        "id": "float-young",
-        "name": "Float Young",
-        "lasts": "24 hours",
-        "needs": {
-         "hunger": "Decreases by one every 60 minutes",
-         "happiness": "Decreases by one every 30 minutes",
-         "sickness": "35% chance after a care mistake"
-        },
-        "get": [
-         "Appears if a Water Kid's diet is indeterminate"
-        ],
-        "picture": "float-young.webp",
-        "field": "Water Field",
-        "species": "Float",
-        "sprite": "FloatYoung Paradise Field sprite.png",
-        "foods": null,
-        "noDiet": true,
-        "note": [
-         "Cannot evolve into Mermarintchi"
-        ]
-       },
-       "adults": [
-        {
-         "id": "kuraratchi",
-         "name": "Kuraratchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 40 minutes",
-          "happiness": "Drops by one every 90 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0 care mistakes",
-          "Fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "kuraratchi-paradise.webp",
-         "role": "Prey"
-        },
-        {
-         "id": "mendakotchi",
-         "name": "Mendakotchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 50 minutes",
-          "happiness": "Drops by one every 80 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0-1 care mistakes",
-          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "mendakotchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "amefuratchi",
-         "name": "Amefuratchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 70 minutes",
-          "happiness": "Drops by one every 80 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "2-5 care mistakes"
-         ],
-         "picture": "amefuratchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "gusokutchi",
-         "name": "Gusokutchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 80 minutes",
-          "happiness": "Drops by one every 40 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "6+ care mistakes"
-         ],
-         "picture": "gusokutchi-paradise.webp",
-         "role": "Neutral"
-        }
-       ]
-      }
-     ]
+     ],
+     "level": 6
     }
    ],
    "special": {
@@ -1769,402 +1772,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
-    },
-    {
-     "name": "Land Field",
-     "icon": "leaf",
-     "kid": {
-      "id": "land-kid",
-      "name": "Land Kid",
-      "lasts": "24-28 hours",
-      "needs": {
-       "hunger": "Decreases by one every 45 minutes",
-       "happiness": "Decreases by one every 20 minutes",
-       "sickness": "35% chance after a care mistake"
-      },
-      "get": [
-       "Raise Babymarutchi in the Land Field",
-       "Evolution is prompted when there are 4 leaf icons in its Tama Cells"
-      ],
-      "picture": "land-kid.webp"
-     },
-     "groups": [
-      {
-       "young": {
-        "id": "roar-young",
-        "name": "Roar Young",
-        "lasts": "24 hours",
-        "needs": {
-         "hunger": "Decreases by one every 60 minutes",
-         "happiness": "Decreases by one every 30 minutes",
-         "sickness": "35% chance after a care mistake"
-        },
-        "get": [
-         "Raise a Land Kid in the Land Field",
-         "Have majority Meat icons in its Tama Cells"
-        ],
-        "picture": "roar-young.webp",
-        "field": "Land Field",
-        "species": "Roar",
-        "sprite": "RoarYoung Paradise Field sprite.png",
-        "foods": {
-         "type": "Meat",
-         "also": null,
-         "list": [
-          "Big Meat",
-          "Small Meat",
-          "Steak"
-         ]
-        },
-        "noDiet": false,
-        "note": []
-       },
-       "adults": [
-        {
-         "id": "meowtchi",
-         "name": "Meowtchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 70 minutes",
-          "happiness": "Drops by one every 60 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0 care mistakes",
-          "Fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "meowtchi.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "pochitchi",
-         "name": "Pochitchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 80 minutes",
-          "happiness": "Drops by one every 50 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0-1 care mistakes",
-          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "pochitchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "gumax",
-         "name": "Gumax",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 90 minutes",
-          "happiness": "Drops by one every 30 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "2-5 care mistakes"
-         ],
-         "picture": "gumax-paradise.webp",
-         "role": "Predator"
-        },
-        {
-         "id": "ratchi",
-         "name": "Ratchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 40 minutes",
-          "happiness": "Drops by one every 50 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "6+ care mistakes"
-         ],
-         "picture": "ratchi-paradise.webp",
-         "role": "Prey"
-        }
-       ]
-      },
-      {
-       "young": {
-        "id": "toddle-young",
-        "name": "Toddle Young",
-        "lasts": "24 hours",
-        "needs": {
-         "hunger": "Decreases by one every 60 minutes",
-         "happiness": "Decreases by one every 30 minutes",
-         "sickness": "35% chance after a care mistake"
-        },
-        "get": [
-         "Raise a Land Kid in the Land Field",
-         "Have majority Carrot icons in its Tama Cells"
-        ],
-        "picture": "toddle-young.webp",
-        "field": "Land Field",
-        "species": "Toddle",
-        "sprite": "ToddleYoung Paradise Field sprite.png",
-        "foods": {
-         "type": "Carrot",
-         "also": null,
-         "list": [
-          "Carrots",
-          "Shredded Carrots",
-          "Apples",
-          "Apple Pie"
-         ]
-        },
-        "noDiet": false,
-        "note": []
-       },
-       "adults": [
-        {
-         "id": "mametchi",
-         "name": "Mametchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 60 minutes",
-          "happiness": "Drops by one every 80 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0 care mistakes",
-          "Fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "mametchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "mimitchi",
-         "name": "Mimitchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 50 minutes",
-          "happiness": "Drops by one every 70 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0-1 care mistakes",
-          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "mimitchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "molmotchi",
-         "name": "Molmotchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 40 minutes",
-          "happiness": "Drops by one every 50 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "2-5 care mistakes"
-         ],
-         "picture": "molmotchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "sheeptchi",
-         "name": "Sheeptchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 40 minutes",
-          "happiness": "Drops by one every 90 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "6+ care mistakes"
-         ],
-         "picture": "sheeptchi-paradise.webp",
-         "role": "Neutral"
-        }
-       ]
-      },
-      {
-       "young": {
-        "id": "lick-young",
-        "name": "Lick Young",
-        "lasts": "24 hours",
-        "needs": {
-         "hunger": "Decreases by one every 60 minutes",
-         "happiness": "Decreases by one every 30 minutes",
-         "sickness": "35% chance after a care mistake"
-        },
-        "get": [
-         "Raise a Land Kid in the Land Field",
-         "Have majority Worm icons in its Tama Cells"
-        ],
-        "picture": "lick-young.webp",
-        "field": "Land Field",
-        "species": "Lick",
-        "sprite": "LickYoung Paradise Field sprite.png",
-        "foods": {
-         "type": "Worm",
-         "also": null,
-         "list": [
-          "Meal Bugs",
-          "Meal Worms",
-          "Bug Cookies"
-         ]
-        },
-        "noDiet": false,
-        "note": []
-       },
-       "adults": [
-        {
-         "id": "leopatchi",
-         "name": "Leopatchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 70 minutes",
-          "happiness": "Drops by one every 90 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0 care mistakes",
-          "Fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "leopatchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "sebiretchi",
-         "name": "Sebiretchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 60 minutes",
-          "happiness": "Drops by one every 70 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0-1 care mistakes",
-          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "sebiretchi-paradise.webp",
-         "role": "Predator"
-        },
-        {
-         "id": "elizardotchi",
-         "name": "Elizardotchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 50 minutes",
-          "happiness": "Drops by one every 60 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "2-5 care mistakes"
-         ],
-         "picture": "elizardotchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "heavytchi",
-         "name": "Heavytchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 90 minutes",
-          "happiness": "Drops by one every 30 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "6+ care mistakes"
-         ],
-         "picture": "heavytchi-paradise.webp",
-         "role": "Neutral"
-        }
-       ]
-      },
-      {
-       "young": {
-        "id": "sprout-young",
-        "name": "Sprout Young",
-        "lasts": "24 hours",
-        "needs": {
-         "hunger": "Decreases by one every 60 minutes",
-         "happiness": "Decreases by one every 30 minutes",
-         "sickness": "35% chance after a care mistake"
-        },
-        "get": [
-         "Appears if a Land Kid's diet is indeterminate"
-        ],
-        "picture": "sprout-young.webp",
-        "field": "Land Field",
-        "species": "Sprout",
-        "sprite": "SproutYoung Paradise Field sprite.png",
-        "foods": null,
-        "noDiet": true,
-        "note": [
-         "Cannot evolve into Chodracotchi"
-        ]
-       },
-       "adults": [
-        {
-         "id": "furawatchi",
-         "name": "Furawatchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 40 minutes",
-          "happiness": "Drops by one every 90 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0 care mistakes",
-          "Fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "furawatchi-paradise-artwork.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "potsunentchi",
-         "name": "Potsunentchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 70 minutes",
-          "happiness": "Drops by one every 80 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0-1 care mistakes",
-          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "potsunentchi-paradise.webp",
-         "role": "Prey"
-        },
-        {
-         "id": "tustustchi",
-         "name": "Tustustchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 50 minutes",
-          "happiness": "Drops by one every 80 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "2-5 care mistakes"
-         ],
-         "picture": "tustustchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "shigemi-san",
-         "name": "Shigemi-san",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 90 minutes",
-          "happiness": "Drops by one every 90 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "6+ care mistakes"
-         ],
-         "picture": "shigemisan-paradise.webp",
-         "role": "Neutral"
-        }
-       ]
-      }
-     ]
+     ],
+     "level": 1
     },
     {
      "name": "Sky Field",
@@ -2563,7 +2172,404 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 4
+    },
+    {
+     "name": "Land Field",
+     "icon": "leaf",
+     "kid": {
+      "id": "land-kid",
+      "name": "Land Kid",
+      "lasts": "24-28 hours",
+      "needs": {
+       "hunger": "Decreases by one every 45 minutes",
+       "happiness": "Decreases by one every 20 minutes",
+       "sickness": "35% chance after a care mistake"
+      },
+      "get": [
+       "Raise Babymarutchi in the Land Field",
+       "Evolution is prompted when there are 4 leaf icons in its Tama Cells"
+      ],
+      "picture": "land-kid.webp"
+     },
+     "groups": [
+      {
+       "young": {
+        "id": "roar-young",
+        "name": "Roar Young",
+        "lasts": "24 hours",
+        "needs": {
+         "hunger": "Decreases by one every 60 minutes",
+         "happiness": "Decreases by one every 30 minutes",
+         "sickness": "35% chance after a care mistake"
+        },
+        "get": [
+         "Raise a Land Kid in the Land Field",
+         "Have majority Meat icons in its Tama Cells"
+        ],
+        "picture": "roar-young.webp",
+        "field": "Land Field",
+        "species": "Roar",
+        "sprite": "RoarYoung Paradise Field sprite.png",
+        "foods": {
+         "type": "Meat",
+         "also": null,
+         "list": [
+          "Big Meat",
+          "Small Meat",
+          "Steak"
+         ]
+        },
+        "noDiet": false,
+        "note": []
+       },
+       "adults": [
+        {
+         "id": "meowtchi",
+         "name": "Meowtchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 70 minutes",
+          "happiness": "Drops by one every 60 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0 care mistakes",
+          "Fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "meowtchi.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "pochitchi",
+         "name": "Pochitchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 80 minutes",
+          "happiness": "Drops by one every 50 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0-1 care mistakes",
+          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "pochitchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "gumax",
+         "name": "Gumax",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 90 minutes",
+          "happiness": "Drops by one every 30 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "2-5 care mistakes"
+         ],
+         "picture": "gumax-paradise.webp",
+         "role": "Predator"
+        },
+        {
+         "id": "ratchi",
+         "name": "Ratchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 40 minutes",
+          "happiness": "Drops by one every 50 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "6+ care mistakes"
+         ],
+         "picture": "ratchi-paradise.webp",
+         "role": "Prey"
+        }
+       ]
+      },
+      {
+       "young": {
+        "id": "toddle-young",
+        "name": "Toddle Young",
+        "lasts": "24 hours",
+        "needs": {
+         "hunger": "Decreases by one every 60 minutes",
+         "happiness": "Decreases by one every 30 minutes",
+         "sickness": "35% chance after a care mistake"
+        },
+        "get": [
+         "Raise a Land Kid in the Land Field",
+         "Have majority Carrot icons in its Tama Cells"
+        ],
+        "picture": "toddle-young.webp",
+        "field": "Land Field",
+        "species": "Toddle",
+        "sprite": "ToddleYoung Paradise Field sprite.png",
+        "foods": {
+         "type": "Carrot",
+         "also": null,
+         "list": [
+          "Carrots",
+          "Shredded Carrots",
+          "Apples",
+          "Apple Pie"
+         ]
+        },
+        "noDiet": false,
+        "note": []
+       },
+       "adults": [
+        {
+         "id": "mametchi",
+         "name": "Mametchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 60 minutes",
+          "happiness": "Drops by one every 80 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0 care mistakes",
+          "Fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "mametchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "mimitchi",
+         "name": "Mimitchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 50 minutes",
+          "happiness": "Drops by one every 70 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0-1 care mistakes",
+          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "mimitchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "molmotchi",
+         "name": "Molmotchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 40 minutes",
+          "happiness": "Drops by one every 50 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "2-5 care mistakes"
+         ],
+         "picture": "molmotchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "sheeptchi",
+         "name": "Sheeptchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 40 minutes",
+          "happiness": "Drops by one every 90 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "6+ care mistakes"
+         ],
+         "picture": "sheeptchi-paradise.webp",
+         "role": "Neutral"
+        }
+       ]
+      },
+      {
+       "young": {
+        "id": "lick-young",
+        "name": "Lick Young",
+        "lasts": "24 hours",
+        "needs": {
+         "hunger": "Decreases by one every 60 minutes",
+         "happiness": "Decreases by one every 30 minutes",
+         "sickness": "35% chance after a care mistake"
+        },
+        "get": [
+         "Raise a Land Kid in the Land Field",
+         "Have majority Worm icons in its Tama Cells"
+        ],
+        "picture": "lick-young.webp",
+        "field": "Land Field",
+        "species": "Lick",
+        "sprite": "LickYoung Paradise Field sprite.png",
+        "foods": {
+         "type": "Worm",
+         "also": null,
+         "list": [
+          "Meal Bugs",
+          "Meal Worms",
+          "Bug Cookies"
+         ]
+        },
+        "noDiet": false,
+        "note": []
+       },
+       "adults": [
+        {
+         "id": "leopatchi",
+         "name": "Leopatchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 70 minutes",
+          "happiness": "Drops by one every 90 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0 care mistakes",
+          "Fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "leopatchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "sebiretchi",
+         "name": "Sebiretchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 60 minutes",
+          "happiness": "Drops by one every 70 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0-1 care mistakes",
+          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "sebiretchi-paradise.webp",
+         "role": "Predator"
+        },
+        {
+         "id": "elizardotchi",
+         "name": "Elizardotchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 50 minutes",
+          "happiness": "Drops by one every 60 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "2-5 care mistakes"
+         ],
+         "picture": "elizardotchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "heavytchi",
+         "name": "Heavytchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 90 minutes",
+          "happiness": "Drops by one every 30 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "6+ care mistakes"
+         ],
+         "picture": "heavytchi-paradise.webp",
+         "role": "Neutral"
+        }
+       ]
+      },
+      {
+       "young": {
+        "id": "sprout-young",
+        "name": "Sprout Young",
+        "lasts": "24 hours",
+        "needs": {
+         "hunger": "Decreases by one every 60 minutes",
+         "happiness": "Decreases by one every 30 minutes",
+         "sickness": "35% chance after a care mistake"
+        },
+        "get": [
+         "Appears if a Land Kid's diet is indeterminate"
+        ],
+        "picture": "sprout-young.webp",
+        "field": "Land Field",
+        "species": "Sprout",
+        "sprite": "SproutYoung Paradise Field sprite.png",
+        "foods": null,
+        "noDiet": true,
+        "note": [
+         "Cannot evolve into Chodracotchi"
+        ]
+       },
+       "adults": [
+        {
+         "id": "furawatchi",
+         "name": "Furawatchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 40 minutes",
+          "happiness": "Drops by one every 90 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0 care mistakes",
+          "Fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "furawatchi-paradise-artwork.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "potsunentchi",
+         "name": "Potsunentchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 70 minutes",
+          "happiness": "Drops by one every 80 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0-1 care mistakes",
+          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "potsunentchi-paradise.webp",
+         "role": "Prey"
+        },
+        {
+         "id": "tustustchi",
+         "name": "Tustustchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 50 minutes",
+          "happiness": "Drops by one every 80 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "2-5 care mistakes"
+         ],
+         "picture": "tustustchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "shigemi-san",
+         "name": "Shigemi-san",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 90 minutes",
+          "happiness": "Drops by one every 90 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "6+ care mistakes"
+         ],
+         "picture": "shigemisan-paradise.webp",
+         "role": "Neutral"
+        }
+       ]
+      }
+     ],
+     "level": 6
     }
    ],
    "special": {
@@ -3125,402 +3131,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
-    },
-    {
-     "name": "Water Field",
-     "icon": "bubble",
-     "kid": {
-      "id": "water-kid",
-      "name": "Water Kid",
-      "lasts": "24-28 hours",
-      "needs": {
-       "hunger": "Decreases by one every 45 minutes",
-       "happiness": "Decreases by one every 20 minutes",
-       "sickness": "35% chance after a care mistake"
-      },
-      "get": [
-       "Raise Babymarutchi in the Water Field",
-       "Evolution is prompted when there are 4 bubble icons in its Tama Cells"
-      ],
-      "picture": "water-kid.webp"
-     },
-     "groups": [
-      {
-       "young": {
-        "id": "glide-young",
-        "name": "Glide Young",
-        "lasts": "24 hours",
-        "needs": {
-         "hunger": "Decreases by one every 60 minutes",
-         "happiness": "Decreases by one every 30 minutes",
-         "sickness": "35% chance after a care mistake"
-        },
-        "get": [
-         "Raise a Water Kid in the Water Field",
-         "Have majority Seafood icons in its Tama Cells"
-        ],
-        "picture": "glide-young.webp",
-        "field": "Water Field",
-        "species": "Glide",
-        "sprite": "GlideYoung Paradise Field sprite.png",
-        "foods": {
-         "type": "Seafood",
-         "also": null,
-         "list": [
-          "Seafood",
-          "Fried Fish",
-          "Shellfish",
-          "Grilled Shellfish"
-         ]
-        },
-        "noDiet": false,
-        "note": []
-       },
-       "adults": [
-        {
-         "id": "irukatchi",
-         "name": "Irukatchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 70 minutes",
-          "happiness": "Drops by one every 60 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0 care mistakes",
-          "Fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "irukatchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "kametchi",
-         "name": "Kametchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 80 minutes",
-          "happiness": "Drops by one every 70 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0-1 care mistakes",
-          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "kametchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "kujiratchi",
-         "name": "Kujiratchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 90 minutes",
-          "happiness": "Drops by one every 80 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "2-5 care mistakes"
-         ],
-         "picture": "kujiratchi-paradise.webp",
-         "role": "Predator"
-        },
-        {
-         "id": "uruotchi",
-         "name": "Uruotchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 40 minutes",
-          "happiness": "Drops by one every 90 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "6+ care mistakes"
-         ],
-         "picture": "uruotchi-paradise.webp",
-         "role": "Neutral"
-        }
-       ]
-      },
-      {
-       "young": {
-        "id": "leap-young",
-        "name": "Leap Young",
-        "lasts": "24 hours",
-        "needs": {
-         "hunger": "Decreases by one every 60 minutes",
-         "happiness": "Decreases by one every 30 minutes",
-         "sickness": "35% chance after a care mistake"
-        },
-        "get": [
-         "Raise a Water Kid in the Water Field",
-         "Have majority Seaweed icons in its Tama Cells"
-        ],
-        "picture": "leap-young.webp",
-        "field": "Water Field",
-        "species": "Leap",
-        "sprite": "LeapYoung Paradise Field sprite.png",
-        "foods": {
-         "type": "Seaweed",
-         "also": null,
-         "list": [
-          "Green Seaweed",
-          "Red Seaweed",
-          "Seaweed Salad"
-         ]
-        },
-        "noDiet": false,
-        "note": []
-       },
-       "adults": [
-        {
-         "id": "axolopatchi",
-         "name": "Axolopatchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 60 minutes",
-          "happiness": "Drops by one every 80 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0 care mistakes",
-          "Fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "axolopatchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "imoritchi",
-         "name": "Imoritchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 50 minutes",
-          "happiness": "Drops by one every 60 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0-1 care mistakes",
-          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "imoritchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "kawazutchi",
-         "name": "Kawazutchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 40 minutes",
-          "happiness": "Drops by one every 70 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "2-5 care mistakes"
-         ],
-         "picture": "kawazutchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "beavertchi",
-         "name": "Beavertchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 90 minutes",
-          "happiness": "Drops by one every 30 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "6+ care mistakes"
-         ],
-         "picture": "beavertchi-paradise.webp",
-         "role": "Neutral"
-        }
-       ]
-      },
-      {
-       "young": {
-        "id": "paddle-young",
-        "name": "Paddle Young",
-        "lasts": "24 hours",
-        "needs": {
-         "hunger": "Decreases by one every 60 minutes",
-         "happiness": "Decreases by one every 30 minutes",
-         "sickness": "35% chance after a care mistake"
-        },
-        "get": [
-         "Raise a Water Kid in the Water Field",
-         "Have majority Plankton icons in its Tama Cells"
-        ],
-        "picture": "paddle-young.webp",
-        "field": "Water Field",
-        "species": "Paddle",
-        "sprite": "PaddleYoung Paradise Field sprite.png",
-        "foods": {
-         "type": "Plankton",
-         "also": null,
-         "list": [
-          "Meal Shrimp",
-          "Meal Plankton",
-          "Plankton Dumplings"
-         ]
-        },
-        "noDiet": false,
-        "note": []
-       },
-       "adults": [
-        {
-         "id": "tachutchi",
-         "name": "Tachutchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 60 minutes",
-          "happiness": "Drops by one every 70 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0 care mistakes",
-          "Fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "tachutchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "sharktchi",
-         "name": "Sharktchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 90 minutes",
-          "happiness": "Drops by one every 20 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0-1 care mistakes",
-          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "sharktchi-paradise.webp",
-         "role": "Predator"
-        },
-        {
-         "id": "ankotchi",
-         "name": "Ankotchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 50 minutes",
-          "happiness": "Drops by one every 60 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "2-5 care mistakes"
-         ],
-         "picture": "ankotchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "otototchi",
-         "name": "Otototchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 60 minutes",
-          "happiness": "Drops by one every 30 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "6+ care mistakes"
-         ],
-         "picture": "otototchi-paradise.webp",
-         "role": "Prey"
-        }
-       ]
-      },
-      {
-       "young": {
-        "id": "float-young",
-        "name": "Float Young",
-        "lasts": "24 hours",
-        "needs": {
-         "hunger": "Decreases by one every 60 minutes",
-         "happiness": "Decreases by one every 30 minutes",
-         "sickness": "35% chance after a care mistake"
-        },
-        "get": [
-         "Appears if a Water Kid's diet is indeterminate"
-        ],
-        "picture": "float-young.webp",
-        "field": "Water Field",
-        "species": "Float",
-        "sprite": "FloatYoung Paradise Field sprite.png",
-        "foods": null,
-        "noDiet": true,
-        "note": [
-         "Cannot evolve into Mermarintchi"
-        ]
-       },
-       "adults": [
-        {
-         "id": "kuraratchi",
-         "name": "Kuraratchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 40 minutes",
-          "happiness": "Drops by one every 90 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0 care mistakes",
-          "Fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "kuraratchi-paradise.webp",
-         "role": "Prey"
-        },
-        {
-         "id": "mendakotchi",
-         "name": "Mendakotchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 50 minutes",
-          "happiness": "Drops by one every 80 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "0-1 care mistakes",
-          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
-         ],
-         "picture": "mendakotchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "amefuratchi",
-         "name": "Amefuratchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 70 minutes",
-          "happiness": "Drops by one every 80 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "2-5 care mistakes"
-         ],
-         "picture": "amefuratchi-paradise.webp",
-         "role": "Neutral"
-        },
-        {
-         "id": "gusokutchi",
-         "name": "Gusokutchi",
-         "lasts": "Until it dies, breeds or you pick a new egg",
-         "needs": {
-          "hunger": "Drops by one every 80 minutes",
-          "happiness": "Drops by one every 40 minutes",
-          "sickness": "35% chance after care mistake"
-         },
-         "get": [
-          "6+ care mistakes"
-         ],
-         "picture": "gusokutchi-paradise.webp",
-         "role": "Neutral"
-        }
-       ]
-      }
-     ]
+     ],
+     "level": 1
     },
     {
      "name": "Land Field",
@@ -3915,7 +3527,404 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 4
+    },
+    {
+     "name": "Water Field",
+     "icon": "bubble",
+     "kid": {
+      "id": "water-kid",
+      "name": "Water Kid",
+      "lasts": "24-28 hours",
+      "needs": {
+       "hunger": "Decreases by one every 45 minutes",
+       "happiness": "Decreases by one every 20 minutes",
+       "sickness": "35% chance after a care mistake"
+      },
+      "get": [
+       "Raise Babymarutchi in the Water Field",
+       "Evolution is prompted when there are 4 bubble icons in its Tama Cells"
+      ],
+      "picture": "water-kid.webp"
+     },
+     "groups": [
+      {
+       "young": {
+        "id": "glide-young",
+        "name": "Glide Young",
+        "lasts": "24 hours",
+        "needs": {
+         "hunger": "Decreases by one every 60 minutes",
+         "happiness": "Decreases by one every 30 minutes",
+         "sickness": "35% chance after a care mistake"
+        },
+        "get": [
+         "Raise a Water Kid in the Water Field",
+         "Have majority Seafood icons in its Tama Cells"
+        ],
+        "picture": "glide-young.webp",
+        "field": "Water Field",
+        "species": "Glide",
+        "sprite": "GlideYoung Paradise Field sprite.png",
+        "foods": {
+         "type": "Seafood",
+         "also": null,
+         "list": [
+          "Seafood",
+          "Fried Fish",
+          "Shellfish",
+          "Grilled Shellfish"
+         ]
+        },
+        "noDiet": false,
+        "note": []
+       },
+       "adults": [
+        {
+         "id": "irukatchi",
+         "name": "Irukatchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 70 minutes",
+          "happiness": "Drops by one every 60 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0 care mistakes",
+          "Fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "irukatchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "kametchi",
+         "name": "Kametchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 80 minutes",
+          "happiness": "Drops by one every 70 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0-1 care mistakes",
+          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "kametchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "kujiratchi",
+         "name": "Kujiratchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 90 minutes",
+          "happiness": "Drops by one every 80 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "2-5 care mistakes"
+         ],
+         "picture": "kujiratchi-paradise.webp",
+         "role": "Predator"
+        },
+        {
+         "id": "uruotchi",
+         "name": "Uruotchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 40 minutes",
+          "happiness": "Drops by one every 90 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "6+ care mistakes"
+         ],
+         "picture": "uruotchi-paradise.webp",
+         "role": "Neutral"
+        }
+       ]
+      },
+      {
+       "young": {
+        "id": "leap-young",
+        "name": "Leap Young",
+        "lasts": "24 hours",
+        "needs": {
+         "hunger": "Decreases by one every 60 minutes",
+         "happiness": "Decreases by one every 30 minutes",
+         "sickness": "35% chance after a care mistake"
+        },
+        "get": [
+         "Raise a Water Kid in the Water Field",
+         "Have majority Seaweed icons in its Tama Cells"
+        ],
+        "picture": "leap-young.webp",
+        "field": "Water Field",
+        "species": "Leap",
+        "sprite": "LeapYoung Paradise Field sprite.png",
+        "foods": {
+         "type": "Seaweed",
+         "also": null,
+         "list": [
+          "Green Seaweed",
+          "Red Seaweed",
+          "Seaweed Salad"
+         ]
+        },
+        "noDiet": false,
+        "note": []
+       },
+       "adults": [
+        {
+         "id": "axolopatchi",
+         "name": "Axolopatchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 60 minutes",
+          "happiness": "Drops by one every 80 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0 care mistakes",
+          "Fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "axolopatchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "imoritchi",
+         "name": "Imoritchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 50 minutes",
+          "happiness": "Drops by one every 60 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0-1 care mistakes",
+          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "imoritchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "kawazutchi",
+         "name": "Kawazutchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 40 minutes",
+          "happiness": "Drops by one every 70 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "2-5 care mistakes"
+         ],
+         "picture": "kawazutchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "beavertchi",
+         "name": "Beavertchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 90 minutes",
+          "happiness": "Drops by one every 30 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "6+ care mistakes"
+         ],
+         "picture": "beavertchi-paradise.webp",
+         "role": "Neutral"
+        }
+       ]
+      },
+      {
+       "young": {
+        "id": "paddle-young",
+        "name": "Paddle Young",
+        "lasts": "24 hours",
+        "needs": {
+         "hunger": "Decreases by one every 60 minutes",
+         "happiness": "Decreases by one every 30 minutes",
+         "sickness": "35% chance after a care mistake"
+        },
+        "get": [
+         "Raise a Water Kid in the Water Field",
+         "Have majority Plankton icons in its Tama Cells"
+        ],
+        "picture": "paddle-young.webp",
+        "field": "Water Field",
+        "species": "Paddle",
+        "sprite": "PaddleYoung Paradise Field sprite.png",
+        "foods": {
+         "type": "Plankton",
+         "also": null,
+         "list": [
+          "Meal Shrimp",
+          "Meal Plankton",
+          "Plankton Dumplings"
+         ]
+        },
+        "noDiet": false,
+        "note": []
+       },
+       "adults": [
+        {
+         "id": "tachutchi",
+         "name": "Tachutchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 60 minutes",
+          "happiness": "Drops by one every 70 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0 care mistakes",
+          "Fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "tachutchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "sharktchi",
+         "name": "Sharktchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 90 minutes",
+          "happiness": "Drops by one every 20 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0-1 care mistakes",
+          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "sharktchi-paradise.webp",
+         "role": "Predator"
+        },
+        {
+         "id": "ankotchi",
+         "name": "Ankotchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 50 minutes",
+          "happiness": "Drops by one every 60 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "2-5 care mistakes"
+         ],
+         "picture": "ankotchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "otototchi",
+         "name": "Otototchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 60 minutes",
+          "happiness": "Drops by one every 30 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "6+ care mistakes"
+         ],
+         "picture": "otototchi-paradise.webp",
+         "role": "Prey"
+        }
+       ]
+      },
+      {
+       "young": {
+        "id": "float-young",
+        "name": "Float Young",
+        "lasts": "24 hours",
+        "needs": {
+         "hunger": "Decreases by one every 60 minutes",
+         "happiness": "Decreases by one every 30 minutes",
+         "sickness": "35% chance after a care mistake"
+        },
+        "get": [
+         "Appears if a Water Kid's diet is indeterminate"
+        ],
+        "picture": "float-young.webp",
+        "field": "Water Field",
+        "species": "Float",
+        "sprite": "FloatYoung Paradise Field sprite.png",
+        "foods": null,
+        "noDiet": true,
+        "note": [
+         "Cannot evolve into Mermarintchi"
+        ]
+       },
+       "adults": [
+        {
+         "id": "kuraratchi",
+         "name": "Kuraratchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 40 minutes",
+          "happiness": "Drops by one every 90 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0 care mistakes",
+          "Fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "kuraratchi-paradise.webp",
+         "role": "Prey"
+        },
+        {
+         "id": "mendakotchi",
+         "name": "Mendakotchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 50 minutes",
+          "happiness": "Drops by one every 80 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "0-1 care mistakes",
+          "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
+         ],
+         "picture": "mendakotchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "amefuratchi",
+         "name": "Amefuratchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 70 minutes",
+          "happiness": "Drops by one every 80 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "2-5 care mistakes"
+         ],
+         "picture": "amefuratchi-paradise.webp",
+         "role": "Neutral"
+        },
+        {
+         "id": "gusokutchi",
+         "name": "Gusokutchi",
+         "lasts": "Until it dies, breeds or you pick a new egg",
+         "needs": {
+          "hunger": "Drops by one every 80 minutes",
+          "happiness": "Drops by one every 40 minutes",
+          "sickness": "35% chance after care mistake"
+         },
+         "get": [
+          "6+ care mistakes"
+         ],
+         "picture": "gusokutchi-paradise.webp",
+         "role": "Neutral"
+        }
+       ]
+      }
+     ],
+     "level": 6
     }
    ],
    "special": {
@@ -4477,7 +4486,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 1
     },
     {
      "name": "Land Field",
@@ -4870,7 +4880,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 4
     },
     {
      "name": "Water Field",
@@ -5263,7 +5274,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 6
     }
    ],
    "special": {
@@ -5821,7 +5833,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 1
     },
     {
      "name": "Ice Field",
@@ -6216,7 +6229,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 4
     },
     {
      "name": "Forest Field",
@@ -6609,7 +6623,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 6
     }
    ],
    "special": {
@@ -7167,7 +7182,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 1
     },
     {
      "name": "Tropical Field",
@@ -7562,7 +7578,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 4
     },
     {
      "name": "Forest Field",
@@ -7955,7 +7972,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 6
     }
    ],
    "special": {
@@ -8513,7 +8531,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 1
     },
     {
      "name": "New Tamagotchi Planet",
@@ -8906,7 +8925,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 4
     },
     {
      "name": "Tamagotchi Planet",
@@ -9299,7 +9319,8 @@ window.TAMA = {
         }
        ]
       }
-     ]
+     ],
+     "level": 6
     }
    ],
    "special": {

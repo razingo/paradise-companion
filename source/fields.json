@@ -1,0 +1,18 @@
+{
+ "from": "https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise/Unlocks_and_Missions",
+ "levels": [1, 4, 6],
+ "article": {
+  "pink-land": ["Land Field", "Sky Field", "Water Field"],
+  "blue-water": ["Water Field", "Land Field", "Sky Field"],
+  "purple-sky": ["Sky Field", "Water Field", "Land Field"],
+  "jade-forest": ["Forest Field", "Land Field", "Water Field"],
+  "orange-tropics": ["Tropical Field", "Ice Field", "Forest Field"],
+  "white-glacier": ["Ice Field", "Tropical Field", "Forest Field"],
+  "neon-planets": ["Cosmic Planet", "New Tamagotchi Planet", "Tamagotchi Planet"]
+ },
+ "right": {
+  "pink-land": ["Land Field", "Water Field", "Sky Field"],
+  "blue-water": ["Water Field", "Sky Field", "Land Field"],
+  "purple-sky": ["Sky Field", "Land Field", "Water Field"]
+ }
+}

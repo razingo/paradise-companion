@@ -72,10 +72,21 @@ export function checkPlaces(data, { places, gone }) {
 
 const readSource = (name) => JSON.parse(readFileSync(new URL(`source/${name}.json`, root), 'utf8'));
 
-// Everything the app knows from the wiki, and from source/my-lab.json what the wiki does not have.
+// The article has the second and third field of three versions the other way round than the wiki's page of unlocks. The right order
+// and the level that opens each field stand in source/fields.json, next to what the article said when they were written down.
+function orderFields(versions, { levels, article, right }) {
+  const changed = versions.filter((v) => v.fields.map((f) => f.name).join() !== article[v.id]?.join());
+  if (changed.length) {
+    throw new Error(`The article has changed what it says on the order of the fields. Nothing is written.\n${changed.map((v) => `${v.name}: ${v.fields.map((f) => f.name).join(', ')}`).join('\n')}\nLook up which order is right, then change source/fields.json.`);
+  }
+  return versions.map((v) => ({ ...v, fields: (right[v.id] ?? article[v.id]).map((name, i) => ({ ...v.fields.find((f) => f.name === name), level: levels[i] })) }));
+}
+
+// Everything the app knows from the wiki, and from source what the wiki does not have or has wrong.
 export function readAll({ list, article, items, search }) {
   const same = readSource('same-as');
   const paradise = readParadise(list, article, items, same);
+  paradise.versions = orderFields(paradise.versions, readSource('fields'));
   return { ...paradise, myLab: readSearch(search, paradise, readSource('my-lab'), same) };
 }
 

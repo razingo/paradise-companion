@@ -136,10 +136,10 @@ function startPage() {
     </div>`;
 }
 
-// Whether a version starts with this field, or when it unlocks.
+// Whether a version starts with this field, or at which level it unlocks.
 function whenOpen(v, f) {
   const kind = f.name.endsWith('Planet') ? 'planet' : 'field';
-  return f === v.fields[0] ? `<span class="tag">start ${kind}</span>` : `<span class="tag later">unlocks as ${safe(v.unlocks)}</span>`;
+  return f === v.fields[0] ? `<span class="tag">start ${kind}</span>` : `<span class="tag later">unlocks at ${levelOf(v)} ${f.level}</span>`;
 }
 
 // The two views of a version, the list and the growth chart. Both have the same buttons for its fields. Below the bar
