@@ -99,6 +99,74 @@ test('a visit to My Lab in between does not change where a life leads back to', 
   }
 });
 
+test('each visit to a life keeps its own way back', async () => {
+  const tap = (selector) => run(`document.querySelector(${JSON.stringify(selector)}).click(); new Promise((r) => setTimeout(r, 80))`);
+  const go = async (step) => { for (const _ of [1, 2]) await run(`history.go(${step}); new Promise((r) => setTimeout(r, 150))`); };
+  const here = async () => [await run('location.hash'), await s.said('.back')];
+  const zatchi = '#neon-planets/zatchi';
+  await goTo('#neon-planets');
+  await tap(`.guests a[href="${zatchi}"]`);
+  await tap('#page > .notice a');
+  // The same life once more, from My Lab.
+  await tap(`a[href="${zatchi}"]`);
+  assert.deepEqual(await here(), [zatchi, 'Back to My Lab']);
+  await go(-1);
+  assert.deepEqual(await here(), [zatchi, 'Back to Neon Planets'], 'the first visit');
+  await go(1);
+  assert.deepEqual(await here(), [zatchi, 'Back to My Lab'], 'the second visit');
+  await run('location.reload()').catch(() => {});
+  await run('new Promise((r) => setTimeout(r, 400))');
+  assert.deepEqual(await here(), [zatchi, 'Back to My Lab'], 'loaded again');
+});
+
+test('a link of My Lab opened in another tab changes no way back', async () => {
+  await goTo('#neon-planets');
+  await run('document.querySelector(\'.guests a[href$="/zatchi"]\').click(); new Promise((r) => setTimeout(r, 80))');
+  await run('document.querySelector("#page > .notice a").click(); new Promise((r) => setTimeout(r, 80))');
+  // This tab stays where it is, as with a click that opens another one.
+  await run('addEventListener("click", (e) => e.preventDefault(), { once: true }); document.querySelector(\'a[href="#neon-planets/zatchi"]\').click(); new Promise((r) => setTimeout(r, 80))');
+  assert.equal(await run('location.hash'), '#my-lab');
+  await run('history.back(); new Promise((r) => setTimeout(r, 150))');
+  assert.deepEqual([await s.said('h1'), await s.said('.back')], ['The life of Zatchi', 'Back to Neon Planets']);
+});
+
+test('a life opened by its address keeps the way back to its own page after a visit to My Lab', async () => {
+  await goTo('#neon-planets/zatchi');
+  await run('document.querySelector("#page > .notice a").click(); new Promise((r) => setTimeout(r, 80))');
+  await run('history.back(); new Promise((r) => setTimeout(r, 150))');
+  assert.deepEqual([await s.said('h1'), await s.said('.back')], ['The life of Zatchi', 'Back to Neon Planets']);
+});
+
+test('a life that was open in 1.5.2 keeps its way back when the app is updated', async () => {
+  for (const [life, from, words] of [['field/land-field/mametchi', 'all-fields', 'Back to All fields'], ['pink-land/mametchi', 'pink-land/chart/all', 'Back to the chart']]) {
+    await goTo(`#${life}`);
+    // What 1.5.2 kept in the memory of the tab: one view for each address, and nothing with the visit.
+    await run(`places = { ${JSON.stringify(`${life} from`)}: ${JSON.stringify(from)} }; history.replaceState(null, '')`);
+    for (const time of ['first', 'second']) {
+      await s.browser.reload();
+      assert.deepEqual([await run('location.hash'), await s.said('.back')], [`#${life}`, words], time);
+    }
+    // The same when the start page was open during the update, and one goes back to the life from there.
+    await run(`places = { ${JSON.stringify(`${life} from`)}: ${JSON.stringify(from)} }; history.replaceState(null, ''); document.querySelector('.home').click(); new Promise((r) => setTimeout(r, 80))`);
+    await s.browser.reload();
+    await run('history.back(); new Promise((r) => setTimeout(r, 150))');
+    assert.deepEqual([await run('location.hash'), await s.said('.back')], [`#${life}`, words], 'from the start page');
+  }
+});
+
+test('the address of a life entered once more changes no way back', async () => {
+  await goTo('#neon-planets');
+  await run('document.querySelector(\'.guests a[href$="/zatchi"]\').click(); new Promise((r) => setTimeout(r, 80))');
+  // As in the bar of the browser. The page stays, and its visit loses the number.
+  await run('window.same = true');
+  await s.browser.openEarly(`${page}#neon-planets/zatchi`, 'new Promise((r) => setTimeout(r, 80))');
+  assert.deepEqual([await run('window.same'), await s.said('.back')], [true, 'Back to Neon Planets']);
+  await run('document.querySelector("#page > .notice a").click(); new Promise((r) => setTimeout(r, 80))');
+  assert.equal(await run('location.hash'), '#my-lab');
+  await run('history.back(); new Promise((r) => setTimeout(r, 150))');
+  assert.deepEqual([await s.said('h1'), await s.said('.back')], ['The life of Zatchi', 'Back to Neon Planets']);
+});
+
 test('a character opened from My Lab can be raised on every version that has it', async () => {
   await goTo('#my-lab');
   await run('document.querySelector(\'#search-land-field a[href="#field/land-field/mametchi"]\').click(); new Promise((r) => setTimeout(r, 80))');

@@ -321,7 +321,7 @@ function show(address) {
   const v = land ? land.v : TAMA.versions.find((x) => x.id === first);
   document.body.dataset.version = v?.id ?? (address === LAB.id ? LAB.id : '');
   let page = startPage();
-  const from = places[`${address} from`];
+  const from = openedFrom;
   if (address === 'calendar') page = calendarPage();
   else if (address === 'all-fields') page = everyonePage();
   else if (address === LAB.id) page = labPage();
@@ -1260,27 +1260,32 @@ const letters = Promise.all(['600 16px "Fredoka"', '400 16px "Pixelify Sans"', '
 let touched = false;
 for (const kind of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(kind, () => { touched = true; }, { once: true, passive: true });
 let shown = null;
-// The link one has just tapped. With the buttons of the browser there is none.
-let tapped = null;
-document.addEventListener('click', ({ target }) => { tapped = target.closest?.('a')?.getAttribute('href') ?? null; });
+// The view that the shown life was opened from.
+let openedFrom = null;
+let visitNow = null;
 function follow() {
   const address = location.hash.slice(1);
   const from = shown;
   const isLife = address !== '' && !isView(address);
   const near = from !== null && baseOf(from) === baseOf(address);
-  if (from !== null) {
-    remember(from);
-    // Only a view leads to a life. With the buttons of the browser one can come from anywhere, and the view from before counts.
-    if (isLife && (near || (from in LISTS && tapped === `#${address}`)) && isView(from)) places[`${address} from`] = from;
+  if (from !== null) remember(from);
+  // Only a view leads to a life. Each visit has a number of its own, so that the buttons of the browser find its view again.
+  if (!history.state) {
+    history.replaceState(Date.now(), '');
+    // Up to 1.5.2 the tab kept one view for each address, and a life can still be open from then.
+    const view = isView(from) && (near || from in LISTS) ? from : places[`${address} from`];
+    if (isLife && view) places[`visit ${history.state}`] = view;
   }
-  tapped = null;
+  const wayBack = openedFrom;
+  visitNow = history.state;
+  openedFrom = places[`visit ${visitNow}`] ?? null;
   popUp('');
   show(address);
   let link = null;
   if (from !== null) {
     // To the other view, to another field in the same one, or back from a life.
     if (near && !isLife && isView(from)) link = document.querySelector(`${isChart(address) === isChart(from) ? '.tab' : '.views a'}[aria-current]`) ?? document.querySelector('.to-chart');
-    else if (!isLife && (near || (address in LISTS && places[`${from} from`] === address))) {
+    else if (!isLife && (near || (address in LISTS && wayBack === address))) {
       // One of the new ones can stand on the page of My Lab twice: the one nearest to where the reader was.
       const far = (a) => (a.closest('[hidden]') ? Infinity : Math.abs(a.getBoundingClientRect().top + scrollY - (places[address] ?? 0) - innerHeight / 2));
       link = [...document.querySelectorAll(`#page a[href="#${CSS.escape(from)}"]`)].sort((a, b) => far(a) - far(b))[0];
@@ -1322,6 +1327,8 @@ function goTo(address, from, isLife, link) {
   }
 }
 addEventListener('hashchange', follow);
+// The same address entered once more is the same visit, but the browser forgets its number.
+addEventListener('popstate', () => { if (!history.state && location.hash.slice(1) === shown) history.replaceState(visitNow, ''); });
 follow();
 startSave();
 
