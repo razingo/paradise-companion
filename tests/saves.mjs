@@ -10,6 +10,7 @@ export const page = pathToFileURL(join(root, 'index.html')).href;
 // What went wrong on the page. A copy without pictures misses them, and that is no fault.
 const pictures = existsSync(join(root, 'images'));
 export const faults = (browser) => browser.errors.filter((e) => pictures || !e.includes('ERR_FILE_NOT_FOUND'));
+// The devices to tick are these and My Lab, which is the last one.
 export const VERSIONS = ['pink-land', 'blue-water', 'purple-sky', 'jade-forest', 'orange-tropics', 'white-glacier', 'neon-planets'];
 export const entry = (value, at) => ({ value, at });
 export const saveOf = (entries, more = {}) => ({ app: 'paradise-companion', format: 1, saved: '2026-12-12T09:00:00.000Z', entries, ...more });
@@ -109,7 +110,7 @@ export async function openSaves() {
         },
         async close() { socket.close(); await fetch(`${at}/close/${target.id}`); },
       };
-      await tab.until(() => tab.run('document.readyState === "complete" && !document.documentElement.classList.contains("waiting") && document.querySelectorAll(".check").length === 7'), 'the other tab');
+      await tab.until(() => tab.run('document.readyState === "complete" && !document.documentElement.classList.contains("waiting") && document.querySelectorAll(".check").length === 8'), 'the other tab');
       return tab;
     },
     async close() { await browser.close(); rmSync(folder, { recursive: true, force: true }); },

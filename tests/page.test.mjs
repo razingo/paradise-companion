@@ -38,7 +38,7 @@ test('the welcome page has the name, a welcome and both ways in', async () => {
   has(await browser.text(), 'Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.');
   const ways = await browser.run('[...document.querySelectorAll(".door")].map((d) => [d.querySelector("h2").innerText, [...d.querySelectorAll("nav a")].map((a) => a.innerText.trim())])');
   assert.deepEqual(ways, [
-    ['Choose your device', ['Pink Land', 'Blue Water', 'Purple Sky', 'Jade Forest', 'Orange Tropics', 'White Glacier', 'Neon Planets']],
+    ['Choose your device', ['Pink Land', 'Blue Water', 'Purple Sky', 'Jade Forest', 'Orange Tropics', 'White Glacier', 'Neon Planets', 'My Lab Tamagotchi']],
     ['Check out a field or planet', ['All fields', 'Land Field', 'Water Field', 'Sky Field', 'Forest Field', 'Tropical Field', 'Ice Field', 'Cosmic Planet', 'New Tamagotchi Planet', 'Tamagotchi Planet']],
   ]);
 });
@@ -375,7 +375,7 @@ test('nothing is cut off on a phone, and the steps stand below each other there'
 test('a value the wiki does not have is shown as a gap, and a missing picture as a drawing', async () => {
   const copy = mkdtempSync(join(tmpdir(), 'tama-gap-'));
   try {
-    for (const f of ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'events.js', 'save.js']) cpSync(join(root, f), join(copy, f));
+    for (const f of ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'events.js', 'save.js', 'lab.js']) cpSync(join(root, f), join(copy, f));
     const data = readFileSync(join(root, 'data.js'), 'utf8');
     writeFileSync(join(copy, 'data.js'), `${data}
       const a = TAMA.versions[0].fields[0].groups[0].adults[0];
@@ -394,7 +394,7 @@ test('a value the wiki does not have is shown as a gap, and a missing picture as
     assert.equal(await browser.run('document.querySelectorAll(".step svg.face").length'), 4);
     await browser.open(url);
     await browser.run('new Promise((r) => setTimeout(r, 300))');
-    assert.equal(await browser.run('document.querySelectorAll(".version svg.scene").length'), 7);
+    assert.equal(await browser.run('document.querySelectorAll(".version svg.scene").length'), 8);
   } finally {
     rmSync(copy, { recursive: true, force: true });
   }

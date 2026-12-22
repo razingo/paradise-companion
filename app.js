@@ -5,6 +5,7 @@ const GAP = 'not on the wiki';
 const WIKI = 'https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise';
 
 const safe = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const dayOf = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const orGap = (text) => (text ? safe(text) : GAP);
 const list = (lines) => (lines.length ? `<ul>${lines.map((l) => `<li>${safe(l)}</li>`).join('')}</ul>` : `<p>${GAP}</p>`);
 
@@ -53,6 +54,7 @@ const tree = (x, y, leaf) => `<path d="M${x - 2} ${y}h4v14h-4z" fill="#8a5a3b"/>
 const planet = (x, y, r, colour) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${colour}"/><ellipse cx="${x}" cy="${y}" rx="${r * 1.7}" ry="${r * 0.35}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>`;
 const dots = (colour, ...at) => at.map(([x, y, r = 2]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${colour}"/>`).join('');
 const SCENES = {
+  'My Lab Tamagotchi': ['#a9dcf0', `<path d="M0 66H100V100H0Z" fill="#5fa9d6"/><path d="M8 18h26v28H8z" fill="#e8f7fc"/><path d="M66 14h26v5H66zM66 28h26v5H66z" fill="#5fa9d6"/>${dots('#ff9ec4', [70, 11, 3], [86, 25, 3])}${dots('#ffe08a', [80, 11, 3], [73, 25, 3])}<path d="M22 58h56v8H22zM28 66h6v18h-6zM66 66h6v18h-6z" fill="#3f6fb0"/><rect x="38" y="30" width="24" height="28" rx="11" fill="#fff"/><rect x="43" y="37" width="14" height="11" rx="2" fill="#6fdde0"/>`],
   'Land Field': ['#bfe9fb', `${dots('#ffe08a', [80, 22, 9])}${hills('#9bdc8c', '#6cc06a')}${tree(26, 58, '#4fa85c')}${dots('#ff8fbd', [62, 86], [74, 90], [40, 88])}`],
   'Water Field': ['#8fdcf7', `<path d="M0 40q12-9 25 0t25 0 25 0 25 0V100H0Z" fill="#4fb4ea"/><path d="M0 64q12-9 25 0t25 0 25 0 25 0V100H0Z" fill="#2f8fd6"/><path d="M24 100q-8-14 0-24t0-18M80 100q8-12 0-20t0-14" stroke="#3fc79a" stroke-width="5" fill="none" stroke-linecap="round"/>${dots('#fff', [52, 54, 4], [60, 44, 3], [46, 34])}`],
   'Sky Field': ['#a9c8fb', `<path d="M10 92A42 42 0 0 1 94 92" fill="none" stroke="#ff9ec4" stroke-width="6"/><path d="M17 92A35 35 0 0 1 87 92" fill="none" stroke="#ffe08a" stroke-width="6"/>${dots('#fff', [14, 88, 13], [32, 92, 14], [72, 92, 14], [90, 86, 14], [30, 28, 8], [40, 25, 10], [51, 29, 8])}`],
@@ -121,7 +123,7 @@ function crowd() {
 const everyoneTile = () => '<a class="everyone" href="#all-fields"><span class="ground"></span><span class="ground"></span><span class="walker"></span><b>All fields</b></a>';
 
 function startPage() {
-  const devices = mineFirst().map((v) => `<div class="owner" data-version="${v.id}"><a class="version" data-version="${v.id}" href="#${v.id}">${scene(v.fields[0].name)}${stars}<i class="dial"></i><b>${safe(v.name)}</b></a>${tickBox(v)}</div>`).join('');
+  const devices = mineFirst().map((v) => `<div class="owner" data-version="${v.id}"><a class="version" data-version="${v.id}" href="#${v.id}">${scene(v.fields ? v.fields[0].name : v.name)}${stars}<i class="dial"></i><b>${safe(v.name)}</b></a>${tickBox(v)}</div>`).join('');
   const places = lands.map(({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${face(f.kid)}<b>${safe(f.name)}</b></a>`).join('');
   return `<div class="corner">${LAMP}</div>
     <header class="hello"><h1 tabindex="-1">Paradise Companion</h1><p>Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.</p>${crowd()}${stars}</header>
@@ -153,6 +155,7 @@ const notOn = (v) => bar(`This field is not on ${safe(v.name)}.`, backTo(v.id, v
 // How many of a list somebody has raised, with a line that fills, and the same in small next to the name of a field.
 const listed = (list, on) => `data-list="${list.map((a) => a.id).join(' ')}" data-on="${on.join(' ')}"`;
 const howMany = (list, on) => `<p class="far" ${listed(list, on)}><span>You raised <b></b> of ${list.length}</span><i><i></i></i></p>`;
+const andGuests = (list) => `<p class="far less" ${listed(list, [list[0].on])}><span>and <b></b> of ${list.length} from My Lab</span></p>`;
 const howManyHere = (list, on) => `<p class="some" ${listed(list, on)}><b></b> of ${list.length} raised</p>`;
 // Only until somebody has marked one. The browser notes that apart from the save, as the save is read a moment too late and the
 // line would push the page down.
@@ -183,7 +186,7 @@ function growing(v, f, base, on, h = 'h3') {
   const cards = (adults) => `<div class="cards">${adults.map((a) => card(a, `${base}/${a.id}`, a === v.special.adult ? [v.id] : on)).join('')}</div>`;
   const part = (head, adults) => `<section class="part">${head}${cards(adults)}</section>`;
   const special = f === v.fields[0] ? part(`<${h}>Special character, only on ${safe(v.name)}</${h}>`, [v.special.adult]) : '';
-  return `${f.groups.map((g) => part(`<${h} class="from-young">${face(g.young)}<span>From ${safe(g.young.name)}</span></${h}>`, g.adults)).join('')}${special}`;
+  return `${f.groups.map((g) => part(`<${h} class="from-young">${face(g.young)}<span>From ${safe(g.young.name)}</span></${h}>`, g.adults)).join('')}${special}${guestPart(v, f, base, h)}`;
 }
 const adultsIn = (v, f) => [...f.groups.flatMap((g) => g.adults), ...(f === v.fields[0] ? [v.special.adult] : [])];
 const TOGETHER = 'A predator and a prey cannot breed with each other on one device.';
@@ -198,7 +201,7 @@ function versionPage(v, id = 'all') {
     ? `<section class="apart"><h2>Cannot breed</h2><p>You can raise this one, but it cannot breed with other adults.</p><div class="cards">${card(v.cannotBreed)}</div></section>`
     : '';
   return `${views(v, 'list', id)}
-    ${howMany(adultsOf(v), [v.id])}${FILTER}</div><div class="panel">
+    ${howMany(adultsOf(v), [v.id])}${guestsOf(v).length ? andGuests(guestsOf(v)) : ''}${FILTER}</div><div class="panel">
     <p class="count">${many}. ${TOGETHER}</p>${hint()}
     ${fields.join('')}
     ${apart}<p class="nobody" role="status"></p></div>`;
@@ -222,9 +225,9 @@ function fieldPage({ v, f }) {
 // The characters of all fields and planets, small. A tick counts for every version a character lives on.
 function everyonePage() {
   const tile = (a, base) => `<a class="tile" href="#${base}/${a.id}" ${holds(a, CHARACTERS.get(a.id).on)} data-kind="${a.role ?? ''}">${marked(a, mark(a.role))}<b>${safe(a.name)}</b></a>`;
-  const part = ({ v, f }) => `<section class="part"><div class="band">${scene(f.name)}${face(f.kid)}<h2>${safe(f.name)}</h2></div><div class="tiles">${adultsIn(v, f).map((a) => tile(a, `field/${placeId(f.name)}`)).join('')}</div></section>`;
+  const part = ({ v, f }) => `<section class="part"><div class="band">${scene(f.name)}${face(f.kid)}<h2>${safe(f.name)}</h2></div><div class="tiles">${adultsIn(v, f).map((a) => tile(a, `field/${placeId(f.name)}`)).join('')}</div></section>${guestPart(v, f, `field/${placeId(f.name)}`, 'h3')}`;
   return `${bar('All fields')}
-    ${howMany([...CHARACTERS.values()], TAMA.versions.map((v) => v.id))}${FILTER}${hint()}
+    ${howMany([...CHARACTERS.values()].filter((c) => !c.guest), TAMA.versions.map((v) => v.id))}${andGuests(LAB.newcomers)}${FILTER}${hint()}
     ${lands.map(part).join('')}
     <p class="nobody" role="status"></p>`;
 }
@@ -264,17 +267,20 @@ function withOwners(place, young) {
   return { ...young, note: young.note?.map((n) => (owners(n).length === on.length ? n : `${n} (${listOf(owners(n))})`)) };
 }
 
+// The pages that have characters of all fields.
+const LISTS = { 'all-fields': 'All fields', 'my-lab': 'My Lab' };
 // From is the view it was opened from, and back leads there. Land is the field when that was the page of one.
 function lifePage(v, id, from, land) {
   const base = land ? `field/${placeId(land.name)}` : v.id;
-  const back = from === 'all-fields' ? backTo(from, 'All fields') : backTo(from ?? base, isChart(from) ? 'the chart' : (land ?? v).name);
+  const back = from in LISTS ? backTo(from, LISTS[from]) : backTo(from ?? base, isChart(from) ? 'the chart' : (land ?? v).name);
   const special = v.special.adult.id === id;
   const places = v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults.map((adult) => ({ adult, youngs: [g.young], kid: f.kid }))));
-  const found = special ? v.special : places.find((p) => p.adult.id === id && (!land || p.kid === land.kid));
+  const guest = guestsOf(v, land).find((n) => n.id === id);
+  const found = guest ? { adult: guest, youngs: [] } : special ? v.special : places.find((p) => p.adult.id === id && (!land || p.kid === land.kid));
   if (!found || (special && land && land !== v.fields[0])) return bar(`This character is not ${land ? safe(inPlace(land.name)) : `on ${safe(v.name)}`}.`, back);
   const life = land && !special ? { ...found, youngs: found.youngs.map((y) => withOwners(land.name, y)) } : found;
   let same = '';
-  if (land) {
+  if (land && !guest) {
     const on = versionsWith(land.name);
     const apart = life.youngs.some((y, i) => y.note?.join() !== found.youngs[i].note?.join());
     if (special) same = `Only on ${safe(v.name)}.`;
@@ -282,20 +288,17 @@ function lifePage(v, id, from, land) {
     else same = `The same on ${listOf(on)}${apart ? ', apart from the note on the young form' : ''}.`;
   }
   let on = [v.id];
-  if (land && !special) on = from === 'all-fields' ? CHARACTERS.get(id).on : versionsWith(land.name).map((x) => x.id);
+  if (land && !special && !guest) on = from in LISTS ? CHARACTERS.get(id).on : versionsWith(land.name).map((x) => x.id);
   const who = holds(life.adult, on);
   const button = (what, picture, words) => `<button class="button ${what}" type="button" data-mark="${what}" ${who}>${sign(picture)}<span>${words}</span></button>`;
   const mine = `<div class="mine">${button('fav', HEART, 'Favourite')}${button('had', TICK, on.length === 1 ? `Raised on ${safe(nameOf(on[0]))}` : 'Raised')}</div><p class="elsewhere" ${who} hidden></p>`;
   const step = (i, stage, inside) => `<section class="step" id="part-${i}"><h2 class="stage" tabindex="-1">${stage}</h2>${inside}</section>`;
-  const jumps = ['Baby', 'Kid', 'Young', 'Adult'].map((s, i) => `<button class="button" type="button" data-jump="part-${i}">${s}</button>`).join('');
-  return `${bar(`The life of ${safe(life.adult.name)}`, back, `<div class="jumps stages">${jumps}</div>`)}${mine}${same && `<p class="count same">${same}</p>`}
-    <div class="steps">
-      ${step(0, 'Baby', form(v.baby))}
-      ${step(1, 'Kid', form(life.kid))}
-      ${step(2, 'Young', special ? youngOnes(life.youngs) : form(life.youngs[0]))}
-      ${step(3, 'Adult', form(life.adult))}
-    </div>
-    <section class="foods"><h3>Foods, their points and how to get them</h3><div class="lists">${life.youngs.map((y) => feeding(v, y)).join('')}</div></section>`;
+  const STAGES = ['Baby', 'Kid', 'Young', 'Adult'];
+  const stages = guest ? guestLife(v, guest) : [form(v.baby), form(life.kid), special ? youngOnes(life.youngs) : form(life.youngs[0]), form(life.adult)];
+  const jumps = STAGES.map((s, i) => `<button class="button" type="button" data-jump="part-${i}">${s}</button>`).join('');
+  return `${bar(`The life of ${safe(life.adult.name)}`, back, `<div class="jumps stages">${jumps}</div>`)}${mine}${same && `<p class="count same">${same}</p>`}${guest ? `<p class="notice">${safe(guest.name)} comes from <a href="#my-lab">My Lab Tamagotchi</a>. Choose it there three times in the Docking Simulator, and try to raise it on ${safe(guest.planet)} with Special Food.${sureOf(guest) ? '' : ' The planet is not certain yet.'} If your device shows another planet, follow your device.</p>` : ''}
+    <div class="steps">${stages.map((inside, i) => step(i, STAGES[i], inside)).join('')}</div>
+    ${guest ? guestFood(guest) : `<section class="foods"><h3>Foods, their points and how to get them</h3><div class="lists">${life.youngs.map((y) => feeding(v, y)).join('')}</div></section>`}`;
 }
 
 // Base is the version or the field that an address belongs to. Behind it stands a view, or else a character.
@@ -315,11 +318,12 @@ function show(address) {
   const [first, second, third] = address.split('/');
   const land = first === 'field' ? lands.find((l) => placeId(l.f.name) === second) : undefined;
   const v = land ? land.v : TAMA.versions.find((x) => x.id === first);
-  document.body.dataset.version = v ? v.id : '';
+  document.body.dataset.version = v?.id ?? (address === LAB.id ? LAB.id : '');
   let page = startPage();
   const from = places[`${address} from`];
   if (address === 'calendar') page = calendarPage();
   else if (address === 'all-fields') page = everyonePage();
+  else if (address === LAB.id) page = labPage();
   else if (land && third === 'chart') page = landChart(land);
   else if (land) page = third ? lifePage(v, third, from, land.f) : fieldPage(land);
   else if (v && second === 'chart') page = chartPage(v, third || undefined);
@@ -334,6 +338,7 @@ function show(address) {
   showPick(0);
   showLook();
   showWay();
+  showPlace();
   showMine();
   arrangeBar();
   arrangeCharts();
@@ -381,7 +386,7 @@ function showSift(address) {
     b.innerHTML = inside;
   });
   const { favourite: fav, raised: had, kind } = sift;
-  const fits = ({ dataset: { who, on, kind: is } }) => (!fav || isFavourite(who)) && (!had || (had === 1) === raisedOn(who, on.split(' ')).length > 0) && (!kind || is === KINDS[kind]);
+  const fits = ({ dataset: { who, on, kind: is } }) => (!fav || isFavourite(who)) && (!had || (had === 1) === raisedOn(who, on.split(' ')).length > 0) && !(had === 2 && CHARACTERS.get(who).guest && !hasDevice(LAB.id)) && (!kind || is === KINDS[kind]);
   // While a finger swipes there are two panels.
   for (const root of document.querySelectorAll(document.querySelector('.panel') ? '.panel' : '#page')) {
     for (const part of root.querySelectorAll('.part')) {
@@ -531,10 +536,11 @@ function placeStar(star) {
     Object.assign(star.style, { left: `${between(62, 68) + nth * 10}%`, top: `${between(8, 40)}%`, width: size, height: size });
     return;
   }
-  // On the button of a version they stay above or below the name.
+  // On the button of a version they stay above or below the name, and next to a name with two lines.
+  const long = star.closest('.version')?.matches(`[data-version="${LAB.id}"]`);
   let top = between(8, 62);
   if (star.closest('.version')) top = Math.random() < 0.5 ? between(1, 8) : between(66, 72);
-  Object.assign(star.style, { left: `${between(51, 62) + nth * 12.5}%`, top: `${top}%`, width: size, height: size });
+  Object.assign(star.style, { left: `${long ? between(64, 68) + nth * 10 : between(51, 62) + nth * 12.5}%`, top: `${top}%`, width: size, height: size });
 }
 // A star that has faded out comes back at another place. A character is back where it began then, so its next move can differ.
 document.addEventListener('animationiteration', ({ target }) => {
@@ -657,7 +663,7 @@ function keepPick() {
   if (pressed) card.scrollLeft = card.children[pressed.dataset.pick].offsetLeft;
 }
 
-const readOn = new Date(`${TAMA.readOn}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const readOn = dayOf(TAMA.readOn);
 document.getElementById('keep').innerHTML = SAVE_PART;
 // The source and the coffee page, in the lower right corner. Beside the page they stand there like the lightbulb, see placeLamp().
 // Where there is no room for that, a small drawer holds them.
@@ -1261,7 +1267,7 @@ function follow() {
   if (from !== null) {
     remember(from);
     // Only a view leads to a life. With the buttons of the browser one can come from anywhere, and the view from before counts.
-    if (isLife && (near || from === 'all-fields') && isView(from)) places[`${address} from`] = from;
+    if (isLife && (near || from in LISTS) && isView(from)) places[`${address} from`] = from;
   }
   popUp('');
   show(address);
@@ -1269,7 +1275,11 @@ function follow() {
   if (from !== null) {
     // To the other view, to another field in the same one, or back from a life.
     if (near && !isLife && isView(from)) link = document.querySelector(`${isChart(address) === isChart(from) ? '.tab' : '.views a'}[aria-current]`) ?? document.querySelector('.to-chart');
-    else if (!isLife && (near || (address === 'all-fields' && places[`${from} from`] === address))) link = document.querySelector(`#page a[href="#${CSS.escape(from)}"]`);
+    else if (!isLife && (near || (address in LISTS && places[`${from} from`] === address))) {
+      // One of the new ones can stand on the page of My Lab twice: the one nearest to where the reader was.
+      const far = (a) => (a.closest('[hidden]') ? Infinity : Math.abs(a.getBoundingClientRect().top + scrollY - (places[address] ?? 0) - innerHeight / 2));
+      link = [...document.querySelectorAll(`#page a[href="#${CSS.escape(from)}"]`)].sort((a, b) => far(a) - far(b))[0];
+    }
     // The filter of a field may hide the character one comes back from.
     if (link?.closest('[hidden]')) link = null;
     (link || document.querySelector('h1')).focus({ preventScroll: true });

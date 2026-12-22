@@ -1,0 +1,1125 @@
+== General Overview ==
+The player can go out to discover up to 150 characters which consists of characters from the previous Paradises, characters exclusive to Lab Tamas, and some characters brand new to the My Lab Tamagotchi. This is done by playing minigames to obtain food items and then using the food to attract Tamagotchi. Discovered Tamagotchi will be recorded in the player's Lab Log. 
+
+Duplicate characters can't be obtained in one Tamagotchi Search run (Ex: Two Mametchis can't appear); it is efficient to place 3 of the same food to highly increase the chances of each character from this group to appear, as once one of these is rolled it cannot be again for that attempt. Each food has the possibility to attract a pool of 4 to 6 characters, depending on which one. 
+
+Secret characters are only able to be obtained through a rare event. When a Tamagotchi Search run is started, the user will get a prompt saying that a secret character has been seen. If the user goes through with the run, the minigame will start and the secret character will be encountered upon completion.
+
+== List of Obtainable Characters ==
+
+===Land Field===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+! colspan="5" |Roar Species
+|-
+|[[Meowtchi]]
+|[[File:Meowtchi.png|center|92x92px]]
+|[[File:Meowtchi_Small_Sprite.png|center]]
+|[[File:Meowtchi_Neutral_Sprite.png|center]]
+|Attracted by Big Meat
+|-
+|[[Pochitchi]]
+|[[File:Pochitchi_(Paradise).png|center|83x83px]]
+|[[File:Pochitchi_Paradise_Field_sprite.png|center]]
+|[[File:Pochitchi_Paradise_sprite.png|center]]
+|Attracted by Big Meat
+|-
+|[[Gumax]]
+|[[File:Gumax_paradise.png|center|90x90px]]
+|[[File:Gumax_Paradise_Mini_Sprite.png|center]]
+|[[File:Gumax_Paradise_sprite.png|center]]
+|Attracted by Big Meat
+|-
+|[[Ratchi]]
+|[[File:Ratchi_paradise.png|center|87x87px]]
+|[[File:Rattchi_Paradise_Mini_Sprite.png|center]]
+|[[File:RatchiSpriteParadise.png|center]]
+|Attracted by Big Meat
+|-
+! colspan="5" |Toddle Species
+|-
+|[[Mametchi]]
+|[[File:Mametchi_paradise.png|center|88x88px]]
+|[[File:Mametchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Mametchi_neutral.png|center]]
+|Attracted by Apple
+|-
+|[[Mimitchi]]
+|[[File:Mimitchi_paradise.png|center|90x90px]]
+|[[File:Mimitchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Mimitchi_Paradise_sprite.png|center]]
+|Attracted by Apple
+|-
+|[[Molmotchi]]
+|[[File:Molmotchi_paradise.png|center|90x90px]]
+|[[File:Molmotchi_Paradise_Field_sprite.png|center]]
+|[[File:Molmotchi_Paradise_sprite.png|center]]
+|Attracted by Apple
+|-
+|[[Sheeptchi]]
+|[[File:Sheeptchi_paradise.png|center|102x102px]]
+|[[File:Sheeptchi_Paradise_Field_sprite.png|center]]
+|[[File:Sheeptchi_Paradise_sprite.png|center]]
+|Attracted by Apple
+|-
+! colspan="5" |Lick Species
+|-
+|[[Leopatchi]]
+|[[File:Leopatchi_paradise.png|center|90x90px]]
+|[[File:Leopatchi_Paradise_Field_sprite.png|center]]
+|[[File:Leopatchi_Paradise_sprite.png|center]]
+|Attracted by Meal Bugs
+|-
+|[[Sebiretchi]]
+|[[File:Sebiretchi_paradise.png|center|85x85px]]
+|[[File:Sebiretchi_Paradise_Field_sprite.png|center]]
+|[[File:Sebiretchi_Paradise_sprite.png|center]]
+|Attracted by Meal Bugs
+|-
+|[[Elizardotchi]]
+|[[File:Elizardotchi_paradise.png|center|94x94px]]
+|[[File:Elizardotchi_Paradise_Field_sprite.png|center]]
+|[[File:Elizardotchi_Paradise_sprite.png|center]]
+|Attracted by Meal Bugs
+|-
+|[[Heavytchi]]
+|[[File:Heavytchi_paradise.png|center|76x76px]]
+|[[File:Heavytchi_Paradise_Field_sprite.png|center]]
+|[[File:Heavytchi_Paradise_sprite.png|center]]
+|Attracted by Meal Bugs
+|-
+! colspan="5" |Sprout Species
+|-
+|[[Flowertchi|Furawatchi]]
+|[[File:Furawatchi_Paradise_Artwork.png|center|82x82px]]
+|[[File:Furawatchi_Paradise_small_sprite.png|center]]
+|[[File:Furawatchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Potsunentchi]]
+|[[File:Potsunentchi_paradise.png|center|80x80px]]
+|[[File:Potsunentchi_Paradise_Field_sprite.png|center]]
+|[[File:Potsunentchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Tustustchi]]
+|[[File:Tustustchi_paradise.png|center|95x95px]]
+|[[File:Tustustchi_Paradise_Field_sprite.png|center]]
+|[[File:Tustustchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Shigemi-san]]
+|[[File:Shigemisan_paradise.png|center|89x89px]]
+|[[File:Shigemi-san_Paradise_Field_sprite.png|center]]
+|[[File:Shigemi-san_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+! colspan="5" |??? Species 
+|-
+|[[Shyontchi]]
+|[[File:ShyontchiParadiseArtwork.png|center|85px]]
+|[[File:Shyontchi Paradise Field sprite.png|center]]
+|[[File:Shyontchi Paradise sprite.png|center]]
+|Attracted by Big Meat
+|-
+|[[T-retchi]]
+|[[File:T-retchi Paradise Artwork.png|center|100x100px]]
+|[[File:T-retchi Paradise Field sprite.png|center]]
+|[[File:T-retchi Paradise sprite.png|center]]
+|Attracted by Big Meat
+|-
+|[[Carbuclutchi]]
+|[[File:Carbuclutchi Paradise Artwork.png|center|85px]]
+|[[File:Carbuclutchi Paradise Field sprite.png|center]]
+|[[File:Carbuclutchi Paradise sprite.png|center]]
+|Attracted by Apple
+|-
+|[[Chodracotchi]]
+|[[File:Chodracotchi_paradise.png|center|100x100px]]
+|[[File:Chodracotchi_Paradise_Field_sprite.png|center]]
+|[[File:Chodracotchi_Paradise_sprite.png|center]]
+|Obtained in a rare event
+|}
+
+===Water Field===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+! colspan="5" |Glide Species
+|-
+|[[Irukatchi]]
+|[[File:Irukatchi_paradise.png|center|90x90px]]
+|[[File:Irukatchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Irukatchi_Paradise_Sprite.png|center]]
+|Attracted by Seafood
+|-
+|[[Kametchi]]
+|[[File:Kametchi_paradise.png|center|90x90px]]
+|[[File:Kametchi_Paradise_Field_sprite.png|center]]
+|[[File:Kametchi_Paradise_sprite.png|center]]
+|Attracted by Seafood
+|-
+|[[Kujiratchi]]
+|[[File:Kujiratchi_paradise.png|center|80x80px]]
+|[[File:Kujiratchi_Paradise_Field_sprite.png|center]]
+|[[File:Kujiratchi_Paradise_sprite.png|center]]
+|Attracted by Seafood
+|-
+|[[Uruotchi]]
+|[[File:Uruotchi_paradise.png|center|80x80px]]
+|[[File:Uruotchi_Paradise_Field_sprite.png|center]]
+|[[File:Uruotchi_Paradise_sprite.png|center]]
+|Attracted by Seafood
+|-
+! colspan="5" |Leap Species
+|-
+|[[Axolopatchi]]
+|[[File:Axolopatchi_paradise.png|center|99x99px]]
+|[[File:Axolopatchi_Paradise_Field_sprite.png|center]]
+|[[File:Axolopatchi_Paradise_sprite.png|center]]
+|Attracted by Green Seaweed
+|-
+|[[Imoritchi]]
+|[[File:Imoritchi_paradise.png|center|90x90px]]
+|[[File:Imoritchi_Paradise_Field_sprite.png|center]]
+|[[File:Imoritchi_Paradise_sprite.png|center]]
+|Attracted by Green Seaweed
+|-
+|[[Kawazutchi]]
+|[[File:Kawazutchi_paradise.png|center|82x82px]]
+|[[File:Kawazutchi_Paradise_Field_sprite.png|center]]
+|[[File:KawazutchiSprite.png|center]]
+|Attracted by Green Seaweed
+|-
+|[[Beavertchi]]
+|[[File:Beavertchi_paradise.png|center|87x87px]]
+|[[File:Beavertchi_Paradise_Field_sprite.png|center]]
+|[[File:Beavertchi_Paradise_sprite.png|center]]
+|Attracted by Green Seaweed
+|-
+! colspan="5" |Paddle Species
+|-
+|[[Tachutchi]]
+|[[File:Tachutchi_paradise.png|center|85x85px]]
+|[[File:Tachutchi_Paradise_Field_sprite.png|center]]
+|[[File:Tachutchi_Paradise_sprite.png|center]]
+|Attracted by Meal Shrimp
+|-
+|[[Sharktchi]]
+|[[File:Sharktchi_paradise.png|center|94x94px]]
+|[[File:Sharktchi_Paradise_Field_sprite.png|center]]
+|[[File:Sharktchi_Paradise_sprite.png|center]]
+|Attracted by Meal Shrimp
+|-
+|[[Ankotchi]]
+|[[File:Ankotchi_paradise.png|center|87x87px]]
+|[[File:Ankotchi_Paradise_Field_sprite.png|center]]
+|[[File:Ankotchi_Paradise_sprite.png|center]]
+|Attracted by Meal Shrimp
+|-
+|[[Otototchi]]
+|[[File:Otototchi_paradise.png|center|81x81px]]
+|[[File:Otototchi_Paradise_Field_sprite.png|center]]
+|[[File:Otototchi_Paradise_sprite.png|center]]
+|Attracted by Meal Shrimp
+|-
+! colspan="5" |Float Species
+|-
+|[[Kuraratchi]]
+|[[File:Kuraratchi_paradise.png|center|90x90px]]
+|[[File:Kuraratchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuraratchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Mendakotchi]]
+|[[File:Mendakotchi_paradise.png|center|76x76px]]
+|[[File:Mendakotchi_Paradise_Field_sprite.png|center]]
+|[[File:Mendakotchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Amefuratchi]]
+|[[File:Amefuratchi_paradise.png|center|90x90px]]
+|[[File:Amefuratchi_Paradise_Field_sprite.png|center]]
+|[[File:Amefuratchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Gusokutchi]]
+|[[File:Gusokutchi_paradise.png|center|79x79px]]
+|[[File:Gusokutchi_Paradise_Field_sprite.png|center]]
+|[[File:Gusokutchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+! colspan="5" |??? Species
+|-
+|[[Plesiotchi]]
+|[[File:Plesiotchi Paradise Artwork.png|center|95x95px]]
+|[[File:Plesiotchi Paradise Field sprite.png|center]]
+|[[File:Plesiotchi Paradise sprite.png|center]]
+|Attracted by Seafood
+|-
+|[[Platyputchi]]
+|[[File:PlatyputchiParadiseArtwork.png|center|80x80px]]
+|[[File:Platyputchi_Paradise_Field_sprite.png|center]]
+|[[File:Platyputchi_Paradise_sprite.png|center]]
+|Attracted by Meal Shrimp
+|-
+|[[Ammonotchi]]
+|[[File:Ammonotchi Paradise Artwork.png|center|90x90px]]
+|[[File:Ammonotchi Paradise Field sprite.png|center]]
+|[[File:Ammonotchi Paradise sprite.png|center]]
+|Attracted by Meal Shrimp
+|-
+|[[Mermarintchi]]
+|[[File:Mermarintchi_paradise.png|center|86x86px]]
+|[[File:Mermarintchi_Paradise_Field_sprite.png|center]]
+|[[File:Mermarintchi_Paradise_sprite.png|center]]
+|Obtained in a rare event
+|}
+
+=== Sky Field ===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+! colspan="5" |Flap Species
+|-
+|[[Horhotchi]]
+|[[File:Horhotchi_paradise.png|center|77x77px]]
+|[[File:Horhotchi_small_sprite.png|center]]
+|[[File:Horhotchi_Paradise_sprite.png|center]]
+|Attracted by Whole Chicken
+|-
+|[[Mongatchi]]
+|[[File:Mongatchi_Paradise_Artwork.png|center|89x89px]]
+|[[File:Mongatchi_Paradise_Field_sprite.png|center]]
+|[[File:Mongatchi_Paradise_sprite.png|center]]
+|Attracted by Whole Chicken
+|-
+|[[Eagletchi]]
+|[[File:Eagletchi_paradise.png|center|79x79px]]
+|[[File:Eagletchi_Paradise_Field_sprite.png|center]]
+|[[File:Eagletchi_Paradise_sprite.png|center]]
+|Attracted by Whole Chicken
+|-
+|[[Batchi]]
+|[[File:Batchi_paradise.png|center|100x100px]]
+|[[File:Batchi_Paradise_Field_sprite.png|center]]
+|[[File:Batchi_Paradise_sprite.png|center]]
+|Attracted by Whole Chicken
+|-
+! colspan="5" |Chirp Species
+|-
+|[[Peacotchi]]
+|[[File:Peacotchi_paradise.png|center|90x90px]]
+|[[File:Peacotchi_Paradise_Field_sprite.png|center]]
+|[[File:Peacotchi_Paradise_sprite.png|center]]
+|Attracted by Cherries
+|-
+|[[Batatchi]]
+|[[File:Batatchi_paradise.png|center|95x95px]]
+|[[File:Batatchi_Paradise_Field_sprite.png|center]]
+|[[File:Batatchi_Paradise_sprite.png|center]]
+|Attracted by Cherries
+|-
+|[[Kuchipatchi]]
+|[[File:Kuchipatchi_paradise.png|center|78x78px]]
+|[[File:Kuchipatchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuchipatchi_Paradise_sprite.png|center]]
+|Attracted by Cherries
+|-
+|[[Kiwitchi (2025)|Kiwitchi]]
+|[[File:Kiwitchi_paradise.png|center|78x78px]]
+|[[File:Kiwitchi_Paradise_small_sprite.png|center]]
+|[[File:Kiwitchi_Paradise_sprite.png|center]]
+|Attracted by Cherries
+|-
+! colspan="5" |Flutter Species
+|-
+|[[Papillotchi]]
+|[[File:Papillotchi_paradise.png|center|81x81px]]
+|[[File:Papillotchi_Paradise_Field_sprite.png|center]]
+|[[File:Papillotchi_Paradise_sprite.png|center]]
+|Attracted by Flower Syrup
+|-
+|[[Kabutotchi]]
+|[[File:Kabutotchi_paradise.png|center|90x90px]]
+|[[File:Kabutotchi_Paradise_Field_sprite.png|center]]
+|[[File:Kabutotchi_Paradise_sprite.png|center]]
+|Attracted by Flower Syrup
+|-
+|[[Tentotchi]]
+|[[File:Tentotchi_paradise.png|center|97x97px]]
+|[[File:Tentotchi_Paradise_Field_sprite.png|center]]
+|[[File:Tentotchi_Paradise_sprite.png|center]]
+|Attracted by Flower Syrup
+|-
+|[[Hatchitchi]]
+|[[File:Hatchitchi_paradise.png|center|80x80px]]
+|[[File:Hatchitchi_Paradise_Field_sprite.png|center]]
+|[[File:Hatchitchi_Paradise_sprite.png|center]]
+|Attracted by Flower Syrup
+|-
+! colspan="5" |Mineral Species
+|-
+|[[Gemtchi]]
+|[[File:Gemtchi_paradise.png|center|83x83px]]
+|[[File:Gemtchi_Paradise_Field_sprite.png|center]]
+|[[File:Gemtchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Oretatchi]]
+|[[File:Oretatchi_paradise.png|center|89x89px]]
+|[[File:Oretatchi_Paradise_Field_sprite.png|center]]
+|[[File:Oretatchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Ishikorotchi]]
+|[[File:Ishikorotchi_paradise.png|center|86x86px]]
+|[[File:Ishikorotchi_Paradise_Field_sprite.png|center]]
+|[[File:Ishikorotchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Magmatchi]]
+|[[File:Magmatchi_paradise.png|center|81x81px]]
+|[[File:Magmatchi_Paradise_Field_sprite.png|center]]
+|[[File:Magmatchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+! colspan="5" |??? Species
+|-
+|[[Griffintchi]]
+|[[File:Griffintchi Paradise Artwork.png|center|100x100px]]
+|[[File:Griffintchi Paradise Field sprite.png|center]]
+|[[File:Griffintchi Paradise sprite.png|center]]
+|Attracted by Whole Chicken
+|-
+|[[Ptetchi]]
+|[[File:Ptetchi Paradise Artwork.png|center|100x100px]]
+|[[File:Ptetchi Paradise Field sprite.png|center]]
+|[[File:Ptetchi Paradise sprite.png|center]]
+|Attracted by Whole Chicken
+|-
+|[[Phoenitchi]]
+|[[File:Phoenitchi Paradise Artwork.png|center|110x110px]]
+|[[File:Phoenitchi Paradise Field sprite.png|center]]
+|[[File:Phoenitchi Paradise sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Yayacorntchi]]
+|[[File:Yayacorntchi_paradise.png|center|88x88px]]
+|[[File:Yayacorntchi_Paradise_Field_sprite.png|center]]
+|[[File:Yayacorntchi_Paradise_sprite.png|center]]
+|Obtained in a rare event
+|}
+
+===Forest Field===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+! colspan="5" |Roar Species
+|-
+|[[Horhotchi#Forest Horhotchi|Forest Horhotchi]]
+|[[File:ForestHorhotchiFaceForward_Artwork.png|center|80x80px]]
+|[[File:ForestHorhotchi_Paradise_Field_sprite.png|center]]
+|[[File:ForestHorhotchi_Paradise_sprite.png|center]]
+|Attracted by Chasu Pork
+|-
+|[[Konkotchi]]
+|[[File:KonkotchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Konkotchi_Paradise_Field_sprite.png|center]]
+|[[File:Konkotchi_Paradise_sprite.png|center]]
+|Attracted by Chasu Pork
+|-
+|[[Tigaotchi]]
+|[[File:TigaotchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Tigaotchi_Paradise_Field_sprite.png|center]]
+|[[File:Tigaotchi_Paradise_sprite.png|center]]
+|Attracted by Chasu Pork
+|-
+|[[Tanoontchi]]
+|[[File:TanoontchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Tanoontchi_Paradise_Field_sprite.png|center]]
+|[[File:Tanoontchi_Paradise_sprite.png|center]]
+|Attracted by Chasu Pork
+|-
+! colspan="5" |Toddle Species
+|-
+|[[Lessapantchi]]
+|[[File:LessapantchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Lessapantchi_Paradise_Field_sprite.png|center]]
+|[[File:Lessapantchi_Paradise_sprite.png|center]]
+|Attracted by Bamboo Grass
+|-
+|[[Kanokotchi]]
+|[[File:KanokotchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Kanokotchi_Paradise_Field_sprite.png|center]]
+|[[File:Kanokotchi_Paradise_sprite.png|center]]
+|Attracted by Bamboo Grass
+|-
+|[[Suigyutchi]]
+|[[File:SugyutchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Suigyutchi_Paradise_Field_sprite.png|center]]
+|[[File:Suigyutchi_Paradise_sprite.png|center]]
+|Attracted by Bamboo Grass
+|-
+|[[Panbootchi]]
+|[[File:PanbootchiFaceForward_Artwork.png|center|85x85px]]
+|[[File:Panbootchi_Paradise_Field_sprite.png|center]]
+|[[File:Panbootchi_Paradise_sprite.png|center]]
+|Attracted by Bamboo Grass
+|-
+! colspan="5" |Chirp Species
+|-
+|[[Kachitchi]]
+|[[File:KachitchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Kachitchi_Paradise_Field_sprite.png|center]]
+|[[File:Kachitchi_Paradise_sprite.png|center]]
+|Attracted by Persimmon
+|-
+|[[Tokipatchi]]
+|[[File:TokipatchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Tokipatchi_Paradise_Field_sprite.png|center]]
+|[[File:Tokipatchi_Paradise_sprite.png|center]]
+|Attracted by Persimmon
+|-
+|[[Kuchipatchi]]
+|[[File:Kuchipatchi_paradise.png|center|78x78px]]
+|[[File:Kuchipatchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuchipatchi_Paradise_sprite.png|center]]
+|Attracted by Persimmon
+|-
+|[[Sparrotchi]]
+|[[File:SparrotchiFaceForward_Artwork.png|center|75x75px]]
+|[[File:Sparrotchi_Paradise_Field_sprite.png|center]]
+|[[File:Sparrotchi_Paradise_sprite.png|center]]
+|Attracted by Persimmon
+|-
+! colspan="5" |Sprout Species
+|-
+|[[Shiitaketchi]]
+|[[File:ShitaketchiFaceForward_Artwork.png|center|90x90px]]
+|[[File:Shiitaketchi_Paradise_Field_sprite.png|center]]
+|[[File:Shiitaketchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Peatchi]]
+|[[File:PeatchiFaceForward_Artwork.png|center|85x85px]]
+|[[File:Peatchi_Paradise_Field_sprite.png|center]]
+|[[File:Peatchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Nappatchi]]
+|[[File:NappatchiFaceForward.png|center|100x100px]]
+|[[File:Nappatchi_Paradise_Field_sprite.png|center]]
+|[[File:Nappatchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Rushraditchi]]
+|[[File:RushraditchiFaceForward_Artwork.png|center|100x100px]]
+|[[File:Rushraditchi_Paradise_Field_sprite.png|center]]
+|[[File:Rushraditchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+! colspan="5" |??? Species
+|-
+|[[Kokokontchi]]
+|[[File:Kokokontchi Paradise Artwork.png|center|90x90px]]
+|[[File:Kokokontchi Paradise Field sprite.png|center]]
+|[[File:Kokokontchi Paradise sprite.png|center]]
+|Attracted by Chasu Pork
+|-
+|[[Luvkappatchi]]
+|[[File:Luvkappatchi Paradise Artwork.png|center|86x86px]]
+|[[File:Luvkappatchi Paradise Field sprite.png|center]]
+|[[File:Luvkappatchi Paradise sprite.png|center]]
+|Attracted by Bamboo Grass
+|-
+|[[Qilintchi]]
+|[[File:Qilintchi Paradise Artwork.png|center|95x95px]]
+|[[File:Qilintchi Paradise Field sprite.png|center]]
+|[[File:Qilintchi Paradise sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Tatsutchi]]
+|[[File:Tatsutchi_Front-Facing_Artwork.png|center|100x100px]]
+|[[File:Tatsutchi_Paradise_Field_sprite.png|center]]
+|[[File:Tatsutchi_Paradise_sprite.png|center]]
+|Obtained in a rare event
+|}
+
+=== Tropical Field ===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+! colspan="5" |Roar Species
+|-
+|[https://tamagotchi.fandom.com/wiki/Meowtchi#Tropical_Meowtchi Tropical Meowtchi]
+|[[File:TropicalMeowtchiParadiseArtwork.png|center|92x92px]]
+|[[File:TropicalMeowtchi_Paradise_Field_sprite.png|center]]
+|[[File:TropicalMeowtchi_Paradise_sprite.png|center]]
+|Attracted by Tropical Steak
+|-
+|[[Madillotchi]]
+|[[File:MadillotchiParadiseArtwork.png|center|97x97px]]
+|[[File:Madillotchi_Paradise_Field_sprite.png|center]]
+|[[File:Madillotchi_Paradise_sprite.png|center]]
+|Attracted by Tropical Steak
+|-
+|[[Tarantytchi]]
+|[[File:TarantytchiParadiseArtwork.png|center|82x82px]]
+|[[File:Tarantytchi_Paradise_Field_sprite.png|center]]
+|[[File:Tarantytchi_Paradise_sprite.png|center]]
+|Attracted by Tropical Steak
+|-
+|[[Crocotchi]]
+|[[File:CrocotchiParadiseArtwork.png|center|82x82px]]
+|[[File:Crocotchi_Paradise_Field_sprite.png|center]]
+|[[File:Crocotchi_Paradise_sprite.png|center]]
+|Attracted by Tropical Steak
+|-
+! colspan="5" |Toddle Species
+|-
+|[https://tamagotchi.fandom.com/wiki/Mametchi#Tropical_Mametchi Tropical Mametchi]
+|[[File:TropicalMametchiParadiseArtwork.png|center|85x85px]]
+|[[File:TropicalMametchi_Paradise_Field_sprite.png|center]]
+|[[File:TropicalMametchi_Paradise_sprite.png|center]]
+|Attracted by Tropical Fruits
+|-
+|[[Parorotchi]]
+|[[File:ParorotchiParadiseArtwork.png|center|86x86px]]
+|[[File:Parorotchi_Paradise_Field_sprite.png|center]]
+|[[File:Parorotchi_Paradise_sprite.png|center]]
+|Attracted by Tropical Fruits
+|-
+|[[Tenatchi]]
+|[[File:TenatchiParadiseArtwork.png|center|84x84px]]
+|[[File:Tenatchi_Paradise_Field_sprite.png|center]]
+|[[File:Tenatchi_Paradise_sprite.png|center]]
+|Attracted by Tropical Fruits
+|-
+|[[Namakemotchi]]
+|[[File:NamakemotchiParadiseArtwork.png|center|80x80px]]
+|[[File:Namakemotchi_Paradise_Field_sprite.png|center]]
+|[[File:Namakemotchi_Paradise_sprite.png|center]]
+|Attracted by Tropical Fruits
+|-
+! colspan="5" |Lick Species
+|-
+|[[Kuikuitchi]]
+|[[File:KuikuitchiParadiseArtwork.png|center|83x83px]]
+|[[File:Kuikuitchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuikuitchi_Paradise_sprite.png|center]]
+|Attracted by Butterfly Snacks
+|-
+|[[Poizutchi]]
+|[[File:PoizutchiParadiseArtwork.png|center|80x80px]]
+|[[File:Poizutchi_Paradise_Field_sprite.png|center]]
+|[[File:Poizutchi_Paradise_sprite.png|center]]
+|Attracted by Butterfly Snacks
+|-
+|[[Chameleotchi]]
+|[[File:Chameleotchi.png|center|81x81px]]
+|[[File:Chameleotchi_Paradise_Field_sprite.png|center]]
+|[[File:Chameleotchi_Paradise_sprite.png|center]]
+|Attracted by Butterfly Snacks
+|-
+|[[Iguanatchi]]
+|[[File:IguanatchiParadiseArtwork.png|center|95x95px]]
+|[[File:Iguanatchi_Paradise_Field_sprite.png|center]]
+|[[File:Iguanatchi_Paradise_sprite.png|center]]
+|Attracted by Butterfly Snacks
+|-
+! colspan="5" |Sprout Species
+|-
+|[[Yashikitchi]]
+|[[File:YashikitchiParadiseArtwork.png|center|105x105px]]
+|[[File:Yashikitchi_Paradise_Field_sprite.png|center]]
+|[[File:Yashikitchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[https://tamagotchi.fandom.com/wiki/Potsunentchi#Tropical_Potsunentchi Tropical Potsunentchi]
+|[[File:TropicalPotsunentchiParadiseArtwork.png|center|86x86px]]
+|[[File:TropicalPotsunentchi_Paradise_Field_sprite.png|center]]
+|[[File:TropicalPotsunentchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Ananatchi]]
+|[[File:AnanatchiParadiseArtwork.png|center|106x106px]]
+|[[File:Ananatchi_Paradise_Field_sprite.png|center]]
+|[[File:Ananatchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Avovotchi]]
+|[[File:AvovotchiParadiseArtwork.png|center|88x88px]]
+|[[File:Avovotchi_Paradise_Field_sprite.png|center]]
+|[[File:Avovotchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+! colspan="5" |??? Species
+|-
+|[[Koalabutchi]]
+|[[File:KoalabutchiParadiseArtwork.png|center|100x100px]]
+|[[File:Koalabutchi_Paradise_Field_sprite.png|center]]
+|[[File:Koalabutchi_Paradise_sprite.png|center]]
+|Attracted by Tropical Fruits
+|-
+|[[Gorimatchi]]
+|[[File:GorimatchiParadiseArtwork.png|center|90x90px]]
+|[[File:Gorimatchi Field Paradise Sprite.png|center]]
+|[[File:Gorimatchi_Paradise_sprite.png|center]]
+|Attracted by Tropical Fruits
+|-
+|[[Meertchi]]
+|[[File:MeertchiParadiseArtwork.png|center|93x93px]]
+|[[File:Meertchi_Paradise_Field_sprite.png|center]]
+|[[File:Meertchi_Paradise_sprite.png|center]]
+|Attracted by Butterfly Snacks
+|-
+|[[Manapatchi]]
+|[[File:ManapatchiParadiseArtwork.png|center|94x94px]]
+|[[File:Manapatchi_Paradise_Field_sprite.png|center]]
+|[[File:Manapatchi Paradise sprite.png|center]]
+|Obtained in a rare event
+|}
+
+===Ice Field===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+! colspan="5" |Roar Species
+|-
+|[[Okojotchi]]
+|[[File:OkojotchiParadiseArtwork.png|center|86x86px]]
+|[[File:Okojotchi Paradise Field sprite.png|center]]
+|[[File:Okojotchi_Paradise_sprite.png|center]]
+|Attracted by Frozen Meat
+|-
+|[[Wolftchi]]
+|[[File:WolftchiParadiseArtwork.png|center|90x90px]]
+|[[File:Wolftchi Paradise Field sprite.png|center]]
+|[[File:Wolftchi_Paradise_sprite.png|center]]
+|Attracted by Frozen Meat
+|-
+|[[Polakumatchi]]
+|[[File:PolakumatchiParadiseArtwork.png|center|83x83px]]
+|[[File:Polakumatchi Paradise Field sprite.png|center]]
+|[[File:Polakumatchi_Paradise_sprite.png|center]]
+|Attracted by Frozen Meat
+|-
+|[[Azaratchi]]
+|[[File:AzaratchiParadiseArtwork.png|center|80x80px]]
+|[[File:Azaratchi Paradise Field sprite.png|center]]
+|[[File:Azaratchi_Paradise_sprite.png|center]]
+|Attracted by Frozen Meat
+|-
+! colspan="5" |Glide Species
+|-
+|[[Irukatchi#Icy Irukatchi|Icy Irukatchi]]
+|[[File:ShiroIrukatchiParadiseArtwork.png|center|95x95px]]
+|[[File:IcyIrukatchi Paradise Field sprite.png|center]]
+|[[File:IcyIrukatchi_Paradise_sprite.png|center]]
+|Attracted by Northern Seafood
+|-
+|[[Ginjirotchi]]
+|[[File:GinjirotchiParadiseArtwork.png|center|81x81px]]
+|[[File:Ginjirotchi Paradise Field sprite.png|center]]
+|[[File:Ginjirotchi_Paradise_sprite.png|center]]
+|Attracted by Northern Seafood
+|-
+|[[Rakkotchi]]
+|[[File:RakkotchiParadiseArtwork.png|center|85x85px]]
+|[[File:Rakkotchi Paradise Field sprite.png|center]]
+|[[File:Rakkotchi_Paradise_sprite.png|center]]
+|Attracted by Northern Seafood
+|-
+|[[Hoppentchi]]
+|[[File:HoppentchiParadiseArtwork.png|center|91x91px]]
+|[[File:Hoppentchi Paradise Field sprite.png|center]]
+|[[File:Hoppentchi_Paradise_sprite.png|center]]
+|Attracted by Northern Seafood
+|-
+! colspan="5" |Toddle Species
+|-
+|[[Lemmingtchi]]
+|[[File:LemmingtchiParadiseArtwork.png|center|80x80px]]
+|[[File:Lemmingtchi Paradise Field sprite.png|center]]
+|[[File:Lemmingtchi_Paradise_sprite.png|center]]
+|Attracted by Beet
+|-
+|[[Moosetchi]]
+|[[File:MoosetchiParadiseArtwork.png|center|96x96px]]
+|[[File:Moosetchi Paradise Field sprite.png|center]]
+|[[File:Moosetchi_Paradise_sprite.png|center]]
+|Attracted by Beet
+|-
+|[[Raichotchi]]
+|[[File:RaichotchiParadiseArtwork.png|center|95x95px]]
+|[[File:Raichotchi Paradise Field sprite.png|center]]
+|[[File:Raichotchi_Paradise_sprite.png|center]]
+|Attracted by Beet
+|-
+|[[Yukiusatchi]]
+|[[File:YukiusatchiParadiseArtwork.png|center|95x95px]]
+|[[File:Yukiusatchi Paradise Field sprite.png|center]]
+|[[File:Yukiusatchi_Paradise_sprite.png|center]]
+|Attracted by Beet
+|-
+! colspan="5" |Float Species
+|-
+|[[Nerinetchi]]
+|[[File:NerinetchiParadiseArtwork.png|center|90x90px]]
+|[[File:Nerinetchi Paradise Field sprite.png|center]]
+|[[File:Nerinetchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Dangouotchi]]
+|[[File:DangouotchiParadiseArtwork.png|center|82x82px]]
+|[[File:Dangouotchi Paradise Field sprite.png|center]]
+|[[File:Dangouotchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Yaytytchi]]
+|[[File:YaytytchiParadiseArtwork.png|center|114x114px]]
+|[[File:Yaytytchi Paradise Field sprite.png|center]]
+|[[File:Yaytytchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Yukiraratchi]]
+|[[File:YukiraratchiParadiseArtwork.png|center|98x98px]]
+|[[File:Yukiraratchi Paradise Field sprite.png|center]]
+|[[File:Yukiraratchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+! colspan="5" |??? Species
+|-
+|[[Yukitytchi]]
+|[[File:Yukitytchi Paradise Artwork.png|center|95x95px]]
+|[[File:Yukitytchi Paradise Field sprite.png|center]]
+|[[File:Yukitytchi Paradise sprite.png|center]]
+|Attracted by Frozen Meat
+|-
+|[[Mothmothtchi]]
+|[[File:Mothmothtchi Paradise Artwork.png|center|90x90px]]
+|[[File:Mothmothtchi Paradise Field sprite.png|center]]
+|[[File:Mothmothtchi Paradise sprite.png|center]]
+|Attracted by Beet
+|-
+|[[Hobohorntchi]]
+|[[File:HobohorntchiParadiseArtwork.png|center|100x100px]]
+|[[File:Hobohorntchi Paradise Field sprite.png|center]]
+|[[File:Hobohorntchi Paradise sprite.png|center]]
+|Obtained in a rare event
+|}
+
+===Cosmic Planet===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+! colspan="5" |Pikopiko Species 
+|-
+|[[Cosmitchi]]
+|[[File:Cosmitchi_Paradise_Artwork.png|center|92x92px]]
+|[[File:Cosmitchi_Paradise_Field_sprite.png|center]]
+|[[File:Cosmitchi_Paradise_sprite.png|center]]
+|Attracted by Sparkle Fruit
+|-
+|[[Hoshimortchi]]
+|[[File:Hoshimortchi_Paradise_Artwork.png|center|90x90px]]
+|[[File:Hoshimortchi_Paradise_Field_sprite.png|center]]
+|[[File:Hoshimortchi_Paradise_sprite.png|center]]
+|Attracted by Sparkle Fruit
+|-
+|[[Uchutchi]]
+|[[File:Uchutchi_Paradise_Artwork.png|center|105x105px]]
+|[[File:Uchutchi_Paradise_Field_sprite.png|center]]
+|[[File:Uchutchi_Paradise_sprite.png|center]]
+|Attracted by Sparkle Fruit
+|-
+|[[Kumamutchi]]
+|[[File:Kumamutchi_Paradise_Artwork.png|center|90x90px]]
+|[[File:Kumamutchi_Paradise_Field_sprite.png|center]]
+|[[File:Kumamutchi_Paradise_sprite.png|center]]
+|Attracted by Sparkle Fruit
+|-
+! colspan="5" |Slither Species 
+|-
+|[[Ukiukitchi]]
+|[[File:Ukiukitchi_Paradise_Artwork.png|center|97x97px]]
+|[[File:Ukiukitchi_Paradise_Field_sprite.png|center]]
+|[[File:Ukiukitchi_Paradise_sprite.png|center]]
+|Attracted by Squiggle Ham
+|-
+|[[Pochipotchi]]
+|[[File:Pochipotchi_Paradise_Artwork.png|center|95x95px]]
+|[[File:Pochipotchi_Paradise_Field_sprite.png|center]]
+|[[File:Pochipotchi_Paradise_sprite.png|center]]
+|Attracted by Squiggle Ham
+|-
+|[[Takonyatchi]]
+|[[File:Takonyatchi_Paradise.png|center|90x90px]]
+|[[File:Takonyatchi_Paradise_Field_sprite.png|center]]
+|[[File:Takonyatchi_Paradise_sprite.png|center]]
+|Attracted by Squiggle Ham
+|-
+|[[Kumarstchi]]
+|[[File:Kumarstchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Kumarstchi_Paradise_Field_sprite.png|center]]
+|[[File:Kumarstchi_Paradise_sprite.png|center]]
+|Attracted by Squiggle Ham
+|-
+! colspan="5" |Orbit Species 
+|-
+|[[Hanawatchi]]
+|[[File:Hanawatchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Hanawatchi_Paradise_Field_sprite.png|center]]
+|[[File:Hanawatchi_Paradise_sprite.png|center]]
+|Attracted by Whirly Baumkuchen
+|-
+|[[Nagarebotchi]]
+|[[File:Nagarebotchi_Paradise_Artwork.png|center|95x95px]]
+|[[File:Nagarebotchi_Paradise_Field_sprite.png|center]]
+|[[File:Nagarebotchi_Paradise_sprite.png|center]]
+|Attracted by Whirly Baumkuchen
+|-
+|[[Planetchi]]
+|[[File:Planetchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Planetchi_Paradise_Field_sprite.png|center]]
+|[[File:Planetchi_Paradise_sprite.png|center]]
+|Attracted by Whirly Baumkuchen
+|-
+|[[Quepealetchi]]
+|[[File:Quepealetchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Quepealetchi_Paradise_Field_sprite.png|center]]
+|[[File:Quepealetchi_Paradise_sprite.png|center]]
+|Attracted by Whirly Baumkuchen
+|-
+! colspan="5" |Mech Species 
+|-
+|[[Mamerobotchi]]
+|[[File:Mamerobotchi_Paradise_Artwork.png|center|94x94px]]
+|[[File:Mamerobotchi_Paradise_Field_sprite.png|center]]
+|[[File:Mamerobotchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Uchuuhikotchi|Uchuhikotchi]]
+|[[File:Uchuhikotchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Uchuhikotchi_Paradise_Field_sprite.png|center]]
+|[[File:Uchuhikotchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Satelatchi]]
+|[[File:Satelatchi_Paradise_Artwork.png|center|105x105px]]
+|[[File:Satelatchi_Paradise_Field_sprite.png|center]]
+|[[File:Satelatchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Parabolatchi]]
+|[[File:Parabolatchi_Paradise_Artwork.png|center|83x83px]]
+|[[File:Parabolatchi_Paradise_Field_sprite.png|center]]
+|[[File:Parabolatchi_Paradise_sprite.png|center]]
+|Attracted by Pellets
+|-
+! colspan="5" |??? Species 
+|-
+|[[Flatoohtchi]]
+|[[File:Flatoohtchi Paradise Artwork.png|center|100x100px]]
+|[[File:Flatoohtchi Paradise Field sprite.png|center]]
+|[[File:Flatoohtchi Paradise sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Zatchi]]
+|[[File:Zatchi Paradise.png|center|93x93px]]
+|[[File:Zatchi Paradise Field sprite.png|center]]
+|[[File:Zatchi Paradise sprite.png|center]]
+|Attracted by Pellets
+|-
+|[[Mimimimitchi]]
+|[[File:Mimimimitchi Artwork.png|center|78x78px]]
+|[[File:Mimimimitchi_Paradise_Field_sprite.png|center]]
+|[[File:Mimimimitchi_Paradise_sprite.png|center]]
+|Obtained in a rare event
+|}
+
+===Tamagotchi Planet===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+! colspan="5" |Curl Species 
+|-
+|[[Memetchi]]
+|[[File:Memetchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Memetchi_Paradise_Field_sprite.png|center]]
+|[[File:Memetchi_Paradise_sprite.png|center]]
+|Attracted by Matsutake
+|-
+|[[Flowertchi|Furawatchi]]
+|[[File:Furawatchi_Paradise_Artwork.png|center|82x82px]]
+|[[File:Furawatchi_Paradise_small_sprite.png|center]]
+|[[File:Furawatchi_Paradise_sprite.png|center]]
+|Attracted by Matsutake
+|-
+|[[Makiko]]
+|[[File:Makiko_Paradise_Artwork.png|center|94x94px]]
+|[[File:Makiko_Paradise_Field_sprite.png|center]]
+|[[File:Makiko_Paradise_sprite.png|center]]
+|Attracted by Matsutake
+|-
+|[[Gozarutchi]]
+|[[File:Gozarutchi_Paradise_Artwork.png|center|90x90px]]
+|[[File:Gozarutchi_Paradise_Field_sprite.png|center]]
+|[[File:Gozarutchi_Paradise_sprite.png|center]]
+|Attracted by Matsutake
+|-
+! colspan="5" |Sparkle Species 
+|-
+|[[Lovelitchi]]
+|[[File:Lovelitchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Lovelitchi_Paradise_Field_sprite.png|center]]
+|[[File:Lovelitchi_Paradise_sprite.png|center]]
+|Attracted by TamaDonuts
+|-
+|[[Melodytchi]]
+|[[File:Melodytchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Melodytchi_Paradise_Field_sprite.png|center]]
+|[[File:Melodytchi_Paradise_sprite.png|center]]
+|Attracted by TamaDonuts
+|-
+|[[Moriritchi]]
+|[[File:Moriritchi_Paradise_Artwork.png|center|120x120px]]
+|[[File:Moriritchi_Paradise_Field_sprite.png|center]]
+|[[File:Moriritchi_Paradise_sprite.png|center]]
+|Attracted by TamaDonuts
+|-
+|[[Kuromametchi]]
+|[[File:Kuromametchi_Paradise_Artwork.png|center|90x90px]]
+|[[File:Kuromametchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuromametchi_Paradise_sprite.png|center]]
+|Attracted by TamaDonuts
+|-
+! colspan="5" |Fluffy Species 
+|-
+|[[Milktchi]]
+|[[File:Milktchi_Paradise_Artwork.png|center|103x103px]]
+|[[File:Milktchi_Paradise_Field_sprite.png|center]]
+|[[File:Milktchi_Paradise_sprite.png|center]]
+|Attracted by Rice Ball
+|-
+|[[Neliatchi]]
+|[[File:Neliatchi_Paradise_Artwork.png|center|86x86px]]
+|[[File:Neliatchi_Paradise_Field_sprite.png|center]]
+|[[File:Neliatchi_Paradise_sprite.png|center]]
+|Attracted by Rice Ball
+|-
+|[[Unimarutchi]]
+|[[File:Unimarutchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Unimarutchi_Paradise_Field_sprite.png|center]]
+|[[File:Unimarutchi_Paradise_sprite.png|center]]
+|Attracted by Rice Ball
+|-
+|[[Weeptchi]]
+|[[File:Weeptchi_Paradise_Artwork.png|center|100x100px]]
+|[[File:Weeptchi_Paradise_Field_sprite.png|center]]
+|[[File:Weeptchi_Paradise_sprite.png|center]]
+|Attracted by Rice Ball
+|-
+! colspan="5" |Tama Species 
+|-
+|[[Mametchi]]
+|[[File:Mametchi_paradise.png|center|88x88px]]
+|[[File:Mametchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Mametchi_neutral.png|center]]
+|Attracted by Cereal
+|-
+|[[Mimitchi]]
+|[[File:Mimitchi_paradise.png|center|90x90px]]
+|[[File:Mimitchi_Paradise_Mini_Sprite.png|center]]
+|[[File:Mimitchi_Paradise_sprite.png|center]]
+|Attracted by Cereal
+|-
+|[[Kuchipatchi]]
+|[[File:Kuchipatchi_paradise.png|center|78x78px]]
+|[[File:Kuchipatchi_Paradise_Field_sprite.png|center]]
+|[[File:Kuchipatchi_Paradise_sprite.png|center]]
+|Attracted by Cereal
+|-
+|[[Pochitchi]]
+|[[File:Pochitchi_(Paradise).png|center|83x83px]]
+|[[File:Pochitchi_Paradise_Field_sprite.png|center]]
+|[[File:Pochitchi_Paradise_sprite.png|center]]
+|Attracted by Cereal
+|-
+! colspan="5" |??? Species 
+|-
+|[[Shykutchi]]
+|[[File:ShykutchiParadiseArtwork.png|center|85x85px]]
+|[[File:Shykutchi Paradise Field sprite.png|center]]
+|[[File:Shykutchi_Paradise_sprite.png|center]]
+| Attracted by Rice Ball
+|-
+|[[Omarutchi]]
+|[[File:OmarutchiParadiseArtwork.png|center|105x105px]]
+|[[File:Omarutchi_Paradise_Field_sprite.png|center]]
+|[[File:Omarutchi_Paradise_sprite.png|center]]
+|Attracted by Cereal
+|-
+|[[Pooptchi]]
+|[[File:PooptchiParadiseArtwork.png|center|80x80px]]
+|[[File:Pooptchi_Paradise_Field_sprite.png|center]]
+|[[File:Pooptchi_Paradise_sprite.png|center]]
+|Attracted by Cereal
+|-
+|}
+
+=== All Fields ===
+{| class="wikitable"
+!Character
+!Artwork
+!Field Sprite
+!Tama Sprite
+!Obtaining
+|-
+|[[Bbmarutchi]]
+|[[File:Bbmarutchi Paradise Artwork.png|center|67x67px]]
+|[[File:Bbmarutchi Paradise Field sprite.png|center]]
+|[[File:Bbmarutchi Paradise sprite.png|center]]
+|
+* Appears if user fails early in Tama Search minigame
+* Is not registered in Lab Log
+|}
+
+[[Category:Character lists]]
+[[Category:Tamagotchi Paradise]]
+[[Category:My Lab Tamagotchi Characters]]
+[[Category:My Lab Tamagotchi]]

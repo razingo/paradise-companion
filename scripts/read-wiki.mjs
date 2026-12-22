@@ -328,6 +328,76 @@ function readGame(section, lasts, foods, icons) {
   return { baby, fields, specials, cannotBreed };
 }
 
+// The list of My Lab writes one food in its own way. A line here that is no longer needed stops the import.
+const MISSPELT = { 'Chasu Pork': 'Chashu Pork' };
+
+// Who comes in Tama Search: for each place its four foods, who can come to each, and the rare one. By is source/my-lab.json: for each
+// character that is only on My Lab the planet to raise it on and its young form, which the wiki does not have.
+export function readSearch(text, { versions, foods, always }, by, same = {}) {
+  sameAs = same;
+  const fields = new Map(versions.flatMap((v) => v.fields).map((f) => [f.name, f]));
+  const home = (planet) => versions.find((v) => v.fields.some((f) => f.name === planet));
+  const specials = versions.map((v) => ({ place: v.fields[0].name, adult: v.special.adult }));
+  const unused = new Set(Object.keys(MISSPELT));
+  const newcomers = [];
+  let late = null;
+  const part = sections(text, 2).find((s) => s.title === 'List of Obtainable Characters');
+  if (!part) throw new Error('The list of My Lab has no part List of Obtainable Characters');
+  const places = [];
+  for (const { title, text: inside } of sections(part.text, 3)) {
+    const rows = table(inside, ['Character', 'Obtaining', 'Tama Sprite']);
+    if (title === 'All Fields') {
+      const [row] = rows;
+      if (rows.length !== 1 || late || !/fails early in Tama Search/.test(row.Obtaining)) throw new Error('Cannot read who comes when Tama Search ends early');
+      late = slug(plain(row.Character));
+      if (!versions.some((v) => v.cannotBreed?.id === late)) throw new Error(`No version has ${plain(row.Character)}, who comes when Tama Search ends early`);
+      continue;
+    }
+    const field = fields.get(title);
+    if (!field) throw new Error(`The list of My Lab has a place that no version has: ${title}`);
+    // The foods of this place alone, as Big Meat and others stand at two types.
+    const known = [...new Set(field.groups.map((g) => g.young.foods?.type).filter(Boolean))].flatMap((type) => foods[type]);
+    known.push(always.find((m) => m.on === title) ?? always.find((m) => !m.on));
+    const adults = [...field.groups.flatMap((g) => g.adults), ...specials.filter((s) => s.place === title).map((s) => s.adult)];
+    const place = { name: title, foods: [], rare: null };
+    for (const row of rows) {
+      const name = plain(row.Character);
+      const way = plain(row.Obtaining);
+      const id = slug(name);
+      const written = way.match(/^Attracted by (.+)$/)?.[1];
+      const isNew = Object.hasOwn(by, name);
+      if (!isNew && !adults.some((a) => a.id === id)) throw new Error(`${name} is not a character of the ${title}. Is it new on My Lab? Then add it to source/my-lab.json`);
+      if (way === 'Obtained in a rare event' && !place.rare && !isNew) {
+        place.rare = id;
+        continue;
+      }
+      if (!written) throw new Error(`Cannot read how ${name} comes in the ${title}: ${way}`);
+      if (MISSPELT[written]) unused.delete(written);
+      const found = known.filter((m) => foodKey(m.name) === foodKey(MISSPELT[written] ?? written));
+      if (found.length !== 1) throw new Error(`The ${title} has ${found.length} foods called ${written}`);
+      const [{ name: foodName, pictures }] = found;
+      let food = place.foods.find((f) => f.name === foodName);
+      if (!food) place.foods.push((food = { name: foodName, pictures, who: [] }));
+      if (food.who.includes(id)) throw new Error(`${name} stands twice at ${foodName}`);
+      food.who.push(id);
+      if (!isNew) continue;
+      const [planet, young] = by[name];
+      const on = fields.get(planet);
+      const form = on?.groups.find((g) => g.young.name === young)?.young;
+      if (!form) throw new Error(`source/my-lab.json: no ${young} on ${planet} for ${name}`);
+      if (newcomers.some((n) => n.id === id)) throw new Error(`${name} is new at two places`);
+      newcomers.push({ id, name, on: home(planet).id, planet, young: form.id, place: title, food: foodName, pictures: [`${name} My Lab.png`] });
+    }
+    if (place.foods.length !== 4) throw new Error(`The ${title} has ${place.foods.length} foods, not 4`);
+    places.push(place);
+  }
+  if (!late) throw new Error('The list of My Lab does not say who comes when Tama Search ends early');
+  if (unused.size) throw new Error(`The wiki has corrected ${[...unused].join(', ')}. Take it out of MISSPELT`);
+  const gone = Object.keys(by).filter((name) => !newcomers.some((n) => n.name === name));
+  if (gone.length) throw new Error(`source/my-lab.json has ${gone.join(', ')}, who is not on the list of My Lab`);
+  return { id: 'my-lab', name: 'My Lab Tamagotchi', places, late, newcomers };
+}
+
 export function readParadise(list, article, items, same = {}) {
   sameAs = same;
   const lasts = readLifespans(list);

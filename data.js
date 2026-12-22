@@ -1,6 +1,6 @@
 // Written by npm run import. Do not change it by hand.
 window.TAMA = {
- "version": "1.5.2",
+ "version": "1.6.0",
  "readOn": "2026-12-19",
  "versions": [
   {
@@ -10726,5 +10726,625 @@ window.TAMA = {
    "on": "Tamagotchi Planet",
    "picture": "cereal-paradise-sprite.webp"
   }
- ]
+ ],
+ "myLab": {
+  "id": "my-lab",
+  "name": "My Lab Tamagotchi",
+  "places": [
+   {
+    "name": "Land Field",
+    "foods": [
+     {
+      "name": "Big Meat",
+      "picture": "02-bigmeat-paradise-sprite.webp",
+      "who": [
+       "meowtchi",
+       "pochitchi",
+       "gumax",
+       "ratchi",
+       "shyontchi",
+       "t-retchi"
+      ]
+     },
+     {
+      "name": "Apples",
+      "picture": "04-apple-paradise-sprite.webp",
+      "who": [
+       "mametchi",
+       "mimitchi",
+       "molmotchi",
+       "sheeptchi",
+       "carbuclutchi"
+      ]
+     },
+     {
+      "name": "Meal Bugs",
+      "picture": "06-mealbugs-paradise-sprite.webp",
+      "who": [
+       "leopatchi",
+       "sebiretchi",
+       "elizardotchi",
+       "heavytchi"
+      ]
+     },
+     {
+      "name": "Pellets",
+      "picture": "01-pellets-paradise-sprite.webp",
+      "who": [
+       "furawatchi",
+       "potsunentchi",
+       "tustustchi",
+       "shigemi-san"
+      ]
+     }
+    ],
+    "rare": "chodracotchi"
+   },
+   {
+    "name": "Water Field",
+    "foods": [
+     {
+      "name": "Seafood",
+      "picture": "08-seafood-paradise-sprite.webp",
+      "who": [
+       "irukatchi",
+       "kametchi",
+       "kujiratchi",
+       "uruotchi",
+       "plesiotchi"
+      ]
+     },
+     {
+      "name": "Green Seaweed",
+      "picture": "10-greenseaweed-paradise-sprite.webp",
+      "who": [
+       "axolopatchi",
+       "imoritchi",
+       "kawazutchi",
+       "beavertchi"
+      ]
+     },
+     {
+      "name": "Meal Shrimp",
+      "picture": "12-mealshrimp-paradise-sprite.webp",
+      "who": [
+       "tachutchi",
+       "sharktchi",
+       "ankotchi",
+       "otototchi",
+       "platyputchi",
+       "ammonotchi"
+      ]
+     },
+     {
+      "name": "Pellets",
+      "picture": "01-pellets-paradise-sprite.webp",
+      "who": [
+       "kuraratchi",
+       "mendakotchi",
+       "amefuratchi",
+       "gusokutchi"
+      ]
+     }
+    ],
+    "rare": "mermarintchi"
+   },
+   {
+    "name": "Sky Field",
+    "foods": [
+     {
+      "name": "Whole Chicken",
+      "picture": "14-wholechicken-paradise-sprite.webp",
+      "who": [
+       "horhotchi",
+       "mongatchi",
+       "eagletchi",
+       "batchi",
+       "griffintchi",
+       "ptetchi"
+      ]
+     },
+     {
+      "name": "Cherries",
+      "picture": "18-cherries-paradise-sprite.webp",
+      "who": [
+       "peacotchi",
+       "batatchi",
+       "kuchipatchi",
+       "kiwitchi"
+      ]
+     },
+     {
+      "name": "Flower Syrup",
+      "picture": "16-flowersyrup-paradise-sprite.webp",
+      "who": [
+       "papillotchi",
+       "kabutotchi",
+       "tentotchi",
+       "hatchitchi"
+      ]
+     },
+     {
+      "name": "Pellets",
+      "picture": "01-pellets-paradise-sprite.webp",
+      "who": [
+       "gemtchi",
+       "oretatchi",
+       "ishikorotchi",
+       "magmatchi",
+       "phoenitchi"
+      ]
+     }
+    ],
+    "rare": "yayacorntchi"
+   },
+   {
+    "name": "Forest Field",
+    "foods": [
+     {
+      "name": "Chashu Pork",
+      "picture": "chashupork-paradise-sprite.webp",
+      "who": [
+       "forest-horhotchi",
+       "konkotchi",
+       "tigaotchi",
+       "tanoontchi",
+       "kokokontchi"
+      ]
+     },
+     {
+      "name": "Bamboo Grass",
+      "picture": "bamboograss-paradise-sprite.webp",
+      "who": [
+       "lessapantchi",
+       "kanokotchi",
+       "suigyutchi",
+       "panbootchi",
+       "luvkappatchi"
+      ]
+     },
+     {
+      "name": "Persimmon",
+      "picture": "persimmon-paradise-sprite.webp",
+      "who": [
+       "kachitchi",
+       "tokipatchi",
+       "kuchipatchi",
+       "sparrotchi"
+      ]
+     },
+     {
+      "name": "Pellets",
+      "picture": "01-pellets-paradise-sprite.webp",
+      "who": [
+       "shiitaketchi",
+       "peatchi",
+       "nappatchi",
+       "rushraditchi",
+       "qilintchi"
+      ]
+     }
+    ],
+    "rare": "tatsutchi"
+   },
+   {
+    "name": "Tropical Field",
+    "foods": [
+     {
+      "name": "Tropical Steak",
+      "picture": "tropicalsteak-paradise-sprite.webp",
+      "who": [
+       "tropical-meowtchi",
+       "madillotchi",
+       "tarantytchi",
+       "crocotchi"
+      ]
+     },
+     {
+      "name": "Tropical Fruits",
+      "picture": "tropicalfruits-paradise-sprite.webp",
+      "who": [
+       "tropical-mametchi",
+       "parorotchi",
+       "tenatchi",
+       "namakemotchi",
+       "koalabutchi",
+       "gorimatchi"
+      ]
+     },
+     {
+      "name": "Butterfly Snacks",
+      "picture": "butterflysnacks-paradise-sprite.webp",
+      "who": [
+       "kuikuitchi",
+       "poizutchi",
+       "chameleotchi",
+       "iguanatchi",
+       "meertchi"
+      ]
+     },
+     {
+      "name": "Pellets",
+      "picture": "01-pellets-paradise-sprite.webp",
+      "who": [
+       "yashikitchi",
+       "tropical-potsunentchi",
+       "ananatchi",
+       "avovotchi"
+      ]
+     }
+    ],
+    "rare": "manapatchi"
+   },
+   {
+    "name": "Ice Field",
+    "foods": [
+     {
+      "name": "Frozen Meat",
+      "picture": "frozenmeat-paradise-sprite.webp",
+      "who": [
+       "okojotchi",
+       "wolftchi",
+       "polakumatchi",
+       "azaratchi",
+       "yukitytchi"
+      ]
+     },
+     {
+      "name": "Northern Seafood",
+      "picture": "northernseafood-paradise-sprite.webp",
+      "who": [
+       "icy-irukatchi",
+       "ginjirotchi",
+       "rakkotchi",
+       "hoppentchi"
+      ]
+     },
+     {
+      "name": "Beets",
+      "picture": "beet-paradise-sprite.webp",
+      "who": [
+       "lemmingtchi",
+       "moosetchi",
+       "raichotchi",
+       "yukiusatchi",
+       "mothmothtchi"
+      ]
+     },
+     {
+      "name": "Pellets",
+      "picture": "01-pellets-paradise-sprite.webp",
+      "who": [
+       "nerinetchi",
+       "dangouotchi",
+       "yaytytchi",
+       "yukiraratchi"
+      ]
+     }
+    ],
+    "rare": "hobohorntchi"
+   },
+   {
+    "name": "Cosmic Planet",
+    "foods": [
+     {
+      "name": "Sparkle Fruit",
+      "picture": "sparklefruit-paradise-sprite.webp",
+      "who": [
+       "cosmitchi",
+       "hoshimortchi",
+       "uchutchi",
+       "kumamutchi"
+      ]
+     },
+     {
+      "name": "Squiggle Ham",
+      "picture": "squiggleham-paradise-sprite.webp",
+      "who": [
+       "ukiukitchi",
+       "pochipotchi",
+       "takonyatchi",
+       "kumarstchi"
+      ]
+     },
+     {
+      "name": "Whirly Baumkuchen",
+      "picture": "whirlybaumkuchen-paradise-sprite.webp",
+      "who": [
+       "hanawatchi",
+       "nagarebotchi",
+       "planetchi",
+       "quepealetchi"
+      ]
+     },
+     {
+      "name": "Pellets",
+      "picture": "01-pellets-paradise-sprite.webp",
+      "who": [
+       "mamerobotchi",
+       "uchuhikotchi",
+       "satelatchi",
+       "parabolatchi",
+       "flatoohtchi",
+       "zatchi"
+      ]
+     }
+    ],
+    "rare": "mimimimitchi"
+   },
+   {
+    "name": "Tamagotchi Planet",
+    "foods": [
+     {
+      "name": "Matsutake",
+      "picture": "matsutake-paradise-sprite.webp",
+      "who": [
+       "memetchi",
+       "furawatchi",
+       "makiko",
+       "gozarutchi"
+      ]
+     },
+     {
+      "name": "TamaDonuts",
+      "picture": "tamadonuts-paradise-sprite.webp",
+      "who": [
+       "lovelitchi",
+       "melodytchi",
+       "moriritchi",
+       "kuromametchi"
+      ]
+     },
+     {
+      "name": "Rice Ball",
+      "picture": "riceball-paradise-sprite.webp",
+      "who": [
+       "milktchi",
+       "neliatchi",
+       "unimarutchi",
+       "weeptchi",
+       "shykutchi"
+      ]
+     },
+     {
+      "name": "Cereal",
+      "picture": "cereal-paradise-sprite.webp",
+      "who": [
+       "mametchi",
+       "mimitchi",
+       "kuchipatchi",
+       "pochitchi",
+       "omarutchi",
+       "pooptchi"
+      ]
+     }
+    ],
+    "rare": null
+   }
+  ],
+  "late": "bbmarutchi",
+  "newcomers": [
+   {
+    "id": "shyontchi",
+    "name": "Shyontchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "land-young",
+    "place": "Land Field",
+    "food": "Big Meat",
+    "picture": "shyontchi-my-lab.webp"
+   },
+   {
+    "id": "t-retchi",
+    "name": "T-retchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "land-young",
+    "place": "Land Field",
+    "food": "Big Meat",
+    "picture": "t-retchi-my-lab.webp"
+   },
+   {
+    "id": "carbuclutchi",
+    "name": "Carbuclutchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "land-young",
+    "place": "Land Field",
+    "food": "Apples",
+    "picture": "carbuclutchi-my-lab.webp"
+   },
+   {
+    "id": "plesiotchi",
+    "name": "Plesiotchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "water-young",
+    "place": "Water Field",
+    "food": "Seafood",
+    "picture": "plesiotchi-my-lab.webp"
+   },
+   {
+    "id": "platyputchi",
+    "name": "Platyputchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "water-young",
+    "place": "Water Field",
+    "food": "Meal Shrimp",
+    "picture": "platyputchi-my-lab.webp"
+   },
+   {
+    "id": "ammonotchi",
+    "name": "Ammonotchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "water-young",
+    "place": "Water Field",
+    "food": "Meal Shrimp",
+    "picture": "ammonotchi-my-lab.webp"
+   },
+   {
+    "id": "griffintchi",
+    "name": "Griffintchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "sky-young",
+    "place": "Sky Field",
+    "food": "Whole Chicken",
+    "picture": "griffintchi-my-lab.webp"
+   },
+   {
+    "id": "ptetchi",
+    "name": "Ptetchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "sky-young",
+    "place": "Sky Field",
+    "food": "Whole Chicken",
+    "picture": "ptetchi-my-lab.webp"
+   },
+   {
+    "id": "phoenitchi",
+    "name": "Phoenitchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "sky-young",
+    "place": "Sky Field",
+    "food": "Pellets",
+    "picture": "phoenitchi-my-lab.webp"
+   },
+   {
+    "id": "kokokontchi",
+    "name": "Kokokontchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "forest-young",
+    "place": "Forest Field",
+    "food": "Chashu Pork",
+    "picture": "kokokontchi-my-lab.webp"
+   },
+   {
+    "id": "luvkappatchi",
+    "name": "Luvkappatchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "forest-young",
+    "place": "Forest Field",
+    "food": "Bamboo Grass",
+    "picture": "luvkappatchi-my-lab.webp"
+   },
+   {
+    "id": "qilintchi",
+    "name": "Qilintchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "forest-young",
+    "place": "Forest Field",
+    "food": "Pellets",
+    "picture": "qilintchi-my-lab.webp"
+   },
+   {
+    "id": "koalabutchi",
+    "name": "Koalabutchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "land-young",
+    "place": "Tropical Field",
+    "food": "Tropical Fruits",
+    "picture": "koalabutchi-my-lab.webp"
+   },
+   {
+    "id": "gorimatchi",
+    "name": "Gorimatchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "land-young",
+    "place": "Tropical Field",
+    "food": "Tropical Fruits",
+    "picture": "gorimatchi-my-lab.webp"
+   },
+   {
+    "id": "meertchi",
+    "name": "Meertchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "land-young",
+    "place": "Tropical Field",
+    "food": "Butterfly Snacks",
+    "picture": "meertchi-my-lab.webp"
+   },
+   {
+    "id": "yukitytchi",
+    "name": "Yukitytchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "land-young",
+    "place": "Ice Field",
+    "food": "Frozen Meat",
+    "picture": "yukitytchi-my-lab.webp"
+   },
+   {
+    "id": "mothmothtchi",
+    "name": "Mothmothtchi",
+    "on": "neon-planets",
+    "planet": "New Tamagotchi Planet",
+    "young": "land-young",
+    "place": "Ice Field",
+    "food": "Beets",
+    "picture": "mothmothtchi-my-lab.webp"
+   },
+   {
+    "id": "flatoohtchi",
+    "name": "Flatoohtchi",
+    "on": "neon-planets",
+    "planet": "Cosmic Planet",
+    "young": "slithr-young",
+    "place": "Cosmic Planet",
+    "food": "Pellets",
+    "picture": "flatoohtchi-my-lab.webp"
+   },
+   {
+    "id": "zatchi",
+    "name": "Zatchi",
+    "on": "neon-planets",
+    "planet": "Cosmic Planet",
+    "young": "piko-young",
+    "place": "Cosmic Planet",
+    "food": "Pellets",
+    "picture": "zatchi-my-lab.webp"
+   },
+   {
+    "id": "shykutchi",
+    "name": "Shykutchi",
+    "on": "neon-planets",
+    "planet": "Tamagotchi Planet",
+    "young": "fluffy-young",
+    "place": "Tamagotchi Planet",
+    "food": "Rice Ball",
+    "picture": "shykutchi-my-lab.webp"
+   },
+   {
+    "id": "omarutchi",
+    "name": "Omarutchi",
+    "on": "neon-planets",
+    "planet": "Tamagotchi Planet",
+    "young": "fluffy-young",
+    "place": "Tamagotchi Planet",
+    "food": "Cereal",
+    "picture": "omarutchi-my-lab.webp"
+   },
+   {
+    "id": "pooptchi",
+    "name": "Pooptchi",
+    "on": "neon-planets",
+    "planet": "Tamagotchi Planet",
+    "young": "fluffy-young",
+    "place": "Tamagotchi Planet",
+    "food": "Cereal",
+    "picture": "pooptchi-my-lab.webp"
+   }
+  ],
+  "readOn": "2026-12-20"
+ }
 };

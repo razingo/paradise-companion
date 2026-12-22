@@ -4,13 +4,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readParadise } from '../scripts/read-wiki.mjs';
-import { checkPlaces, dataFile, pictureReport } from '../scripts/import.mjs';
+import { checkPlaces, dataFile, pictureReport, readAll } from '../scripts/import.mjs';
 
 const read = (name) => readFileSync(new URL(`../source/${name}.txt`, import.meta.url), 'utf8');
 const list = read('character-list');
 const article = read('article');
 const items = read('item-list');
-const data = readParadise(list, article, items);
+const search = read('my-lab-list');
+const data = readAll({ list, article, items, search });
+// The list of My Lab has a test file of its own, import-lab.test.mjs. The places of its characters belong to the whole.
+const withLab = (paradise) => ({ ...paradise, myLab: data.myLab });
 
 const version = (id) => data.versions.find((v) => v.id === id);
 const groups = (v) => v.fields.flatMap((f) => f.groups.map((g) => ({ ...g, field: f })));
@@ -371,14 +374,14 @@ test('a lost lifespan or a lost version stops the import too', () => {
 test('data.js holds what the saved wiki copies say', () => {
   const root = new URL('../', import.meta.url);
   const json = (f) => JSON.parse(readFileSync(new URL(f, root), 'utf8'));
-  const expected = dataFile({ list, article, items }, {
-    version: json('package.json').version, readOn: json('source/read-on.json').readOn,
+  const expected = dataFile({ list, article, items, search }, {
+    version: json('package.json').version, ...json('source/read-on.json'),
   });
   assert.ok(readFileSync(new URL('data.js', root), 'utf8') === expected, 'Run npm run import');
 });
 
 test('the names of the pictures come from the wiki text, also in a copy without pictures', () => {
-  const made = dataFile({ list, article, items }, { version: '9.9.9', readOn: '2026-01-02' });
+  const made = dataFile({ list, article, items, search }, { version: '9.9.9', readOn: '2026-01-02', myLab: '2026-01-02' });
   const { versions } = JSON.parse(made.slice(made.indexOf('{'), made.lastIndexOf(';')));
   const mametchi = versions[0].fields[0].groups.flatMap((g) => g.adults).find((a) => a.name === 'Mametchi');
   assert.equal(mametchi.picture, 'mametchi-paradise.webp');
@@ -400,7 +403,7 @@ const renamed = (text, from, to) => text.replaceAll(from, to);
 
 test('every place of a character stands in the list of places, and none is gone from it', () => {
   const { places, gone } = source('places');
-  assert.equal(places.length, 343);
+  assert.equal(places.length, 343 + 22);
   assert.equal(new Set([...places, ...gone]).size, places.length + gone.length);
   assert.ok(places.includes('pink-land/meowtchi') && places.includes('neon-planets/mimimimitchi'));
   // Bbmarutchi cannot be marked.
@@ -411,7 +414,7 @@ test('every place of a character stands in the list of places, and none is gone 
 });
 
 test('the import stops when the wiki has renamed, lost or added a character, and names it', () => {
-  const now = (changed) => () => checkPlaces(readParadise(changed, article, items), source('places'));
+  const now = (changed) => () => checkPlaces(withLab(readParadise(changed, article, items)), source('places'));
   assert.throws(now(renamed(list, 'Meowtchi', 'Nyantchi')), (e) => /Missing[^\n]*pink-land\/meowtchi/.test(e.message) && /New[^\n]*pink-land\/nyantchi/.test(e.message) && e.message.includes('same-as.json'));
   const { places, gone } = source('places');
   assert.throws(() => checkPlaces(data, { places: places.filter((p) => p !== 'jade-forest/mametchi'), gone }), /New[^\n]*jade-forest\/mametchi/);
@@ -427,10 +430,10 @@ test('a renamed character or version keeps its old place when it stands in same-
   // The form of the tropics has the name in its own.
   const same = { nyantchi: 'meowtchi', 'tropical-nyantchi': 'tropical-meowtchi' };
   const after = readParadise(other, article, items, same);
-  assert.doesNotThrow(() => checkPlaces(after, source('places')));
+  assert.doesNotThrow(() => checkPlaces(withLab(after), source('places')));
   const one = after.versions[0].fields[0].groups.flatMap((g) => g.adults).find((a) => a.id === 'meowtchi');
   assert.equal(one.name, 'Nyantchi');
   const toy = readParadise(list, renamed(article, 'Pink Land', 'Rose Land'), items, { 'rose-land': 'pink-land' });
   assert.deepEqual([toy.versions[0].id, toy.versions[0].name], ['pink-land', 'Rose Land']);
-  assert.doesNotThrow(() => checkPlaces(toy, source('places')));
+  assert.doesNotThrow(() => checkPlaces(withLab(toy), source('places')));
 });

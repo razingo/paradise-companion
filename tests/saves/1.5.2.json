@@ -1,0 +1,31 @@
+{
+ "app": "paradise-companion",
+ "format": 1,
+ "entries": {
+  "device/neon-planets": {
+   "value": true,
+   "at": 1797062400449
+  },
+  "device/pink-land": {
+   "value": false,
+   "at": 1797062400454
+  },
+  "birthday": {
+   "value": "03-02",
+   "at": 1797062400522
+  },
+  "favourite/meowtchi": {
+   "value": true,
+   "at": 1797062400524
+  },
+  "raised/neon-planets/mametchi": {
+   "value": true,
+   "at": 1797062400524
+  },
+  "raised/pink-land/meowtchi": {
+   "value": true,
+   "at": 1797062400524
+  }
+ },
+ "saved": "2026-12-12T08:00:00.526Z"
+}
