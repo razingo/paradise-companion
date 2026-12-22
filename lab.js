@@ -1,6 +1,6 @@
 // The page of My Lab Tamagotchi, and what its 22 new characters add to other pages. My Lab is a device but no version of the
-// game: nothing is raised on it. The list of Tama Search comes from the wiki, the steps from Bandai's manual, and the planets
-// of the 22 from two fan guides, see source/my-lab.json.
+// game: nothing is raised on it. The list of Tama Search comes from the wiki, the steps from Bandai's manual. The planets
+// and young forms of the 22 stand in source/my-lab.json.
 const LAB = TAMA.myLab;
 // The new characters that grow up on a version, or only on one of its planets.
 const guestsOf = (v, f) => LAB.newcomers.filter((n) => n.on === v.id && (!f || n.planet === f.name));
@@ -112,7 +112,7 @@ function labPage() {
     ${part('connect', 'Connect it with your Paradise', `${labTable()}
       <div class="box"><h3>Before each connection</h3>${labSteps(['If the star-shaped cover is on the dial of your Paradise, take it off.', 'On My Lab choose the computer in the room, then <b>CONNECTION</b>.', 'On your Paradise turn the dial to Tama Space, press A and choose <b>CONNECTION</b>.', 'Now follow one of the parts below. To join the two, hold their connection ports at the top together. Keep them joined until My Lab shows that it is done.'])}</div>
       ${LAB_WAYS.map(labWay).join('')}`)}
-    <p class="hint sources">Sources: <a href="https://tamagotchi-official.com/manual/toy/paradise/paradise_web_manual_mylab_IS_EN.pdf">Bandai's manual</a>, its <a href="https://tamagotchi-official.com/manual/toy/paradise/">manuals of the Paradise</a> and <a href="https://tamagotchi-official.com/jp/news/01_1857/">lab report</a>, the <a href="https://tamagotchi.fandom.com/wiki/My_Lab_Tamagotchi/Character_list">list of characters</a> and the <a href="https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise/Unlocks_and_Missions">list of unlocks</a> on the Tamagotchi Wiki, read on ${dayOf(LAB.readOn)}, and for the planets a chart by Neo_Mametchi and <a href="https://tamaok.com/en/region-new-tama.html">TamaOK</a>.</p>`;
+    <p class="hint sources">Sources: <a href="https://tamagotchi-official.com/manual/toy/paradise/paradise_web_manual_mylab_IS_EN.pdf">Bandai's manual</a>, its <a href="https://tamagotchi-official.com/manual/toy/paradise/">manuals of the Paradise</a> and <a href="https://tamagotchi-official.com/jp/news/01_1857/">lab report</a>, the <a href="https://tamagotchi.fandom.com/wiki/My_Lab_Tamagotchi/Character_list">list of characters</a> and the <a href="https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise/Unlocks_and_Missions">list of unlocks</a> on the Tamagotchi Wiki, read on ${dayOf(LAB.readOn)}.</p>`;
 }
 
 // The life of a new character: the four stages of its planet, with the Special Food where it is given, and gaps where nobody knows.

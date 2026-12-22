@@ -275,6 +275,12 @@ test('the table says what each version can do with My Lab, and the warnings come
   assert.deepEqual(folds, [['Send an item', false, true, 5, null], ['Go on a playdate', false, true, 5, null], ['Raise a mixed Tama with Special Food', false, true, 7, true], ['Move your Tama to My Lab', false, true, 4, true]]);
 });
 
+test('the page of My Lab names only Bandai and the wiki as its sources', async () => {
+  await goTo('#my-lab');
+  assert.match(await s.said('.sources'), /^Sources: Bandai's manual, its manuals of the Paradise and lab report, the list of characters and the list of unlocks on the Tamagotchi Wiki, read on \d+ \w+ \d{4}\.$/);
+  assert.deepEqual([...new Set(await run('[...document.querySelectorAll("#page a[href^=http]")].map((a) => a.hostname)'))].sort(), ['tamagotchi-official.com', 'tamagotchi.fandom.com']);
+});
+
 test('all small cards have one size, on My Lab, Neon Planets and All fields', async () => {
   await s.browser.stillness(true);
   for (const width of [320, 360, 390, 768, 1280]) {
