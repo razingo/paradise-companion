@@ -28,6 +28,9 @@ const pops = (selector = '#page') => browser.run(`(() => {
   return { many: all.length, longest: Math.max(0, ...all.map((a) => a.effect.getComputedTiming().endTime)) };
 })()`);
 
+// The look stands in the save, and the browser remembers a copy of it.
+const forgetLook = () => browser.run('queue.then(() => new Promise((r) => { localStorage.clear(); const gone = indexedDB.deleteDatabase("paradise-companion"); gone.onsuccess = r; gone.onerror = r; })).then(() => 0)');
+
 test('the stages of a life that stand next to each other are equally high, and the foods stand below them all', async () => {
   for (const [width, perRow] of [[1200, 4], [820, 2], [390, 1]]) {
     await browser.size(width);
@@ -63,14 +66,14 @@ test('a look that another page has saved does not count', async () => {
   await browser.run('document.getElementById("look").click()');
   assert.equal(await browser.run('document.getElementById("look").innerText.trim()'), 'Light look');
   await other();
-  await browser.run('localStorage.clear()');
+  await forgetLook();
 });
 
 test('the lightbulb changes the look, and the app remembers it', async () => {
   const look = () => browser.run(`({ words: document.getElementById('look').innerText.trim(), dark: document.documentElement.classList.contains('dark'), paper: getComputedStyle(document.body).getPropertyValue('--card').trim() !== '#fff' })`);
   const press = () => browser.run('document.getElementById("look").click()');
   await browser.dark(false);
-  const forgets = await browser.onEveryPage('if (!sessionStorage.clean) { localStorage.removeItem("paradise-look"); sessionStorage.clean = 1; }');
+  const forgets = await browser.onEveryPage('if (!sessionStorage.clean) { localStorage.removeItem("paradise-look"); indexedDB.deleteDatabase("paradise-companion"); sessionStorage.clean = 1; }');
   await browser.open(page);
   await forgets();
   assert.deepEqual(await look(), { words: 'Follow device', dark: false, paper: false });
@@ -165,7 +168,8 @@ test('the lightbulb stays in the top right corner of the window, has a picture f
   await browser.open(page);
   await browser.run('document.querySelector("#look").click()');
   assert.equal(await browser.run('document.querySelector("#look").classList.contains("told")'), true);
-  await browser.run('localStorage.clear(); new Promise((r) => setTimeout(r, 2300))');
+  await browser.run('new Promise((r) => setTimeout(r, 2300))');
+  await forgetLook();
   assert.equal(await browser.run('document.querySelector("#look").classList.contains("told")'), false);
   await browser.stillness(false);
 });
@@ -246,7 +250,7 @@ test('the filter and the two ways in pop up what they show, and the look changes
     return [during, getComputedStyle(document.querySelector('h2')).transitionDuration];
   })()`);
   assert.deepEqual(soft, ['0.3s', '0s']);
-  await browser.run('localStorage.clear()');
+  await forgetLook();
   await browser.size(1200);
 });
 
@@ -269,7 +273,7 @@ test('with less motion nothing pops up and nothing changes slowly', async () => 
   }
   await browser.run('document.querySelector("[data-sift=kind]").click(); document.querySelector("#look").click()');
   assert.equal(await browser.run('document.getAnimations().length'), 0);
-  await browser.run('localStorage.clear()');
+  await forgetLook();
   await browser.stillness(false);
 });
 

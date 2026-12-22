@@ -1,9 +1,11 @@
-// What somebody ticks, marks and enters: their devices, their birthday, their favourites and the characters they raised. It is kept in this browser (IndexedDB) and goes nowhere else,
-// apart from the file that Export Save gives.
+// What somebody ticks, marks, enters and sets: their devices, their birthday, their favourites, the characters they raised and the
+// look. It is kept in this browser (IndexedDB) and goes nowhere else, apart from the file that Export Save gives.
 //
-// A save is { app, format, entries }. Each entry has a name such as "birthday", "device/pink-land", "favourite/meowtchi" or
+// A save is { app, format, entries, settings }. Each entry has a name such as "birthday", "device/pink-land", "favourite/meowtchi" or
 // "raised/pink-land/meowtchi", a value, and the time of its
 // last change. An entry that is taken away stays, with false or an empty text, so that the time of that is known too.
+// The settings, such as "look", have the same form. They stand apart from the entries, are missing before 1.7.0, and an older
+// version leaves them alone. Where both are handled together, in an import and its undo, a setting has an @ before its name.
 // What this version does not know is kept as it is. A change that older versions would read wrongly gets a new format and a
 // record of its own, save-2, and every later version goes on reading save-1 and its files (tests/saves).
 const APP = 'paradise-companion';
@@ -37,13 +39,31 @@ for (const { id, name, on } of TAMA.myLab.newcomers) CHARACTERS.set(id, { id, na
 const favourite = (id) => `favourite/${id}`;
 const raised = (version, id) => `raised/${version}/${id}`;
 const MARKS = new Set([...CHARACTERS.values()].flatMap(({ id, on }) => [favourite(id), ...on.map((v) => raised(v, id))]));
-const isKnown = (name) => name === 'birthday' || isDevice(name) || MARKS.has(name);
+const isKnown = (name) => name === 'birthday' || name === LOOK || isDevice(name) || MARKS.has(name);
 function isEntry(name, x) {
   if (!isName(name) || !isObject(x) || !Number.isSafeInteger(x.at) || x.at < 0) return false;
   if (name === 'birthday') return x.value === '' || (typeof x.value === 'string' && isBirthday(x.value));
   if (isDevice(name) || MARKS.has(name)) return typeof x.value === 'boolean';
   return typeof x.value === 'boolean' || Number.isSafeInteger(x.value) || (typeof x.value === 'string' && x.value.length <= 200);
 }
+const LOOK = '@look';
+const isSetting = (name) => name.startsWith('@');
+// The entry or the setting of this name in a save. Undefined when it is not there or not in order.
+function thingIn(from, name) {
+  const setting = isSetting(name);
+  const plain = setting ? name.slice(1) : name;
+  const part = setting ? from.settings : from.entries;
+  const x = isObject(part) ? own(part, plain) : undefined;
+  if (x === undefined || !isEntry(plain, x)) return undefined;
+  return name === LOOK && !isLook(x.value) ? undefined : x;
+}
+// The part of a save that a name belongs to, to write into it, and the name there.
+function placeIn(to, name) {
+  if (!isSetting(name)) return [to.entries, name];
+  if (!isObject(to.settings)) to.settings = {};
+  return [to.settings, name.slice(1)];
+}
+const namesIn = (from) => [...Object.keys(from.entries), ...Object.keys(isObject(from.settings) ? from.settings : {}).map((name) => `@${name}`)];
 
 // The undo of an import belongs to the tab that made it, until the site is closed. Only loading the page again keeps it.
 let visit = '';
@@ -64,10 +84,7 @@ let trouble = '';
 // Whether the save has been read and this version knows it.
 let wasRead = false;
 
-const valueOf = (name) => {
-  const entry = own(save.entries, name);
-  return entry && isEntry(name, entry) ? entry.value : undefined;
-};
+const valueOf = (name) => thingIn(save, name)?.value;
 const hasDevice = (id) => valueOf(`device/${id}`) === true;
 const myDevices = () => TAMA.versions.map((v) => v.id).filter(hasDevice);
 const isFavourite = (id) => valueOf(favourite(id)) === true;
@@ -79,6 +96,8 @@ function setEntry(entries, name, value) {
   const last = isObject(before) && Number.isSafeInteger(before.at) ? before.at : 0;
   entries[name] = { ...(isObject(before) ? before : {}), value, at: Math.max(Date.now(), last + 1) };
 }
+
+const setLook = (value) => change((s) => setEntry(...placeIn(s, LOOK), value));
 
 // Everything in the storage is read and written in one step, so that two tabs cannot overwrite each other.
 function openStorage() {
@@ -138,12 +157,22 @@ function readAll(store, kept) {
 // One step after the other. A change shows at once, and one that could not be written goes along with the next.
 let queue = Promise.resolve();
 let unwritten = [];
+let firstTime = true;
 function takeOver(found) {
   trouble = found.newer ? 'newer' : '';
   wasRead = !found.newer;
   ({ save, here, unread } = found.newer ? { ...found, save: blank() } : found);
   if (found.newer) unwritten = [];
   for (const edit of unwritten) edit(save, here);
+  // When the app opens, the look that the browser remembers counts: the page may have been left before the save was written, and
+  // before 1.7.0 the look stood nowhere else. It goes along with the next write.
+  const remembered = rememberedLook();
+  if (wasRead && firstTime && remembered !== undefined && remembered !== (valueOf(LOOK) ?? '')) {
+    const bringIn = (s) => setEntry(...placeIn(s, LOOK), remembered);
+    bringIn(save);
+    unwritten.push(bringIn);
+  }
+  if (wasRead) firstTime = false;
 }
 const others = (() => { try { return new BroadcastChannel(APP); } catch { return null; } })();
 async function write() {
@@ -161,8 +190,9 @@ async function write() {
     unwritten = unwritten.filter((edit) => !edits.includes(edit));
     takeOver(found);
     others?.postMessage('changed');
-    // Asks the browser not to delete the save when it runs short of space. Nobody has to wait for the answer.
-    navigator.storage?.persist?.().catch(() => {});
+    // Asks the browser not to delete the save when it runs short of space. Nobody has to wait for the answer. Some browsers ask
+    // the person, and for the look alone that is not worth it.
+    if (Object.keys(save.entries).length) navigator.storage?.persist?.().catch(() => {});
   } catch { trouble = 'blocked'; }
   showMine();
 }
@@ -288,6 +318,7 @@ function showMine() {
   showKept();
   showEvents();
   showMarks();
+  if (wasRead) useLook(valueOf(LOOK));
 }
 
 // The part of the footer with the save. What is asked or told there: "delete", "deleted" or "nothing" to export.
@@ -295,7 +326,7 @@ let told = '';
 const choice = (what, words) => `<button class="button" type="button" data-keep="${what}">${words}</button>`;
 const link = (what, words) => `<button class="plain" type="button" data-keep="${what}">${words}</button>`;
 // No headline of the page: it stands below every one.
-const SAVE_PART = `<p class="save-head" id="keep-head">Your save</p><p class="hint">What you tick or enter in this app is saved only in this browser on this device. Export Save gives you a copy as a file, which you can also import on another device.</p>
+const SAVE_PART = `<p class="save-head" id="keep-head">Your save</p><p class="hint">What you tick, enter or set in this app is saved only in this browser on this device. Export Save gives you a copy as a file, which you can also import on another device.</p>
   ${choice('export', 'Export Save')}${choice('import', 'Import Save')}<input type="file" id="file" accept=".json,application/json,.txt,text/plain" hidden>`;
 const dateName = (date) => `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
 // What a window says after something that should have been saved.
@@ -315,7 +346,7 @@ function showKept() {
   const used = document.activeElement?.closest?.('#kept [data-keep]')?.dataset.keep;
   const date = here.exported && new Date(here.exported);
   const last = date ? `You last used Export Save ${sameDay(date, new Date()) ? 'today' : `on ${dateName(date)}`}.` : 'You have not used Export Save yet.';
-  const something = trouble !== 'newer' && (Object.keys(save.entries).length > 0 || unread.length > 0);
+  const something = trouble !== 'newer' && (namesIn(save).length > 0 || unread.length > 0);
   const parts = [`<p class="hint" role="status">${told === 'nothing' ? 'There is nothing to export yet.' : last}${something && told !== 'delete' ? ` ${link('delete', 'Delete my save')}` : ''}</p>`];
   if (told === 'delete') {
     parts.push(`<div class="inset"><p><b>Delete everything you have saved in this browser?</b> This cannot be undone here. With a save file you exported earlier you can bring it back.${unread.length ? ' The save that could not be read is deleted too.' : ''}</p><div class="row">${choice('gone', 'Delete')}${choice('no', 'Cancel')}</div></div>`);
@@ -392,7 +423,8 @@ function exportFile(content, name) {
 }
 const fileName = (kind) => {
   const now = new Date();
-  return `paradise-${kind}-${[now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-')}.json`;
+  const two = (...numbers) => numbers.map((n) => String(n).padStart(2, '0'));
+  return `paradise-${kind}-${two(now.getFullYear(), now.getMonth() + 1, now.getDate()).join('-')}-${two(now.getHours(), now.getMinutes(), now.getSeconds()).join('')}.json`;
 };
 function exportSave() {
   // The share sheet only opens right after the tap, so nothing waits here when the save is there.
@@ -400,7 +432,7 @@ function exportSave() {
     canWork().then((can) => { if (can) exportSave(); });
     return;
   }
-  told = Object.keys(save.entries).length ? '' : 'nothing';
+  told = namesIn(save).length ? '' : 'nothing';
   showKept();
   if (told) return;
   // Nothing waits for this: a share sheet can stay open for long.
@@ -419,31 +451,29 @@ async function readFile(file) {
   if (!isSave(x)) return { problem: 'This file cannot be used. It is not a save file of Paradise Companion, or it is damaged. The app is as before.' };
   const now = Date.now();
   // A time more than a day ahead counts as now. Otherwise nothing could ever be later.
-  const entries = Object.entries(x.entries).filter(([name, e]) => isEntry(name, e)).map(([name, e]) => [name, { ...e, at: e.at > now + 864e5 ? now : e.at }]);
+  const entries = namesIn(x).map((name) => [name, thingIn(x, name)]).filter(([, e]) => e).map(([name, e]) => [name, { ...e, at: e.at > now + 864e5 ? now : e.at }]);
   const saved = typeof x.saved === 'string' ? new Date(x.saved) : new Date(NaN);
   return { entries, saved: Number.isNaN(saved.getTime()) ? '' : dateName(saved) };
 }
 
-// The lines of the table, in groups: the birthday, the devices, the favourites, and the raised ones of each version.
+// The lines of the table, in groups: the birthday, the look, the devices, the favourites, and the raised ones of each version.
 const GROUPS = [
   ['Your birthday', ['birthday']],
+  ['Light or dark', [LOOK]],
   ['Your devices', DEVICES.map((v) => `device/${v.id}`)],
   ['Favourites', [...CHARACTERS.keys()].map(favourite)],
   ...TAMA.versions.map((v) => [`Raised on ${v.name}`, [...adultsOf(v), ...TAMA.myLab.newcomers.filter((n) => n.on === v.id)].map((a) => raised(v.id, a.id))]),
 ];
 // What is different between the app and a file. What only a newer version knows is not shown one by one: it comes along when the
 // file has it later or the app does not have it, and nothing of it goes away.
-function compare(entries, file) {
+function compare(mine, file) {
   const theirs = new Map(file.entries);
-  const valid = (name) => {
-    const entry = own(entries, name);
-    return entry && isEntry(name, entry) ? entry : null;
-  };
-  const known = GROUPS.flatMap(([, names]) => names)
-    .map((name) => ({ name, app: valid(name)?.value || '', file: theirs.get(name)?.value || '' })).filter((r) => r.app !== r.file);
+  // A file without a look says nothing about it, so the one of the app stays.
+  const known = GROUPS.flatMap(([, names]) => names).filter((name) => name !== LOOK || theirs.has(LOOK))
+    .map((name) => ({ name, app: thingIn(mine, name)?.value || '', file: theirs.get(name)?.value || '' })).filter((r) => r.app !== r.file);
   const foreign = file.entries.filter(([name, entry]) => {
-    const mine = valid(name);
-    return !isKnown(name) && (!mine || (mine.value !== entry.value && entry.at > mine.at));
+    const own = thingIn(mine, name);
+    return !isKnown(name) && (!own || (own.value !== entry.value && entry.at > own.at));
   });
   return { known, foreign };
 }
@@ -460,7 +490,7 @@ const lineName = (name) => {
   return name.startsWith('device/') ? nameOf(name.slice(7)) : CHARACTERS.get(name.split('/').pop()).name;
 };
 function showOffer() {
-  const { known, foreign } = compare(save.entries, offered);
+  const { known, foreign } = compare(save, offered);
   compared = JSON.stringify([known, foreign]);
   asked = '';
   if (!known.length && !foreign.length) {
@@ -471,6 +501,7 @@ function showOffer() {
   sides = new Map(known.map(({ name }) => [name, sides.get(name) ?? 'file']));
   const words = (name, value) => {
     if (name === 'birthday') return value ? birthdayName(value) : 'Not entered';
+    if (name === LOOK) return nameOfLook(value);
     return value ? 'Yes' : 'No';
   };
   const box = (lines, side, what, about) => `<button class="pickbox" type="button" role="checkbox" data-side="${side}" data-lines="${lines.join(' ')}" aria-label="${safe(`${about}, ${side === 'app' ? 'in the app' : 'in the save file'}: ${what}`)}"><i>${CHECK}</i>${what}</button>`;
@@ -479,7 +510,7 @@ function showOffer() {
     if (!lines.length) return '';
     const all = lines.map((r) => r.name);
     const both = (side) => (lines.length > 1 ? box(all, side, 'all', title) : '');
-    const head = title === 'Your birthday' ? '' : `<tr class="group"><th scope="rowgroup">${safe(title)}</th><td>${both('app')}</td><td>${both('file')}</td></tr>`;
+    const head = names.length === 1 ? '' : `<tr class="group"><th scope="rowgroup">${safe(title)}</th><td>${both('app')}</td><td>${both('file')}</td></tr>`;
     return `<tbody>${head}${lines.map((r) => {
       const name = head ? lineName(r.name) : title;
       return `<tr><th scope="row">${safe(name)}</th><td>${box([r.name], 'app', words(r.name, r.app), name)}</td><td>${box([r.name], 'file', words(r.name, r.file), name)}</td></tr>`;
@@ -533,7 +564,7 @@ function importNow() {
   change((s, h) => {
     const undo = { before: {}, after: {}, visit: mark };
     const theirs = new Map(file.entries);
-    const { known, foreign } = compare(s.entries, file);
+    const { known, foreign } = compare(s, file);
     changed = JSON.stringify([known, foreign]) !== shownThen;
     if (changed) return;
     const lines = known.filter(({ name }) => taken.get(name) === 'file');
@@ -541,18 +572,19 @@ function importNow() {
     nothing = !lines.length && !foreign.length;
     if (nothing) return;
     const note = (name, put) => {
-      undo.before[name] = own(s.entries, name) ?? null;
-      put();
-      undo.after[name] = s.entries[name].at;
+      const [part, plain] = placeIn(s, name);
+      undo.before[name] = own(part, plain) ?? null;
+      put(part, plain);
+      undo.after[name] = part[plain].at;
     };
     for (const { name, file: value } of lines) {
-      note(name, () => {
-        setEntry(s.entries, name, value || (name === 'birthday' ? '' : false));
+      note(name, (part, plain) => {
+        setEntry(part, plain, value || (name === 'birthday' || name === LOOK ? '' : false));
         // What a newer version has written to the same entry comes along.
-        s.entries[name] = { ...theirs.get(name), ...s.entries[name] };
+        part[plain] = { ...theirs.get(name), ...part[plain] };
       });
     }
-    for (const [name] of foreign) note(name, () => { s.entries[name] = theirs.get(name); });
+    for (const [name] of foreign) note(name, (part, plain) => { part[plain] = theirs.get(name); });
     h.undo = undo;
     visit = mark;
   }).then(() => {
@@ -582,9 +614,10 @@ function undoImport() {
     can = canUndo(h);
     if (!can) return;
     for (const [name, at] of Object.entries(h.undo.after)) {
-      if (own(s.entries, name)?.at !== at) continue;
-      if (h.undo.before[name]) s.entries[name] = h.undo.before[name];
-      else delete s.entries[name];
+      const [part, plain] = placeIn(s, name);
+      if (own(part, plain)?.at !== at) continue;
+      if (h.undo.before[name]) part[plain] = h.undo.before[name];
+      else delete part[plain];
     }
     h.undo = null;
   }).then(() => {
