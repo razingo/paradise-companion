@@ -12,14 +12,14 @@ import { headerRules } from './headers.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
-const PAGE = ['_headers', 'app.js', 'app.webmanifest', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg', 'index.html', 'lab.js', 'privacy.js', 'save.js', 'style.css'];
+const PAGE = ['_headers', 'app.js', 'app.webmanifest', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg', 'index.html', 'lab.js', 'privacy.js', 'save.js', 'settings.js', 'style.css'];
 const FONTS = ['fredoka-license.txt', 'fredoka.woff2', 'mplus-rounded-1c-400.woff2', 'mplus-rounded-1c-700.woff2', 'mplus-rounded-1c-license.txt', 'pixelify-sans-license.txt', 'pixelify-sans.woff2'];
 const LETTERS = ['Fredoka 300 700', 'MPLUS Rounded 1c 400', 'MPLUS Rounded 1c 700', 'Pixelify Sans 400 700'];
 
 // Builds in a copy of its own, so that the tests never touch the site folder of the project.
 function copyOfProject({ withPictures }) {
   const copy = mkdtempSync(join(tmpdir(), 'tama-site-'));
-  for (const f of [...PAGE, 'fonts', 'package.json', 'scripts', 'source', 'tests', 'old-address', 'README.md']) cpSync(join(root, f), join(copy, f), { recursive: true });
+  for (const f of [...PAGE, 'fonts', 'package.json', 'scripts', 'source', 'tests', 'README.md']) cpSync(join(root, f), join(copy, f), { recursive: true });
   if (withPictures) cpSync(join(root, 'images'), join(copy, 'images'), { recursive: true });
   return copy;
 }
@@ -28,7 +28,7 @@ const remove = (copy) => rmSync(copy, { recursive: true, force: true });
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 // Gives the files out as Cloudflare does: at the root of the address, with the headers that _headers names for each.
-async function serve(folder, slow = 0, withHeaders = true) {
+async function serve(folder, letters = null, withHeaders = true) {
   const failed = [];
   const rules = withHeaders ? headerRules(readFileSync(join(folder, '_headers'), 'utf8')) : [];
   const server = createServer((request, response) => {
@@ -40,7 +40,10 @@ async function serve(folder, slow = 0, withHeaders = true) {
       response.writeHead(404, headers).end();
     } else {
       const inside = readFileSync(file);
-      setTimeout(() => response.writeHead(200, { ...headers, 'content-type': types[extname(file)] }).end(inside), file.endsWith('.woff2') ? slow : 0);
+      const give = () => response.writeHead(200, { ...headers, 'content-type': types[extname(file)] }).end(inside);
+      // Letters can wait until the test lets them come.
+      if (letters && file.endsWith('.woff2')) letters.come.then(give);
+      else give();
     }
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -64,7 +67,7 @@ async function lookAround(site) {
   browser.errors.length = 0;
   browser.requests.length = 0;
   const seen = { faces: 0, drawings: 0 };
-  for (const address of ['', '#calendar', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', '#neon-planets/zatchi', '#my-lab', '#privacy', ...CHARTS]) {
+  for (const address of ['', '#calendar', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', '#neon-planets/zatchi', '#my-lab', '#privacy', '#settings', '#credits', ...CHARTS]) {
     await browser.open(site.url + address);
     const found = await browser.run(`(async () => {
       const pictures = [...document.querySelectorAll('main img')];
@@ -136,7 +139,7 @@ test('the page runs and loads nothing from elsewhere, and asks search engines to
   build(copy, '--drawn');
   // The rule of the page has to do on its own, as a copy opened from a folder has no other. Online the header stops everything once more.
   for (const withHeaders of [false, true]) {
-    const site = await serve(join(copy, 'site'), 0, withHeaders);
+    const site = await serve(join(copy, 'site'), null, withHeaders);
     try {
       await browser.open(site.url);
       const stopped = await browser.run(`(async () => {
@@ -178,24 +181,31 @@ test('letters that come late move nothing under somebody who reads, and otherwis
   let site;
   try {
     build(copy, '--drawn');
-    site = await serve(join(copy, 'site'), 400);
+    const letters = {};
+    site = await serve(join(copy, 'site'), letters);
     await browser.size(1200);
     for (const reads of [false, true]) {
+      let come;
+      letters.come = new Promise((r) => { come = r; });
       await browser.open('about:blank#x').catch(() => {});
       const known = await browser.onEveryPage('if (location.hash) sessionStorage.places = JSON.stringify({ "pink-land/chart/all": 700 });');
-      const r = await browser.openEarly(`${site.url}#pink-land/chart/all`, `(async () => {
-        const late = document.fonts.status === 'loading';
+      const late = await browser.openEarly(`${site.url}#pink-land/chart/all`, `(() => {
+        const late = document.body.offsetHeight > 0 && document.fonts.status === 'loading';
         if (${reads}) { dispatchEvent(new WheelEvent('wheel')); scrollTo(0, 300); }
+        return late;
+      })()`);
+      come();
+      const r = await browser.run(`(async () => {
         await document.fonts.ready;
         await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
         const top = (e) => Math.round(e.getBoundingClientRect().top);
         const level = new Set([...document.querySelectorAll('.plant')].map((p) => [...p.querySelectorAll('h2, .chart, .young, .foods h3, .meals')].map(top).join())).size;
-        return { late, level, place: scrollY, bar: document.documentElement.style.getPropertyValue('--bar') === document.querySelector('.top').offsetHeight + 'px' };
+        return { level, place: scrollY, bar: document.documentElement.style.getPropertyValue('--bar') === document.querySelector('.top').offsetHeight + 'px' };
       })()`);
       await known();
       if (reads) assert.ok(Math.abs(r.place - 300) < 60, `the page jumped to ${r.place}`);
       else assert.equal(r.place, 700);
-      assert.deepEqual([r.late, r.level, r.bar], [true, 1, true]);
+      assert.deepEqual([late, r.level, r.bar], [true, 1, true]);
     }
   } finally { site?.stop(); remove(copy); }
 });
@@ -206,6 +216,48 @@ test('the Home Screen gets a name and an icon of 180 points', () => {
   assert.match(html, /rel="apple-touch-icon" href="icon\.png"/);
   const icon = readFileSync(join(root, 'icon.png'));
   assert.deepEqual([icon.readUInt32BE(16), icon.readUInt32BE(20)], [180, 180]);
+});
+
+test('the website asks for the file of the app from its first line, and the browser offers to install it', async () => {
+  // Opened from a folder the page may not load that file, so only the website names it.
+  assert.doesNotMatch(readFileSync(join(root, 'index.html'), 'utf8'), /manifest" href/);
+  const copy = copyOfProject({ withPictures: false });
+  let site;
+  try {
+    build(copy, '--drawn');
+    assert.match(readFileSync(join(copy, 'site/index.html'), 'utf8'), /<link rel="manifest" href="app\.webmanifest">\n[\s\S]*<\/head>/);
+    site = await serve(join(copy, 'site'));
+    await browser.open(`${site.url}#settings`);
+    assert.equal(await browser.run('document.querySelectorAll("link[rel=manifest]").length'), 1);
+    // A hidden browser offers it too, a moment after the page.
+    const words = await browser.run(`(async () => {
+      const says = () => document.getElementById('install').innerText;
+      for (let i = 0; i < 200 && !says().includes('same save'); i += 1) await new Promise((r) => setTimeout(r, 25));
+      return says();
+    })()`);
+    assert.match(words, /Install the app[\s\S]*It uses the same save as this browser\.[\s\S]*Install$/);
+  } finally { site?.stop(); remove(copy); }
+});
+
+test('nothing of the round icon is cut off, however a phone cuts it', async () => {
+  await browser.open('about:blank#x').catch(() => {});
+  const far = await browser.run(`(async () => {
+    const i = new Image();
+    i.src = 'data:image/png;base64,${readFileSync(join(root, 'icon-round.png')).toString('base64')}';
+    await i.decode();
+    const c = Object.assign(document.createElement('canvas'), { width: 512, height: 512 });
+    const g = c.getContext('2d');
+    g.drawImage(i, 0, 0);
+    const { data } = g.getImageData(0, 0, 512, 512);
+    let far = 0;
+    for (let y = 0; y < 512; y += 1) for (let x = 0; x < 512; x += 1) {
+      const at = 4 * (512 * y + x);
+      if (data[at] > 245 && data[at + 1] > 245 && data[at + 2] > 245) far = Math.max(far, Math.hypot(x - 255.5, y - 255.5));
+    }
+    return far;
+  })()`);
+  // Two fifths of the width around the middle are safe.
+  assert.ok(far > 100 && far <= 204.8, String(far));
 });
 
 test('Android can install the site as an app, with its name and its icons', async () => {

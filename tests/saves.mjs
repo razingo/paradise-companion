@@ -66,8 +66,8 @@ export async function openSaves() {
     async fresh() {
       await browser.size(1200);
       await browser.open(page);
-      // The look that the browser remembers would come into the next save.
-      await browser.run('localStorage.removeItem("paradise-look"); queue');
+      // The settings that the browser remembers would come into the next save.
+      await browser.run('for (const name of ["look", "view", "asked", "asked-app"]) localStorage.removeItem(`paradise-${name}`); queue');
       await s.empty();
       await browser.open(page);
       browser.errors.length = 0;

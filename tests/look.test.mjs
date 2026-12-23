@@ -218,7 +218,10 @@ test('a page you go to pops up, the first one does not, and nothing has to wait 
   await browser.size(1200, 800);
   await browser.open(page);
   assert.equal((await pops()).many, 0);
-  // Every step of a walk through the app, each started while the one before still moves.
+  // Every step of a walk through the app, each started while the one before still moves. The browser holds each move at its start, so
+  // that none is over before the test looks.
+  await browser.send('Animation.enable');
+  await browser.send('Animation.setPlaybackRate', { playbackRate: 0 });
   for (const [to, address, what] of [['Pink Land', '#pink-land', '.card'], ['Growth chart', '#pink-land/chart/all', '.plant'], ['Sky', '#pink-land/chart/sky-field', '.plant'], ['Peacotchi', '#pink-land/peacotchi', '.step'],
     ['Home', '', '.version'], ['Land Field', '#field/land-field', '.card'], ['Gumax', '#field/land-field/gumax', '.step'], ['Back to Land Field', '#field/land-field', '.card']]) {
     await browser.click(to);
@@ -226,6 +229,8 @@ test('a page you go to pops up, the first one does not, and nothing has to wait 
     const r = await pops(what);
     assert.ok(r.many > 0 && r.longest <= 400, `${to}: ${JSON.stringify(r)}`);
   }
+  await browser.send('Animation.setPlaybackRate', { playbackRate: 1 });
+  await browser.send('Animation.disable');
   await browser.reload();
   assert.equal((await pops()).many, 0);
 });
@@ -433,10 +438,13 @@ test('every button has a colour of the toy, and its words can be read, also in t
   await browser.dark(false);
 });
 
-test('the bottom leads to the source and to the coffee page, and loads nothing from them', async () => {
+test('the corner leads to the settings, the credits, the page on privacy, the source and the coffee page, and loads nothing from them', async () => {
   await browser.open(page);
-  const links = await browser.run('[...document.querySelectorAll("#bottom .button")].map((a) => [a.href, a.innerText.trim(), a.getAttribute("aria-label"), a.title])');
+  const links = await browser.run('[...document.querySelectorAll("#bottom .button")].map((a) => [a.getAttribute("href"), a.innerText.trim(), a.getAttribute("aria-label"), a.title])');
   assert.deepEqual(links, [
+    ['#settings', 'Settings', null, ''],
+    ['#credits', 'Credits', null, ''],
+    ['#privacy', 'Privacy', null, ''],
     ['https://github.com/razingo/paradise-companion', 'Source on GitHub', null, ''],
     ['https://buymeacoffee.com/razingo', '', 'Buy me a coffee', 'Buy me a coffee'],
   ]);
@@ -451,17 +459,17 @@ test('a tap leaves no coloured box of the browser on anything one can press', as
   }
 });
 
-// The two links in the lower right corner.
+// The links in the lower right corner.
 const corner = () => browser.run(`(() => {
   const box = (e) => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
   const links = [...document.querySelectorAll('#bottom .button')].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility === 'visible');
   const pull = document.querySelector('.pull');
   const main = document.querySelector('main').getBoundingClientRect();
   return { links: links.map(box), pull: pull.getClientRects().length ? box(pull) : null, open: pull.getAttribute('aria-expanded'), page: main.right, width: document.documentElement.clientWidth, height: innerHeight,
-    words: links.map((l) => { const w = l.querySelector('.words'); return Number(getComputedStyle(w).opacity) > 0.9 && w.getBoundingClientRect().width > 60; }) };
+    words: links.map((l) => { const w = l.querySelector('.words'); return Number(getComputedStyle(w).opacity) > 0.9 && w.getBoundingClientRect().width > 40; }) };
 })()`);
 
-test('beside the page the two links stand in the lower right corner, and their words come like those of the lightbulb', async () => {
+test('beside the page the links stand in the lower right corner, and their words come like those of the lightbulb', async () => {
   for (const width of [1320, 1700]) {
     await browser.size(width);
     for (const address of ['', '#calendar', '#pink-land']) {
@@ -471,15 +479,15 @@ test('beside the page the two links stand in the lower right corner, and their w
         const r = await corner();
         const where = `${width} ${address} ${JSON.stringify(r)}`;
         assert.equal(r.pull, null, where);
-        assert.equal(r.links.length, 2, where);
+        assert.equal(r.links.length, 5, where);
         assert.ok(r.links.every((l) => l.width >= 44 && l.width < 50 && l.height >= 44 && l.left >= r.page - 1 && l.right <= r.width && l.bottom <= r.height), where);
         assert.ok(r.height - Math.max(...r.links.map((l) => l.bottom)) < 30, where);
-        assert.deepEqual(r.words, [false, false], where);
+        assert.ok(!r.words.some(Boolean), where);
       }
-      for (const i of [0, 1]) {
+      for (const i of [0, 1, 2, 3, 4]) {
         await browser.run(`document.querySelectorAll('#bottom .button')[${i}].focus({ focusVisible: true }); new Promise((r) => setTimeout(r, 450))`);
         const r = await corner();
-        assert.deepEqual(r.words, [i === 0, i === 1], `${width} ${address}`);
+        assert.deepEqual(r.words, [0, 1, 2, 3, 4].map((n) => n === i), `${width} ${address}`);
       }
       await browser.run('document.activeElement.blur()');
     }
@@ -487,7 +495,7 @@ test('beside the page the two links stand in the lower right corner, and their w
   await browser.size(1200);
 });
 
-test('where there is no room beside the page, a small drawer in the corner holds the two links', async () => {
+test('where there is no room beside the page, a small drawer in the corner holds the links', async () => {
   for (const [width, address] of [[320, ''], [390, '#calendar'], [820, '#pink-land'], [1200, ''], [1700, '#pink-land/chart/all']]) {
     await browser.size(width, 700);
     await browser.open(page + address);
@@ -497,7 +505,7 @@ test('where there is no room beside the page, a small drawer in the corner holds
     assert.ok(shut.pull.width >= 44 && shut.pull.height >= 44 && shut.width - shut.pull.right < 24 && shut.height - shut.pull.bottom < 24, where);
     await browser.run('document.querySelector(".pull").click(); new Promise((r) => setTimeout(r, 300))');
     const open = await corner();
-    assert.deepEqual([open.links.length, open.open, open.words], [2, 'true', [true, true]], where);
+    assert.deepEqual([open.links.length, open.open, open.words], [5, 'true', [true, true, true, true, true]], where);
     assert.ok(open.links.every((l) => l.left >= 0 && l.right <= open.width && l.top >= 0 && l.bottom <= open.pull.top && l.height >= 44), where);
     // A press beside it, or Escape, closes it again.
     await browser.run('document.querySelector("h1").click()');
@@ -531,6 +539,24 @@ test('the drawer closes on the way back and with a finger beside it, and the key
   }
   await browser.run('document.querySelector(".pull").focus(); document.querySelector(".pull").click()');
   await browser.tab();
-  assert.equal(await browser.run('document.activeElement.innerText.trim()'), 'Source on GitHub');
+  assert.equal(await browser.run('document.activeElement.innerText.trim()'), 'Settings');
+  await browser.size(1200);
+});
+
+test('on a low screen the list in the corner scrolls, so that every link can be reached', async () => {
+  // A phone held sideways, a small one, and a wide window that is low.
+  for (const [width, height] of [[740, 280], [320, 250], [1700, 300]]) {
+    await browser.size(width, height);
+    await browser.open(page);
+    await browser.run('document.querySelector(".pull").click(); new Promise((r) => setTimeout(r, 300))');
+    const seen = await browser.run(`[...document.querySelectorAll('#bottom .button')].map((b) => {
+      b.scrollIntoView({ block: 'nearest' });
+      const r = b.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return r.top >= 0 && r.left >= 0 && r.bottom <= document.querySelector('.pull').getBoundingClientRect().top && b.contains(hit);
+    })`);
+    assert.deepEqual(seen, [true, true, true, true, true], `${width}x${height}`);
+    assert.equal(await browser.run('(() => { const l = document.getElementById("links"); l.scrollTop = 0; return l.querySelector(".button").getBoundingClientRect().top >= 0; })()'), true);
+  }
   await browser.size(1200);
 });

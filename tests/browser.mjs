@@ -30,7 +30,9 @@ async function start(program, tries = 3) {
   const profile = mkdtempSync(join(tmpdir(), 'tama-test-'));
   const child = spawn(program, [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
-    '--no-first-run', '--no-default-browser-check', '--disable-extensions', 'about:blank',
+    '--no-first-run', '--no-default-browser-check', '--disable-extensions',
+    // No test opens the real site: its address leads nowhere here.
+    '--host-resolver-rules=MAP *.mk-compute.com ~NOTFOUND', 'about:blank',
   ], { stdio: 'ignore' });
   let gone = false;
   const ended = new Promise((r) => { child.once('exit', r); child.once('error', r); }).then(() => { gone = true; });

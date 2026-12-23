@@ -1,5 +1,6 @@
-// What somebody ticks, marks, enters and sets: their devices, their birthday, their favourites, the characters they raised and the
-// look. It is kept in this browser (IndexedDB) and goes nowhere else, apart from the file that Export Save gives.
+// What somebody ticks, marks, enters and sets: their devices, their birthday, their favourites, the characters they raised, the
+// look and the part of the welcome page that comes first. It is kept in this browser (IndexedDB) and goes nowhere else, apart from the
+// file that Export Save gives.
 //
 // A save is { app, format, entries, settings }. Each entry has a name such as "birthday", "device/pink-land", "favourite/meowtchi" or
 // "raised/pink-land/meowtchi", a value, and the time of its
@@ -39,7 +40,7 @@ for (const { id, name, on } of TAMA.myLab.newcomers) CHARACTERS.set(id, { id, na
 const favourite = (id) => `favourite/${id}`;
 const raised = (version, id) => `raised/${version}/${id}`;
 const MARKS = new Set([...CHARACTERS.values()].flatMap(({ id, on }) => [favourite(id), ...on.map((v) => raised(v, id))]));
-const isKnown = (name) => name === 'birthday' || name === LOOK || isDevice(name) || MARKS.has(name);
+const isKnown = (name) => name === 'birthday' || SETTINGS.has(name) || isDevice(name) || MARKS.has(name);
 function isEntry(name, x) {
   if (!isName(name) || !isObject(x) || !Number.isSafeInteger(x.at) || x.at < 0) return false;
   if (name === 'birthday') return x.value === '' || (typeof x.value === 'string' && isBirthday(x.value));
@@ -47,6 +48,9 @@ function isEntry(name, x) {
   return typeof x.value === 'boolean' || Number.isSafeInteger(x.value) || (typeof x.value === 'string' && x.value.length <= 200);
 }
 const LOOK = '@look';
+const VIEW = '@view';
+// Each setting with what its value has to be.
+const SETTINGS = new Map([[LOOK, (x) => isLook(x)], [VIEW, (x) => isFirst(x)]]);
 const isSetting = (name) => name.startsWith('@');
 // The entry or the setting of this name in a save. Undefined when it is not there or not in order.
 function thingIn(from, name) {
@@ -55,7 +59,7 @@ function thingIn(from, name) {
   const part = setting ? from.settings : from.entries;
   const x = isObject(part) ? own(part, plain) : undefined;
   if (x === undefined || !isEntry(plain, x)) return undefined;
-  return name === LOOK && !isLook(x.value) ? undefined : x;
+  return SETTINGS.has(name) && !SETTINGS.get(name)(x.value) ? undefined : x;
 }
 // The part of a save that a name belongs to, to write into it, and the name there.
 function placeIn(to, name) {
@@ -98,6 +102,7 @@ function setEntry(entries, name, value) {
 }
 
 const setLook = (value) => change((s) => setEntry(...placeIn(s, LOOK), value));
+const setFirst = (value) => change((s) => setEntry(...placeIn(s, VIEW), value));
 
 // Everything in the storage is read and written in one step, so that two tabs cannot overwrite each other.
 function openStorage() {
@@ -164,11 +169,11 @@ function takeOver(found) {
   ({ save, here, unread } = found.newer ? { ...found, save: blank() } : found);
   if (found.newer) unwritten = [];
   for (const edit of unwritten) edit(save, here);
-  // When the app opens, the look that the browser remembers counts: the page may have been left before the save was written, and
-  // before 1.7.0 the look stood nowhere else. It goes along with the next write.
-  const remembered = rememberedLook();
-  if (wasRead && firstTime && remembered !== undefined && remembered !== (valueOf(LOOK) ?? '')) {
-    const bringIn = (s) => setEntry(...placeIn(s, LOOK), remembered);
+  // When the app opens, the settings that the browser remembers count: the page may have been left before the save was written, and
+  // before 1.7.0 the look stood nowhere else. They go along with the next write.
+  for (const [name, remembered, saved] of [[LOOK, rememberedLook(), valueOf(LOOK) ?? ''], [VIEW, rememberedFirst(), valueOf(VIEW)]]) {
+    if (!wasRead || !firstTime || remembered === undefined || remembered === saved) continue;
+    const bringIn = (s) => setEntry(...placeIn(s, name), remembered);
     bringIn(save);
     unwritten.push(bringIn);
   }
@@ -191,7 +196,7 @@ async function write() {
     takeOver(found);
     others?.postMessage('changed');
     // Asks the browser not to delete the save when it runs short of space. Nobody has to wait for the answer. Some browsers ask
-    // the person, and for the look alone that is not worth it.
+    // the person, and for the settings alone that is not worth it.
     if (Object.keys(save.entries).length) navigator.storage?.persist?.().catch(() => {});
   } catch { trouble = 'blocked'; }
   showMine();
@@ -318,7 +323,10 @@ function showMine() {
   showKept();
   showEvents();
   showMarks();
-  if (wasRead) useLook(valueOf(LOOK));
+  if (wasRead) {
+    useLook(valueOf(LOOK));
+    useFirst(valueOf(VIEW));
+  }
 }
 
 // The part of the footer with the save. What is asked or told there: "delete", "deleted" or "nothing" to export.
@@ -456,10 +464,11 @@ async function readFile(file) {
   return { entries, saved: Number.isNaN(saved.getTime()) ? '' : dateName(saved) };
 }
 
-// The lines of the table, in groups: the birthday, the look, the devices, the favourites, and the raised ones of each version.
+// The lines of the table, in groups: the birthday, the settings, the devices, the favourites, and the raised ones of each version.
 const GROUPS = [
   ['Your birthday', ['birthday']],
   ['Light or dark', [LOOK]],
+  ['First on the welcome page', [VIEW]],
   ['Your devices', DEVICES.map((v) => `device/${v.id}`)],
   ['Favourites', [...CHARACTERS.keys()].map(favourite)],
   ...TAMA.versions.map((v) => [`Raised on ${v.name}`, [...adultsOf(v), ...TAMA.myLab.newcomers.filter((n) => n.on === v.id)].map((a) => raised(v.id, a.id))]),
@@ -468,9 +477,9 @@ const GROUPS = [
 // file has it later or the app does not have it, and nothing of it goes away.
 function compare(mine, file) {
   const theirs = new Map(file.entries);
-  // A file without a look says nothing about it, so the one of the app stays.
-  const known = GROUPS.flatMap(([, names]) => names).filter((name) => name !== LOOK || theirs.has(LOOK))
-    .map((name) => ({ name, app: thingIn(mine, name)?.value || '', file: theirs.get(name)?.value || '' })).filter((r) => r.app !== r.file);
+  // A file without a setting says nothing about it, so the one of the app stays.
+  const known = GROUPS.flatMap(([, names]) => names).filter((name) => !isSetting(name) || theirs.has(name))
+    .map((name) => ({ name, app: thingIn(mine, name)?.value || (name === VIEW ? FIRST : ''), file: theirs.get(name)?.value || '' })).filter((r) => r.app !== r.file);
   const foreign = file.entries.filter(([name, entry]) => {
     const own = thingIn(mine, name);
     return !isKnown(name) && (!own || (own.value !== entry.value && entry.at > own.at));
@@ -502,6 +511,7 @@ function showOffer() {
   const words = (name, value) => {
     if (name === 'birthday') return value ? birthdayName(value) : 'Not entered';
     if (name === LOOK) return nameOfLook(value);
+    if (name === VIEW) return PARTS.get(value);
     return value ? 'Yes' : 'No';
   };
   const box = (lines, side, what, about) => `<button class="pickbox" type="button" role="checkbox" data-side="${side}" data-lines="${lines.join(' ')}" aria-label="${safe(`${about}, ${side === 'app' ? 'in the app' : 'in the save file'}: ${what}`)}"><i>${CHECK}</i>${what}</button>`;
@@ -599,6 +609,11 @@ function importNow() {
       return;
     }
     try { sessionStorage.imported = visit; } catch { /* no storage */ }
+    // A first part from the file shows at once, like one that is chosen in the settings.
+    if (taken.get(VIEW) === 'file') {
+      delete places.way;
+      showWay();
+    }
     showKept();
     openWindow(`${outcome(`<p id="window-head"><b>Done.</b> ${custom ? 'The app now has what you ticked.' : 'The app is now the same as the save file.'}</p>`)}<div class="row">${trouble === 'newer' ? '' : choice('undo', 'Undo')}${choice('close', 'Close')}</div>`);
   });
@@ -651,6 +666,7 @@ function deleteSave() {
       unwritten = unwritten.filter((edit) => !old.includes(edit));
       if (!newer) firstTime = false;
       takeOver({ newer, save: blank(), here: {}, unread: [] });
+      if (!newer) visitAnew();
       told = newer || unwritten.length ? '' : 'deleted';
       others?.postMessage('changed');
     } catch {
@@ -663,7 +679,7 @@ function deleteSave() {
   });
 }
 
-const REMOVE = `<h2 id="window-head">Remove your data from this browser?</h2><p>This deletes your birthday, your devices, your favourites, the characters you have raised, the look and the technical notes. Files you have exported are not deleted. Without such a file you cannot get your save back.</p>
+const REMOVE = `<h2 id="window-head">Remove your data from this browser?</h2><p>This deletes your birthday, your devices, your favourites, the characters you have raised, your settings and the technical notes. Files you have exported are not deleted. Without such a file you cannot get your save back.</p>
   <div class="row">${choice('remove-all', 'Remove')}${choice('close', 'Cancel')}</div>`;
 // Everything the app has stored, also a save of a newer version. What other pages of the same address have stored stays.
 function removeAll() {
@@ -685,6 +701,7 @@ function removeAll() {
       for (const name of Object.keys(localStorage)) if (name.startsWith('paradise-')) localStorage.removeItem(name);
       for (const name of ['places', 'imported']) sessionStorage.removeItem(name);
     } catch { /* no storage */ }
+    visitAnew();
     openWindow(`<p id="window-head"><b>Removed.</b> The app has deleted everything it had stored in this browser.</p>${closing()}`);
   });
 }

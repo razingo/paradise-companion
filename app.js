@@ -1,7 +1,8 @@
 // Draws the page for the address behind the #. Nothing is the welcome page. A version can have a character, or one of its
 // two views, list and chart, with a field. field/ and a name is the page of a field or planet, which has characters and a chart too.
 // all-fields has the characters of every field and planet. calendar is the page of the calendar, see events.js,
-// my-lab the one of My Lab Tamagotchi, see lab.js, and privacy the one on privacy, see privacy.js.
+// my-lab the one of My Lab Tamagotchi, see lab.js, privacy the one on privacy, see privacy.js, and settings and
+// credits the ones with these names, see settings.js.
 const GAP = 'not on the wiki';
 const WIKI = 'https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise';
 
@@ -129,6 +130,7 @@ function startPage() {
   return `<div class="corner">${LAMP}</div>
     <header class="hello"><h1 tabindex="-1">Paradise Companion</h1><p>Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.</p>${crowd()}${stars}</header>
     <a class="strip" id="strip" href="#calendar"></a>
+    ${askFirst()}
     <div class="switch"><button class="button" type="button" data-way="device">Your device</button><button class="button" type="button" data-way="place">Fields and planets</button></div>
     <div class="ways">
       <section class="door" id="device"><div class="door-head"><h2>Choose your device</h2><p class="hint">Tick the ones you have.</p></div><nav class="versions">${devices}</nav><p class="note" role="status"></p></section>
@@ -324,6 +326,8 @@ function show(address) {
   const from = openedFrom;
   if (address === 'calendar') page = calendarPage();
   else if (address === 'privacy') page = privacyPage();
+  else if (address === 'settings') page = settingsPage();
+  else if (address === 'credits') page = creditsPage();
   else if (address === 'all-fields') page = everyonePage();
   else if (address === LAB.id) page = labPage();
   else if (land && third === 'chart') page = landChart(land);
@@ -340,6 +344,8 @@ function show(address) {
   showPick(0);
   showLook();
   showWay();
+  if (address === 'settings') askNoMore();
+  else showFirst();
   showPlace();
   showMine();
   arrangeBar();
@@ -371,9 +377,9 @@ function takeIn(address) {
 // What comes into view pops up, see style.css: all of a new page, or only what a button shows on this one.
 const popUp = (kind) => { document.getElementById('page').className = kind; };
 
-// A phone has room for one of the two ways in. It shows the one used last.
+// A phone has room for one of the two ways in. It shows the one used last, and when the app opens the one of the settings.
 function showWay() {
-  const way = places.way === 'place' ? 'place' : 'device';
+  const way = PARTS.has(places.way) ? places.way : firstPart ?? FIRST;
   document.querySelectorAll('.switch button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === way));
   document.querySelectorAll('.door').forEach((d) => d.classList.toggle('chosen', d.id === way));
 }
@@ -572,6 +578,8 @@ function placeLamp() {
   const beside = (pageWidth() - document.querySelector('.top, .hello').offsetWidth) / 2;
   document.body.classList.toggle('lamp-out', beside >= 60);
   document.body.classList.toggle('lamp-wide', beside >= 190);
+  // All links below each other need more height than the lightbulb.
+  document.body.classList.toggle('links-out', beside >= 60 && innerHeight >= 400);
 }
 addEventListener('resize', placeLamp);
 
@@ -667,13 +675,17 @@ function keepPick() {
 
 const readOn = dayOf(TAMA.readOn);
 document.getElementById('keep').innerHTML = SAVE_PART;
-// The source and the coffee page, in the lower right corner. Beside the page they stand there like the lightbulb, see placeLamp().
+// The settings, the credits, the page on privacy, the source and the coffee page, in the lower right corner.
+// Beside the page they stand there like the lightbulb, see placeLamp().
 // Where there is no room for that, a small drawer holds them.
+const GEAR = sign('<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/></g>');
+const THANKS = sign('<path d="M12 20C3 14 4 5.5 8.5 5.5c2 0 3 1.3 3.5 2.5.5-1.2 1.5-2.5 3.5-2.5C20 5.5 21 14 12 20z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>');
+const SHIELD = sign('<path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>');
 const CAT = '<svg class="sign" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
 const CUP = '<svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm12 1h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 21h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const links = document.getElementById('bottom');
 links.innerHTML = `<button class="pull" type="button" aria-label="Links" aria-expanded="false" aria-controls="links">${ARROW}</button>
-  <div class="links" id="links"><a class="button" href="https://github.com/razingo/paradise-companion"><span class="words">Source on GitHub</span>${CAT}</a><a class="button" href="https://buymeacoffee.com/razingo" title="Buy me a coffee" aria-label="Buy me a coffee"><span class="words" data-words="Buy me a coffee"></span>${CUP}</a></div>`;
+  <div class="links" id="links">${[['settings', 'Settings', GEAR], ['credits', 'Credits', THANKS], ['privacy', 'Privacy', SHIELD]].map(([to, words, picture]) => `<a class="button" href="#${to}"><span class="words">${words}</span>${picture}</a>`).join('')}<a class="button" href="https://github.com/razingo/paradise-companion" target="_blank" rel="noopener"><span class="words">Source on GitHub</span>${CAT}</a><a class="button" href="https://buymeacoffee.com/razingo" target="_blank" rel="noopener" title="Buy me a coffee" aria-label="Buy me a coffee"><span class="words" data-words="Buy me a coffee"></span>${CUP}</a></div>`;
 function openLinks(open) {
   links.classList.toggle('open', open);
   links.querySelector('.pull').setAttribute('aria-expanded', open);
@@ -687,7 +699,7 @@ document.addEventListener('keydown', ({ key }) => {
   openLinks(false);
   links.querySelector('.pull').focus();
 });
-document.getElementById('facts').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a>, the <a href="${WIKI}/Item_list">item list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p><p><a class="last" href="#privacy">Privacy</a></p>`;
+document.getElementById('facts').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list" target="_blank" rel="noopener">character list</a>, the <a href="${WIKI}/Item_list" target="_blank" rel="noopener">item list</a> and the <a href="${WIKI}" target="_blank" rel="noopener">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA</a>. Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p>`;
 
 // The look follows the device until somebody picks one. The pick belongs to the save. The browser remembers a copy of it, which is there
 // before the save has been read, so that a dark page does not come up light. It is written at once, the save a moment later.
@@ -1324,10 +1336,11 @@ function follow() {
   }
   shown = address;
 }
+const IN_CORNER = new Set(['settings', 'credits', 'privacy']);
 // The place on a page that has just been drawn.
 function goTo(address, from, isLife, link) {
-  // A life opened with a click starts at the top.
-  if (from !== null || history.scrollRestoration === 'manual') scrollTo(0, from !== null && isLife ? 0 : places[address] ?? 0);
+  // A life opened with a click starts at the top. No link leads to one from the pages of the corner, so from there it is the way back.
+  if (from !== null || history.scrollRestoration === 'manual') scrollTo(0, from !== null && isLife && !IN_CORNER.has(from) ? 0 : places[address] ?? 0);
   // The field of the character you came from, or the one that was in view.
   const charts = chartsNow();
   const own = charts ? [...charts.children].indexOf(link?.closest('.plant')) : -1;
@@ -1346,9 +1359,6 @@ addEventListener('hashchange', follow);
 addEventListener('popstate', () => { if (!history.state && location.hash.slice(1) === shown) history.replaceState(visitNow, ''); });
 follow();
 startSave();
-
-// Tells Android the name and the icons for installing the app. A page opened as a file may not load this.
-if (location.protocol.startsWith('http')) document.head.append(Object.assign(document.createElement('link'), { rel: 'manifest', href: 'app.webmanifest' }));
 
 // The card with three young forms: the buttons follow the swipe, and what is not in view is left out for keyboard and screen reader.
 function showPick(i) {
@@ -1382,6 +1392,12 @@ function toFoods(from) {
   void table.offsetWidth;
   table.classList.add('found');
 }
+
+// The button at the end of every page.
+document.getElementById('to-top').addEventListener('click', () => {
+  scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' });
+  document.querySelector('h1').focus({ preventScroll: true });
+});
 
 // A button of the bar leads to its part, and the keyboard goes on from there. A button to a view opens it from the start.
 document.addEventListener('click', ({ target }) => {

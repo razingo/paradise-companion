@@ -45,7 +45,7 @@ test('no words are there for a screen reader alone, apart from those that are me
     for (const address of PLACES) {
       await browser.open(page + address);
       // The words of the house, the arrow, the lightbulb and the icons, and what a button has put away.
-      const lost = await browser.run(`[...document.querySelectorAll('main *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && !e.closest('.long, .lamp, .aloud, .diet, .together, .key, .stages, .door:not(.chosen), .switch, [hidden]')
+      const lost = await browser.run(`[...document.querySelectorAll('main *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && !e.closest('.long, .lamp, .aloud, .diet, .together, .key, .stages, .door:not(.chosen), .switch, .ask, [hidden]')
         && (() => { const range = document.createRange(); range.selectNodeContents(e); const words = range.getBoundingClientRect(); const box = e.getBoundingClientRect(); return getComputedStyle(e).overflowX === 'hidden' && box.width < words.width - 1 || box.width < 2; })()).map((e) => e.className + ' ' + e.textContent.trim().slice(0, 40))`);
       assert.deepEqual([...new Set(lost)], [], `${width} ${address}`);
     }

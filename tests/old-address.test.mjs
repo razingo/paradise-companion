@@ -13,11 +13,7 @@ const leads = pathToFileURL(join(root, 'old-address/redirect/index.html')).href;
 const SAVE = saveOf({ birthday: entry('02-29', 3), 'device/pink-land': entry(true, 5), 'raised/pink-land/meowtchi': entry(false, 6) }, { later: 'kept' });
 
 let s;
-before(async () => {
-  s = await openSaves();
-  // The new address is never really asked. Its request is noted all the same.
-  await s.browser.send('Network.setBlockedURLs', { urls: ['*mk-compute.com*'] });
-});
+before(async () => { s = await openSaves(); });
 after(async () => { await s?.close(); });
 beforeEach(() => s.fresh());
 
@@ -35,9 +31,11 @@ async function openOn(device, address = moved) {
   } finally { await end(); }
 }
 const asked = () => s.browser.requests.filter((u) => u.includes('mk-compute.com'));
+// The new address is never really opened, see browser.mjs. The browser notes the request all the same, and may try again, so each address
+// counts once.
 async function untilAsked() {
   for (let i = 0; i < 200 && !asked().length; i += 1) await new Promise((r) => setTimeout(r, 25));
-  return asked();
+  return [...new Set(asked())];
 }
 const click = (words) => s.browser.run(`(async () => { [...document.querySelectorAll('button, a')].find((b) => b.innerText === ${JSON.stringify(words)}).click(); await new Promise((r) => setTimeout(r, 60)); })()`);
 

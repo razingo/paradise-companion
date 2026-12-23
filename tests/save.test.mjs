@@ -214,23 +214,32 @@ test('the site leads to its https address, and a copy does not', async () => {
 
 test('what depends on the save stays hidden until it has been read, and not for longer than half a second', async () => {
   await s.put('save-1', saveOf({ 'device/neon-planets': entry(true, 5) }));
-  // The app shows everything after 500 ms in any case. A save that is a little late comes well before that, on a slow machine too.
-  for (const [late, longest] of [[50, 450], [1500, 900]]) {
-    const end = await s.browser.onEveryPage(`{ const open = IDBFactory.prototype.open;
-      IDBFactory.prototype.open = function (...a) { const made = open.apply(this, a); const go = (e) => setTimeout(() => made.later(e), ${late}); Object.defineProperty(made, 'onsuccess', { set(f) { this.later = f; this.addEventListener('success', go); } }); return made; };
-      window.seen = []; const start = performance.now();
-      const look = () => { const list = document.querySelector('.versions'); if (list) seen.push([getComputedStyle(list).visibility, list.querySelector('.version').dataset.version, performance.now() - start]); requestAnimationFrame(look); }; look(); }`);
-    try {
-      await s.browser.open(page);
-      await s.browser.run('new Promise((r) => setTimeout(r, 1700))');
-      const seen = await s.browser.run('seen');
-      assert.equal(seen[0][0], 'hidden');
-      const first = seen.find(([look]) => look === 'visible');
-      assert.ok(first[2] < longest, `shown after ${first[2]} ms`);
-      // The list stands in its final order as soon as it is seen, when the save comes in time.
-      if (late < 500) assert.equal(first[1], 'neon-planets');
-    } finally { await end(); }
-  }
+  // Nothing here measures how long the computer takes. The page itself notes how the list looks at each moment that counts.
+  const look = 'const list = () => { const l = document.querySelector(".versions"); return [getComputedStyle(l).visibility, l.querySelector(".version").dataset.version]; };';
+  // The save comes when the page gives it on with `come`, and `opened` runs when the app asks for its storage for the first time.
+  // `first` is how the list looks at the moment it is no longer hidden.
+  const late = (opened) => s.browser.onEveryPage(`{ ${look} window.noted = {};
+    new MutationObserver(() => { if (noted.asked && !document.documentElement.classList.contains('waiting')) noted.first ??= list(); }).observe(document, { subtree: true, attributeFilter: ['class'] });
+    const wait = window.setTimeout; const open = IDBFactory.prototype.open;
+    IDBFactory.prototype.open = function (...a) { const made = open.apply(this, a); const first = !noted.asked; noted.asked ??= list();
+      if (first) { const come = () => { noted.before = list(); made.later({ target: made }); }; let took; const has = new Promise((r) => { took = r; }); made.addEventListener('success', () => took());
+        Object.defineProperty(made, 'onsuccess', { set(f) { this.later = f; } }); (${opened})(() => has.then(come), wait, list); }
+      return made; }; }`);
+  // Without the timer that shows everything after half a second, only the save can bring the list, in its final order at once.
+  let end = await late('(come, wait) => wait(come, 50)');
+  const still = await s.browser.onEveryPage('{ const real = window.setTimeout; window.setTimeout = (f, ms, ...more) => (ms === 500 ? 0 : real(f, ms, ...more)); }');
+  try {
+    await s.browser.open(page);
+    assert.deepEqual(await s.browser.run('[noted.asked[0], noted.before[0]]'), ['hidden', 'hidden']);
+    assert.deepEqual(await s.browser.run('noted.first'), ['visible', 'neon-planets']);
+  } finally { await still(); await end(); }
+  // A save that takes longer: 0.6 seconds after the app has asked for it, the list is there without it.
+  end = await late('(come, wait, list) => wait(() => { noted.soon = list(); come(); }, 600)');
+  try {
+    await s.browser.open(page);
+    await s.browser.run('new Promise((r) => { const t = setInterval(() => { if (noted.before) { clearInterval(t); r(); } }, 10); })');
+    assert.deepEqual(await s.browser.run('[noted.asked[0], noted.soon[0]]'), ['hidden', 'visible']);
+  } finally { await end(); }
 });
 
 test('a tab that comes back into view shows what has been saved since', async () => {
