@@ -24,10 +24,11 @@ const otherPicture = (picture, way) => picture?.replace('-front.', `-${way}.`);
 // What a kid needs for this part of the day.
 const picturesOfKid = ({ picture }) => (picture ? (SKY.isNight() ? [...ASLEEP.map((way) => otherPicture(picture, way)), 'zzz.webp'] : [picture]) : []);
 const ZZZ = '<path d="M3 13h8l-8 9h8M13 3h8l-8 9h8" fill="none" stroke="#1c2150" stroke-width="6" stroke-linejoin="round"/><path d="M3 13h8l-8 9h8M13 3h8l-8 9h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>';
+const ZZZ_PICTURE = '<img src="images/zzz.webp" alt="">';
 function resident({ name, picture }) {
   const [way] = anyOf(ASLEEP, 1);
   const inside = SKY.isNight()
-    ? `${face({ name, picture: otherPicture(picture, way) }, true)}<i class="zzz">${TAMA.drawn ? sign(ZZZ) : '<img src="images/zzz.webp" alt="">'}</i>`
+    ? `${face({ name, picture: otherPicture(picture, way) }, true)}<i class="zzz">${TAMA.drawn ? sign(ZZZ) : ZZZ_PICTURE}</i>`
     : face({ name, picture });
   return `<span class="resident${SKY.isNight() ? ' asleep' : ''}" data-name="${safe(name)}" data-picture="${safe(picture ?? '')}">${inside}</span>`;
 }
@@ -1302,7 +1303,10 @@ function turnSky() {
   }
   for (const old of document.querySelectorAll('#page img.scene')) {
     const name = scenePicture(old.dataset.place);
-    if (!old.closest('.everyone') && old.getAttribute('src') !== `images/${name}`) swap(old, [name], () => { old.src = `images/${name}`; });
+    // The card All fields turns with its kid, see above. After that a sky that came late still finds its place.
+    const walker = old.closest('.everyone')?.querySelector('.walker');
+    if (walker && walker.dataset.look !== SKY.look()) continue;
+    if (old.getAttribute('src') !== `images/${name}`) swap(old, [name], () => { old.src = `images/${name}`; });
   }
   for (const old of document.querySelectorAll('#page .resident')) {
     const { name, picture } = old.dataset;
@@ -1321,8 +1325,9 @@ function turnSky() {
       soften();
     });
   }
-  // The same for a field that is a drawing.
+  // The same for a sign of sleep and a field that are drawings.
   if (TAMA.drawn) return;
+  for (const old of document.querySelectorAll('#page .zzz svg')) swap(old, ['zzz.webp'], () => { old.outerHTML = ZZZ_PICTURE; });
   for (const old of document.querySelectorAll('#page svg.scene')) {
     const { place } = old.dataset;
     swap(old, [scenePicture(place)], () => { old.outerHTML = scene(place); soften(); });

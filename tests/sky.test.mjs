@@ -214,6 +214,26 @@ test('drawings get their pictures back with the internet, by day and at night, a
   })));
 });
 
+test('a sky or a sign of sleep that did not come at first comes with the internet, and the sleepers lie as they lay', { skip: pictures }, async () => {
+  await Promise.all([['*-night.webp', '*-night-clouds.webp'], ['*zzz.webp']].map(async (urls) => {
+    const own = await openBrowser();
+    try {
+      await own.send('Emulation.setEmulatedMedia', STILL);
+      await own.send('Network.enable');
+      await own.send('Network.setBlockedURLs', { urls });
+      await own.clock('2026-12-20T21:00:00');
+      await own.size(1200, 800);
+      await own.open(page);
+      const look = `(() => { const tiles = [...document.querySelectorAll('.lands > a')].map((a) => a.querySelector('.ground.in') ?? a);
+        return [tiles.every((t) => t.querySelector('img.scene')?.src.includes('-night')), document.querySelectorAll('.lands .zzz svg').length === 0, tiles.length > 5]; })()`;
+      const sky = urls.length === 2;
+      assert.deepEqual(await own.run(`new Promise((r) => setTimeout(r, 1500)).then(() => { window.kids = [...document.querySelectorAll('.lands .asleep img.face')]; return ${look}; })`), [!sky, sky, true], urls[0]);
+      await own.send('Network.setBlockedURLs', { urls: [] });
+      assert.deepEqual(await own.run(`dispatchEvent(new Event('online')); new Promise((r) => setTimeout(r, 1500)).then(() => [...${look}, kids.length > 5 && kids.every((k) => k.isConnected)])`), [true, true, true, true], urls[0]);
+    } finally { await own.close(); }
+  }));
+});
+
 test('a drawing that still waits for its picture falls asleep at 19 all the same', { skip: pictures }, () => alone('18:59:56', true, async (own) => {
   await own.run(`{ ${DRAW} ${slowly(15000)} const card = document.querySelector('.everyone'); drawField(card); drawKid(card.querySelector('.walker')); drawKid(document.querySelector('.land:not(.everyone)')); turnSky(); }`);
   assert.deepEqual(await own.run('new Promise((r) => setTimeout(r, 7000)).then(() => [SKY.isNight(), Boolean(document.querySelector(".walker .asleep")), Boolean(document.querySelector(".land:not(.everyone) .asleep"))])'), [true, true, true]);
