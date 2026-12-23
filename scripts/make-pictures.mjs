@@ -11,7 +11,7 @@ if (!folder || !existsSync(join(folder, 'catalog.js'))) throw new Error('Name th
 const root = new URL('../', import.meta.url);
 const images = new URL('images/', root);
 mkdirSync(images, { recursive: true });
-const { characters, scenes, signs } = JSON.parse(readFileSync(new URL('source/sprites.json', root), 'utf8'));
+const { characters, scenes, signs, buttons } = JSON.parse(readFileSync(new URL('source/sprites.json', root), 'utf8'));
 const catalog = readFileSync(join(folder, 'catalog.js'), 'utf8');
 const records = new Map(JSON.parse(catalog.slice(catalog.indexOf('{'), catalog.lastIndexOf('}') + 1)).records
   .filter((r) => r.pack === 'main').map((r) => [`${r.source} ${r.id}`, r]));
@@ -91,6 +91,10 @@ for (const [name, from] of Object.entries(signs)) {
   const { width, height, frames } = records.get(from.join(' '));
   const layers = await Promise.all(Array.from({ length: frames }, async (_, i) => layer(from, i, i * width)));
   save('signs', name, await browser.run(`file(outline(draw(${width * frames}, ${height}, ${JSON.stringify(layers)})))`));
+}
+for (const [name, [from, frame]] of Object.entries(buttons)) {
+  const { width, height } = records.get(from.join(' '));
+  save('buttons', name, await picture(width, height, [await layer(from, frame)]));
 }
 await browser.close();
 console.log(Object.entries(sizes).map(([kind, [many, bytes]]) => `${kind}: ${many}, ${Math.round(bytes / 1000)} KB`).join('\n'));

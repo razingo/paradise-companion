@@ -392,7 +392,7 @@ test('the list of sprites has everybody the app shows, in every way it shows the
   vm.runInNewContext(read('data.js'), { window });
   const { characters, scenes } = JSON.parse(read('source/sprites.json'));
   const needed = picturesOf(window.TAMA).filter((n) => /-(front|lies|away|sits|step-[12])\.webp$/.test(n));
-  assert.equal(needed.length, 198 + 3 * 140 + 2 * 9);
+  assert.equal(needed.length, 198 + 3 * (140 + 22) + 2 * 9);
   const keys = { front: ['large', 0], lies: ['large', 14], away: ['large', 15], sits: ['large', 16], 'step-1': ['small', 12], 'step-2': ['small', 13] };
   for (const name of needed) {
     const [, id, way] = name.match(/^(.+)-(front|lies|away|sits|step-[12])\.webp$/);

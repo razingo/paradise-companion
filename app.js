@@ -2,7 +2,7 @@
 // two views, list and chart, with a field. field/ and a name is the page of a field or planet, which has characters and a chart too.
 // all-fields has the characters of every field and planet. calendar is the page of the calendar, see events.js,
 // my-lab the one of My Lab Tamagotchi, see lab.js, privacy the one on privacy, see privacy.js, and settings and
-// credits the ones with these names, see settings.js.
+// credits the ones with these names, see settings.js. plan is the page with the queue, see plan.js.
 const GAP = 'not on the wiki';
 const WIKI = 'https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise';
 
@@ -112,10 +112,11 @@ function shortNeeds({ hunger, happiness, sickness }) {
   return `<p class="needs"><span>Hunger <b>${safe(minutes(hunger))}</b></span> <span>Happiness <b>${safe(minutes(happiness))}</b></span> <span>Sickness <b>${safe(chance)}</b></span></p>`;
 }
 
-// The picture of a character one can mark, with the heart at its left and the tick at its right. showMarks() shows the two.
+// The picture of a character one can mark, with the heart at its left, the tick at its right and its place in the queue below.
+// showMarks() shows them.
 const HEART = '<path d="M12 20.5C2 13.5 3 5 8.300 5 10.200 5 11.400 6.200 12 7.400 12.600 6.200 13.800 5 15.700 5 21 5 22 13.500 12 20.500z" fill="currentColor"/>';
 const TICK = '<path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
-const marked = (character, inside = '') => `<span class="pic">${face(character)}<i class="fav" role="img" aria-label="favourite" hidden>${sign(HEART)}</i><i class="had" role="img" aria-label="raised" hidden>${sign(TICK)}</i>${inside}</span>`;
+const marked = (character, inside = '', picture = face(character)) => `<span class="pic">${picture}<i class="fav" role="img" aria-label="favourite" hidden>${sign(HEART)}</i><i class="had" role="img" aria-label="raised" hidden>${sign(TICK)}</i><i class="next" role="img" hidden></i>${inside}</span>`;
 // On are the versions its tick counts for.
 const holds = (character, on) => `data-who="${character.id}" data-on="${on.join(' ')}" draggable="false"`;
 
@@ -149,6 +150,7 @@ function startPage() {
   return `<div class="corner">${LAMP}</div>
     <header class="hello"><h1 tabindex="-1">Paradise Companion</h1><p>Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.</p>${crowd()}${stars}</header>
     <a class="strip" id="strip" href="#calendar"></a>
+    <a class="button to-plan" href="#plan">${sign(PLAN.LIST)}Plan</a>
     ${askFirst()}
     <div class="switch"><button class="button" type="button" data-way="device">Your device</button><button class="button" type="button" data-way="place">Fields and planets</button></div>
     <div class="ways">
@@ -179,11 +181,13 @@ const listed = (list, on) => `data-list="${list.map((a) => a.id).join(' ')}" dat
 const howMany = (list, on) => `<p class="far" ${listed(list, on)}><span>You raised <b></b> of ${list.length}</span><i><i></i></i></p>`;
 const andGuests = (list) => `<p class="far less" ${listed(list, [list[0].on])}><span>and <b></b> of ${list.length} from My Lab</span></p>`;
 const howManyHere = (list, on) => `<p class="some" ${listed(list, on)}><b></b> of ${list.length} raised</p>`;
-// Only until somebody has marked one. The browser notes that apart from the save, as the save is read a moment too late and the
-// line would push the page down.
-let everMarked = false;
-try { everMarked = Boolean(localStorage['paradise-marked']); } catch { /* no storage */ }
-const hint = () => `<p class="hint hold-hint"${everMarked ? ' hidden' : ''}>Press and hold a character to mark it.</p>`;
+// The line says what is still new to somebody: both, only the queue once they have marked one ("1"), nothing once they have queued
+// one ("2"). The browser notes that apart from the save, as the save is read a moment too late and the line would push the page down.
+const HINTS = { '': 'Press and hold a character to mark it or to put it into your queue.', 1: 'Press and hold a character to put it into your queue.', 2: '' };
+let known = '';
+try { known = localStorage['paradise-marked'] ?? ''; } catch { /* no storage */ }
+if (!(known in HINTS)) known = '1';
+const hint = () => `<p class="hint hold-hint"${HINTS[known] ? '' : ' hidden'}>${HINTS[known]}</p>`;
 
 // Four buttons that show only some characters, and work together. The third and the fourth go on to the next with every tap.
 const KINDS = ['', 'Predator', 'Neutral', 'Prey'];
@@ -289,8 +293,8 @@ function withOwners(place, young) {
   return { ...young, note: young.note?.map((n) => (owners(n).length === on.length ? n : `${n} (${listOf(owners(n))})`)) };
 }
 
-// The pages that have characters of all fields.
-const LISTS = { 'all-fields': 'All fields', 'my-lab': 'My Lab' };
+// The pages that have characters of several fields.
+const LISTS = { 'all-fields': 'All fields', 'my-lab': 'My Lab', plan: 'Plan' };
 // From is the view it was opened from, and back leads there. Land is the field when that was the page of one.
 function lifePage(v, id, from, land) {
   const base = land ? `field/${placeId(land.name)}` : v.id;
@@ -313,7 +317,7 @@ function lifePage(v, id, from, land) {
   if (land && !special && !guest) on = from in LISTS ? CHARACTERS.get(id).on : versionsWith(land.name).map((x) => x.id);
   const who = holds(life.adult, on);
   const button = (what, picture, words) => `<button class="button ${what}" type="button" data-mark="${what}" ${who}>${sign(picture)}<span>${words}</span></button>`;
-  const mine = `<div class="mine">${button('fav', HEART, 'Favourite')}${button('had', TICK, on.length === 1 ? `Raised on ${safe(nameOf(on[0]))}` : 'Raised')}</div><p class="elsewhere" ${who} hidden></p>`;
+  const mine = `<div class="mine">${button('fav', HEART, 'Favourite')}${button('had', TICK, on.length === 1 ? `Raised on ${safe(nameOf(on[0]))}` : 'Raised')}${button('queue', PLAN.LIST, 'Queue')}</div><p class="elsewhere" ${who} hidden></p>`;
   const step = (i, stage, inside) => `<section class="step" id="part-${i}"><h2 class="stage" tabindex="-1">${stage}</h2>${inside}</section>`;
   const STAGES = ['Baby', 'Kid', 'Young', 'Adult'];
   const stages = guest ? guestLife(v, guest) : [form(v.baby), form(life.kid), special ? youngOnes(life.youngs) : form(life.youngs[0]), form(life.adult)];
@@ -347,6 +351,7 @@ function show(address) {
   else if (address === 'privacy') page = privacyPage();
   else if (address === 'settings') page = settingsPage();
   else if (address === 'credits') page = creditsPage();
+  else if (address === 'plan') page = PLAN.page();
   else if (address === 'all-fields') page = everyonePage();
   else if (address === LAB.id) page = labPage();
   else if (land && third === 'chart') page = landChart(land);
@@ -447,13 +452,20 @@ function showMarks() {
     const pic = e.querySelector('.pic');
     if (pic) {
       pic.classList.toggle('was', had);
-      for (const [what, is] of [['fav', fav], ['had', had]]) {
+      const nth = PLAN.placeOf(who, scope);
+      const number = pic.querySelector('.next');
+      if (nth) {
+        number.textContent = nth;
+        number.setAttribute('aria-label', `number ${nth} in your queue`);
+      }
+      for (const [what, is] of [['fav', fav], ['had', had], ['next', nth > 0]]) {
         const x = pic.querySelector(`.${what}`);
         x.classList.toggle('new', marking && is && (x.hidden || x.matches('.new')));
         x.hidden = !is;
       }
     }
-    if (e.dataset.mark) e.setAttribute('aria-pressed', e.dataset.mark === 'fav' ? fav : had);
+    if (e.dataset.mark === 'queue') e.querySelector('span').textContent = PLAN.deviceHere(scope) && PLAN.placeOf(who, scope) ? 'Take out' : 'Queue';
+    else if (e.dataset.mark) e.setAttribute('aria-pressed', e.dataset.mark === 'fav' ? fav : had);
     // Where one version counts, the line names the others. Where several do, it names all.
     const line = e.matches('.elsewhere') ? e : e.querySelector('.elsewhere');
     if (line) {
@@ -472,20 +484,29 @@ function showMarks() {
     if (line) line.style.width = `${(100 * many) / all.length}%`;
   }
   if (wasRead || trouble) {
-    const any = !noMarks();
-    if (any !== everMarked) {
-      everMarked = any;
+    const now = thingIn(save, QUEUE) ? '2' : noMarks() ? '' : '1';
+    if (now !== known) {
+      known = now;
       try {
-        if (any) localStorage['paradise-marked'] = '1';
+        if (now) localStorage['paradise-marked'] = now;
         else localStorage.removeItem('paradise-marked');
       } catch { /* no storage */ }
     }
-    document.querySelectorAll('.hold-hint').forEach((e) => { e.hidden = any; });
+    document.querySelectorAll('.hold-hint').forEach((e) => {
+      e.hidden = !HINTS[now];
+      e.textContent = HINTS[now];
+    });
   }
   if (document.querySelector('#page .filter')) showSift(drawnAt);
 }
 // What a part of the menu or a button of a life does. Where a character can be raised on several versions, a window asks which.
 function markOne(what, who, on) {
+  if (what === 'queue') {
+    marking = true;
+    PLAN.press(who, on);
+    marking = false;
+    return;
+  }
   const fav = isFavourite(who);
   const had = raisedOn(who, on).length > 0;
   const marks = [];
@@ -497,7 +518,8 @@ function markOne(what, who, on) {
   firstSave(() => {
     if (marks.length) {
       marking = true;
-      setMarks(marks).finally(() => { marking = false; });
+      // The page Plan offers to take it back.
+      (drawnAt === 'plan' ? PLAN.mark(marks, `${on[0]}/${who}`) : setMarks(marks)).finally(() => { marking = false; });
     }
     if (on.length > 1 && what !== 'fav') askVersions(who, on);
   });
@@ -781,6 +803,7 @@ document.addEventListener('error', ({ target }) => {
     target.nextElementSibling.style.cssText = target.style.cssText;
     target.remove();
   }
+  if (target.matches?.('img.plus')) target.outerHTML = sign(PLAN.PLUS);
   if (target.matches?.('.zzz img')) target.outerHTML = sign(ZZZ);
   if (target.matches?.('img.scene')) {
     // The place by day stands in for a sky that is missing.
@@ -806,6 +829,7 @@ function openMenu({ card, x, y }) {
   const { who, on } = card.dataset;
   const versions = on.split(' ');
   const fav = isFavourite(who);
+  const planned = PLAN.deviceHere(versions) && PLAN.placeOf(who, versions);
   // On several versions the window takes a tick away, so the part never says Remove there.
   const had = versions.length === 1 && raisedOn(who, versions).length > 0;
   const glyph = (picture, left, top, kind) => `<svg class="${kind}" x="${left - 13}" y="${top - 13}" width="26" height="26" viewBox="0 0 24 24">${picture}</svg>`;
@@ -816,9 +840,10 @@ function openMenu({ card, x, y }) {
   box.id = 'menu';
   // The buttons on the page of a life do the same for the keyboard and for screen readers.
   box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = `<svg viewBox="-108 -108 216 216">${part('both', fav && had, -148, -32, glyph(HEART, -15, -76, 'fav') + glyph(TICK, 15, -76, 'had'), 0, -46, fav && had ? 'Remove both' : 'Both')}${
-    part('fav', fav, 92, 208, glyph(HEART, -60, 22, 'fav'), -58, 50, fav ? 'Remove' : 'Favourite')}${
-    part('had', had, -28, 88, glyph(TICK, 60, 22, 'had'), 58, 50, had ? 'Remove' : 'Raised')}</svg>`;
+  box.innerHTML = `<svg viewBox="-108 -108 216 216">${part('both', fav && had, -133, -47, glyph(HEART, -15, -76, 'fav') + glyph(TICK, 15, -76, 'had'), 0, -46, fav && had ? 'Remove both' : 'Both')}${
+    part('fav', fav, 137, 223, glyph(HEART, -66, -12, 'fav'), -65, 18, fav ? 'Remove' : 'Favourite')}${
+    part('had', had, -43, 43, glyph(TICK, 66, -12, 'had'), 65, 18, had ? 'Remove' : 'Raised')}${
+    part('queue', planned, 47, 133, glyph(PLAN.LIST, 0, 56, 'queue'), 0, 88, planned ? 'Take out' : 'Queue')}</svg>`;
   const within = (value, size) => Math.min(Math.max(value, 112), size - 112);
   menu = { box, who, on: versions, from: [x, y], x: within(x, pageWidth()), y: within(y, innerHeight), moved: false, over: '' };
   Object.assign(box.firstElementChild.style, { left: `${menu.x}px`, top: `${menu.y}px` });
@@ -834,8 +859,7 @@ function overMenu(x, y) {
   const reach = Math.hypot(x - menu.x, y - menu.y);
   menu.over = '';
   if (reach > 26 && reach < 130) {
-    if (way > -150 && way < -30) menu.over = 'both';
-    else menu.over = way >= -30 && way < 90 ? 'had' : 'fav';
+    menu.over = ['had', 'queue', 'fav', 'both'][Math.floor(((way + 405) % 360) / 90)];
   }
   menu.box.querySelectorAll('[data-part]').forEach((p) => p.classList.toggle('over', p.dataset.part === menu.over));
 }

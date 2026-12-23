@@ -271,7 +271,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .pic > .new { animation: sign-in .3s cubic-bezier(.3, 1.6, .5, 1); }
 .elsewhere { display: flex; align-items: center; gap: 5px; color: var(--quiet); font-size: 12px; line-height: 1.3; }
 .elsewhere .sign { width: 15px; height: 15px; }
-/* The two buttons of a life. */
+/* The buttons of a life. */
 .mine { display: flex; flex-wrap: wrap; gap: 8px; max-width: 520px; margin: 14px auto 0; }
 .mine .button { flex: 1 1 130px; gap: 8px; }
 .mine .fav[aria-pressed="true"] { background: #d02c66; }
@@ -304,7 +304,6 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 /* All small cards have one size: room for a name with two lines, and the tag lies on the picture. */
 .tile { min-height: 115px; }
 .tile > b { width: 100%; margin: auto 0; }
-.tile .tag { font-family: "Cubic 11", system-ui, sans-serif; position: absolute; right: 5px; top: 56px; font-size: 12px; line-height: 1.4; padding: 0 7px; }
 .lab-part { margin-top: 28px; }
 .lab-part > p { margin: 4px 0 8px; }
 .places { display: grid; grid-template-columns: repeat(8, minmax(min-content, 1fr)); gap: 8px; margin-top: 10px; }
@@ -419,6 +418,54 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .box { margin-top: 18px; padding: 14px; background: var(--card); border-radius: 22px; box-shadow: 0 3px 0 var(--edge); }
 .birth { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 16px; }
 .birth select { display: block; min-width: 76px; min-height: 44px; padding: 4px 10px; font: inherit; font-size: 16px; color: inherit; background: var(--tint); border: 2px solid var(--edge); border-radius: 14px; }
+/* The page Plan: five places side by side, the first one with Raised below it, and the steps for it. */
+#menu .queue { color: var(--strong); }
+.pic > .next { top: auto; bottom: -3px; right: -6px; background: var(--strong); color: var(--on-strong); font: 12px/1 "Cubic 11", system-ui, sans-serif; }
+.to-plan { width: 100%; margin-top: 12px; gap: 8px; }
+.plan { max-width: 760px; margin: 0 auto; }
+.plan > .hint { margin-top: 14px; }
+#queue { position: relative; }
+.seats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 14px 0 0; padding: 0; list-style: none; }
+.seat { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 150px; background: var(--card); border: 2px solid var(--edge); border-radius: 14px; font-size: 12px; line-height: 1.2; text-align: center; }
+.seat:first-child:not(.free) { border-color: var(--strong); }
+.seat a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 1px 0; color: inherit; text-decoration: none; overflow-wrap: break-word; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.seat a > * { max-width: 100%; }
+.seat a > span:last-child { color: var(--quiet); }
+.seat .pic { align-self: center; width: 80%; max-width: 64px; margin-bottom: 4px; }
+.seat .resident { width: 100%; aspect-ratio: 1; }
+.seat .next { display: none; }
+/* Between the heart and the tick. */
+.seat .zzz { left: 33%; top: -8%; }
+.seat .dots, .free button { display: grid; place-items: center; width: 100%; min-height: 44px; padding: 0; background: none; color: inherit; border: 0; border-radius: 12px; cursor: pointer; }
+.seat .dots { touch-action: none; -webkit-touch-callout: none; cursor: grab; }
+.dots .sign { width: 22px; height: 22px; }
+.seat.free { border-style: dashed; }
+.free button { flex: 1; color: var(--strong); }
+.free .sign, .plus { width: 32px; height: 32px; image-rendering: pixelated; }
+.moving .seat { transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+.moving .lifted { z-index: 1; transition: none; border-color: var(--strong); box-shadow: 0 14px 22px -6px #0006; }
+.moving .lifted .dots { cursor: grabbing; }
+.leaving { position: absolute; top: 0; z-index: 1; pointer-events: none; }
+/* Its tip points at the one it is for. */
+.first-raised { position: relative; width: 100%; margin-top: 18px; gap: 8px; }
+.first-raised::before { content: ''; position: absolute; left: calc((100% - 20px) / 10 - 16px); top: -16px; border: 16px solid transparent; border-top: 0; border-bottom-color: var(--cap); }
+.first-raised:disabled { opacity: .5; }
+.first-raised:disabled::before { display: none; }
+.undo-line { display: flex; align-items: center; gap: 12px; min-height: 60px; margin-top: 10px; padding: 8px 14px; background: var(--card); border-radius: 16px; font-size: 16px; line-height: 1.4; }
+.undo-line p { flex: 1; }
+.undo-line[hidden], .undo-line [hidden] { display: none; }
+#how h2 { margin-top: 22px; }
+.stage-steps h3 { color: var(--strong); }
+.stage-steps ol, .stage-steps ul { margin: 8px 0 0; padding-left: 26px; font-size: 16px; line-height: 1.4; }
+.stage-steps li + li { margin-top: 6px; }
+.stage-steps details { margin-top: 10px; padding: 0 12px 0; background: var(--tint); border-radius: 14px; }
+.stage-steps details[open] { padding-bottom: 12px; }
+.stage-steps summary { min-height: 44px; font-size: 16px; line-height: 44px; cursor: pointer; }
+.stage-steps small { color: var(--quiet); font-size: 12px; }
+a.toy { text-decoration: none; }
+.toy:disabled { opacity: .45; }
+@media (max-width: 380px) { .seat { font-size: 11px; } }
+@media (min-width: 700px) { .seats { gap: 12px; } .seat { font-size: 16px; } .seat .pic { max-width: 96px; } .first-raised::before { left: calc((100% - 48px) / 10 - 16px); } }
 /* A window on top of the page. */
 dialog { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 4; width: min(460px, calc(100% - 24px)); max-height: calc(100% - 24px); margin: auto; padding: 18px; overflow-y: auto; background: var(--card); color: var(--ink); border: 0; border-radius: 24px; box-shadow: 0 8px 24px #0006; font-size: 16px; }
 dialog:not([open]) { display: none; }
@@ -445,6 +492,9 @@ dialog .group th { padding-top: 12px; font: 16px/1.3 "Cubic 11", system-ui, sans
 .pickbox { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 44px; padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
 .pickbox i { flex: none; width: 24px; height: 24px; padding: 2px; color: transparent; border: 2px solid var(--strong); border-radius: 7px; }
 .pickbox svg, .toy svg { display: block; width: 100%; height: 100%; }
+/* A whole queue is long: it stands under its box, as wide as the column. */
+.pickbox.listed { flex-direction: column; align-items: flex-start; font-size: 14px; }
+.pickbox.listed span { width: 100%; overflow-wrap: break-word; }
 .pickbox[aria-checked="true"] { font-weight: 700; }
 .pickbox[aria-checked="true"] i { background: var(--bar-strong); color: #fff; }
 .pickbox:disabled { color: inherit; opacity: .6; cursor: default; }

@@ -200,5 +200,6 @@
   "yukitytchi": {"from":["neon",1245],"large":{"0":[0,[0,0,6],[0,0,16]],"14":[14,null,null],"15":[15,null,null],"16":[16,[13,1,10],[11,3,20]]}}
  },
  "scenes": {"land-field":["water",683],"water-field":["water",690],"sky-field":["water",697],"forest-field":["tropical",1118],"tropical-field":["tropical",1132],"ice-field":["tropical",1146],"cosmic-planet":["neon",1317],"new-tamagotchi-planet":["neon",1331],"tamagotchi-planet":["neon",1345]},
- "signs": {"zzz":["neon",2205]}
+ "signs": {"zzz":["neon",2205]},
+ "buttons": {"plus":[["mylab",106],4]}
 }

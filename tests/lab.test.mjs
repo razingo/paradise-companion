@@ -57,7 +57,7 @@ test('Tama Search shows one place at a time, with its foods, who comes and the r
   assert.deepEqual(await all('.search h4'), ['Big Meat', 'Apples', 'Meal Bugs', 'Pellets', 'In a rare event']);
   assert.deepEqual((await names('.search')).slice(0, 6), ['Meowtchi', 'Pochitchi', 'Gumax', 'Ratchi', 'Shyontchi', 'T-retchi']);
   assert.equal((await names('.search')).at(-1), 'Chodracotchi');
-  assert.deepEqual(await run('[...document.querySelectorAll("#search-land-field .tile")].filter((t) => t.querySelector(".tag")).map((t) => t.dataset.who).sort()'), ['carbuclutchi', 'shyontchi', 't-retchi']);
+  assert.equal(await run('document.querySelectorAll("#page .tile .tag").length'), 0, 'nobody is called new any more');
   await s.press('[data-place="tamagotchi-planet"]');
   assert.deepEqual(await all('.search h3'), ['Tamagotchi Planet']);
   assert.deepEqual(await all('.places [aria-pressed="true"]'), ['Tamagotchi']);
@@ -169,7 +169,7 @@ test('the address of a life entered once more changes no way back', async () => 
 test('a character opened from My Lab can be raised on every version that has it', async () => {
   await goTo('#my-lab');
   await run('document.querySelector(\'#search-land-field a[href="#field/land-field/mametchi"]\').click(); new Promise((r) => setTimeout(r, 80))');
-  assert.equal(await s.said('.mine'), 'Favourite Raised');
+  assert.equal(await s.said('.mine'), 'Favourite Raised Queue');
   await s.press('[data-mark="had"]');
   assert.equal(await s.said('dialog'), 'On which versions have you raised Mametchi? Pink Land Blue Water Purple Sky Jade Forest Neon Planets Done');
 });

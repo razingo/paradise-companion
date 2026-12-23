@@ -108,7 +108,7 @@ test('two tabs do not overwrite each other, and each shows what the other one ti
   } finally { await tab.close(); }
 });
 
-const NOT_SAVED = 'This browser does not let the app save. What you tick or enter is gone when you close the page.';
+const NOT_SAVED = 'This browser does not let the app save. What you tick, enter or queue is gone when you close the page.';
 test('when the browser allows no saving, the app says so and goes on until the page is closed', async () => {
   const end = await s.browser.onEveryPage('IDBFactory.prototype.open = () => { throw new DOMException("no", "SecurityError"); };');
   try {

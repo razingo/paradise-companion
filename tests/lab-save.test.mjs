@@ -40,7 +40,7 @@ test('My Lab alone changes nothing in the calendar', async () => {
 
 test('a new one can be a favourite and raised, and counts apart from the 49 of Neon Planets', async () => {
   await s.browser.open(`${page}#neon-planets/zatchi`);
-  assert.equal(await s.said('.mine'), 'Favourite Raised on Neon Planets');
+  assert.equal(await s.said('.mine'), 'Favourite Raised on Neon Planets Queue');
   await s.press('[data-mark="fav"]');
   await s.press('[data-mark="had"]');
   assert.deepEqual(await s.values(), { 'favourite/zatchi': true, 'raised/neon-planets/zatchi': true });

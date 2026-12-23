@@ -28,7 +28,7 @@ const placePictures = (place) => SKIES.map((sky) => placePicture(place).replace(
 // Every picture of a character, a field or a planet the app can ask for. Whoever stands on the picture of a field sleeps there at
 // night, and the kids walk on the card of all fields. Data is what data.js holds.
 export function picturesOf({ versions, myLab, ...rest }) {
-  const names = new Set(['zzz.webp', ...(myLab ? [placePicture(myLab.name)] : [])]);
+  const names = new Set(['zzz.webp', 'plus.webp', ...(myLab ? [placePicture(myLab.name)] : [])]);
   const asleep = (c) => { for (const way of c?.picture ? ['lies', 'away', 'sits'] : []) names.add(c.picture.replace('-front.', `-${way}.`)); };
   for (const v of versions) {
     for (const f of v.fields) {
@@ -38,6 +38,8 @@ export function picturesOf({ versions, myLab, ...rest }) {
     }
     [v.baby, v.cannotBreed, v.special?.adult].forEach(asleep);
   }
+  // They sleep on the page Plan.
+  (myLab?.newcomers ?? []).forEach(asleep);
   JSON.stringify({ versions, myLab, ...rest }, (key, value) => {
     if (key === 'picture' && value) names.add(value);
     return value;

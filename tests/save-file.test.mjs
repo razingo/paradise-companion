@@ -303,11 +303,11 @@ test('an import that cannot be written says so, on every page', async () => {
   await s.bring(old);
   await s.browser.run(BLOCK);
   await take();
-  assert.equal(await s.said('dialog'), `${DONE} This browser does not let the app save. What you tick or enter is gone when you close the page. Undo Close`);
+  assert.equal(await s.said('dialog'), `${DONE} This browser does not let the app save. What you tick, enter or queue is gone when you close the page. Undo Close`);
 });
 
 const BLOCK = 'window.realOpen = IDBFactory.prototype.open; IDBFactory.prototype.open = () => { throw new DOMException("no", "SecurityError"); }; 0';
-const BLOCKED = 'This browser does not let the app save. What you tick or enter is gone when you close the page. Close';
+const BLOCKED = 'This browser does not let the app save. What you tick, enter or queue is gone when you close the page. Close';
 test('as long as the save could not be read, nothing is imported or exported, and afterwards the window names everything', async () => {
   await s.put('save-1', saveOf({ birthday: entry('01-14', 5), 'device/pink-land': entry(true, 5) }));
   const from = s.file(saveOf({ birthday: entry('', 9), 'device/pink-land': entry(false, 9), 'device/blue-water': entry(true, 9) }));

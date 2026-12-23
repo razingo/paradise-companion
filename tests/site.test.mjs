@@ -15,7 +15,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
 const PAGE = ['_headers', 'app.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg', 'index.html'];
 // These stand in index.html on the website.
-const INSIDE = ['app.js', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'lab.js', 'privacy.js', 'save.js', 'settings.js', 'sky.js', 'style.css'];
+const INSIDE = ['app.js', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'lab.js', 'plan.js', 'privacy.js', 'save.js', 'settings.js', 'sky.js', 'steps.js', 'style.css'];
 const FONTS = ['cubic-11-license.txt', 'cubic-11.woff2', 'press-start-2p-license.txt', 'start-cut.woff2'];
 // What only the start page of 1.8.0 asks for. It stays on the website for one version.
 const BEFORE = ['app.js', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'lab.js', 'privacy.js', 'save.js', 'settings.js', 'style.css'];
@@ -103,8 +103,8 @@ test('the website holds the app and its pictures, and nothing else', { skip: pic
     assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), [...FONTS, ...FONTS_BEFORE].sort());
     const names = readdirSync(join(copy, 'site/images'));
     // Everybody awake, everybody who can stand on the picture of a field in three ways of sleep, the steps of the kids, the places at
-    // seven times of the day, the sign of sleep, the lab, icons, foods and events. Then the characters and places of 1.8.0.
-    assert.equal(names.length, 198 + 3 * 140 + 2 * 9 + 7 * 9 + 1 + 1 + 36 + 87 + 6 + 176 + 22 + 9);
+    // seven times of the day, the sign of sleep, the plus of the queue, the lab, icons, foods and events. Then the characters and places of 1.8.0.
+    assert.equal(names.length, 198 + 3 * (140 + 22) + 2 * 9 + 7 * 9 + 1 + 1 + 1 + 36 + 87 + 6 + 176 + 22 + 9);
     assert.ok(names.every((n) => n.endsWith('.webp')));
     site = await serve(join(copy, 'site'));
     const seen = await lookAround(site);
@@ -120,7 +120,7 @@ test('the start of the website is one file, so that old and new parts never meet
       assert.equal(build(copy, '--drawn').status, 0);
       const html = readFileSync(join(copy, 'site/index.html'), 'utf8');
       const rule = html.match(/Content-Security-Policy" content="([^"]+)"/)[1];
-      for (const [tag, many] of [['script', 10], ['style', 1]]) {
+      for (const [tag, many] of [['script', 12], ['style', 1]]) {
         const inside = [...html.matchAll(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, 'g'))].map((m) => m[1]);
         const named = rule.match(new RegExp(`${tag}-src ([^;]+)`))[1].split(' ');
         assert.deepEqual(named, inside.map((x) => `'sha256-${createHash('sha256').update(x).digest('base64')}'`), tag);

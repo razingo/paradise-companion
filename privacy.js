@@ -9,8 +9,8 @@ function privacyPage() {
   return `${bar('Privacy')}<div class="privacy">
     <p>Paradise Companion has no accounts, no advertising and no tracking scripts, and sets no cookies of its own. What you tick, enter or set is stored in your browser only.</p>
     ${part('Stored in your browser',
-      p('Your birthday, your devices, your favourites, the characters you have raised, the selected look and the part the welcome page opens with, each with the time of the last change. An entry you have taken back remains marked as removed, with the time. In addition: the date of the last Export Save, the information needed to undo an import, a save that could not be read, and technical notes such as your position on a page.'),
-      p('The app does not transmit any of this. Delete my save, at the bottom of every page, removes what you ticked, entered and set. Remove my data, below, removes all of this.'),
+      p('Your birthday, your devices, your favourites, the characters you have raised, your queue, the selected look and the part the welcome page opens with, each with the time of the last change. An entry you have taken back remains marked as removed, with the time. In addition: the date of the last Export Save, the information needed to undo an import, a save that could not be read, and technical notes such as your position on a page.'),
+      p('The app does not transmit any of this. Delete my save, at the bottom of every page, removes what you ticked, entered, queued and set. Remove my data, below, removes all of this.'),
       p('A file created with Export Save can be read by anyone who has it.'))}
     ${part('Removing your data', `<ol>
         <li>Close other tabs with the app first. Remove my data, below, then deletes everything the app has stored in this browser: your save, your settings and the technical notes.</li>

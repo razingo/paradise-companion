@@ -1,6 +1,6 @@
 # Changelog
 
-## Version 1.9.0: sprites of the toy, day and night
+## Version 1.9.0: sprites of the toy, day and night, Plan
 
 - Every character, field and planet has the picture it has on the toy, with sharp dots. Babies, kids and young forms are smaller than adults, as they are there.
 - The sky over the fields and planets changes with the clock of your device: morning, day, evening and night, now and then with clouds.
@@ -10,6 +10,10 @@
 - The light look is a little darker, and its boxes have the colour of the device.
 - The app starts safely right after a new version was put online. Before, it could get old and new parts at the same time for some minutes.
 - Back to names the right page again after you went back several pages at once.
+- A page Plan holds up to five characters you want to raise next, each on one of your devices. Drag them into the order you like. Raised under the first one marks it as raised and takes it out of the queue.
+- To add a character, press and hold it and choose Queue. The page of its life has a button for that too. A small number at its picture shows its place.
+- Under the queue stand the steps for the first character, from the egg to the adult, with tips.
+- The queue is part of your save and of the save file.
 
 ## Version 1.8.0: settings and credits
 
