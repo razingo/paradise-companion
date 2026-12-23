@@ -127,6 +127,16 @@ test('a tap on the default in the settings is an answer too, and only opening th
   assert.deepEqual([await picked(), await view()], ['device', 'device']);
   await s.go('');
   assert.deepEqual([await asks(), await part()], [false, DEVICE]);
+  // The same with the space bar.
+  await s.fresh();
+  await s.browser.size(390, 800);
+  await anew('#settings');
+  await s.browser.run('document.querySelector("[name=first]:checked").focus()');
+  for (const type of ['keyDown', 'keyUp']) await s.browser.send('Input.dispatchKeyEvent', { type, key: ' ', code: 'Space', windowsVirtualKeyCode: 32, ...(type === 'keyDown' && { text: ' ' }) });
+  await s.browser.run('queue');
+  assert.deepEqual([await picked(), await view()], ['device', 'device']);
+  await s.go('');
+  assert.deepEqual([await asks(), await part()], [false, DEVICE]);
 });
 
 test('the import has a line for the first part, takes it over at once and can undo it', async () => {

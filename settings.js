@@ -54,6 +54,8 @@ document.addEventListener('click', ({ target }) => {
 });
 // A click, as the browser reports no change for a tap on the default. The arrow keys count as clicks too.
 document.addEventListener('click', ({ target }) => { if (target.matches?.('[name="first"]')) chooseFirst(target.value); });
+// The space bar on the default is no click in Chrome.
+document.addEventListener('keyup', ({ key, target }) => { if (key === ' ' && target.matches?.('[name="first"]')) chooseFirst(target.value); });
 
 // Installing the app. Some browsers offer it with an event, and only then there is a button. The installed app and a copy opened from
 // a folder say nothing about it.
