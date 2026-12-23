@@ -128,3 +128,13 @@ test('the lightbulb opens no window on an iPhone, and Export Save has the look',
     assert.deepEqual([file.settings.look.value, file.entries], ['light', {}]);
   } finally { await back(); }
 });
+
+test('Delete my save sets the look back also when the browser blocked the storage at first', async () => {
+  const end = await s.browser.onEveryPage('{ const open = IDBFactory.prototype.open; IDBFactory.prototype.open = function (...a) { if (!window.works) throw new DOMException("no", "UnknownError"); return open.apply(this, a); }; }');
+  try {
+    await s.browser.open(page);
+    await s.browser.run('(async () => { await queue; useLook("dark"); setLook("dark"); await queue; window.works = true; deleteSave(); await queue; })()');
+    assert.deepEqual([await s.browser.run('look'), await s.browser.run('localStorage["paradise-look"] ?? null')], ['', null]);
+    assert.match(await s.said('.foot'), /Deleted\./);
+  } finally { await end(); }
+});

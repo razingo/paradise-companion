@@ -26,11 +26,14 @@ test('the page says what is stored, who delivers the site and how to remove ever
   const words = await s.said('#page');
   for (const part of [
     'no accounts, no advertising, no cookies and no tracking scripts. What you tick, enter or set is stored in your browser only.',
+    'Remove my data, below, removes everything.',
+    'Close other tabs with the app first. Remove my data, below, then deletes everything the app has stored in this browser: your save, the look and the technical notes.',
     'An entry you have taken back remains marked as removed, with the time.',
     'The app cannot reach files you created with Export Save. Delete them yourself, also copies you have sent to others.',
     'This site is delivered by Cloudflare. For this purpose Cloudflare processes your IP address, the type of your browser and the files requested.',
     'for up to 31 days.',
     'Until 30 December 2026 you can also delete it on the page there.',
+    'or until you open the old address after 30 December 2026, which deletes it. Until then you can export it or delete it on the page there.',
     'Questions about privacy: contact@mk-compute.com',
   ]) assert.ok(words.includes(part), part);
   assert.match(words, /Last updated: \d{1,2} \w+ \d{4}$/);

@@ -3,7 +3,7 @@
 ## Version 1.7.0: own address
 
 - The app has an address of its own: https://paradise-companion.mk-compute.com.
-- If you have a save at the old address, export it there and import it at the new one. A page at the old address helps you until 30 December 2026. After that it only leads to the new address.
+- If you have a save at the old address, export it there and import it at the new one. A page at the old address helps you until 30 December 2026. After that it deletes a save that is still there and leads to the new address.
 - If you have installed the app or put it on your Home Screen, do that again from the new address.
 - A page on privacy says what is stored in your browser and who delivers the site.
 - Pink Land, Blue Water and Purple Sky show their fields in the order in which they open, and every version says at which level.

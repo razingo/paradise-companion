@@ -38,9 +38,10 @@ test('the website goes to Cloudflare only, after the tests, from main, with the 
   const online = part(site(), 'online');
   assert.match(online, /needs: test\n/);
   assert.match(online, /github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main'/);
-  assert.match(online, /permissions:\n {6}contents: read\n {4}\w/);
-  assert.match(online, /environment: cloudflare\n/);
-  assert.doesNotMatch(site(), /pages|id-token/i);
+  assert.match(online, /permissions:\n {6}contents: read\n {4}[\w#]/);
+  // This environment has the key for the pictures too, and only main may use it.
+  assert.match(online, /environment: github-pages\n/);
+  assert.doesNotMatch(site(), /pages: write|deploy-pages|upload-pages|id-token/i);
   assert.equal(site().split('secrets.CLOUDFLARE_API_TOKEN').length, 2);
   assert.match(online.split('\n      - ').at(-1), /secrets\.CLOUDFLARE_API_TOKEN[\s\S]+wrangler deploy/);
 });

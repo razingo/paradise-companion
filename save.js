@@ -649,6 +649,7 @@ function deleteSave() {
         return now;
       });
       unwritten = unwritten.filter((edit) => !old.includes(edit));
+      if (!newer) firstTime = false;
       takeOver({ newer, save: blank(), here: {}, unread: [] });
       told = newer || unwritten.length ? '' : 'deleted';
       others?.postMessage('changed');

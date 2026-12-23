@@ -4,7 +4,7 @@ A small web app that shows which adults you can breed on each version of the Tam
 
 Press and hold a character to mark it as a favourite, as raised or as both. The page of its life has buttons for that too. On a phone or tablet a swipe on the page of a version leads to the next field, and to All.
 
-Open it at https://paradise-companion.mk-compute.com. On an iPhone or iPad, open that address in Safari and choose Share, then Add to Home Screen, to get an icon. On newer ones Share is behind the three dots. On Android, open the address in Chrome, then choose Install app or Add to Home screen in the menu behind the three dots. Other browsers there have a similar entry in their menu, and some of them only add an icon that opens the browser. The app was at https://razingo.github.io/paradise-companion/ before. Until 30 December 2026 a page there helps you take your save along, after that it only leads to the new address.
+Open it at https://paradise-companion.mk-compute.com. On an iPhone or iPad, open that address in Safari and choose Share, then Add to Home Screen, to get an icon. On newer ones Share is behind the three dots. On Android, open the address in Chrome, then choose Install app or Add to Home screen in the menu behind the three dots. Other browsers there have a similar entry in their menu, and some of them only add an icon that opens the browser. The app was at https://razingo.github.io/paradise-companion/ before. Until 30 December 2026 a page there helps you take your save along. After that it deletes a save that is still there and leads to the new address.
 
 You can also open `index.html` from a copy of this project. That works without the internet.
 
@@ -35,6 +35,7 @@ You need Node.js 22 or later. There is nothing to install.
 - `source/fields.json` has the order in which the fields of three versions open, and the levels for all seven. The wiki's article has another order for the three. The import stops when the article changes its sentences on the order, so that somebody looks again.
 - `npm test` runs the tests. They open the app in a hidden Chrome or Edge. The checks of the pictures are left out when there is no `images` folder.
 - `npm run site` puts the files of the website into the folder `site`. It stops when a picture is missing.
+- `npm run site -- --try-old-address` puts the page for the old address at the start and the app into the folder `app`, to try the move on a phone.
 - `npm run site -- --drawn` makes the website without the pictures, with drawings only.
 
 Every merge into main runs the tests and then puts the site online at Cloudflare, with the tool in `deploy`. `_headers` holds the rules that go along with every file. The page at the old address lies in `old-address`. Its workflow, Old address, only starts by hand.

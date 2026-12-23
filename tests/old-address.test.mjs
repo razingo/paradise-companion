@@ -127,6 +127,15 @@ test('the file has the whole save and the look, and the app at the new address t
   assert.deepEqual([await s.values(), await s.browser.run('look')], [{ birthday: '02-29', 'device/pink-land': true }, 'dark']);
 });
 
+test('what is added in a window beside it is in the file, once somebody comes back to the page', async () => {
+  await s.put('save-1', SAVE);
+  await openOn(`${PHONE}${ICON}navigator.canShare = () => true; navigator.share = async ({ files }) => { window.shared = await files[0].text(); };`);
+  await s.put('save-1', { ...SAVE, entries: { ...SAVE.entries, 'favourite/meowtchi': entry(true, 9) } });
+  await s.browser.run('dispatchEvent(new Event("focus")); new Promise((r) => setTimeout(r, 200))');
+  await click('Export Save');
+  assert.equal(JSON.parse(await s.browser.run('window.shared')).entries['favourite/meowtchi'].value, true);
+});
+
 test('from the Home Screen of an iPhone the file goes to the share sheet', async () => {
   await s.put('save-1', SAVE);
   await openOn(`${PHONE}${ICON}navigator.canShare = () => true; navigator.share = async ({ files }) => { window.shared = [files[0].name, await files[0].text()]; };`);
@@ -207,6 +216,10 @@ test('both pages use the https address of the old site before they touch a save,
   }
 });
 
+test('an iPhone opens the first page from the Home Screen as an app, as it did with the old one', () => {
+  assert.match(readFileSync(join(root, 'old-address/pop-up/index.html'), 'utf8'), /<meta name="apple-mobile-web-app-capable" content="yes">/);
+});
+
 test('http leads to https on GitHub, and nowhere else', async () => {
   for (const address of [moved, leads]) {
     await s.browser.send('Page.navigate', { url: 'about:blank' });
@@ -228,13 +241,13 @@ test('the pages for the old address go online only when somebody starts them by 
   for (const folder of ['pop-up', 'redirect']) assert.ok(existsSync(join(root, 'old-address', folder)) && workflow().includes(`- ${folder}\n`), folder);
 });
 
-test('the page that only leads on, and deletes, does not go up before 31 December 2026', () => {
+test('the page that only leads on, and deletes, does not go up before 30 December 2026 is over everywhere', () => {
   const script = workflow().match(/run: \|\n((?: {10}.*\n)+)/)[1].replace(/^ {10}/gm, '');
-  const run = (which, today) => {
+  const run = (which, moment) => {
     try {
-      execFileSync('bash', ['-c', `date() { echo ${today}; }\n${script}`], { env: { ...process.env, PAGE: which }, stdio: 'pipe' });
+      execFileSync('bash', ['-c', `date() { command date -d @${Date.parse(moment) / 1000} "$@"; }\n${script}`], { env: { ...process.env, PAGE: which }, stdio: 'pipe' });
       return true;
     } catch { return false; }
   };
-  assert.deepEqual([run('redirect', '20261230'), run('redirect', '20261231'), run('redirect', '20270104'), run('pop-up', '20261224'), run('', '20270104')], [false, true, true, true, false]);
+  assert.deepEqual([run('redirect', '2026-12-31T00:05Z'), run('redirect', '2026-12-31T11:59Z'), run('redirect', '2026-12-31T12:00Z'), run('redirect', '2027-01-04T10:00Z'), run('pop-up', '2026-12-24T10:00Z'), run('', '2027-01-04T10:00Z')], [false, false, true, true, true, false]);
 });

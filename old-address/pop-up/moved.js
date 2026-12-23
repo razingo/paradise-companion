@@ -167,6 +167,7 @@ const DO = {
   again: () => location.reload(),
 };
 part.addEventListener('click', ({ target }) => DO[target.closest('[data-do]')?.dataset.do]?.());
-// The app may still be open in another tab.
+// The app may still be open in another tab or window.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
+addEventListener('focus', look);
 look();
