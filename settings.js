@@ -9,9 +9,14 @@ function rememberedFirst() {
 }
 // Undefined until somebody has chosen. The default counts then, as Follow device does for the look.
 let firstPart = rememberedFirst();
-// The browser remembers that the question has been shown. The save knows nothing of it.
+// The browser remembers that the question has been shown. The save knows nothing of it. An installed app can share the storage of the
+// browser and still asks the first time it is opened, so it has a name of its own there.
+const SHOWN = ['paradise-asked', 'paradise-asked-app'];
+const shownHere = SHOWN[onHomeScreen ? 1 : 0];
 let firstVisit = true;
-try { firstVisit = !localStorage['paradise-asked']; } catch { /* no storage */ }
+try { firstVisit = !localStorage[shownHere]; } catch { /* no storage */ }
+// The answer that the installed app has from the browser. It does not keep the app from asking.
+let fromBrowser = onHomeScreen ? firstPart : undefined;
 
 const CROSS = '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>';
 const askFirst = () => `<section class="ask" aria-labelledby="ask-head" hidden><h2 id="ask-head">What do you want to see first?</h2><button class="shut" type="button" data-first="close" aria-label="Close">${sign(CROSS)}</button>
@@ -26,11 +31,11 @@ function settingsPage() {
 }
 
 function noteAsked() {
-  try { localStorage['paradise-asked'] = '1'; } catch { /* no storage */ }
+  try { localStorage[shownHere] = '1'; } catch { /* no storage */ }
 }
 function showFirst() {
   const question = document.querySelector('.ask');
-  if (question) question.hidden = !firstVisit || firstPart !== undefined;
+  if (question) question.hidden = !firstVisit || firstPart !== fromBrowser;
   // Neither in a wide window nor on another page has anybody seen it.
   if (question?.getClientRects().length) noteAsked();
   for (const choice of document.querySelectorAll('[name="first"]')) choice.checked = choice.value === (firstPart ?? FIRST);
@@ -44,7 +49,8 @@ function askNoMore() {
 // With the save the browser forgets the visit too.
 function visitAnew() {
   firstVisit = true;
-  try { localStorage.removeItem('paradise-asked'); } catch { /* no storage */ }
+  fromBrowser = undefined;
+  try { for (const name of SHOWN) localStorage.removeItem(name); } catch { /* no storage */ }
   showFirst();
 }
 // Undefined when nothing is saved about it.
@@ -88,7 +94,7 @@ function installPart() {
   let words = [`If you have already installed the app, open it from your apps. Otherwise open ${ADDRESS} in Chrome or Edge and come back to this page. If you are there already, look for Install in the menu of the browser.`];
   if (/Android/.test(navigator.userAgent)) {
     words = [`If you have already installed the app, open it from your apps. Otherwise open ${ADDRESS} in Chrome. Tap the three dots, then Install and create shortcut, then Install. In some versions the entry is called Install app or Add to Home screen.`,
-      'Some other browsers, such as Edge, may only add an icon that opens the browser.',
+      'Some other browsers may only add an icon that opens the browser.',
       'Every browser has a save of its own. To take yours to Chrome, use Export Save here and Import Save there.'];
   }
   if (onApple) {
@@ -128,7 +134,7 @@ document.addEventListener('click', ({ target }) => {
 });
 
 function creditsPage() {
-  const person = (who, what, address) => `<section class="box person"><h2>${who}</h2><p><a href="${address}">${what}</a></p></section>`;
+  const person = (who, what, address) => `<section class="box person"><h2>${who}</h2><p><a href="${address}" target="_blank" rel="noopener">${what}</a></p></section>`;
   return `${bar('Credits')}<div class="privacy"><p>A personal thank you to the people whose work on Tamagotchi Paradise helped this app.</p>
     ${person('Raven', 'Raven\'s Archive', 'https://ravennoxia.github.io/ravens-archive/')}
     ${person('Caralynx and Scalynko', 'TamaParaGenerator', 'https://github.com/Scalynko/TamaParaGenerator')}

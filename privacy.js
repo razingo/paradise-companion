@@ -5,7 +5,7 @@ const PRIVACY_DATE = '2026-12-23';
 function privacyPage() {
   const part = (head, ...inside) => `<section class="box"><h2>${head}</h2>${inside.join('')}</section>`;
   const p = (words) => `<p>${words}</p>`;
-  const out = (address, words) => p(`<a href="${address}">${words}</a>`);
+  const out = (address, words) => p(`<a href="${address}" target="_blank" rel="noopener">${words}</a>`);
   return `${bar('Privacy')}<div class="privacy">
     <p>Paradise Companion has no accounts, no advertising and no tracking scripts, and sets no cookies of its own. What you tick, enter or set is stored in your browser only.</p>
     ${part('Stored in your browser',

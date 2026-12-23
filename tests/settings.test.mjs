@@ -28,7 +28,7 @@ const anew = async (address = '') => {
 };
 // The page that is still open notes nothing any more, also when the narrow window reaches it late.
 const firstVisit = async () => {
-  await s.browser.run('firstVisit = false; localStorage.removeItem("paradise-asked")');
+  await s.browser.run('firstVisit = false; for (const name of ["paradise-asked", "paradise-asked-app"]) localStorage.removeItem(name)');
   await anew();
 };
 const withView = (value, entries = {}) => saveOf(entries, { settings: { view: entry(value, 5) } });
@@ -74,6 +74,55 @@ test('the question belongs to the first visit, also when nobody answers', async 
   await anew();
   assert.equal(await asks(), false);
   assert.deepEqual(faults(s.browser), []);
+});
+
+// The app installed on Android shares what the browser remembers.
+const installed = async (work) => {
+  const back = await s.browser.onEveryPage('const real = matchMedia; window.matchMedia = (q) => (q.includes("standalone") ? { matches: true, addEventListener() {} } : real.call(window, q));');
+  try { await work(); } finally { await back(); }
+};
+
+test('the installed app asks the first time it is opened, whatever was done in the browser, and never again', async () => {
+  for (const [tap, first, saved] of [[undefined, DEVICE, undefined], ['close', DEVICE, undefined], ['place', PLACE, 'place']]) {
+    await firstVisit();
+    if (tap) await s.press(`[data-first="${tap}"]`);
+    await installed(async () => {
+      await anew();
+      assert.deepEqual([await asks(), await part(), await view()], [true, first, saved], `${tap}`);
+      // It stays on that visit, and the x leaves the answer of the browser in.
+      await s.go('pink-land');
+      await s.go('');
+      assert.equal(await asks(), true, `${tap}`);
+      await s.press('[data-first="close"]');
+      assert.deepEqual([await asks(), await part(), await view()], [false, first, saved], `${tap}`);
+      await anew();
+      assert.deepEqual([await asks(), await part()], [false, first], `${tap}`);
+    });
+    // And the browser does not ask again because of it.
+    await anew();
+    assert.equal(await asks(), false, `${tap}`);
+  }
+  assert.deepEqual(faults(s.browser), []);
+});
+
+test('in the installed app another answer counts, a file with the other part ends the question, and Delete my save brings it back in both', async () => {
+  await s.press('[data-first="place"]');
+  await installed(async () => {
+    await anew();
+    await s.press('[data-first="device"]');
+    assert.deepEqual([await asks(), await part(), await view()], [false, DEVICE, 'device']);
+    await firstVisit();
+    assert.equal(await asks(), true);
+    await s.bring(s.file(withView('place')));
+    await take();
+    assert.deepEqual([await asks(), await part()], [false, PLACE]);
+    await s.press('[data-keep="close"]');
+    await s.press('[data-keep="delete"]');
+    await s.press('[data-keep="gone"]');
+    assert.deepEqual([await asks(), await part()], [true, DEVICE]);
+  });
+  await anew();
+  assert.equal(await asks(), true);
 });
 
 test('the x leaves the default in, and the part that is in view stays', async () => {

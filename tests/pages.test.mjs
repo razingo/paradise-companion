@@ -15,7 +15,10 @@ before(async () => {
   // The files as they are, on the web.
   server = createServer(({ url }, answer) => {
     const name = new URL(url, 'http://x').pathname.replace(/^\/$/, '/index.html');
-    try { answer.writeHead(200, { 'content-type': TYPES[extname(name)] ?? 'application/octet-stream' }).end(readFileSync(join(root, name))); } catch { answer.writeHead(404).end(); }
+    try {
+      const inside = readFileSync(join(root, name));
+      answer.writeHead(200, { 'content-type': TYPES[extname(name)] ?? 'application/octet-stream' }).end(inside);
+    } catch { answer.writeHead(404).end(); }
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   web = `http://127.0.0.1:${server.address().port}/`;
@@ -38,6 +41,32 @@ test('the credits thank the four people, and link to their projects', async () =
     ['Mameise', 'Paramix Studio', 'https://github.com/mameise/Paramix-Studio'],
   ]);
   assert.deepEqual(faults(s.browser), []);
+});
+
+test('links to other sites open in a tab of their own, and links in the app do not', async () => {
+  const found = new Set();
+  for (const address of ['', '#credits', '#privacy', '#settings', '#my-lab', '#pink-land', '#pink-land/mametchi', '#calendar']) {
+    await s.browser.open(page + address);
+    for (const [href, target] of await s.browser.run('[...document.querySelectorAll("a[href]")].map((a) => [a.getAttribute("href"), a.target])')) {
+      const other = /^https?:/.test(href);
+      assert.equal(target, other ? '_blank' : '', `${address} ${href}`);
+      if (other) found.add(href);
+    }
+  }
+  assert.equal(found.size, 16);
+  // One of them, led to a page of this test: the app stays where it was.
+  await s.browser.open(`${page}#credits`);
+  const tabs = async () => (await s.browser.send('Target.getTargets')).targetInfos.filter((t) => t.type === 'page');
+  const before = (await tabs()).map((t) => t.targetId);
+  await s.browser.send('Runtime.evaluate', { expression: `{ const a = document.querySelector('#page .box a'); a.href = '${web}style.css'; a.click(); }`, userGesture: true });
+  let opened;
+  for (let i = 0; i < 100 && !opened; i += 1) {
+    opened = (await tabs()).find((t) => !before.includes(t.targetId));
+    await new Promise((r) => setTimeout(r, 20));
+  }
+  assert.ok(opened, 'a new tab');
+  await s.browser.send('Target.closeTarget', { targetId: opened.targetId });
+  assert.equal(await s.browser.run('location.hash'), '#credits');
 });
 
 test('Settings and Credits fit every width, in both looks', async () => {
@@ -111,7 +140,7 @@ const offer = (choice) => s.browser.run(`(async () => {
   return e.defaultPrevented;
 })()`);
 const OFFER = 'Install the app The app gets its own icon and opens without the address bar. It uses the same save as this browser. Install';
-const ANDROID = `Install the app If you have already installed the app, open it from your apps. Otherwise open ${ADDRESS} in Chrome. Tap the three dots, then Install and create shortcut, then Install. In some versions the entry is called Install app or Add to Home screen. Some other browsers, such as Edge, may only add an icon that opens the browser. Every browser has a save of its own. To take yours to Chrome, use Export Save here and Import Save there.`;
+const ANDROID = `Install the app If you have already installed the app, open it from your apps. Otherwise open ${ADDRESS} in Chrome. Tap the three dots, then Install and create shortcut, then Install. In some versions the entry is called Install app or Add to Home screen. Some other browsers may only add an icon that opens the browser. Every browser has a save of its own. To take yours to Chrome, use Export Save here and Import Save there.`;
 
 test('without an offer of the browser the settings say how to install the app on each device', async () => {
   await on(PHONE, async () => assert.equal(await install(), ANDROID));
