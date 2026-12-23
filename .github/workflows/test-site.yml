@@ -1,0 +1,61 @@
+# Puts one branch online at the test site, paradise-companion.try.mk-compute.com, to try it on a phone before it is merged. It only starts by hand.
+# It runs from main, as the keys do. Only the version to try comes from the branch.
+# Only for branches of our own: the code of the branch runs in the job that has the keys.
+name: Test site
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: The branch to try
+        type: string
+        default: main
+        required: true
+
+permissions: {}
+
+jobs:
+  online:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency: test-site
+    permissions:
+      contents: read
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.branch }}
+          path: version
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      # The same pictures as on the website, or none there either.
+      - if: vars.PICTURES == 'on'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: razingo/paradise-companion-assets
+          ssh-key: ${{ secrets.PICTURES_KEY }}
+          path: version/images
+          persist-credentials: false
+      - name: Make the website
+        working-directory: version
+        env:
+          PICTURES: ${{ vars.PICTURES }}
+        run: |
+          case "$PICTURES" in
+            on) npm run site ;;
+            off) npm run site -- --drawn ;;
+            *) echo "Set the variable PICTURES to on or off."; exit 1 ;;
+          esac
+      - run: npm ci --ignore-scripts --prefix deploy
+      - name: Put it online
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: deploy/node_modules/.bin/wrangler deploy --config deploy/test-site.jsonc
