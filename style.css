@@ -26,7 +26,7 @@ footer { position: relative; padding-bottom: calc(max(14px, env(safe-area-inset-
 .up { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center; }
 .up .button { gap: 6px; vertical-align: top; } .up .sign { width: 16px; height: 16px; }
 /* What depends on the save, until it has been read. */
-.waiting .versions, .waiting .strip, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept, .waiting .far, .waiting .some, .waiting .ask { visibility: hidden; }
+.waiting .versions, .waiting .strip, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept, .waiting .plan, .waiting .far, .waiting .some, .waiting .ask { visibility: hidden; }
 a { color: var(--strong); }
 h1:focus, h2:focus { outline: none; }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -437,7 +437,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 /* Between the heart and the tick. */
 .seat .zzz { left: 33%; top: -8%; }
 .seat .dots, .free button { display: grid; place-items: center; width: 100%; min-height: 44px; padding: 0; background: none; color: inherit; border: 0; border-radius: 12px; cursor: pointer; }
-.seat .dots { touch-action: none; -webkit-touch-callout: none; cursor: grab; }
+.seat .dots { touch-action: pan-y pinch-zoom; -webkit-touch-callout: none; cursor: grab; }
 .dots .sign { width: 22px; height: 22px; }
 .seat.free { border-style: dashed; }
 .free button { flex: 1; color: var(--strong); }
@@ -446,6 +446,11 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .moving .lifted { z-index: 1; transition: none; border-color: var(--strong); box-shadow: 0 14px 22px -6px #0006; }
 .moving .lifted .dots { cursor: grabbing; }
 .leaving { position: absolute; top: 0; z-index: 1; pointer-events: none; }
+/* The one whose buttons are open. */
+.seat.in-use { background: var(--bar-strong); color: #fff; }
+.seat.in-use a > span:last-child { color: #fff; }
+.whose { margin: 14px 0 6px; font-weight: 700; }
+#queue .whose + .row { margin-top: 0; }
 /* Its tip points at the one it is for. */
 .first-raised { position: relative; width: 100%; margin-top: 18px; gap: 8px; }
 .first-raised::before { content: ''; position: absolute; left: calc((100% - 20px) / 10 - 16px); top: -16px; border: 16px solid transparent; border-top: 0; border-bottom-color: var(--cap); }
@@ -453,7 +458,8 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .first-raised:disabled::before { display: none; }
 .undo-line { display: flex; align-items: center; gap: 12px; min-height: 60px; margin-top: 10px; padding: 8px 14px; background: var(--card); border-radius: 16px; font-size: 16px; line-height: 1.4; }
 .undo-line p { flex: 1; }
-.undo-line[hidden], .undo-line [hidden] { display: none; }
+.undo-line [hidden] { display: none; }
+.undo-line.silent { min-height: 0; margin: 0; padding: 0; }
 #how h2 { margin-top: 22px; }
 .stage-steps h3 { color: var(--strong); }
 .stage-steps ol, .stage-steps ul { margin: 8px 0 0; padding-left: 26px; font-size: 16px; line-height: 1.4; }

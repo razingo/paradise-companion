@@ -133,15 +133,20 @@ test('the website with drawings only asks for no picture when the sky turns', as
 test('no walk begins on the card All fields at night, also while the pictures of the night cannot come', { skip: pictures }, async () => {
   const own = await openBrowser();
   try {
-    await own.clock('2026-12-20T18:59:59');
+    // Time enough to open the page and to block the pictures before the night begins, also on a slow computer.
+    await own.clock('2026-12-20T18:59:55');
     await own.size(1200, 800);
     await own.open(page);
     await own.send('Network.enable');
     await own.send('Network.setBlockedURLs', { urls: ['*.webp'] });
+    assert.equal(await own.run('SKY.isNight()'), false);
     const seen = await own.run(`(async () => {
       const walker = document.querySelector('.walker'); let walks = 0;
+      const wait = () => new Promise((r) => setTimeout(r, 100));
+      // A walk that began by day may come to its end first.
+      for (let n = 0; n < 200 && (!SKY.isNight() || walker.matches('.there')); n += 1) await wait();
       for (let n = 0; n < 60; n += 1) {
-        await new Promise((r) => setTimeout(r, 100));
+        await wait();
         if (walker.matches('.there')) walks += 1;
       }
       return [SKY.isNight(), walker.dataset.look.startsWith('night'), walks];

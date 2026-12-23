@@ -480,8 +480,9 @@ test('a tap on the food sign above a young form leads to the table with its food
         const sign = document.querySelectorAll('.short')[${i}];
         const plant = sign.closest('.plant');
         sign.click();
-        // Until the page has come to rest.
-        for (let last = -1, n = 0; n < 200 && last !== scrollY; n += 1) { last = scrollY; await new Promise((r) => setTimeout(r, 60)); }
+        // Until the page has begun to move, which takes a slow computer a while, and then until it has come to rest.
+        for (let n = 0; n < 100 && !scrollY; n += 1) await new Promise((r) => setTimeout(r, 60));
+        for (let last = -1, same = 0, n = 0; n < 200 && same < 3; n += 1) { same = last === scrollY ? same + 1 : 0; last = scrollY; await new Promise((r) => setTimeout(r, 60)); }
         const table = document.activeElement; const b = table.getBoundingClientRect(); const bar = document.querySelector('.top').getBoundingClientRect().bottom;
         return { table: table.matches('.meals'), same: table.closest('.plant') === plant, type: table.querySelector('.type').innerText.replace(/^most /, '').trim(), sign: sign.getAttribute('aria-label').replace(/^most /, ''), seen: b.top >= bar && b.top < innerHeight - 60, big: sign.offsetHeight >= 44 && sign.offsetWidth >= 44 };
       })()`);

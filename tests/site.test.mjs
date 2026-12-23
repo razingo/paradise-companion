@@ -73,7 +73,7 @@ async function lookAround(site) {
   browser.errors.length = 0;
   browser.requests.length = 0;
   const seen = { faces: 0, drawings: 0 };
-  for (const address of ['', '#calendar', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', '#neon-planets/zatchi', '#my-lab', '#privacy', '#settings', '#credits', ...CHARTS]) {
+  for (const address of ['', '#calendar', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', '#neon-planets/zatchi', '#my-lab', '#privacy', '#settings', '#credits', '#plan', ...CHARTS]) {
     await browser.open(site.url + address);
     const found = await browser.run(`(async () => {
       const pictures = [...document.querySelectorAll('main img')];

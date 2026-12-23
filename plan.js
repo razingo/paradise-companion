@@ -22,23 +22,29 @@ const PLAN = (() => {
   }
 
   // What the page says about the last thing done, the pair whose buttons are open, and the last Raised, which can be taken back.
-  let said = '';
+  // The words are written while the queue is changed, as only then it is sure who stands where.
+  let said = { words: '' };
+  function sayPlace(line, pair, all, first = `${words(pair)} is number 1 now.`) {
+    const at = all.indexOf(pair);
+    line.words = at < 0 ? '' : at ? `${words(pair)} is number ${at + 1} now.` : first;
+    return all;
+  }
   let open = '';
   let last = null;
 
   const seat = (pair, i) => {
     const [version] = split(pair);
     const one = characterOf(pair);
-    return `<li class="seat" data-pair="${pair}"><a href="#${pair}" ${holds(one, [version])}>${marked(one, '', '<span class="bed"></span>')}${longName(nameIn(pair))}<span>${safe(nameOf(version))}</span></a><button class="dots" type="button" aria-expanded="${open === pair}" aria-label="Move or change ${safe(nameIn(pair))}, number ${i + 1}">${sign(DOTS)}</button></li>`;
+    return `<li class="seat${pair === open ? ' in-use' : ''}" data-pair="${pair}"><a href="#${pair}" ${holds(one, [version])}>${marked(one, '', '<span class="bed"></span>')}${longName(nameIn(pair))}<span>${safe(nameOf(version))}</span></a><button class="dots" type="button" aria-expanded="${open === pair}" aria-label="Move or change ${safe(nameIn(pair))}, number ${i + 1}">${sign(DOTS)}</button></li>`;
   };
   const plus = () => (TAMA.drawn ? sign(PLUS) : '<img class="plus" src="images/plus.webp" alt="">');
   const free = (i) => `<li class="seat free"><button type="button" data-plan="add" aria-label="Add a Tama, place ${i + 1}">${plus()}</button></li>`;
   const button = (what, inside, off = false) => `<button class="button" type="button" data-plan="${what}"${off ? ' disabled' : ''}>${inside}</button>`;
   function queueNow(all) {
     const at = all.indexOf(open);
-    const about = at < 0 ? '' : `<div class="row" role="group" aria-label="${safe(words(open))}">${button('earlier', 'Earlier', at === 0)}${button('later', 'Later', at === all.length - 1)}${button('fav', `${sign(HEART)}${isFavourite(split(open)[1]) ? 'No favourite' : 'Favourite'}`)}${button('out', 'Take out')}</div>`;
-    return `<ol class="seats">${Array.from({ length: PLACES }, (_, i) => (all[i] ? seat(all[i], i) : free(i))).join('')}</ol>${about}
-      <button class="button first-raised" type="button" data-plan="raised"${all.length ? '' : ' disabled'}>${sign(TICK)}Raised</button>`;
+    const about = at < 0 ? '' : `<p class="whose" id="whose">${safe(words(open))}</p><div class="row" role="group" aria-labelledby="whose">${button('earlier', 'Earlier', at === 0)}${button('later', 'Later', at === all.length - 1)}${button('fav', `${sign(HEART)}${isFavourite(split(open)[1]) ? 'No favourite' : 'Favourite'}`)}${button('out', 'Take out')}</div>`;
+    return `<ol class="seats">${Array.from({ length: PLACES }, (_, i) => (all[i] ? seat(all[i], i) : free(i))).join('')}</ol>
+      <button class="button first-raised" type="button" data-plan="raised"${all.length ? '' : ' disabled'}>${sign(TICK)}Raised</button>${about}`;
   }
   function stepsNow([pair]) {
     if (!pair) return '';
@@ -50,10 +56,12 @@ const PLAN = (() => {
   function page() {
     forget();
     open = '';
-    return `${bar('Plan')}<div class="plan"><p class="hint" id="plan-hint"></p><p class="note" role="status"></p><section id="queue" aria-label="Queue"></section><div class="undo-line" hidden><p role="status"></p>${button('undo', 'Undo')}</div><section id="how"></section></div>`;
+    // Whoever was being dragged is let go of.
+    drag = null;
+    return `${bar('Plan')}<div class="plan"><p class="hint" id="plan-hint"></p><p class="note" role="status"></p><section id="queue" aria-label="Queue"></section><div class="undo-line silent"><p role="status"></p>${button('undo', 'Undo')}</div><section id="how"></section></div>`;
   }
   function forget() {
-    said = '';
+    said = { words: '' };
     last = null;
   }
 
@@ -125,9 +133,9 @@ const PLAN = (() => {
     const line = document.querySelector('.undo-line');
     const undo = line.lastElementChild;
     if (!last && undo === document.activeElement) (box.querySelector('.first-raised:not(:disabled)') ?? box.querySelector('[data-plan]')).focus({ preventScroll: true });
-    line.hidden = !said;
+    line.classList.toggle('silent', !said.words);
     undo.hidden = !last;
-    if (line.firstElementChild.textContent !== said) line.firstElementChild.textContent = said;
+    if (line.firstElementChild.textContent !== said.words) line.firstElementChild.textContent = said.words;
     const how = stepsNow(all);
     if (shownSteps === how && document.getElementById('how').firstChild) return;
     shownSteps = how;
@@ -140,19 +148,19 @@ const PLAN = (() => {
     forget();
     if (at >= 0 && marks.some(([name, on]) => on && name === `raised/${pair}`)) {
       last = { pair, at, before: marks.map(([name]) => [name, valueOf(name) === true]) };
-      said = `${words(pair).replace(' on ', ' is raised on ')}.`;
+      said.words = `${words(pair).replace(' on ', ' is raised on ')}.`;
     }
     return setMarks(marks);
   }
   function takeOut(pair) {
     forget();
-    said = `${words(pair)} is out of your queue.`;
+    said.words = `${words(pair)} is out of your queue.`;
     return editQueue((all) => without(all, pair));
   }
   function moveTo(pair, at) {
     forget();
-    said = `${words(pair)} is number ${at + 1} now.`;
-    return editQueue((all) => (all.includes(pair) ? placed(all, pair, at) : all));
+    const line = said;
+    return editQueue((all) => sayPlace(line, pair, all.includes(pair) ? placed(all, pair, at) : all));
   }
   function undo() {
     const { pair, at, before } = last;
@@ -161,10 +169,10 @@ const PLAN = (() => {
       return;
     }
     forget();
-    said = at ? `${words(pair)} is number ${at + 1} now.` : `${words(pair)} is back in first place.`;
+    const line = said;
     changeSurely((s) => {
       for (const [name, on] of before) setEntry(s.entries, name, on);
-      putQueue(s, (all) => (all.length < PLACES || all.includes(pair) ? placed(all, pair, at) : all));
+      putQueue(s, (all) => sayPlace(line, pair, all.length < PLACES || all.includes(pair) ? placed(all, pair, at) : all, `${words(pair)} is back in first place.`));
     });
   }
   const PRESSED = {
@@ -182,7 +190,12 @@ const PLAN = (() => {
   function tapDots(pair) {
     forget();
     open = open === pair ? '' : pair;
+    showNow();
+  }
+  // Seats that were drawn anew get their hearts and ticks.
+  function showNow() {
     show();
+    showMarks();
   }
   document.addEventListener('click', ({ target, detail }) => {
     const pressed = target.closest?.('[data-plan], .dots');
@@ -201,13 +214,15 @@ const PLAN = (() => {
     const seats = [...mine.parentNode.querySelectorAll('[data-pair]')];
     const at = seats.indexOf(mine);
     const step = seats.length > 1 ? seats[1].offsetLeft - seats[0].offsetLeft : mine.offsetWidth;
-    drag = { mine, seats, at, to: at, step, x: event.clientX, id: event.pointerId, moved: false };
+    drag = { mine, seats, at, to: at, step, x: event.clientX, y: event.clientY, id: event.pointerId, moved: false, away: false };
     try { dots.setPointerCapture(event.pointerId); } catch { /* the finger is gone already */ }
   });
   document.addEventListener('pointermove', (event) => {
     if (!drag || event.pointerId !== drag.id) return;
     const { mine, seats, at, step } = drag;
     const way = Math.max(-at * step - 12, Math.min((seats.length - 1 - at) * step + 12, event.clientX - drag.x));
+    // Up or down is no tap.
+    if (Math.abs(event.clientY - drag.y) > 10) drag.away = true;
     if (!drag.moved && Math.abs(event.clientX - drag.x) < 6) return;
     drag.moved = true;
     mine.parentNode.classList.add('moving');
@@ -222,14 +237,14 @@ const PLAN = (() => {
   });
   function drop(event) {
     if (!drag || (event && event.pointerId !== drag.id)) return;
-    const { mine, seats, at, to, moved } = drag;
+    const { mine, seats, at, to, moved, away } = drag;
     const { pair } = mine.dataset;
     const before = middles(document.getElementById('queue') ?? mine.parentNode);
     drag = null;
     if (!mine.isConnected) return;
     if (!moved) {
-      if (event?.type === 'pointerup') tapDots(pair);
-      else show();
+      if (event?.type === 'pointerup' && !away) tapDots(pair);
+      else showNow();
       return;
     }
     const kept = event?.type === 'pointerup' && to !== at && myQueue().includes(pair);
@@ -242,7 +257,7 @@ const PLAN = (() => {
     mine.classList.remove('lifted');
     for (const s of seats) s.style.transform = '';
     glide(document.getElementById('queue'), before);
-    show();
+    showNow();
   }
   for (const kind of ['pointerup', 'pointercancel']) document.addEventListener(kind, drop);
 
@@ -278,11 +293,13 @@ const PLAN = (() => {
     if (!rows.length) return;
     const all = myQueue();
     const full = all.length >= PLACES;
+    const used = document.activeElement;
     for (const b of rows) {
       const on = all.includes(b.dataset.queue);
       b.setAttribute('aria-pressed', on);
       b.disabled = full && !on;
     }
+    if (rows.includes(used) && used.disabled) (rows.find((b) => !b.disabled) ?? document.querySelector('#window .row button')).focus();
     document.getElementById('taken').textContent = full ? 'Your queue is full. Take one out first.' : `${all.length} of ${PLACES} places in your queue are taken.`;
   }
   // The device whose page is open, when it is the one a character is meant for. There the menu adds and takes out at once.

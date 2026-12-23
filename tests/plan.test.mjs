@@ -44,9 +44,10 @@ async function openWith(address, { queue, own = [], marks = [], more = {} } = {}
 const queued = async () => (await s.values()).queue;
 const window = () => run('document.querySelector("dialog[open]") ? document.querySelector("dialog").innerText.replace(/\\s+/g, " ").trim() : ""');
 const seats = () => run('[...document.querySelectorAll(".seats .seat:not(.leaving)")].map((e) => e.dataset.pair ?? "+")');
-const told = () => s.said('.undo-line:not([hidden]) p');
+const told = () => s.said('.undo-line p');
 const used = () => run('document.activeElement.dataset.plan ?? document.activeElement.getAttribute("aria-label") ?? document.activeElement.tagName');
 const numberAt = (selector) => run(`(() => { const e = document.querySelector(${JSON.stringify(selector)}).querySelector('.next'); return e.hidden ? '' : e.getAttribute('aria-label'); })()`);
+const take = async (way = 'file') => { await s.press(`[data-keep="ask-${way}"]`); await s.press('[data-keep="yes"]'); };
 const THREE = 'pink-land/meowtchi jade-forest/kuchipatchi neon-planets/shyontchi';
 const FIVE = `${THREE} pink-land/gumax pink-land/ratchi`;
 const MEOW = 'a[href="#pink-land/meowtchi"]';
@@ -397,9 +398,189 @@ test('two tabs do not take each other\'s changes to the queue away', async () =>
   } finally { await other.close(); }
 });
 
+test('a tap on the dots leaves the hearts and ticks, marks the Tama and names it above its buttons, below Raised', async () => {
+  await openWith('plan', { queue: `${THREE} pink-land/gumax`, own: ['pink-land'], marks: ['favourite/meowtchi', 'favourite/shyontchi', 'raised/pink-land/gumax'] });
+  const signs = () => run('[...document.querySelectorAll(".seat")].map((e) => [".fav", ".had"].map((q) => (e.querySelector(q)?.hidden === false ? q : "")).join(""))');
+  const marks = ['.fav', '', '.fav', '.had', ''];
+  assert.deepEqual(await signs(), marks);
+  const raisedAt = await run('document.querySelector(".first-raised").getBoundingClientRect().top + scrollY');
+  await run('document.querySelector(".seat:nth-child(3) .dots").click()');
+  assert.deepEqual(await signs(), marks);
+  assert.deepEqual(await run('[[...document.querySelectorAll(".seat.in-use")].map((e) => e.dataset.pair), document.querySelector(".whose").innerText, document.querySelector("#queue .row").getAttribute("aria-labelledby") === document.querySelector(".whose").id]'), [['neon-planets/shyontchi'], 'Shyontchi on Neon Planets', true]);
+  assert.equal(await run('document.querySelector(".first-raised").getBoundingClientRect().top + scrollY'), raisedAt, 'Raised stays where it is');
+  assert.equal(await run('document.querySelector(".whose").getBoundingClientRect().top > document.querySelector(".first-raised").getBoundingClientRect().bottom'), true);
+  await run('document.querySelector(".seat:nth-child(3) .dots").click()');
+  assert.deepEqual([await signs(), await run('document.querySelectorAll(".in-use, .whose").length')], [marks, 0]);
+});
+
+test('the line with Undo also goes when the save is deleted, imported or taken back', async () => {
+  await openWith('plan', { queue: THREE, own: ['pink-land'] });
+  await s.press('[data-plan="raised"]');
+  await s.press('[data-keep="delete"]');
+  await s.press('[data-keep="gone"]');
+  await settled();
+  assert.deepEqual([await told(), await run('document.querySelector("[data-plan=undo]").offsetHeight')], ['', 0]);
+  await openWith('plan', { queue: THREE, own: ['pink-land'] });
+  await s.press('[data-plan="raised"]');
+  await s.bring(s.file(saveOf({ 'raised/pink-land/meowtchi': entry(true, 9), 'device/pink-land': entry(true, 9), queue: entry('pink-land/ratchi', 9) })));
+  await take();
+  assert.equal(await told(), '');
+  await s.press('dialog [data-keep="close"]');
+  await s.press('[data-plan="raised"]');
+  assert.equal(await told(), 'Ratchi is raised on Pink Land.');
+  await run('undoImport(); queue');
+  await settled();
+  assert.equal(await told(), '');
+});
+
+test('what a newer version has put into the queue is not shown and not lost', async () => {
+  const NEW = 'red-moon/newtchi';
+  await openWith('plan', { queue: `${NEW} pink-land/meowtchi`, own: ['pink-land'] });
+  assert.deepEqual(await seats(), ['pink-land/meowtchi', '+', '+', '+', '+']);
+  await run('editQueue((all) => [...all, "pink-land/ratchi"])');
+  assert.equal(await queued(), `pink-land/meowtchi pink-land/ratchi ${NEW}`);
+  await s.press('[data-plan="raised"]');
+  assert.equal(await queued(), `pink-land/ratchi ${NEW}`);
+  // A file that raises somebody leaves them too, and the queue of a file brings its own ones.
+  await s.bring(s.file(saveOf({ 'raised/pink-land/ratchi': entry(true, 9), 'raised/pink-land/meowtchi': entry(true, 9), 'device/pink-land': entry(true, 9) })));
+  await take();
+  assert.equal(await queued(), NEW);
+  await s.press('dialog [data-keep="close"]');
+  await run('editQueue(() => ["pink-land/gumax"])');
+  await s.bring(s.file(saveOf({ 'raised/pink-land/ratchi': entry(true, 9), 'raised/pink-land/meowtchi': entry(true, 9), 'device/pink-land': entry(true, 9), queue: entry('red-moon/oldtchi pink-land/meowtchi', 9) })));
+  await take();
+  assert.equal(await queued(), 'pink-land/meowtchi red-moon/oldtchi');
+  await s.press('dialog [data-keep="close"]');
+  // A file with only such ones says nothing about the own queue, but an app without a queue keeps them for later.
+  const only = () => s.file(saveOf({ 'raised/pink-land/ratchi': entry(true, 9), 'raised/pink-land/meowtchi': entry(true, 9), 'device/pink-land': entry(true, 9), queue: entry(NEW, 9) }));
+  await s.bring(only());
+  assert.match(await window(), /There is nothing to import/);
+  await s.press('dialog [data-keep="close"]');
+  await openWith('plan', { own: ['pink-land'], marks: ['raised/pink-land/ratchi', 'raised/pink-land/meowtchi'] });
+  await s.bring(only());
+  assert.match(await window(), /The save file also has 1 thing for a newer version of the app\. It is kept for later\./);
+  await take();
+  assert.equal(await queued(), NEW);
+  await s.press('dialog [data-keep="close"]');
+  // The text never gets longer than an entry may be.
+  await openWith('plan', { queue: `new-moon/x red-moon/${'n'.repeat(150)} pink-land/meowtchi` });
+  await run('editQueue((all) => [...all, "white-glacier/tropical-potsunentchi", "orange-tropics/tropical-potsunentchi"])');
+  assert.deepEqual([(await seats()).slice(0, 3), (await queued()).length <= 200], [['pink-land/meowtchi', 'white-glacier/tropical-potsunentchi', 'orange-tropics/tropical-potsunentchi'], true]);
+});
+
+test('leaving the page during a drag ends it, and Plan shows the queue again', async () => {
+  await s.browser.size(390, 900);
+  await openWith('plan', { queue: THREE, own: ['pink-land'] });
+  const [x, y] = await middle('.seat:nth-child(1) .dots');
+  await touch('touchStart', x, y);
+  for (const at of [30, 80, 150]) await touch('touchMove', x + at, y);
+  await s.go('pink-land');
+  await s.go('plan');
+  assert.deepEqual(await seats(), [...THREE.split(' '), '+', '+']);
+  await touch('touchEnd');
+  await settled();
+  assert.deepEqual([await seats(), await run('document.querySelectorAll(".lifted, .moving, .in-use").length'), await queued()], [[...THREE.split(' '), '+', '+'], 0, THREE]);
+});
+
+test('a swipe up or down that begins on the dots scrolls the page and opens nothing', async () => {
+  await s.browser.size(390, 700);
+  await openWith('plan', { queue: THREE, own: ['pink-land'] });
+  await s.press('[data-plan="raised"]');
+  await settled();
+  await run('scrollTo(0, 0)');
+  const line = await told();
+  const [x, y] = await run('(() => { const b = document.querySelector(".seat:nth-child(2) .dots").getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; })()');
+  await touch('touchStart', x, y);
+  for (let i = 1; i <= 8; i += 1) await touch('touchMove', x + 1, y - i * 18);
+  await touch('touchEnd');
+  await settled();
+  assert.deepEqual([await run('scrollY > 60'), await run('Boolean(document.querySelector("#queue .row"))'), await told()], [true, false, line]);
+  // With the mouse it is no tap either.
+  await run('scrollTo(0, 0)');
+  await mouse('mousePressed', x, y);
+  await mouse('mouseMoved', x, y + 40);
+  await mouse('mouseReleased', x, y + 40);
+  await settled();
+  assert.deepEqual([await run('Boolean(document.querySelector("#queue .row"))'), await told()], [false, line]);
+});
+
+test('a full queue leaves the keyboard on a row that can be used in the window with the devices', async () => {
+  await openWith('field/land-field/meowtchi', { queue: `jade-forest/meowtchi ${FIVE.replace('pink-land/meowtchi ', '')}`, own: ['pink-land', 'jade-forest'] });
+  await run('document.querySelector("[data-mark=queue]").focus()');
+  await key('Enter');
+  await settled();
+  assert.equal(await run('document.activeElement.dataset.queue'), 'jade-forest/meowtchi');
+});
+
+test('loading Plan again says nothing wrong before the save is there, and keeps the place on the page', async () => {
+  await s.browser.size(390, 700);
+  await openWith('plan', { queue: THREE, own: ['pink-land'] });
+  await run('scrollTo(0, 872)');
+  await run('new Promise((r) => setTimeout(r, 300))');
+  await s.browser.reload();
+  await settled();
+  assert.equal(await run('scrollY'), 872);
+  assert.equal(await run('(() => { document.documentElement.classList.add("waiting"); const seen = [...document.querySelectorAll(".plan, .plan *")].filter((e) => getComputedStyle(e).visibility === "visible").length; document.documentElement.classList.remove("waiting"); return seen; })()'), 0);
+});
+
+test('the line after Undo names the place that somebody really has, also when another tab has changed the queue', async () => {
+  await openWith('plan', { queue: FIVE, own: ['pink-land'] });
+  await hold('.seat:nth-child(5) a', 70, 0);
+  await run('editQueue((all) => all.slice(0, 1))');
+  await s.press('[data-plan="undo"]');
+  assert.deepEqual([await queued(), await told()], ['pink-land/meowtchi pink-land/ratchi', 'Ratchi on Pink Land is number 2 now.']);
+});
+
+test('Undo of an import does not bring somebody back into the queue who was raised since', async () => {
+  await openWith('plan', { queue: 'pink-land/meowtchi pink-land/gumax', own: ['pink-land'] });
+  await s.bring(s.file(saveOf({ 'device/pink-land': entry(true, 9), queue: entry('pink-land/ratchi', 9) })));
+  await take();
+  await s.press('dialog [data-keep="close"]');
+  await run('setMarks([["raised/pink-land/meowtchi", true]])');
+  await run('undoImport(); queue');
+  await settled();
+  assert.deepEqual([await queued(), (await s.values())['raised/pink-land/meowtchi']], ['pink-land/gumax', true]);
+  // A queue that somebody has changed since stays whole, with raised ones too.
+  await openWith('plan', { queue: 'pink-land/meowtchi', own: ['pink-land'] });
+  await s.bring(s.file(saveOf({ 'device/pink-land': entry(true, 9), queue: entry('pink-land/ratchi', 9) })));
+  await take();
+  await s.press('dialog [data-keep="close"]');
+  await run('setMarks([["raised/pink-land/ratchi", true]])');
+  await run('editQueue(() => ["pink-land/ratchi", "pink-land/gumax"])');
+  await run('undoImport(); queue');
+  await settled();
+  assert.equal(await queued(), 'pink-land/ratchi pink-land/gumax');
+});
+
+test('the place for what has just happened is there before the words, so that a screen reader hears them', async () => {
+  await openWith('plan', { queue: THREE, own: ['pink-land'] });
+  assert.deepEqual(await run('(() => { const p = document.querySelector(".undo-line [role=status]"); window.place = p; return [p.textContent, getComputedStyle(p).display !== "none" && getComputedStyle(p.parentElement).display !== "none", p.parentElement.offsetHeight]; })()'), ['', true, 0]);
+  await s.press('[data-plan="raised"]');
+  assert.deepEqual(await run('[window.place.isConnected, window.place.textContent]'), [true, 'Meowtchi is raised on Pink Land.']);
+});
+
+test('who stands on an open Plan falls asleep at 19 and wakes up at 6', { skip: pictures }, async () => {
+  for (const [moment, later] of [['2026-12-20T18:59:58', true], ['2026-12-20T05:59:58', false]]) {
+    const end = await s.browser.clock(moment);
+    try {
+      await openWith('plan', { queue: THREE, own: ['pink-land'] });
+      const asleep = () => run('document.querySelectorAll(".seat .resident.asleep").length');
+      assert.equal(await asleep(), later ? 0 : 3, moment);
+      await waitFor(`document.querySelectorAll(".seat .resident.asleep").length === ${later ? 3 : 0}`);
+    } finally { await end(); }
+  }
+});
+
 test('what is wrong in a saved queue is left out, and the rest stays in its order', async () => {
   await openWith('plan', { queue: 'pink-land/nobody jade-forest/kuchipatchi jade-forest/kuchipatchi neon-planets/bbmarutchi pink-land/meowtchi <b> pink-land/gumax pink-land/ratchi pink-land/pochitchi blue-water/meowtchi' });
   assert.deepEqual(await seats(), ['jade-forest/kuchipatchi', 'pink-land/meowtchi', 'pink-land/gumax', 'pink-land/ratchi', 'pink-land/pochitchi']);
+  // Such a queue in a file says nothing about the own one.
+  await openWith('plan', { queue: THREE });
+  for (const value of [true, 7, { a: 1 }]) {
+    await s.bring(s.file(saveOf({ queue: entry(value, 9) })));
+    assert.match(await window(), /There is nothing to import/);
+    await s.press('dialog [data-keep="close"]');
+  }
   for (const value of [true, 7, { a: 1 }, 'x'.repeat(201)]) {
     await s.put('save-1', saveOf({ queue: entry(value, 5) }));
     await s.browser.open(`${page}#plan`);
@@ -411,7 +592,6 @@ test('what is wrong in a saved queue is left out, and the rest stays in its orde
   assert.ok(longest <= 200, `${longest}`);
 });
 
-const take = async (way = 'file') => { await s.press(`[data-keep="ask-${way}"]`); await s.press('[data-keep="yes"]'); };
 test('on import the queue is one line: the one of the file or the own one, and a file without one says nothing', async () => {
   await openWith('plan', { queue: THREE, own: ['pink-land'] });
   await s.bring(s.file(saveOf({ 'device/pink-land': entry(true, 9), queue: entry('pink-land/ratchi', 9) })));
@@ -484,7 +664,7 @@ test('when nothing can be saved, a window says so at the first one in the queue,
   assert.equal((await seats())[0], 'pink-land/meowtchi');
 });
 
-test('the page Plan and its windows fit from 320 wide up, can be read in both looks, and have buttons that are big enough', async () => {
+test('the page Plan and all its windows fit from 320 wide up, can be read in both looks, and have buttons that are big enough', async () => {
   const LONG = 'orange-tropics/tropical-potsunentchi white-glacier/tropical-potsunentchi neon-planets/kuromametchi orange-tropics/tropical-meowtchi pink-land/chodracotchi';
   for (const width of [320, 360, 390, 768, 1200]) {
     await s.browser.size(width, 800);
@@ -502,6 +682,28 @@ test('the page Plan and its windows fit from 320 wide up, can be read in both lo
       assert.deepEqual(wrong, [], `${width}`);
     }
   }
+  // The windows, the narrowest first.
+  const LEAVES = '(() => { const w = document.querySelector("dialog"); const box = w.getBoundingClientRect(); return [w.scrollWidth > w.clientWidth, box.left < 0 || box.right > innerWidth, ...[...w.querySelectorAll("button, a, p, h2, span")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && (b.left < box.left - 1 || b.right > box.right + 1); }).map((e) => e.innerText)]; })()';
+  for (const width of [320, 390]) {
+    await s.browser.size(width, 700);
+    for (const [name, own, queue, ask] of [
+      ['no device', [], '', 'PLAN.press("tropical-potsunentchi", CHARACTERS.get("tropical-potsunentchi").on)'],
+      ['none that fits', ['pink-land'], '', 'PLAN.press("tropical-potsunentchi", CHARACTERS.get("tropical-potsunentchi").on)'],
+      ['a newcomer', ['pink-land'], '', 'PLAN.press("shyontchi", CHARACTERS.get("shyontchi").on)'],
+      ['the devices', ['orange-tropics', 'white-glacier'], '', 'PLAN.press("tropical-potsunentchi", CHARACTERS.get("tropical-potsunentchi").on)'],
+      ['full', ['pink-land'], FIVE, 'PLAN.press("chodracotchi", CHARACTERS.get("chodracotchi").on)'],
+      ['a plus', ['pink-land', 'orange-tropics', 'white-glacier', 'neon-planets'], '', 'document.querySelector(".free button").click()'],
+    ]) {
+      await openWith(name === 'a plus' ? 'plan' : 'all-fields', { queue, own });
+      await run(`${ask}; 0`);
+      assert.ok(await window(), name);
+      assert.deepEqual(await run(LEAVES), [false, false], `${width} ${name}`);
+    }
+    await openWith('orange-tropics');
+    await hold('a[href="#orange-tropics/tropical-meowtchi"]');
+    assert.match(await window(), /^Do you have Orange Tropics/);
+    assert.deepEqual(await run(LEAVES), [false, false], `${width}`);
+  }
   // In the table of an import the long names stay inside their boxes.
   await s.browser.size(320, 700);
   await openWith('plan', { queue: LONG });
@@ -511,10 +713,12 @@ test('the page Plan and its windows fit from 320 wide up, can be read in both lo
   await s.press('dialog [data-keep="ask-app"]');
   await s.press('dialog [data-keep="yes"]');
   const LIGHT = (rgb) => { const [r, g, b] = rgb.match(/[\d.]+/g).map((n) => { const c = n / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  await openWith('plan', { queue: THREE, own: ['pink-land'] });
+  await run('document.querySelector(".seat:nth-child(2) .dots").click()');
   for (const look of ['light', 'dark']) {
     await run(`setLook('${look}')`);
     await new Promise((r) => setTimeout(r, 400));
-    const colours = await run(`['.seat a > span', '.seat b', '.stage-steps li', '.stage-steps small', '.stage-steps h3', '.plan > .hint', '#queue .button'].map((q) => {
+    const colours = await run(`['.seat a > span', '.seat b', '.seat.in-use b', '.seat.in-use a > span:last-child', '.whose', '.stage-steps li', '.stage-steps small', '.stage-steps h3', '.plan > .hint', '#queue .button'].map((q) => {
       const e = document.querySelector(q);
       let back = e; while (back && /, 0\\)$|^transparent$/.test(getComputedStyle(back).backgroundColor)) back = back.parentElement;
       return [q, getComputedStyle(e).color, getComputedStyle(back ?? document.body).backgroundColor];
