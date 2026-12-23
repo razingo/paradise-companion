@@ -20,13 +20,16 @@ function face({ name, picture }, asleep = false) {
 // A character on the picture of a field or planet. At night it sleeps there, in one of the three ways that have a picture of their
 // own, see scripts/make-pictures.mjs.
 const ASLEEP = ['lies', 'away', 'sits'];
+const otherPicture = (picture, way) => picture?.replace('-front.', `-${way}.`);
+// What a kid needs for this part of the day.
+const picturesOfKid = ({ picture }) => (picture ? (SKY.isNight() ? [...ASLEEP.map((way) => otherPicture(picture, way)), 'zzz.webp'] : [picture]) : []);
 const ZZZ = '<path d="M3 13h8l-8 9h8M13 3h8l-8 9h8" fill="none" stroke="#1c2150" stroke-width="6" stroke-linejoin="round"/><path d="M3 13h8l-8 9h8M13 3h8l-8 9h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>';
 function resident({ name, picture }) {
   const [way] = anyOf(ASLEEP, 1);
   const inside = SKY.isNight()
-    ? `${face({ name, picture: picture.replace('-front.', `-${way}.`) }, true)}<i class="zzz">${TAMA.drawn ? sign(ZZZ) : '<img src="images/zzz.webp" alt="">'}</i>`
+    ? `${face({ name, picture: otherPicture(picture, way) }, true)}<i class="zzz">${TAMA.drawn ? sign(ZZZ) : '<img src="images/zzz.webp" alt="">'}</i>`
     : face({ name, picture });
-  return `<span class="resident${SKY.isNight() ? ' asleep' : ''}" data-name="${safe(name)}" data-picture="${safe(picture)}">${inside}</span>`;
+  return `<span class="resident${SKY.isNight() ? ' asleep' : ''}" data-name="${safe(name)}" data-picture="${safe(picture ?? '')}">${inside}</span>`;
 }
 
 // Drawn where a picture is missing: a small creature, always the same one for the same name.
@@ -1176,13 +1179,17 @@ noteZoom();
 // The button All fields: a field fades in, its kid jumps up from the bottom, stays a moment and walks out to the right. The next
 // field comes only when the kid is out of sight. All of it rests while nobody sees the button.
 let playing = 0;
-async function playFields() {
+async function playFields(first = null) {
   playing += 1;
-  const turn = playing;
+  const mine = playing;
+  // Another call has begun since, and this one touches nothing any more.
+  const over = () => mine !== playing;
   const tile = document.querySelector('.everyone');
   if (!tile) return;
   const walker = tile.querySelector('.walker');
   const order = anyOf(lands, lands.length);
+  if (first) order.unshift(...order.splice(order.indexOf(first), 1));
+  walker.dataset.night = SKY.isNight();
   const put = (ground, { f }) => { ground.innerHTML = scene(f.name); };
   let [now, after] = tile.querySelectorAll('.ground');
   // It can have been moving until now.
@@ -1201,9 +1208,10 @@ async function playFields() {
   const loaded = (box) => Promise.all([...box.querySelectorAll('img')].map((i) => i.decode?.().catch(() => {})));
   // Waits until somebody can see the button. False when the page is gone.
   const seen = async () => {
-    while (turn === playing) {
+    while (!over()) {
       const box = tile.getBoundingClientRect();
-      if (!document.hidden && box.width && box.bottom > 0 && box.top < innerHeight) return true;
+      // At night no new walk begins, also when the pictures of the night have not come yet.
+      if (!SKY.isNight() && !document.hidden && box.width && box.bottom > 0 && box.top < innerHeight) return true;
       await pause(400);
     }
     return false;
@@ -1215,21 +1223,25 @@ async function playFields() {
     if (i) {
       put(after, land);
       await loaded(after);
+      if (over()) return;
       after.classList.add('in');
       now.classList.remove('in');
       [now, after] = [after, now];
     }
     await pause(2000);
+    if (over()) return;
     // The two steps to the side lie over it, unseen until it goes.
     const { kid } = land.f;
-    const steps = TAMA.drawn ? '' : [1, 2].map((n) => `<img class="pace" src="images/${encodeURIComponent(kid.picture.replace('-front.', `-step-${n}.`))}" alt="">`).join('');
+    const steps = TAMA.drawn || !kid.picture ? '' : [1, 2].map((n) => `<img class="pace" src="images/${encodeURIComponent(otherPicture(kid.picture, `step-${n}`))}" alt="">`).join('');
     walker.innerHTML = face(kid) + steps;
     await loaded(walker);
     if (!(await seen())) return;
     const lean = between(2, 5) * either();
     walker.classList.add('there');
     await move([at(0, 110), { ...at(0, -between(4, 8)), offset: 0.6, easing: 'ease-in' }, { ...at(0, 3), offset: 0.85 }, at(0, 0)], 750, 'cubic-bezier(.2, .7, .4, 1)');
+    if (over()) return;
     await move([at(0, 0), at(0, -5, lean), at(0, 0), at(0, -4, -lean), at(0, 0)], between(2100, 2700), 'ease-in-out');
+    if (over()) return;
     const way = tile.clientWidth - walker.offsetLeft + 12;
     const time = Math.min(3000, way * 8);
     const paces = 2 * Math.max(3, Math.round(way / 34));
@@ -1242,7 +1254,7 @@ async function playFields() {
       // Without pictures of the steps it hops along.
       await move(Array.from({ length: paces + 1 }, (_, n) => at((way * n) / paces, n % 2 ? -6 : 0, n % 2 ? 5 : 0)), time);
     }
-    if (turn !== playing) return;
+    if (over()) return;
     walker.classList.remove('there');
   }
 }
@@ -1266,30 +1278,45 @@ document.addEventListener('load', ({ target }) => {
   if (!still.matches) target.animate?.([{ opacity: 0.25 }, { opacity: getComputedStyle(target).opacity }], { duration: 380, easing: 'ease-out' });
 }, true);
 
-// The sky moves on while a page is open: the new one takes the place of the old one as soon as it is there, and at the borders of the
-// night the characters fall asleep or wake up. A device that slept looks again when somebody comes back to the page.
-let skyNow = SKY.look();
+// The sky moves on while a page is open, and at the borders of the night the characters fall asleep or wake up. What is there stays
+// until the pictures of the new have come. Without internet it is tried again, see below.
+const swapping = new WeakSet();
+async function swap(old, names, change) {
+  if (swapping.has(old)) return;
+  swapping.add(old);
+  const look = SKY.look();
+  const come = (name) => new Promise((yes, no) => { const i = new Image(); i.onload = yes; i.onerror = no; i.src = `images/${encodeURIComponent(name)}`; });
+  try {
+    await Promise.all(names.map(come));
+    if (old.isConnected && look === SKY.look()) change();
+  } catch { /* Next time. */ } finally { swapping.delete(old); }
+}
 function turnSky() {
-  const [before, look] = [skyNow, SKY.look()];
-  if (look === before) return;
-  skyNow = look;
-  if (!TAMA.drawn) {
-    for (const old of document.querySelectorAll('#page img.scene')) {
-      const next = new Image();
-      next.onload = () => { old.src = next.src; };
-      next.src = `images/${scenePicture(old.dataset.place)}`;
-    }
+  const night = SKY.isNight();
+  for (const old of document.querySelectorAll('#page .walker')) {
+    if (old.dataset.night === String(night)) continue;
+    // One field for the night, the one that is there.
+    const land = lands.find((l) => l.f.name === old.parentElement.querySelector('.ground.in [data-place]')?.dataset.place) ?? lands[0];
+    swap(old, TAMA.drawn ? [] : [scenePicture(land.f.name), ...picturesOfKid(land.f.kid)], () => { playFields(land); soften(); });
   }
-  if (before.startsWith('night') === look.startsWith('night')) return;
+  for (const old of document.querySelectorAll('#page img.scene')) {
+    const name = scenePicture(old.dataset.place);
+    if (!old.closest('.everyone') && old.getAttribute('src') !== `images/${name}`) swap(old, [name], () => { old.src = `images/${name}`; });
+  }
   for (const old of document.querySelectorAll('#page .resident')) {
+    if (old.closest('.walker') || old.matches('.asleep') === night) continue;
     const { name, picture } = old.dataset;
-    old.insertAdjacentHTML('afterend', resident({ name, picture }));
-    const next = old.nextElementSibling;
-    old.remove();
-    liven(next);
+    const next = document.createElement('template');
+    next.innerHTML = resident({ name, picture });
+    // A drawing has no picture to wait for.
+    const names = old.querySelector('img.face') ? [...next.content.querySelectorAll('img')].map((i) => decodeURIComponent(i.getAttribute('src').slice('images/'.length))) : [];
+    swap(old, names, () => {
+      const fresh = next.content.firstChild;
+      old.replaceWith(fresh);
+      liven(fresh);
+      soften();
+    });
   }
-  playFields();
-  soften();
 }
 // Not longer than a minute at a time, as somebody can set the clock.
 function waitForSky() {
@@ -1298,6 +1325,7 @@ function waitForSky() {
 waitForSky();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) turnSky(); });
 addEventListener('pageshow', turnSky);
+addEventListener('online', turnSky);
 
 // The pictures somebody will probably need next, one after the other while nothing else is going on. Not when the device asks to
 // save data, and not for a page opened as a file.
@@ -1310,7 +1338,7 @@ async function fetchAhead(address) {
   if (TAMA.drawn || !location.protocol.startsWith('http') || line?.saveData || /2g/.test(line?.effectiveType ?? '')) return;
   if (document.readyState !== 'complete') await new Promise((yes) => { addEventListener('load', yes, { once: true }); });
   await queue;
-  const ofField = (f) => [scenePicture(f.name), f.kid.picture, ...(SKY.isNight() ? ASLEEP.map((way) => f.kid.picture.replace('-front.', `-${way}.`)) : []), ...f.groups.flatMap((g) => [g.young.picture, ...g.adults.map((a) => a.picture)])];
+  const ofField = (f) => [scenePicture(f.name), f.kid.picture, ...picturesOfKid(f.kid), ...f.groups.flatMap((g) => [g.young.picture, ...g.adults.map((a) => a.picture)])];
   const base = baseOf(address);
   let fields = TAMA.versions.find((v) => v.id === base)?.fields ?? lands.filter((l) => base === `field/${placeId(l.f.name)}`).map((l) => l.f);
   // From the welcome page it goes on with the devices somebody has.

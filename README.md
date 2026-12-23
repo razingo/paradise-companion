@@ -30,7 +30,7 @@ The code is under the MIT licence, see `LICENSE`. The letters are Press Start 2P
 
 You need Node.js 22 or later. There is nothing to install.
 
-- `npm run import` reads the saved wiki copies again and writes `data.js`. It does not change the pictures, nor the events in `events.js`, which are written by hand.
+- `npm run import` reads the saved wiki copies again and writes `data.js`. A new character also needs its sprites in `source/sprites.json` and new pictures, or the app draws it. The import names everyone without sprites. It does not change the pictures, nor the events in `events.js`, which are written by hand.
 - `npm run import -- --fetch` gets new copies from the wiki first.
 - `source/places.json` lists every character on every version. What people mark is saved under these names, so the import stops when one is missing or not in the list. Add a new one at the end. Move one that the wiki has taken out to `gone`. When the wiki has only renamed it, leave the list as it is and add a line with the new name and then the old one to `source/same-as.json`, such as `"newtchi": "oldtchi"`.
 - `source/my-lab.json` names the planet and the young form of each new character of My Lab. The import stops when one of them is missing on the wiki, or when the wiki has one that is not in the file.

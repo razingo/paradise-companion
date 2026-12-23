@@ -55,7 +55,7 @@ export function pictureReport(data, files) {
   });
   const words = (list) => list.join(', ') || 'none';
   const missing = files && `Missing in images: ${words(picturesOf(all).filter((n) => !files.includes(n)))}.`;
-  return `Characters without a picture on the wiki: ${words([...none])}. ${missing ?? 'There is no images folder, so the app shows drawings.'}`;
+  return `Characters without sprites in source/sprites.json: ${words([...none])}. ${missing ?? 'There is no images folder, so the app shows drawings.'}`;
 }
 
 // Names the first picture that is not the wiki's placeholder. The files themselves are not part of the source.
@@ -114,9 +114,12 @@ export function readAll({ list, article, items, search }) {
 
 // The characters have the pictures of the toy, see scripts/make-pictures.mjs. A young form has one for each field it lives in.
 const youngPicture = ({ id }, field) => `${id}-${field.replace(/ (Field|Planet)$/, '').toLowerCase().replaceAll(' ', '-')}-front.webp`;
-function toyPictures({ versions, myLab, ...rest }) {
-  const front = (c) => c && { ...c, picture: `${c.id}-front.webp` };
-  const young = (y, field) => ({ ...y, picture: youngPicture(y, field) });
+export function toyPictures({ versions, myLab, ...rest }) {
+  const { characters } = readSource('sprites');
+  // Null for somebody new without sprites. The app draws them then.
+  const known = (picture) => (characters[picture.replace('-front.webp', '')] ? picture : null);
+  const front = (c) => c && { ...c, picture: known(`${c.id}-front.webp`) };
+  const young = (y, field) => ({ ...y, picture: known(youngPicture(y, field)) });
   return {
     versions: versions.map((v) => ({
       ...v,

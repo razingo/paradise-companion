@@ -1,9 +1,9 @@
 // npm run site: puts the files of the website into the folder site, and nothing else.
 // With --drawn it leaves out the pictures, and the app shows drawings of its own.
 import { createHash } from 'node:crypto';
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { picturesOf } from './import.mjs';
+import { picturesOf, placePicture } from './import.mjs';
 
 const root = new URL('../', import.meta.url);
 const site = new URL('site/', root);
@@ -17,13 +17,28 @@ async function pictureNames() {
   return [...names];
 }
 
+// The start page of 1.8.0 can still turn up for a moment after the upload, or be open somewhere. It finds its scripts, its style, its
+// letters and its pictures in the folder before, without a start page of its own. The next version takes the folder away.
+const before = new URL('before/', root);
+async function picturesBefore() {
+  globalThis.window = {};
+  await import(new URL('data.js', before));
+  const { versions, myLab } = window.TAMA;
+  const names = new Set([...versions.flatMap((v) => v.fields.map((f) => f.name)), myLab.name].map(placePicture));
+  JSON.stringify(window.TAMA, (key, value) => {
+    if (key === 'picture' && value) names.add(value);
+    return value;
+  });
+  return [...names];
+}
+
 rmSync(site, { recursive: true, force: true });
 const options = process.argv.slice(2);
 const unknown = options.filter((o) => o !== '--drawn');
 if (unknown.length) throw new Error(`I do not know the option ${unknown.join(', ')}`);
 const drawn = options.includes('--drawn');
 
-const pictures = drawn ? [] : await pictureNames();
+const pictures = drawn ? [] : [...new Set([...await pictureNames(), ...(existsSync(before) ? await picturesBefore() : [])])];
 const missing = pictures.filter((name) => !existsSync(new URL(`images/${name}`, root)));
 if (missing.length) throw new Error(`Missing in images: ${missing.join(', ')}`);
 
@@ -54,6 +69,10 @@ for (const tag of ['script', 'style']) change(`${tag}-src 'self'`, () => `${tag}
 writeFileSync(new URL('index.html', site), start);
 // The letters, each with its licence.
 cpSync(new URL('fonts/', root), new URL('fonts/', site), { recursive: true });
+if (existsSync(before)) {
+  cpSync(before, site, { recursive: true, filter: (file) => !file.endsWith('index.html') });
+  if (drawn) appendFileSync(new URL('data.js', site), 'window.TAMA.drawn = true;\n');
+}
 if (!drawn) mkdirSync(new URL('images/', site));
 for (const name of pictures) copyFileSync(new URL(`images/${name}`, root), new URL(`images/${name}`, site));
 console.log(`The website is in ${fileURLToPath(site)}, ${drawn ? 'with drawings only' : `with ${pictures.length} pictures`}.`);

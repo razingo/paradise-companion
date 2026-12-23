@@ -87,6 +87,59 @@ test('an open page falls asleep at 19 and wakes up at 6, without being opened ag
   }
 });
 
+test('the card All fields sleeps from 19 on, whatever its kid was doing', { skip: pictures }, async () => {
+  const seconds = [59, 57, 55, 51];
+  const seen = await Promise.all(seconds.map(async (second) => {
+    const own = await openBrowser();
+    try {
+      await own.clock(`2026-12-20T18:59:${second}`);
+      await own.size(1200, 800);
+      await own.open(page);
+      return await own.run(`(async () => {
+        const tile = document.querySelector('.everyone'); const walker = tile.querySelector('.walker'); const seen = new Set();
+        // From two seconds after 19 on, for as long as a whole walk takes.
+        for (let n = 0; n < 300; n += 1) {
+          await new Promise((r) => setTimeout(r, 100));
+          const now = new Date();
+          if (now.getHours() < 19 || now.getSeconds() < 2 && !now.getMinutes()) continue;
+          if (now.getSeconds() > 12) break;
+          const [w, t] = [walker, tile].map((e) => e.getBoundingClientRect());
+          const place = tile.querySelector('.ground.in [data-place]').dataset.place;
+          seen.add([Boolean(walker.querySelector('.asleep')) && walker.matches('.there'), w.left >= t.left && w.right <= t.right,
+            lands.find((l) => l.f.name === place).f.kid.name === walker.querySelector('.face').dataset.name, tile.querySelector('.ground.in img').src.includes('-night')].join());
+        }
+        return [...seen];
+      })()`);
+    } finally { await own.close(); }
+  }));
+  seen.forEach((r, i) => assert.deepEqual(r, ['true,true,true,true'], `18:59:${seconds[i]}`));
+});
+
+test('without internet at 19 the page stays as it is, and falls asleep once the internet is back', { skip: pictures }, async () => {
+  await when('2026-12-20T18:59:58', '#field/land-field', async () => {
+    const look = () => browser.run('[document.querySelectorAll("#page .resident img.face").length, document.querySelectorAll("#page .resident svg.face").length, document.querySelectorAll("#page .asleep").length, document.querySelector(".field img.scene").src.includes("-night")]');
+    await browser.send('Network.enable');
+    try {
+      await browser.send('Network.setBlockedURLs', { urls: ['*.webp'] });
+      await browser.run('new Promise((r) => setTimeout(r, 3500))');
+      assert.equal(await browser.run('SKY.isNight()'), true);
+      assert.deepEqual(await look(), [1, 0, 0, false]);
+    } finally { await browser.send('Network.setBlockedURLs', { urls: [] }); }
+    await browser.run('dispatchEvent(new Event("online")); new Promise((r) => setTimeout(r, 500))');
+    assert.deepEqual(await look(), [1, 0, 1, true]);
+  });
+});
+
+test('without pictures everybody has open eyes by day', async () => {
+  const drawn = await browser.onEveryPage('addEventListener("DOMContentLoaded", () => {}); Object.defineProperty(window, "TAMA", { get() { return this.tama; }, set(v) { v.drawn = true; this.tama = v; } });');
+  try {
+    await browser.open(`${page}#pink-land/chart/all`);
+    const eyes = await browser.run('[...document.querySelectorAll("svg.face")].map((f) => f.innerHTML.includes("q4 3 8 0"))');
+    assert.ok(eyes.length > 50);
+    assert.deepEqual(eyes.filter(Boolean), []);
+  } finally { await drawn(); }
+});
+
 test('the kid of All fields walks by day with two steps, and sleeps on one field at night', { skip: pictures }, async () => {
   await browser.size(1200);
   const watch = `new Promise((yes) => {

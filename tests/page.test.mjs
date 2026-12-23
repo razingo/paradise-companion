@@ -309,6 +309,38 @@ test('the welcome page shows another field each time, and three of its character
   assert.equal(await browser.run('document.querySelectorAll(".crowd .face").length'), 3);
 });
 
+test('no name breaks in the headline of a life, nor on its cards, also on a narrow phone', async () => {
+  await browser.send('Emulation.setScrollbarsHidden', { hidden: true });
+  try {
+    for (const width of [320, 340, 359, 360, 390, 700, 719, 820, 1100, 1120, 1200]) {
+      await browser.size(width);
+      await browser.open(`${page}#pink-land/mametchi`);
+      const broken = await browser.run(`(() => {
+        const names = [...new Set(TAMA.versions.flatMap((v) => v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults.map((a) => a.name)))))];
+        const lines = (e, word) => { const t = e.firstChild; const at = t.data.lastIndexOf(word); const r = document.createRange(); r.setStart(t, at); r.setEnd(t, at + word.length); return new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size; };
+        const out = [];
+        for (const e of [document.querySelector('.top h1'), document.querySelector('#part-3 .name')]) {
+          for (const name of names) {
+            e.textContent = (e.matches('h1') ? 'The life of ' : '') + name;
+            for (const word of name.split(/[ -]/)) if (lines(e, word) > 1) out.push(e.tagName + ' ' + name);
+          }
+        }
+        return [names.length, out];
+      })()`);
+      assert.ok(broken[0] > 100);
+      assert.deepEqual(broken[1], [], String(width));
+    }
+  } finally { await browser.send('Emulation.setScrollbarsHidden', { hidden: false }); }
+  // On a computer the bar for scrolling takes some of the room.
+  for (const width of [700, 720, 739, 740]) {
+    await browser.size(width);
+    await browser.open(`${page}#my-lab`);
+    const [lines, words] = await browser.run(`(() => { const h = document.querySelector('.top h1'); const r = document.createRange(); r.selectNodeContents(h); return [new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size, h.innerText.split(' ').length]; })()`);
+    assert.ok(lines < words, `${lines} lines at ${width}`);
+  }
+  await browser.size(1200);
+});
+
 test('headlines have the letters of the toy, and everything else another font, also opened from the folder', async () => {
   await browser.open(`${page}#pink-land`);
   const used = await browser.run(`document.fonts.ready.then(() => {

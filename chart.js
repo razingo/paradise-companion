@@ -65,7 +65,7 @@ function special(v, base) {
   const names = youngs.map((y) => y.name.replace(/ Young$/, ''));
   const known = /^Connect an? .+ version with two different versions during the Young Stage$/.test(adult.get[0]);
   const how = known ? `Connect with two different versions while it is ${names.slice(0, -1).join(', ')} or ${names[names.length - 1]} Young` : adult.get.join('. ');
-  return `<div class="special"><div class="from">${youngs.map(face).join('')}</div><div class="how"><span class="amount" aria-hidden="true">${TOYS}<b>2</b></span><p>${orGap(how)}</p></div>
+  return `<div class="special"><div class="from">${youngs.map((y) => face(y)).join('')}</div><div class="how"><span class="amount" aria-hidden="true">${TOYS}<b>2</b></span><p>${orGap(how)}</p></div>
     <a class="adult" href="#${base}/${adult.id}" ${holds(adult, [v.id])}>${marked(adult, mark(adult.role))}${longName(adult.name)}<span class="tag">special</span></a></div>`;
 }
 

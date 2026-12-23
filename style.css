@@ -97,7 +97,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .corner { position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 3; display: flex; justify-content: flex-end; height: 0; margin: -8px 0 8px; }
 .corner .lamp { flex: none; }
 .hello { position: relative; overflow: hidden; margin: -16px -16px 0; padding: max(26px, calc(env(safe-area-inset-top) + 10px)) 24px 22px; min-height: 156px; background: linear-gradient(110deg, var(--shell) 40%, var(--light)); color: var(--on); border-bottom: 5px solid var(--cap); border-radius: 0 0 30px 30px; }
-/* Only the name of the app has the pixels of the toy's screen: they are hard to read in small words. */
+/* The name of the app. */
 .hello h1 { font-family: "Start Cut", "Cubic 11", system-ui, sans-serif; font-size: 24px; line-height: 1; max-width: calc(100% - 52px); }
 /* The crowd stands to the right of the words, before its field, which fades out below them. */
 .hello p { max-width: min(32em, calc(100% - 356px)); margin-top: 10px; font-size: 16px; }
@@ -739,6 +739,11 @@ img.face.coming { background: radial-gradient(circle, var(--edge) 48%, transpare
 @media (max-width: 699px) { .field .resident { width: 100px; height: 100px; right: 4px; bottom: 52px; } .field { height: 164px; } }
 /* A name of two lines leaves less room for the kid. */
 @media (max-width: 449px), (min-width: 700px) and (max-width: 899px) { .land .resident { width: 64px; height: 64px; } }
+/* The long names of a life do not fit there in the letters of the headlines. */
+@media (max-width: 359px) { .top .back ~ h1 { font-family: "Cubic 11", system-ui, sans-serif; } }
+/* Where the parts have just come side by side, long words need the last bit of room. */
+@media (min-width: 700px) and (max-width: 739px) { .top { gap: 4px; } .top .jumps { gap: 4px; } .top .jumps .button { padding: 4px 8px; } }
+@media (min-width: 1100px) and (max-width: 1139px) { .steps { gap: 8px; } .who { gap: 2px; } }
 @media (max-width: 359px) { .places .button { padding: 4px 2px; font-size: 12px; } .field .some { white-space: normal; text-align: center; line-height: 1.2; } }
 @media (max-width: 389px) { .jumps .tab + .tab { margin-left: -3px; } }
 @media (max-width: 389px) { .early { padding: 10px 4px; gap: 4px; } .early .name { padding: 2px; } .takes { margin: 0 2px; padding: 4px 1px; } }
