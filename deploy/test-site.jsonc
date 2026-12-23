@@ -1,0 +1,8 @@
+// The upload of a branch to the test site. It has a project of its own at Cloudflare, so nothing of it reaches the website.
+{
+  "name": "paradise-companion-try",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "../version/site", "not_found_handling": "none" }
+}

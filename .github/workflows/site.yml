@@ -5,11 +5,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      try_old_address:
-        description: For a try only. The page for the old address stands at the start, the app in app. Run it again without the tick afterwards.
-        type: boolean
-        default: false
 
 permissions: {}
 
@@ -56,11 +51,10 @@ jobs:
       - name: Make the website
         env:
           PICTURES: ${{ vars.PICTURES }}
-          TRY: ${{ inputs.try_old_address && '--try-old-address' || '' }}
         run: |
           case "$PICTURES" in
-            on) npm run site -- $TRY ;;
-            off) npm run site -- --drawn $TRY ;;
+            on) npm run site ;;
+            off) npm run site -- --drawn ;;
             *) echo "Set the variable PICTURES to on or off."; exit 1 ;;
           esac
       - run: npm ci --ignore-scripts --prefix deploy

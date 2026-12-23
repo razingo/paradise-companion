@@ -38,4 +38,4 @@ You need Node.js 22 or later. There is nothing to install.
 - `npm run site -- --try-old-address` puts the page for the old address at the start and the app into the folder `app`, to try the move on a phone.
 - `npm run site -- --drawn` makes the website without the pictures, with drawings only.
 
-Every merge into main runs the tests and then puts the site online at Cloudflare, with the tool in `deploy`. `_headers` holds the rules that go along with every file. The page at the old address lies in `old-address`. Its workflow, Old address, only starts by hand.
+Every merge into main runs the tests and then puts the site online at Cloudflare, with the tool in `deploy`. `_headers` holds the rules that go along with every file. The page at the old address lies in `old-address`. Its workflow, Old address, only starts by hand. So does Test site: it puts a branch online at trypc.mk-compute.com, to try it on a phone before the merge.

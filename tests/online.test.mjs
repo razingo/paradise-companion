@@ -46,9 +46,28 @@ test('the website goes to Cloudflare only, after the tests, from main, with the 
   assert.match(online.split('\n      - ').at(-1), /secrets\.CLOUDFLARE_API_TOKEN[\s\S]+wrangler deploy/);
 });
 
-test('the page of the old address comes along only for a try that somebody starts by hand', () => {
-  assert.match(site(), /workflow_dispatch:\n {4}inputs:\n {6}try_old_address:\n[\s\S]*?type: boolean\n {8}default: false\n/);
-  assert.match(site(), /TRY: \$\{\{ inputs\.try_old_address && '--try-old-address' \|\| '' \}\}/);
+test('the website itself is never put online for a try', () => {
+  assert.match(site(), /\n {2}workflow_dispatch:\n\n/);
+  assert.doesNotMatch(site(), /inputs|--try/);
+});
+
+test('the test site has a project of its own at Cloudflare, and nothing of a branch says where it goes', () => {
+  const settings = (name) => JSON.parse(read(name).replace(/^\s*\/\/.*$/gm, ''));
+  const real = settings('wrangler.jsonc');
+  assert.deepEqual(settings('deploy/test-site.jsonc'), { ...real, name: 'paradise-companion-try', assets: { ...real.assets, directory: '../version/site' } });
+  const text = read('.github/workflows/test-site.yml');
+  assert.match(text, /\non:\n {2}workflow_dispatch:\n {4}inputs:\n {6}branch:\n/);
+  assert.doesNotMatch(text, /\n {2}(push|pull_request|pull_request_target|schedule):/);
+  const online = part(text, 'online');
+  assert.match(online, /if: github\.ref == 'refs\/heads\/main'\n/);
+  assert.match(online, /permissions:\n {6}contents: read\n {4}[\w#]/);
+  assert.match(online, /ref: \$\{\{ inputs\.branch \}\}\n {10}path: version\n/);
+  // What somebody types must not get into a command.
+  for (const [, command] of online.matchAll(/run: (\|\n(?: {10}.*\n)+|.+)/g)) assert.doesNotMatch(command, /\$\{\{/);
+  // The keys for Cloudflare are given to the last step alone, and that one takes the tool and the settings of main.
+  const steps = online.split('\n      - ');
+  for (const name of ['API_TOKEN', 'ACCOUNT_ID']) assert.deepEqual(steps.flatMap((step, i) => (step.includes(`secrets.CLOUDFLARE_${name}`) ? [i] : [])), [steps.length - 1], name);
+  assert.match(steps.at(-1), /run: deploy\/node_modules\/\.bin\/wrangler deploy --config deploy\/test-site\.jsonc\n?$/);
 });
 
 test('the upload tool is the version of the lock file, and none of its packages runs a script of its own', () => {
