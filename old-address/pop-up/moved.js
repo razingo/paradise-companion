@@ -57,7 +57,7 @@ const isSave = (x) => isObject(x) && x.app === APP && x.format === 1 && isObject
 const step = (words, more = '') => `<li>${words}${more}</li>`;
 const open = (kind, apart) => `<a class="button ${kind}" href="${NEW}"${apart ? ' target="_blank" rel="noopener"' : ''}>Open the new address</a>`;
 const EXPORT = '<button class="button" type="button" data-do="export">Export Save</button>';
-const TOP = '<h1>Paradise Companion has moved</h1><p>New address: <b>paradise-companion.mk-compute.com</b></p>';
+const TOP = `<h1>Paradise Companion has moved</h1><p>New address: <a href="${NEW}" target="_blank" rel="noopener"><b>paradise-companion.mk-compute.com</b></a></p>`;
 const END = '<p class="ends">You can export here until 30 December 2026. After that this address only leads to the new one, and a save that is still here is deleted.</p>';
 
 function withSave() {
@@ -91,7 +91,7 @@ function show(inside) {
   part.shown = inside;
   part.innerHTML = inside;
   // Whoever opened a page of the app gets to the same one.
-  for (const a of part.querySelectorAll('a.button')) a.href = NEW + location.hash;
+  for (const a of part.querySelectorAll('a')) a.href = NEW + location.hash;
 }
 
 let save = null;

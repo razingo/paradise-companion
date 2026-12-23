@@ -70,6 +70,8 @@ for (const [name, device, withSave, words] of CASES) {
       assert.ok(await s.browser.run('[...document.querySelectorAll(".button")].every((b) => b.getBoundingClientRect().height >= 44)'));
     }
     assert.deepEqual(await s.browser.run('[...document.querySelectorAll("a.button")].map((a) => a.href)'), [`${NEW}#pink-land/meowtchi`]);
+    // The address on top is a link too, and opens apart, so that the steps stay in sight.
+    assert.deepEqual(await s.browser.run('[...document.querySelectorAll("h1 + p a")].map((a) => [a.innerText, a.href, a.target, a.rel])'), [['paradise-companion.mk-compute.com', `${NEW}#pink-land/meowtchi`, '_blank', 'noopener']]);
     assert.deepEqual(s.browser.errors, []);
   });
 }
