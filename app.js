@@ -1305,18 +1305,27 @@ function turnSky() {
     if (!old.closest('.everyone') && old.getAttribute('src') !== `images/${name}`) swap(old, [name], () => { old.src = `images/${name}`; });
   }
   for (const old of document.querySelectorAll('#page .resident')) {
-    if (old.closest('.walker') || old.matches('.asleep') === night) continue;
     const { name, picture } = old.dataset;
+    const drawing = old.querySelector('svg.face');
+    const turns = old.matches('.asleep') !== night;
+    // The kid of the card All fields turns with it, see above.
+    if (turns ? old.closest('.walker') : !drawing || !picture || TAMA.drawn) continue;
     const next = document.createElement('template');
     next.innerHTML = resident({ name, picture });
-    // A drawing has no picture to wait for.
-    const names = old.querySelector('img.face') ? [...next.content.querySelectorAll('img')].map((i) => decodeURIComponent(i.getAttribute('src').slice('images/'.length))) : [];
-    swap(old, names, () => {
+    // A drawing has no picture to wait for when it turns. After that it stays until its picture comes.
+    const names = turns && drawing ? [] : [...next.content.querySelectorAll('img')].map((i) => decodeURIComponent(i.getAttribute('src').slice('images/'.length)));
+    swap(turns ? old : drawing, names, () => {
       const fresh = next.content.firstChild;
       old.replaceWith(fresh);
       liven(fresh);
       soften();
     });
+  }
+  // The same for a field that is a drawing.
+  if (TAMA.drawn) return;
+  for (const old of document.querySelectorAll('#page svg.scene')) {
+    const { place } = old.dataset;
+    swap(old, [scenePicture(place)], () => { old.outerHTML = scene(place); soften(); });
   }
 }
 // Not longer than a minute at a time, as somebody can set the clock.

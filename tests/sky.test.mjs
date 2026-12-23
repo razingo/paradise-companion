@@ -125,30 +125,53 @@ test('the card All fields changes its sky with the other fields, also standing s
       await own.size(390, still ? 800 : 300);
       await own.open(page);
       if (!still) await own.run('scrollTo(0, document.body.scrollHeight)');
+      const field = 'document.querySelector(".everyone .ground.in [data-place]").dataset.place';
+      const first = await own.run(field);
       const skies = await own.run(`(async () => {
         await new Promise((r) => setTimeout(r, 5000));
         return ['.everyone .ground.in img.scene', '.places .field:not(.everyone) img.scene, .land:not(.everyone) img.scene'].map((q) => document.querySelector(q).getAttribute('src'));
       })()`);
+      assert.equal(await own.run(field), first, 'it stays with its field');
       for (const src of skies) assert.match(src, new RegExp(`-${after}(-clouds)?\\.webp$`), `${clock}, ${still ? 'standing still' : 'out of sight'}`);
     } finally { await own.close(); }
   }));
 });
 
-test('the card All fields turns to night only together with its kid', { skip: pictures }, async () => {
+// Fields and characters that became drawings, as without internet.
+const DRAW = `const drawField = (tile) => { const i = tile.querySelector('.ground.in img.scene, img.scene'); i.outerHTML = drawnScene(i.dataset.place); };
+  const drawKid = (box) => { const i = box.querySelector('img.face'); i.outerHTML = standIn(i.dataset.name, Boolean(i.closest('.asleep'))); };`;
+// From here on a picture that somebody waits for takes so long.
+const slowly = (ms) => `{ const Before = Image; window.Image = function () { const i = new Before(); let then; Object.defineProperty(i, 'onload', { set(f) { then = f; } }); i.addEventListener('load', () => setTimeout(() => then?.(), ${ms})); return i; }; }`;
+const STILL = { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] };
+async function alone(moment, still, work) {
   const own = await openBrowser();
   try {
-    await own.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-    await own.clock('2026-12-20T18:59:58');
+    if (still) await own.send('Emulation.setEmulatedMedia', STILL);
+    await own.clock(`2026-12-20T${moment}`);
     await own.size(1200, 800);
     await own.open(page);
-    await own.send('Network.enable');
-    // The sky of the night can come, the sleeping kid cannot.
-    await own.send('Network.setBlockedURLs', { urls: ['*-lies.webp', '*-away.webp', '*-sits.webp'] });
-    const look = '[SKY.isNight(), document.querySelector(".everyone .ground.in img.scene").src.includes("-night"), Boolean(document.querySelector(".walker .asleep")), document.querySelector(".land img.scene").src.includes("-night")]';
-    assert.deepEqual(await own.run(`new Promise((r) => setTimeout(r, 4000)).then(() => ${look})`), [true, false, false, true]);
-    await own.send('Network.setBlockedURLs', { urls: [] });
-    assert.deepEqual(await own.run(`dispatchEvent(new Event('online')); new Promise((r) => setTimeout(r, 1000)).then(() => ${look})`), [true, true, true, true]);
+    await work(own);
   } finally { await own.close(); }
+}
+
+test('the card All fields turns to night only together with its kid', { skip: pictures }, async () => {
+  // Only the sky of the night can come, then only the sleeping kid.
+  await Promise.all([[['*-lies.webp', '*-away.webp', '*-sits.webp'], [true, false]], [['*-night.webp', '*-night-clouds.webp'], [false, true]], [['*-night.webp', '*-night-clouds.webp'], [false, true], 'drawn']].map(async ([urls, others, drawn]) => {
+    const own = await openBrowser();
+    try {
+      await own.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+      await own.clock('2026-12-20T18:59:58');
+      await own.size(1200, 800);
+      await own.open(page);
+      await own.send('Network.enable');
+      await own.send('Network.setBlockedURLs', { urls });
+      if (drawn) await own.run(`{ ${DRAW} drawKid(document.querySelector('.walker')); }`);
+      const look = '[SKY.isNight(), ...[".everyone", ".land:not(.everyone)"].flatMap((q) => { const e = document.querySelector(q); return [e.querySelector(".ground.in img.scene, :scope > img.scene, .scene").src.includes("-night"), Boolean(e.querySelector(".asleep"))]; })]';
+      assert.deepEqual(await own.run(`new Promise((r) => setTimeout(r, 4000)).then(() => ${look})`), [true, false, false, ...others], `${urls[0]} ${drawn ?? ''}`);
+      await own.send('Network.setBlockedURLs', { urls: [] });
+      assert.deepEqual(await own.run(`dispatchEvent(new Event('online')); new Promise((r) => setTimeout(r, 1000)).then(() => ${look})`), [true, true, true, true, true], urls[0]);
+    } finally { await own.close(); }
+  }));
 });
 
 test('where the pictures never come, everybody falls asleep and wakes up all the same', async () => {
@@ -166,6 +189,68 @@ test('where the pictures never come, everybody falls asleep and wakes up all the
       assert.deepEqual([many, asleep ? awake : sleepers, kid], [true, 0, asleep], clock);
     } finally { await own.close(); }
   }));
+});
+
+test('drawings get their pictures back with the internet, by day and at night, and until then they stay as they are', { skip: pictures }, async () => {
+  await Promise.all(['12:00:00', '21:00:00'].map((moment) => alone(moment, true, async (own) => {
+    await own.send('Network.enable');
+    await own.send('Network.setBlockedURLs', { urls: ['*.webp'] });
+    // The field of the card with its kid, only the kid of one tile, only the field of another.
+    const tiles = 'const card = document.querySelector(".everyone"); const [one, two] = document.querySelectorAll(".land:not(.everyone)");';
+    await own.run(`{ ${DRAW} ${tiles} drawField(card); drawKid(card.querySelector('.walker')); drawKid(one); drawField(two); window.old = [...document.querySelectorAll('.lands svg.face, .lands svg.scene')]; window.place = card.querySelector('.ground.in .scene').dataset.place; }`);
+    await own.run('turnSky(); new Promise((r) => setTimeout(r, 1000))');
+    assert.deepEqual(await own.run('[old.length, old.filter((e) => e.isConnected).length]'), [4, 4], moment);
+    await own.send('Network.setBlockedURLs', { urls: [] });
+    const seen = await own.run(`dispatchEvent(new Event('online')); new Promise((r) => setTimeout(r, 1500)).then(() => { ${tiles} return {
+      drawings: document.querySelectorAll('.lands svg.face, .lands svg.scene').length, place: card.querySelector('.ground.in img.scene')?.dataset.place === place,
+      asleep: [card, one, two].map((e) => Boolean(e.querySelector('.asleep img.face'))), kids: document.querySelectorAll('.lands img.face').length === document.querySelectorAll('.lands .resident').length,
+      skies: [...document.querySelectorAll('.lands .ground.in img.scene, .land:not(.everyone) img.scene')].every((i) => i.src.includes(SKY.isNight() ? '-night' : '-day')) }; })`);
+    const night = moment === '21:00:00';
+    assert.deepEqual(seen, { drawings: 0, place: true, asleep: [night, night, night], kids: true, skies: true }, moment);
+    // Nothing is made anew once all is there.
+    assert.equal(await own.run(`(() => { const all = [...document.querySelectorAll('.lands .resident, .lands .scene')]; turnSky(); return new Promise((r) => setTimeout(r, 500)).then(() => all.every((e) => e.isConnected)); })()`), true);
+    // Somebody without a picture stays the same drawing.
+    assert.equal(await own.run(`{ ${DRAW} const box = document.querySelector('.land:not(.everyone) .resident'); box.dataset.picture = ''; drawKid(box); window.drawn = box.querySelector('svg.face'); } turnSky(); new Promise((r) => setTimeout(r, 500)).then(() => drawn.isConnected)`), true);
+  })));
+});
+
+test('a drawing that still waits for its picture falls asleep at 19 all the same', { skip: pictures }, () => alone('18:59:56', true, async (own) => {
+  await own.run(`{ ${DRAW} ${slowly(15000)} const card = document.querySelector('.everyone'); drawField(card); drawKid(card.querySelector('.walker')); drawKid(document.querySelector('.land:not(.everyone)')); turnSky(); }`);
+  assert.deepEqual(await own.run('new Promise((r) => setTimeout(r, 7000)).then(() => [SKY.isNight(), Boolean(document.querySelector(".walker .asleep")), Boolean(document.querySelector(".land:not(.everyone) .asleep"))])'), [true, true, true]);
+}));
+
+test('a picture that comes late never brings a field back that the card has left', { skip: pictures }, () => alone('12:00:00', false, async (own) => {
+  await own.run(`{ ${DRAW} ${slowly(11000)} drawField(document.querySelector('.everyone')); turnSky(); }`);
+  const shown = await own.run(`(async () => {
+    const seen = [];
+    for (let n = 0; n < 170; n += 1) {
+      const { place } = document.querySelector('.everyone .ground.in .scene').dataset;
+      if (seen.at(-1) !== place) seen.push(place);
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    return seen;
+  })()`);
+  assert.ok(shown.length > 1, shown.join());
+  assert.equal(new Set(shown).size, shown.length, shown.join());
+}));
+
+test('the website with drawings only asks for no picture when the sky turns', async () => {
+  const own = await openBrowser();
+  try {
+    await own.onEveryPage('Object.defineProperty(window, "TAMA", { get() { return this.tama; }, set(v) { v.drawn = true; this.tama = v; } });');
+    await own.clock('2026-12-20T18:59:58');
+    await own.open(page);
+    const seen = await own.run(`(async () => {
+      let asked = 0; const Before = Image; window.Image = function () { asked += 1; return new Before(); };
+      turnSky();
+      await new Promise((r) => setTimeout(r, 4000));
+      const all = [...document.querySelectorAll('#page .resident')];
+      turnSky();
+      await new Promise((r) => setTimeout(r, 300));
+      return [asked, all.filter((e) => !e.isConnected).length, document.querySelectorAll('#page img.scene, #page img.face').length, document.querySelectorAll('#page .resident:not(.asleep)').length];
+    })()`);
+    assert.deepEqual(seen, [0, 0, 0, 0]);
+  } finally { await own.close(); }
 });
 
 test('no walk begins on the card All fields at night, also while the pictures of the night cannot come', { skip: pictures }, async () => {
