@@ -28,7 +28,7 @@ const remove = (copy) => rmSync(copy, { recursive: true, force: true });
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 // Gives the files out as Cloudflare does: at the root of the address, with the headers that _headers names for each.
-async function serve(folder, slow = 0, withHeaders = true) {
+async function serve(folder, letters = null, withHeaders = true) {
   const failed = [];
   const rules = withHeaders ? headerRules(readFileSync(join(folder, '_headers'), 'utf8')) : [];
   const server = createServer((request, response) => {
@@ -40,7 +40,10 @@ async function serve(folder, slow = 0, withHeaders = true) {
       response.writeHead(404, headers).end();
     } else {
       const inside = readFileSync(file);
-      setTimeout(() => response.writeHead(200, { ...headers, 'content-type': types[extname(file)] }).end(inside), file.endsWith('.woff2') ? slow : 0);
+      const give = () => response.writeHead(200, { ...headers, 'content-type': types[extname(file)] }).end(inside);
+      // Letters can wait until the test lets them come.
+      if (letters && file.endsWith('.woff2')) letters.come.then(give);
+      else give();
     }
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -136,7 +139,7 @@ test('the page runs and loads nothing from elsewhere, and asks search engines to
   build(copy, '--drawn');
   // The rule of the page has to do on its own, as a copy opened from a folder has no other. Online the header stops everything once more.
   for (const withHeaders of [false, true]) {
-    const site = await serve(join(copy, 'site'), 0, withHeaders);
+    const site = await serve(join(copy, 'site'), null, withHeaders);
     try {
       await browser.open(site.url);
       const stopped = await browser.run(`(async () => {
@@ -178,24 +181,31 @@ test('letters that come late move nothing under somebody who reads, and otherwis
   let site;
   try {
     build(copy, '--drawn');
-    site = await serve(join(copy, 'site'), 400);
+    const letters = {};
+    site = await serve(join(copy, 'site'), letters);
     await browser.size(1200);
     for (const reads of [false, true]) {
+      let come;
+      letters.come = new Promise((r) => { come = r; });
       await browser.open('about:blank#x').catch(() => {});
       const known = await browser.onEveryPage('if (location.hash) sessionStorage.places = JSON.stringify({ "pink-land/chart/all": 700 });');
-      const r = await browser.openEarly(`${site.url}#pink-land/chart/all`, `(async () => {
-        const late = document.fonts.status === 'loading';
+      const late = await browser.openEarly(`${site.url}#pink-land/chart/all`, `(() => {
+        const late = document.body.offsetHeight > 0 && document.fonts.status === 'loading';
         if (${reads}) { dispatchEvent(new WheelEvent('wheel')); scrollTo(0, 300); }
+        return late;
+      })()`);
+      come();
+      const r = await browser.run(`(async () => {
         await document.fonts.ready;
         await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
         const top = (e) => Math.round(e.getBoundingClientRect().top);
         const level = new Set([...document.querySelectorAll('.plant')].map((p) => [...p.querySelectorAll('h2, .chart, .young, .foods h3, .meals')].map(top).join())).size;
-        return { late, level, place: scrollY, bar: document.documentElement.style.getPropertyValue('--bar') === document.querySelector('.top').offsetHeight + 'px' };
+        return { level, place: scrollY, bar: document.documentElement.style.getPropertyValue('--bar') === document.querySelector('.top').offsetHeight + 'px' };
       })()`);
       await known();
       if (reads) assert.ok(Math.abs(r.place - 300) < 60, `the page jumped to ${r.place}`);
       else assert.equal(r.place, 700);
-      assert.deepEqual([r.late, r.level, r.bar], [true, 1, true]);
+      assert.deepEqual([late, r.level, r.bar], [true, 1, true]);
     }
   } finally { site?.stop(); remove(copy); }
 });

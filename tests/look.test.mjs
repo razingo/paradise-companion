@@ -218,7 +218,10 @@ test('a page you go to pops up, the first one does not, and nothing has to wait 
   await browser.size(1200, 800);
   await browser.open(page);
   assert.equal((await pops()).many, 0);
-  // Every step of a walk through the app, each started while the one before still moves.
+  // Every step of a walk through the app, each started while the one before still moves. The browser holds each move at its start, so
+  // that none is over before the test looks.
+  await browser.send('Animation.enable');
+  await browser.send('Animation.setPlaybackRate', { playbackRate: 0 });
   for (const [to, address, what] of [['Pink Land', '#pink-land', '.card'], ['Growth chart', '#pink-land/chart/all', '.plant'], ['Sky', '#pink-land/chart/sky-field', '.plant'], ['Peacotchi', '#pink-land/peacotchi', '.step'],
     ['Home', '', '.version'], ['Land Field', '#field/land-field', '.card'], ['Gumax', '#field/land-field/gumax', '.step'], ['Back to Land Field', '#field/land-field', '.card']]) {
     await browser.click(to);
@@ -226,6 +229,8 @@ test('a page you go to pops up, the first one does not, and nothing has to wait 
     const r = await pops(what);
     assert.ok(r.many > 0 && r.longest <= 400, `${to}: ${JSON.stringify(r)}`);
   }
+  await browser.send('Animation.setPlaybackRate', { playbackRate: 1 });
+  await browser.send('Animation.disable');
   await browser.reload();
   assert.equal((await pops()).many, 0);
 });
