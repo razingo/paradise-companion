@@ -25,7 +25,8 @@ test('the page says what is stored, who delivers the site and how to remove ever
   assert.deepEqual(await s.browser.run('[...document.querySelectorAll("#page h2")].map((h) => h.innerText)'), ['Stored in your browser', 'Removing your data', 'Hosting', 'The old address', 'External links', 'Contact']);
   const words = await s.said('#page');
   for (const part of [
-    'no accounts, no advertising, no cookies and no tracking scripts. What you tick, enter or set is stored in your browser only.',
+    'To tell people from bots, Cloudflare can set the cookies __cf_bm and cf_clearance in your browser. The first one expires after 30 minutes without activity. Cloudflare can also add links to the page that only bots see.',
+    'no accounts, no advertising and no tracking scripts, and sets no cookies of its own. What you tick, enter or set is stored in your browser only.',
     'Remove my data, below, removes everything.',
     'Close other tabs with the app first. Remove my data, below, then deletes everything the app has stored in this browser: your save, the look and the technical notes.',
     'An entry you have taken back remains marked as removed, with the time.',

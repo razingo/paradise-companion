@@ -7,7 +7,7 @@ function privacyPage() {
   const p = (words) => `<p>${words}</p>`;
   const out = (address, words) => p(`<a href="${address}">${words}</a>`);
   return `${bar('Privacy')}<div class="privacy">
-    <p>Paradise Companion has no accounts, no advertising, no cookies and no tracking scripts. What you tick, enter or set is stored in your browser only.</p>
+    <p>Paradise Companion has no accounts, no advertising and no tracking scripts, and sets no cookies of its own. What you tick, enter or set is stored in your browser only.</p>
     ${part('Stored in your browser',
       p('Your birthday, your devices, your favourites, the characters you have raised and the selected look, each with the time of the last change. An entry you have taken back remains marked as removed, with the time. In addition: the date of the last Export Save, the information needed to undo an import, a save that could not be read, and technical notes such as your position on a page.'),
       p('The app does not transmit any of this. Delete my save, at the bottom of every page, removes what you ticked, entered and set. Remove my data, below, removes everything.'),
@@ -19,7 +19,7 @@ function privacyPage() {
         <li>For a save at the old address, delete the data of razingo.github.io in the settings of your browser. Until 30 December 2026 you can also delete it on the page there.</li>
       </ol><div class="row">${choice('remove', 'Remove my data')}</div>`)}
     ${part('Hosting',
-      p('This site is delivered by Cloudflare. For this purpose Cloudflare processes your IP address, the type of your browser and the files requested. The operator of this site can see usage statistics, such as the number of requests from each country. For requests that the security features of Cloudflare have blocked or flagged, the operator can also see the IP address, the country, the type of browser and the page requested, for up to 31 days.'),
+      p('This site is delivered by Cloudflare. For this purpose Cloudflare processes your IP address, the type of your browser and the files requested. To tell people from bots, Cloudflare can set the cookies __cf_bm and cf_clearance in your browser. The first one expires after 30 minutes without activity. Cloudflare can also add links to the page that only bots see. The operator of this site can see usage statistics, such as the number of requests from each country. For requests that the security features of Cloudflare have blocked or flagged, the operator can also see the IP address, the country, the type of browser and the page requested, for up to 31 days.'),
       out('https://www.cloudflare.com/privacypolicy/', 'Privacy policy of Cloudflare'))}
     ${part('The old address',
       p('The app was previously at razingo.github.io, which is delivered by GitHub. GitHub records the IP addresses of visitors there for security reasons. A save stored under the old address stays in your browser until you delete the data of that site in the settings of your browser, or until you open the old address after 30 December 2026, which deletes it. Until then you can export it or delete it on the page there.'),
