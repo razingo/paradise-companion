@@ -609,6 +609,11 @@ function importNow() {
       return;
     }
     try { sessionStorage.imported = visit; } catch { /* no storage */ }
+    // A first part from the file shows at once, like one that is chosen in the settings.
+    if (taken.get(VIEW) === 'file') {
+      delete places.way;
+      showWay();
+    }
     showKept();
     openWindow(`${outcome(`<p id="window-head"><b>Done.</b> ${custom ? 'The app now has what you ticked.' : 'The app is now the same as the save file.'}</p>`)}<div class="row">${trouble === 'newer' ? '' : choice('undo', 'Undo')}${choice('close', 'Close')}</div>`);
   });

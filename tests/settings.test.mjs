@@ -26,8 +26,9 @@ const anew = async (address = '') => {
   await s.browser.open(page + address);
   await s.browser.run('queue');
 };
+// The page that is still open notes nothing any more, also when the narrow window reaches it late.
 const firstVisit = async () => {
-  await s.browser.run('localStorage.removeItem("paradise-asked")');
+  await s.browser.run('firstVisit = false; localStorage.removeItem("paradise-asked")');
   await anew();
 };
 const withView = (value, entries = {}) => saveOf(entries, { settings: { view: entry(value, 5) } });
@@ -178,9 +179,13 @@ test('Your device stays too when nobody has chosen it, and a file with the other
   await take('custom');
   assert.deepEqual([await view(), await s.values(), await part(), await asks()], [undefined, { birthday: '01-14' }, DEVICE, true]);
   await s.press('[data-keep="close"]');
+  // It shows at once, also when somebody has used the other part before, and so does the way back.
+  await s.press('.switch [data-way="device"]');
   await s.bring(file);
   await take();
   assert.deepEqual([await view(), await part(), await asks()], ['place', PLACE, false]);
+  await s.press('[data-keep="undo"]');
+  assert.deepEqual([await view(), await part()], [undefined, DEVICE]);
 });
 
 test('a file that says Your device changes nothing about the first part, and has no line about it', async () => {
