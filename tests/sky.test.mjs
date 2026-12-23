@@ -151,6 +151,23 @@ test('the card All fields turns to night only together with its kid', { skip: pi
   } finally { await own.close(); }
 });
 
+test('where the pictures never come, everybody falls asleep and wakes up all the same', async () => {
+  await Promise.all([['18:59:57', true], ['05:59:57', false]].map(async ([clock, asleep]) => {
+    const own = await openBrowser();
+    try {
+      await own.send('Network.enable');
+      await own.send('Network.setBlockedURLs', { urls: ['*.webp'] });
+      await own.clock(`2026-12-20T${clock}`);
+      await own.size(1200, 800);
+      await own.open(page);
+      const count = '[document.querySelectorAll(".places .resident, .land .resident").length > 5, document.querySelectorAll("#page .resident:not(.asleep)").length, document.querySelectorAll("#page .asleep").length, Boolean(document.querySelector(".walker .asleep"))]';
+      await own.run('new Promise((r) => setTimeout(r, 500))');
+      const [many, awake, sleepers, kid] = await own.run(`new Promise((r) => setTimeout(r, 5000)).then(() => ${count})`);
+      assert.deepEqual([many, asleep ? awake : sleepers, kid], [true, 0, asleep], clock);
+    } finally { await own.close(); }
+  }));
+});
+
 test('no walk begins on the card All fields at night, also while the pictures of the night cannot come', { skip: pictures }, async () => {
   const own = await openBrowser();
   try {
@@ -165,9 +182,9 @@ test('no walk begins on the card All fields at night, also while the pictures of
         await new Promise((r) => setTimeout(r, 100));
         if (walker.matches('.there')) walks += 1;
       }
-      return [SKY.isNight(), walker.dataset.night, walks];
+      return [SKY.isNight(), walker.dataset.look.startsWith('night'), walks];
     })()`);
-    assert.deepEqual(seen, [true, 'false', 0]);
+    assert.deepEqual(seen, [true, false, 0]);
   } finally { await own.close(); }
 });
 

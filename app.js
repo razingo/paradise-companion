@@ -1189,7 +1189,7 @@ async function playFields(first = null) {
   const walker = tile.querySelector('.walker');
   const order = anyOf(lands, lands.length);
   if (first) order.unshift(...order.splice(order.indexOf(first), 1));
-  walker.dataset.night = SKY.isNight();
+  walker.dataset.look = SKY.look();
   const put = (ground, { f }) => { ground.innerHTML = scene(f.name); };
   let [now, after] = tile.querySelectorAll('.ground');
   // It can have been moving until now.
@@ -1294,17 +1294,15 @@ async function swap(old, names, change) {
 function turnSky() {
   const night = SKY.isNight();
   for (const old of document.querySelectorAll('#page .walker')) {
-    if (old.dataset.night === String(night)) continue;
-    // One field for the night, the one that is there.
-    const land = lands.find((l) => l.f.name === old.parentElement.querySelector('.ground.in [data-place]')?.dataset.place) ?? lands[0];
-    swap(old, TAMA.drawn ? [] : [scenePicture(land.f.name), ...picturesOfKid(land.f.kid)], () => { playFields(land); soften(); });
+    if (old.dataset.look === SKY.look()) continue;
+    // The card All fields begins again with the field that is there. A drawing has no picture to wait for.
+    const place = old.parentElement.querySelector('.ground.in [data-place]');
+    const land = lands.find((l) => l.f.name === place?.dataset.place) ?? lands[0];
+    swap(old, !place?.matches('img') ? [] : [scenePicture(land.f.name), ...picturesOfKid(land.f.kid)], () => { playFields(land); soften(); });
   }
   for (const old of document.querySelectorAll('#page img.scene')) {
     const name = scenePicture(old.dataset.place);
-    // At the borders of the night the card All fields changes with its kid, see above.
-    const walker = old.closest('.everyone')?.querySelector('.walker');
-    if (walker && walker.dataset.night !== String(night)) continue;
-    if (old.getAttribute('src') !== `images/${name}`) swap(old, [name], () => { old.src = `images/${name}`; });
+    if (!old.closest('.everyone') && old.getAttribute('src') !== `images/${name}`) swap(old, [name], () => { old.src = `images/${name}`; });
   }
   for (const old of document.querySelectorAll('#page .resident')) {
     if (old.closest('.walker') || old.matches('.asleep') === night) continue;
