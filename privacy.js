@@ -10,10 +10,11 @@ function privacyPage() {
     <p>Paradise Companion has no accounts, no advertising and no tracking scripts, and sets no cookies of its own. What you tick, enter or set is stored in your browser only.</p>
     ${part('Stored in your browser',
       p('Your birthday, your devices, your favourites, the characters you have raised and the selected look, each with the time of the last change. An entry you have taken back remains marked as removed, with the time. In addition: the date of the last Export Save, the information needed to undo an import, a save that could not be read, and technical notes such as your position on a page.'),
-      p('The app does not transmit any of this. Delete my save, at the bottom of every page, removes what you ticked, entered and set. Remove my data, below, removes everything.'),
+      p('The app does not transmit any of this. Delete my save, at the bottom of every page, removes what you ticked, entered and set. Remove my data, below, removes all of this.'),
       p('A file created with Export Save can be read by anyone who has it.'))}
     ${part('Removing your data', `<ol>
         <li>Close other tabs with the app first. Remove my data, below, then deletes everything the app has stored in this browser: your save, the look and the technical notes.</li>
+        <li>The app cannot remove the cookies of Cloudflare. Delete them in the settings of your browser.</li>
         <li>Every browser, every device and the app on a Home Screen has data of its own. Repeat this there.</li>
         <li>The app cannot reach files you created with Export Save. Delete them yourself, also copies you have sent to others.</li>
         <li>For a save at the old address, delete the data of razingo.github.io in the settings of your browser. Until 30 December 2026 you can also delete it on the page there.</li>

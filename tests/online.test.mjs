@@ -42,7 +42,7 @@ test('the website goes to Cloudflare only, after the tests, from main, with the 
   // This environment has the key for the pictures too, and only main may use it.
   assert.match(online, /environment: github-pages\n/);
   assert.doesNotMatch(site(), /pages: write|deploy-pages|upload-pages|id-token/i);
-  assert.equal(site().split('secrets.CLOUDFLARE_API_TOKEN').length, 2);
+  for (const name of ['API_TOKEN', 'ACCOUNT_ID']) assert.equal(site().split(`secrets.CLOUDFLARE_${name}`).length, 2, name);
   assert.match(online.split('\n      - ').at(-1), /secrets\.CLOUDFLARE_API_TOKEN[\s\S]+wrangler deploy/);
 });
 

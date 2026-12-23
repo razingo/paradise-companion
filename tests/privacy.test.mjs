@@ -27,7 +27,8 @@ test('the page says what is stored, who delivers the site and how to remove ever
   for (const part of [
     'To tell people from bots, Cloudflare can set the cookies __cf_bm and cf_clearance in your browser. The first one expires after 30 minutes without activity. Cloudflare can also add links to the page that only bots see.',
     'no accounts, no advertising and no tracking scripts, and sets no cookies of its own. What you tick, enter or set is stored in your browser only.',
-    'Remove my data, below, removes everything.',
+    'Remove my data, below, removes all of this.',
+    'The app cannot remove the cookies of Cloudflare. Delete them in the settings of your browser.',
     'Close other tabs with the app first. Remove my data, below, then deletes everything the app has stored in this browser: your save, the look and the technical notes.',
     'An entry you have taken back remains marked as removed, with the time.',
     'The app cannot reach files you created with Export Save. Delete them yourself, also copies you have sent to others.',
