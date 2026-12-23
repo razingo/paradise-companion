@@ -89,12 +89,12 @@ test('the installed app asks the first time it is opened, whatever was done in t
     await installed(async () => {
       await anew();
       assert.deepEqual([await asks(), await part(), await view()], [true, first, saved], `${tap}`);
-      // It stays on that visit, and the x leaves the answer of the browser in.
+      // It stays on that visit, and the x leaves the answer of the browser in. In the first round nobody answers in the app either.
       await s.go('pink-land');
       await s.go('');
       assert.equal(await asks(), true, `${tap}`);
-      await s.press('[data-first="close"]');
-      assert.deepEqual([await asks(), await part(), await view()], [false, first, saved], `${tap}`);
+      if (tap) await s.press('[data-first="close"]');
+      assert.deepEqual([await asks(), await part(), await view()], [!tap, first, saved], `${tap}`);
       await anew();
       assert.deepEqual([await asks(), await part()], [false, first], `${tap}`);
     });

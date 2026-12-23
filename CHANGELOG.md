@@ -2,10 +2,11 @@
 
 ## Version 1.8.0: settings and credits
 
-- On a phone the welcome page asks once whether your device or the fields and planets should come first. The choice is saved, also in the save file.
+- On a phone the welcome page asks on your first visit whether your device or the fields and planets should come first. The choice is saved, also in the save file.
 - A page with settings, where you can change that choice.
 - The page Settings has a button Install where the browser offers it, and says how to install the app on other devices.
 - A page with credits thanks the people whose work helped this app.
+- Links to other sites open in a new tab.
 - Settings, Credits and Privacy are in the list at the lower right.
 - A button at the end of every page leads back to the top.
 - The icon of the installed app is no longer cut off at its upper star. An app you have already installed can keep the old icon until you install it again.

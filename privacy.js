@@ -15,7 +15,7 @@ function privacyPage() {
     ${part('Removing your data', `<ol>
         <li>Close other tabs with the app first. Remove my data, below, then deletes everything the app has stored in this browser: your save, your settings and the technical notes.</li>
         <li>The app cannot remove the cookies of Cloudflare. Delete them in the settings of your browser.</li>
-        <li>Every browser, every device and the app on a Home Screen has data of its own. Repeat this there.</li>
+        <li>Every browser and every device has data of its own, and so does the app on the Home Screen of an iPhone or iPad. Repeat this there. On Android the installed app shares the data of the browser it came from.</li>
         <li>The app cannot reach files you created with Export Save. Delete them yourself, also copies you have sent to others.</li>
         <li>For a save at the old address, delete the data of razingo.github.io in the settings of your browser. Until 30 December 2026 you can also delete it on the page there.</li>
       </ol><div class="row">${choice('remove', 'Remove my data')}</div>`)}
