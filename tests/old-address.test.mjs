@@ -166,6 +166,35 @@ test('Continue and delete asks first, then the save is gone and the new address 
   await s.browser.run('localStorage.clear()');
 });
 
+test('a change after the export is named before somebody deletes', async () => {
+  const QUESTION = 'This deletes your save at the old address and opens the new one. Without an exported file you cannot get it back. Delete and continue Cancel';
+  await s.put('save-1', SAVE);
+  await openOn('');
+  // Not a file in the folder of the tests: only what the page remembers of it counts here.
+  await s.browser.run('HTMLAnchorElement.prototype.click = () => {}');
+  await click('Export Save');
+  await click('Continue and delete the save here');
+  assert.equal(await s.said('main'), `Delete the save here? ${QUESTION}`);
+  await click('Cancel');
+  await s.put('save-1', { ...SAVE, entries: { ...SAVE.entries, 'favourite/meowtchi': entry(true, 9) } });
+  await click('Continue and delete the save here');
+  assert.equal(await s.said('main'), `Delete the save here? Your save has changed since you exported it. Export it again to keep the changes. ${QUESTION}`);
+  await click('Cancel');
+  await click('Export Save');
+  await click('Continue and delete the save here');
+  assert.equal(await s.said('main'), `Delete the save here? ${QUESTION}`);
+});
+
+test('the question stays when the storage no longer answers', async () => {
+  await s.put('save-1', SAVE);
+  await openOn('');
+  // A look that is under way when the question comes, and fails after it.
+  await s.browser.run('IDBFactory.prototype.open = () => { const r = {}; setTimeout(() => { r.error = new DOMException("no", "UnknownError"); r.onerror({ preventDefault() {} }); }, 60); return r; }; dispatchEvent(new Event("focus"))');
+  await click('Continue and delete the save here');
+  await s.browser.run('new Promise((r) => setTimeout(r, 400))');
+  assert.match(await s.said('main'), /^Delete the save here\? /);
+});
+
 test('an unreadable save next to a good one is not deleted by the page', async () => {
   await s.put('save-1', SAVE);
   await s.put('unread-5', { raw: 'broken' });

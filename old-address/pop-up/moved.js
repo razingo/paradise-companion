@@ -83,7 +83,7 @@ function withoutSave() {
   return `<p><b>No save here.</b> ${words}</p>${open('', asApp)}`;
 }
 const BLOCKED = `<p>This browser did not let the page look for a save. Load the page again.</p><button class="button" type="button" data-do="again">Load again</button>${open('two', asApp)}`;
-const ASK = `<h1 tabindex="-1">Delete the save here?</h1><p>This deletes your save at the old address and opens the new one. Without an exported file you cannot get it back.</p>
+const ask = (changed) => `<h1 tabindex="-1">Delete the save here?</h1>${changed ? '<p><b>Your save has changed since you exported it. Export it again to keep the changes.</b></p>' : ''}<p>This deletes your save at the old address and opens the new one. Without an exported file you cannot get it back.</p>
   <div class="row"><button class="button" type="button" data-do="delete">Delete and continue</button><button class="button two" type="button" data-do="cancel">Cancel</button></div>`;
 
 function show(inside) {
@@ -96,13 +96,15 @@ function show(inside) {
 
 let save = null;
 let asking = false;
+let exported = '';
+const readSave = () => tryTwice(() => inStorage('readonly', (store) => store.get('save-1')));
 async function look() {
   if (leaving || asking) return;
   try {
-    const found = await tryTwice(() => inStorage('readonly', (store) => store.get('save-1')));
+    const found = await readSave();
     save = isSave(found) ? found : null;
     if (!asking) show(TOP + (save ? withSave() : withoutSave()) + END);
-  } catch { show(TOP + BLOCKED + END); }
+  } catch { if (!asking) show(TOP + BLOCKED + END); }
 }
 
 // The look stands apart from the save at the old address. In the file it goes where the app looks for it from 1.7.0 on.
@@ -114,6 +116,7 @@ function settings() {
 }
 // The same file, given out in the same way, as Export Save in the app.
 function exportSave() {
+  exported = JSON.stringify(save);
   const now = new Date();
   const two = (...numbers) => numbers.map((n) => String(n).padStart(2, '0'));
   const name = `paradise-save-${two(now.getFullYear(), now.getMonth() + 1, now.getDate()).join('-')}-${two(now.getHours(), now.getMinutes(), now.getSeconds()).join('')}.json`;
@@ -153,13 +156,19 @@ async function deleteSave() {
 
 const DO = {
   export: exportSave,
-  ask() {
+  async ask() {
     asking = true;
-    show(ASK);
+    // Something may have come in after the export, from a window with the old app.
+    let now = save;
+    if (exported) {
+      try { now = await readSave(); } catch { /* the save as it was read before */ }
+    }
+    show(ask(exported && JSON.stringify(now) !== exported));
     part.querySelector('[data-do="cancel"]').focus();
   },
   cancel() {
     asking = false;
+    look();
     show(TOP + withSave() + END);
     part.querySelector('[data-do="ask"]').focus();
   },
