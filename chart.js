@@ -29,7 +29,7 @@ const careHeads = () => [
 
 // A long name goes on in a second line: its last word as a whole, or else before tchi if that is enough.
 const longName = (name) => `<b class="name">${safe(name).replace(/\S+$/, (word) => `<span class="word">${word.replace(/tchi$/, '<wbr>tchi')}</span>`)}</b>`;
-const who = (character, role, before = '') => `<div class="who2 ${role}">${before}${face(character)}${longName(character.name)}</div>`;
+const who = (character, role, before = '', drawn = face) => `<div class="who2 ${role}">${before}${drawn(character)}${longName(character.name)}</div>`;
 
 // There is no room for the word at the picture, so the sign stands alone.
 const mark = (role) => (hunts(role) ? `<span class="mark ${role.toLowerCase()}" role="img" aria-label="${role}">${sign(ROLES[role])}</span>` : '');
@@ -74,7 +74,7 @@ const ASIDE = ['Evolves after 4 hours in the Baby stage by maintaining less than
 function aside(character, where = 'aside') {
   const known = ASIDE.every((words, i) => character.get[i]?.startsWith(words));
   const how = known ? '4 hours as a baby with fewer than 4 of each field icon, or a kid that keeps switching fields. Cannot breed' : character.get.join('. ');
-  return `<div class="${where}">${face(character)}<p><b>${safe(character.name)}</b> ${orGap(how)}</p></div>`;
+  return `<div class="${where}">${(where === 'aside' ? resident : face)(character)}<p><b>${safe(character.name)}</b> ${orGap(how)}</p></div>`;
 }
 
 const levelOf = (v) => (/Galaxy/.test(v.unlocks) ? 'Galaxy Level' : 'Planet Level');
@@ -117,7 +117,7 @@ function fieldChart(v, f, alone, base = v.id, on = [v.id]) {
   const takes = `<div class="takes"><span class="amount" role="img" aria-label="4 ${safe(f.icon)} icons">${icon(f.icon)}<b>4</b></span><span>one for every 15 minutes ${safe(inPlace(f.name))}</span></div>`;
   return `<section class="plant columns"><h2 tabindex="-1">${safe(f.name)}${alone ? ` ${whenOpen(v, f)}` : ''}</h2>
     <div class="chart">
-      <div class="early"><div class="backdrop">${scene(f.name)}</div>${v.cannotBreed && (alone || base !== v.id) ? aside(v.cannotBreed) : ''}${who(v.baby, 'baby')}${takes}${who(f.kid, 'kid')}</div>
+      <div class="early"><div class="backdrop">${scene(f.name)}</div>${v.cannotBreed && (alone || base !== v.id) ? aside(v.cannotBreed) : ''}${who(v.baby, 'baby', '', resident)}${takes}${who(f.kid, 'kid', '', resident)}</div>
       ${careHeads()}${f.groups.map((g) => group(base, f, g, on)).join('')}${f === v.fields[0] ? special(v, base) : ''}
     </div>
     <div class="foods"><h3>Foods, their points and how to get them</h3><div class="lists">${f.groups.map((g) => `<div class="meals" tabindex="-1">${typeOf(g.young)}${meals(v, f, g.young)}</div>`).join('')}</div></div>

@@ -32,7 +32,7 @@ test('Export Save gives a file with everything saved, also under the rule of the
   const [name] = files();
   assert.match(name, new RegExp(`^paradise-save-${day}-\\d{6}\\.json$`));
   const made = JSON.parse(readFileSync(join(s.folder, name), 'utf8'));
-  assert.ok(Math.abs(new Date(made.saved) - Date.now()) < 60000);
+  assert.ok(Math.abs(new Date(made.saved) - (await s.browser.run('Date.now()'))) < 60000);
   assert.deepEqual([made.app, made.format, made.later, made.entries['device/pink-land'].value], ['paradise-companion', 1, 'kept', true]);
   assert.match(await s.said('.foot'), /You last used Export Save today\./);
   assert.deepEqual(files(), [name]);
@@ -159,7 +159,7 @@ test('nothing from a file is written into the page, and its bad entries are left
 test('a time far ahead in a file counts as now, so that one can still change it', async () => {
   await s.bring(s.file(saveOf({ 'device/pink-land': entry(true, Number.MAX_SAFE_INTEGER) })));
   await take();
-  assert.ok((await s.kept('save-1')).entries['device/pink-land'].at <= Date.now() + 1000);
+  assert.ok((await s.kept('save-1')).entries['device/pink-land'].at <= (await s.browser.run('Date.now()')) + 1000);
   await s.press('[data-keep="close"]');
   await s.press('[data-own="pink-land"]');
   await s.browser.reload();

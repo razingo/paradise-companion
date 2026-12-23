@@ -1,5 +1,16 @@
 # Changelog
 
+## Version 1.9.0: sprites of the toy, day and night
+
+- Every character, field and planet has the picture it has on the toy, with sharp dots. Babies, kids and young forms are smaller than adults, as they are there.
+- The sky over the fields and planets changes with the clock of your device: morning, day, evening and night, now and then with clouds.
+- From 19 to 6 o'clock the characters on the fields and planets sleep.
+- By day the kids on All fields walk with the steps of the toy.
+- New letters that look like the ones of the toy.
+- The light look is a little darker, and its boxes have the colour of the device.
+- The app starts safely right after a new version was put online. Before, it could get old and new parts at the same time for some minutes.
+- Back to names the right page again after you went back several pages at once.
+
 ## Version 1.8.0: settings and credits
 
 - On a phone the welcome page asks on your first visit whether your device or the fields and planets should come first. The choice is saved, also in the save file.

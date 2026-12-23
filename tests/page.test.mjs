@@ -309,16 +309,15 @@ test('the welcome page shows another field each time, and three of its character
   assert.equal(await browser.run('document.querySelectorAll(".crowd .face").length'), 3);
 });
 
-test('headlines, buttons and names have one font and the text another, also opened from the folder', async () => {
+test('headlines have the letters of the toy, and everything else another font, also opened from the folder', async () => {
   await browser.open(`${page}#pink-land`);
   const used = await browser.run(`document.fonts.ready.then(() => {
     const font = (s) => getComputedStyle(document.querySelector(s)).fontFamily.split(',')[0].replaceAll('"', '');
-    return { head: ['h1', 'h2', 'h3', '.button'].map(font), text: ['body', '.card b', '.card p', '.needs b'].map(font), loaded: [...document.fonts].every((f) => f.status === 'loaded') };
+    return { head: ['h1', 'h2', 'h3'].map(font), text: ['body', '.button', '.tag', '.card b', '.card p', '.needs b'].map(font), loaded: [...document.fonts].every((f) => f.status === 'loaded') };
   })`);
-  assert.deepEqual(used, { head: Array(4).fill('Fredoka'), text: Array(4).fill('MPLUS Rounded 1c'), loaded: true });
+  assert.deepEqual(used, { head: Array(3).fill('Start Cut'), text: Array(6).fill('Cubic 11'), loaded: true });
   await browser.open(page);
-  // Only the name of the app has the pixels of the toy's screen.
-  assert.deepEqual(await browser.run(`['h1', '.door h2', '.version b', '.land b', '.switch .button'].map((s) => getComputedStyle(document.querySelector(s)).fontFamily.split(',')[0].replaceAll('"', ''))`), ['Pixelify Sans', 'Fredoka', 'Fredoka', 'Fredoka', 'Fredoka']);
+  assert.deepEqual(await browser.run(`['h1', '.door h2', '.version b', '.land b', '.switch .button'].map((s) => getComputedStyle(document.querySelector(s)).fontFamily.split(',')[0].replaceAll('"', ''))`), ['Start Cut', 'Start Cut', 'Cubic 11', 'Cubic 11', 'Cubic 11']);
 });
 
 test('the pictures of the characters and the fields have dots enough, so that nothing has to be drawn in steps', { skip: pictures }, async () => {
@@ -328,11 +327,11 @@ test('the pictures of the characters and the fields have dots enough, so that no
     JSON.stringify(TAMA.versions, (key, v) => { if (v?.needs && v.picture) names.add(v.picture); return v; });
     const side = async (n) => { const i = new Image(); i.src = 'images/' + n; await i.decode(); return Math.max(i.naturalWidth, i.naturalHeight); };
     const sizes = await Promise.all([...names].map(side));
-    const fields = await Promise.all(lands.map((l) => side(placeId(l.f.name) + '.webp')));
+    const fields = await Promise.all(lands.map((l) => side(scenePicture(l.f.name))));
     return { many: names.size, smallest: Math.min(...sizes), fields: [fields.length, Math.min(...fields)], field: getComputedStyle(document.querySelector('.field .scene')).imageRendering, late: [...document.querySelectorAll('img.scene')].every((i) => i.loading === 'lazy') };
   })()`);
   // A field that drifts with "pixelated" jumps from dot to dot. Its sharp dots are in the file.
-  assert.deepEqual(r, { many: 176, smallest: 180, fields: [9, 1536], field: 'auto', late: true });
+  assert.deepEqual(r, { many: 176, smallest: 192, fields: [9, 1536], field: 'auto', late: true });
 });
 
 test('the bottom of the page names the source, the owner and the version', async () => {
@@ -375,7 +374,7 @@ test('nothing is cut off on a phone, and the steps stand below each other there'
 test('a value the wiki does not have is shown as a gap, and a missing picture as a drawing', async () => {
   const copy = mkdtempSync(join(tmpdir(), 'tama-gap-'));
   try {
-    for (const f of ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'events.js', 'save.js', 'lab.js', 'settings.js']) cpSync(join(root, f), join(copy, f));
+    for (const f of ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'sky.js', 'events.js', 'save.js', 'lab.js', 'settings.js']) cpSync(join(root, f), join(copy, f));
     const data = readFileSync(join(root, 'data.js'), 'utf8');
     writeFileSync(join(copy, 'data.js'), `${data}
       const a = TAMA.versions[0].fields[0].groups[0].adults[0];

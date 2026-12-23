@@ -117,7 +117,7 @@ test('the file has the whole save and the look, and the app at the new address t
   const made = JSON.parse(readFileSync(file, 'utf8'));
   assert.deepEqual(made.entries, SAVE.entries);
   assert.deepEqual([made.app, made.format, made.later, made.settings.look.value], ['paradise-companion', 1, 'kept', 'dark']);
-  assert.ok(Math.abs(new Date(made.saved) - Date.now()) < 60000);
+  assert.ok(Math.abs(new Date(made.saved) - (await s.browser.run('Date.now()'))) < 60000);
   // The save stays until somebody deletes it.
   assert.deepEqual(await s.kept('save-1'), SAVE);
   await s.fresh();

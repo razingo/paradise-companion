@@ -1,6 +1,6 @@
 // Written by npm run import. Do not change it by hand.
 window.TAMA = {
- "version": "1.8.0",
+ "version": "1.9.0",
  "readOn": "2026-12-19",
  "versions": [
   {
@@ -21,7 +21,7 @@ window.TAMA = {
      "Evolution is prompted upon obtaining 4 of a single field cell type",
      "Automatically evolves if the evolution prompt is missed twice, or after 4 total hours"
     ],
-    "picture": "babymarutchi.webp"
+    "picture": "babymarutchi-front.webp"
    },
    "fields": [
     {
@@ -40,7 +40,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Land Field",
        "Evolution is prompted when there are 4 leaf icons in its Tama Cells"
       ],
-      "picture": "land-kid.webp"
+      "picture": "land-kid-front.webp"
      },
      "groups": [
       {
@@ -57,7 +57,7 @@ window.TAMA = {
          "Raise a Land Kid in the Land Field",
          "Have majority Meat icons in its Tama Cells"
         ],
-        "picture": "roar-young.webp",
+        "picture": "roar-young-land-front.webp",
         "field": "Land Field",
         "species": "Roar",
         "sprite": "RoarYoung Paradise Field sprite.png",
@@ -87,7 +87,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "meowtchi.webp",
+         "picture": "meowtchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -103,7 +103,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "pochitchi-paradise.webp",
+         "picture": "pochitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -118,7 +118,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "gumax-paradise.webp",
+         "picture": "gumax-front.webp",
          "role": "Predator"
         },
         {
@@ -133,7 +133,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "ratchi-paradise.webp",
+         "picture": "ratchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -152,7 +152,7 @@ window.TAMA = {
          "Raise a Land Kid in the Land Field",
          "Have majority Carrot icons in its Tama Cells"
         ],
-        "picture": "toddle-young.webp",
+        "picture": "toddle-young-land-front.webp",
         "field": "Land Field",
         "species": "Toddle",
         "sprite": "ToddleYoung Paradise Field sprite.png",
@@ -183,7 +183,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mametchi-paradise.webp",
+         "picture": "mametchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -199,7 +199,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mimitchi-paradise.webp",
+         "picture": "mimitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -214,7 +214,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "molmotchi-paradise.webp",
+         "picture": "molmotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -229,7 +229,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "sheeptchi-paradise.webp",
+         "picture": "sheeptchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -248,7 +248,7 @@ window.TAMA = {
          "Raise a Land Kid in the Land Field",
          "Have majority Worm icons in its Tama Cells"
         ],
-        "picture": "lick-young.webp",
+        "picture": "lick-young-land-front.webp",
         "field": "Land Field",
         "species": "Lick",
         "sprite": "LickYoung Paradise Field sprite.png",
@@ -278,7 +278,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "leopatchi-paradise.webp",
+         "picture": "leopatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -294,7 +294,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "sebiretchi-paradise.webp",
+         "picture": "sebiretchi-front.webp",
          "role": "Predator"
         },
         {
@@ -309,7 +309,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "elizardotchi-paradise.webp",
+         "picture": "elizardotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -324,7 +324,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "heavytchi-paradise.webp",
+         "picture": "heavytchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -342,7 +342,7 @@ window.TAMA = {
         "get": [
          "Appears if a Land Kid's diet is indeterminate"
         ],
-        "picture": "sprout-young.webp",
+        "picture": "sprout-young-land-front.webp",
         "field": "Land Field",
         "species": "Sprout",
         "sprite": "SproutYoung Paradise Field sprite.png",
@@ -366,7 +366,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "furawatchi-paradise-artwork.webp",
+         "picture": "furawatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -382,7 +382,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "potsunentchi-paradise.webp",
+         "picture": "potsunentchi-front.webp",
          "role": "Prey"
         },
         {
@@ -397,7 +397,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tustustchi-paradise.webp",
+         "picture": "tustustchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -412,7 +412,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "shigemisan-paradise.webp",
+         "picture": "shigemi-san-front.webp",
          "role": "Neutral"
         }
        ]
@@ -436,7 +436,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Water Field",
        "Evolution is prompted when there are 4 bubble icons in its Tama Cells"
       ],
-      "picture": "water-kid.webp"
+      "picture": "water-kid-front.webp"
      },
      "groups": [
       {
@@ -453,7 +453,7 @@ window.TAMA = {
          "Raise a Water Kid in the Water Field",
          "Have majority Seafood icons in its Tama Cells"
         ],
-        "picture": "glide-young.webp",
+        "picture": "glide-young-water-front.webp",
         "field": "Water Field",
         "species": "Glide",
         "sprite": "GlideYoung Paradise Field sprite.png",
@@ -484,7 +484,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "irukatchi-paradise.webp",
+         "picture": "irukatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -500,7 +500,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kametchi-paradise.webp",
+         "picture": "kametchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -515,7 +515,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kujiratchi-paradise.webp",
+         "picture": "kujiratchi-front.webp",
          "role": "Predator"
         },
         {
@@ -530,7 +530,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "uruotchi-paradise.webp",
+         "picture": "uruotchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -549,7 +549,7 @@ window.TAMA = {
          "Raise a Water Kid in the Water Field",
          "Have majority Seaweed icons in its Tama Cells"
         ],
-        "picture": "leap-young.webp",
+        "picture": "leap-young-water-front.webp",
         "field": "Water Field",
         "species": "Leap",
         "sprite": "LeapYoung Paradise Field sprite.png",
@@ -579,7 +579,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "axolopatchi-paradise.webp",
+         "picture": "axolopatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -595,7 +595,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "imoritchi-paradise.webp",
+         "picture": "imoritchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -610,7 +610,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kawazutchi-paradise.webp",
+         "picture": "kawazutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -625,7 +625,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "beavertchi-paradise.webp",
+         "picture": "beavertchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -644,7 +644,7 @@ window.TAMA = {
          "Raise a Water Kid in the Water Field",
          "Have majority Plankton icons in its Tama Cells"
         ],
-        "picture": "paddle-young.webp",
+        "picture": "paddle-young-water-front.webp",
         "field": "Water Field",
         "species": "Paddle",
         "sprite": "PaddleYoung Paradise Field sprite.png",
@@ -674,7 +674,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tachutchi-paradise.webp",
+         "picture": "tachutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -690,7 +690,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "sharktchi-paradise.webp",
+         "picture": "sharktchi-front.webp",
          "role": "Predator"
         },
         {
@@ -705,7 +705,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "ankotchi-paradise.webp",
+         "picture": "ankotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -720,7 +720,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "otototchi-paradise.webp",
+         "picture": "otototchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -738,7 +738,7 @@ window.TAMA = {
         "get": [
          "Appears if a Water Kid's diet is indeterminate"
         ],
-        "picture": "float-young.webp",
+        "picture": "float-young-water-front.webp",
         "field": "Water Field",
         "species": "Float",
         "sprite": "FloatYoung Paradise Field sprite.png",
@@ -762,7 +762,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kuraratchi-paradise.webp",
+         "picture": "kuraratchi-front.webp",
          "role": "Prey"
         },
         {
@@ -778,7 +778,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mendakotchi-paradise.webp",
+         "picture": "mendakotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -793,7 +793,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "amefuratchi-paradise.webp",
+         "picture": "amefuratchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -808,7 +808,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "gusokutchi-paradise.webp",
+         "picture": "gusokutchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -832,7 +832,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Sky Field",
        "Evolution is prompted when there are 4 cloud icons in its Tama Cells"
       ],
-      "picture": "sky-kid.webp"
+      "picture": "sky-kid-front.webp"
      },
      "groups": [
       {
@@ -849,7 +849,7 @@ window.TAMA = {
          "Raise a Sky Kid in the Sky Field",
          "Have majority Chicken icons in its Tama Cells"
         ],
-        "picture": "flap-young-paradise-artwork.webp",
+        "picture": "flap-young-sky-front.webp",
         "field": "Sky Field",
         "species": "Flap",
         "sprite": "FlapYoung Paradise Field sprite.png",
@@ -881,7 +881,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "horhotchi-paradise.webp",
+         "picture": "horhotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -897,7 +897,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mongatchi-paradise-artwork.webp",
+         "picture": "mongatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -912,7 +912,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "eagletchi-paradise.webp",
+         "picture": "eagletchi-front.webp",
          "role": "Predator"
         },
         {
@@ -927,7 +927,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "batchi-paradise.webp",
+         "picture": "batchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -946,7 +946,7 @@ window.TAMA = {
          "Raise a Sky Kid in the Sky Field",
          "Have majority Corn icons in its Tama Cells"
         ],
-        "picture": "chirp-young-paradise-artwork.webp",
+        "picture": "chirp-young-sky-front.webp",
         "field": "Sky Field",
         "species": "Chirp",
         "sprite": "ChirpYoung Paradise Field sprite.png",
@@ -979,7 +979,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "peacotchi-paradise.webp",
+         "picture": "peacotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -995,7 +995,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "batatchi-paradise.webp",
+         "picture": "batatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1010,7 +1010,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kuchipatchi-paradise.webp",
+         "picture": "kuchipatchi-front.webp",
          "role": "Predator"
         },
         {
@@ -1025,7 +1025,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "kiwitchi-paradise.webp",
+         "picture": "kiwitchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -1044,7 +1044,7 @@ window.TAMA = {
          "Raise a Sky Kid in the Sky Field",
          "Have majority Syrup icons in its Tama Cells"
         ],
-        "picture": "bumble-young.webp",
+        "picture": "bumble-young-sky-front.webp",
         "field": "Sky Field",
         "species": "Flutter",
         "sprite": "BumbleYoung Paradise Field sprite.png",
@@ -1074,7 +1074,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "papillotchi-paradise.webp",
+         "picture": "papillotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1090,7 +1090,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kabutotchi-paradise.webp",
+         "picture": "kabutotchi-front.webp",
          "role": "Prey"
         },
         {
@@ -1105,7 +1105,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tentotchi-paradise.webp",
+         "picture": "tentotchi-front.webp",
          "role": "Prey"
         },
         {
@@ -1120,7 +1120,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "hatchitchi-paradise.webp",
+         "picture": "hatchitchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -1138,7 +1138,7 @@ window.TAMA = {
         "get": [
          "Appears if a Sky Kid's diet is indeterminate"
         ],
-        "picture": "rocky-young.webp",
+        "picture": "rocky-young-sky-front.webp",
         "field": "Sky Field",
         "species": "Mineral",
         "sprite": "RockyYoung Paradise Field sprite.png",
@@ -1162,7 +1162,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "gemtchi-paradise.webp",
+         "picture": "gemtchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1178,7 +1178,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "oretatchi-paradise.webp",
+         "picture": "oretatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1193,7 +1193,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "ishikorotchi-paradise.webp",
+         "picture": "ishikorotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1208,7 +1208,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "magmatchi-paradise.webp",
+         "picture": "magmatchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -1231,7 +1231,7 @@ window.TAMA = {
       "Connect a Pink Land version with two different versions during the Young Stage",
       "Cannot evolve from Sprout Young"
      ],
-     "picture": "chodracotchi-paradise.webp",
+     "picture": "chodracotchi-front.webp",
      "role": "Neutral"
     },
     "kid": {
@@ -1247,7 +1247,7 @@ window.TAMA = {
       "Raise Babymarutchi in the Land Field",
       "Evolution is prompted when there are 4 leaf icons in its Tama Cells"
      ],
-     "picture": "land-kid.webp"
+     "picture": "land-kid-front.webp"
     },
     "youngs": [
      {
@@ -1263,7 +1263,7 @@ window.TAMA = {
        "Raise a Land Kid in the Land Field",
        "Have majority Meat icons in its Tama Cells"
       ],
-      "picture": "roar-young.webp",
+      "picture": "roar-young-land-front.webp",
       "field": "Land Field",
       "species": "Roar",
       "sprite": "RoarYoung Paradise Field sprite.png",
@@ -1292,7 +1292,7 @@ window.TAMA = {
        "Raise a Land Kid in the Land Field",
        "Have majority Carrot icons in its Tama Cells"
       ],
-      "picture": "toddle-young.webp",
+      "picture": "toddle-young-land-front.webp",
       "field": "Land Field",
       "species": "Toddle",
       "sprite": "ToddleYoung Paradise Field sprite.png",
@@ -1322,7 +1322,7 @@ window.TAMA = {
        "Raise a Land Kid in the Land Field",
        "Have majority Worm icons in its Tama Cells"
       ],
-      "picture": "lick-young.webp",
+      "picture": "lick-young-land-front.webp",
       "field": "Land Field",
       "species": "Lick",
       "sprite": "LickYoung Paradise Field sprite.png",
@@ -1354,7 +1354,7 @@ window.TAMA = {
      "Can also be obtained from the Kid stage by consistently switching fields and preventing evolution",
      "Cannot breed with other adults"
     ],
-    "picture": "bbmarutchi-paradise-artwork.webp",
+    "picture": "bbmarutchi-front.webp",
     "role": "Neutral"
    }
   },
@@ -1376,7 +1376,7 @@ window.TAMA = {
      "Evolution is prompted upon obtaining 4 of a single field cell type",
      "Automatically evolves if the evolution prompt is missed twice, or after 4 total hours"
     ],
-    "picture": "babymarutchi.webp"
+    "picture": "babymarutchi-front.webp"
    },
    "fields": [
     {
@@ -1395,7 +1395,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Water Field",
        "Evolution is prompted when there are 4 bubble icons in its Tama Cells"
       ],
-      "picture": "water-kid.webp"
+      "picture": "water-kid-front.webp"
      },
      "groups": [
       {
@@ -1412,7 +1412,7 @@ window.TAMA = {
          "Raise a Water Kid in the Water Field",
          "Have majority Seafood icons in its Tama Cells"
         ],
-        "picture": "glide-young.webp",
+        "picture": "glide-young-water-front.webp",
         "field": "Water Field",
         "species": "Glide",
         "sprite": "GlideYoung Paradise Field sprite.png",
@@ -1443,7 +1443,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "irukatchi-paradise.webp",
+         "picture": "irukatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1459,7 +1459,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kametchi-paradise.webp",
+         "picture": "kametchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1474,7 +1474,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kujiratchi-paradise.webp",
+         "picture": "kujiratchi-front.webp",
          "role": "Predator"
         },
         {
@@ -1489,7 +1489,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "uruotchi-paradise.webp",
+         "picture": "uruotchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -1508,7 +1508,7 @@ window.TAMA = {
          "Raise a Water Kid in the Water Field",
          "Have majority Seaweed icons in its Tama Cells"
         ],
-        "picture": "leap-young.webp",
+        "picture": "leap-young-water-front.webp",
         "field": "Water Field",
         "species": "Leap",
         "sprite": "LeapYoung Paradise Field sprite.png",
@@ -1538,7 +1538,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "axolopatchi-paradise.webp",
+         "picture": "axolopatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1554,7 +1554,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "imoritchi-paradise.webp",
+         "picture": "imoritchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1569,7 +1569,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kawazutchi-paradise.webp",
+         "picture": "kawazutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1584,7 +1584,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "beavertchi-paradise.webp",
+         "picture": "beavertchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -1603,7 +1603,7 @@ window.TAMA = {
          "Raise a Water Kid in the Water Field",
          "Have majority Plankton icons in its Tama Cells"
         ],
-        "picture": "paddle-young.webp",
+        "picture": "paddle-young-water-front.webp",
         "field": "Water Field",
         "species": "Paddle",
         "sprite": "PaddleYoung Paradise Field sprite.png",
@@ -1633,7 +1633,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tachutchi-paradise.webp",
+         "picture": "tachutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1649,7 +1649,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "sharktchi-paradise.webp",
+         "picture": "sharktchi-front.webp",
          "role": "Predator"
         },
         {
@@ -1664,7 +1664,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "ankotchi-paradise.webp",
+         "picture": "ankotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1679,7 +1679,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "otototchi-paradise.webp",
+         "picture": "otototchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -1697,7 +1697,7 @@ window.TAMA = {
         "get": [
          "Appears if a Water Kid's diet is indeterminate"
         ],
-        "picture": "float-young.webp",
+        "picture": "float-young-water-front.webp",
         "field": "Water Field",
         "species": "Float",
         "sprite": "FloatYoung Paradise Field sprite.png",
@@ -1721,7 +1721,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kuraratchi-paradise.webp",
+         "picture": "kuraratchi-front.webp",
          "role": "Prey"
         },
         {
@@ -1737,7 +1737,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mendakotchi-paradise.webp",
+         "picture": "mendakotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1752,7 +1752,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "amefuratchi-paradise.webp",
+         "picture": "amefuratchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1767,7 +1767,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "gusokutchi-paradise.webp",
+         "picture": "gusokutchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -1791,7 +1791,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Sky Field",
        "Evolution is prompted when there are 4 cloud icons in its Tama Cells"
       ],
-      "picture": "sky-kid.webp"
+      "picture": "sky-kid-front.webp"
      },
      "groups": [
       {
@@ -1808,7 +1808,7 @@ window.TAMA = {
          "Raise a Sky Kid in the Sky Field",
          "Have majority Chicken icons in its Tama Cells"
         ],
-        "picture": "flap-young-paradise-artwork.webp",
+        "picture": "flap-young-sky-front.webp",
         "field": "Sky Field",
         "species": "Flap",
         "sprite": "FlapYoung Paradise Field sprite.png",
@@ -1840,7 +1840,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "horhotchi-paradise.webp",
+         "picture": "horhotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1856,7 +1856,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mongatchi-paradise-artwork.webp",
+         "picture": "mongatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1871,7 +1871,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "eagletchi-paradise.webp",
+         "picture": "eagletchi-front.webp",
          "role": "Predator"
         },
         {
@@ -1886,7 +1886,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "batchi-paradise.webp",
+         "picture": "batchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -1905,7 +1905,7 @@ window.TAMA = {
          "Raise a Sky Kid in the Sky Field",
          "Have majority Corn icons in its Tama Cells"
         ],
-        "picture": "chirp-young-paradise-artwork.webp",
+        "picture": "chirp-young-sky-front.webp",
         "field": "Sky Field",
         "species": "Chirp",
         "sprite": "ChirpYoung Paradise Field sprite.png",
@@ -1938,7 +1938,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "peacotchi-paradise.webp",
+         "picture": "peacotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1954,7 +1954,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "batatchi-paradise.webp",
+         "picture": "batatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -1969,7 +1969,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kuchipatchi-paradise.webp",
+         "picture": "kuchipatchi-front.webp",
          "role": "Predator"
         },
         {
@@ -1984,7 +1984,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "kiwitchi-paradise.webp",
+         "picture": "kiwitchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -2003,7 +2003,7 @@ window.TAMA = {
          "Raise a Sky Kid in the Sky Field",
          "Have majority Syrup icons in its Tama Cells"
         ],
-        "picture": "bumble-young.webp",
+        "picture": "bumble-young-sky-front.webp",
         "field": "Sky Field",
         "species": "Flutter",
         "sprite": "BumbleYoung Paradise Field sprite.png",
@@ -2033,7 +2033,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "papillotchi-paradise.webp",
+         "picture": "papillotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2049,7 +2049,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kabutotchi-paradise.webp",
+         "picture": "kabutotchi-front.webp",
          "role": "Prey"
         },
         {
@@ -2064,7 +2064,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tentotchi-paradise.webp",
+         "picture": "tentotchi-front.webp",
          "role": "Prey"
         },
         {
@@ -2079,7 +2079,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "hatchitchi-paradise.webp",
+         "picture": "hatchitchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -2097,7 +2097,7 @@ window.TAMA = {
         "get": [
          "Appears if a Sky Kid's diet is indeterminate"
         ],
-        "picture": "rocky-young.webp",
+        "picture": "rocky-young-sky-front.webp",
         "field": "Sky Field",
         "species": "Mineral",
         "sprite": "RockyYoung Paradise Field sprite.png",
@@ -2121,7 +2121,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "gemtchi-paradise.webp",
+         "picture": "gemtchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2137,7 +2137,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "oretatchi-paradise.webp",
+         "picture": "oretatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2152,7 +2152,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "ishikorotchi-paradise.webp",
+         "picture": "ishikorotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2167,7 +2167,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "magmatchi-paradise.webp",
+         "picture": "magmatchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -2191,7 +2191,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Land Field",
        "Evolution is prompted when there are 4 leaf icons in its Tama Cells"
       ],
-      "picture": "land-kid.webp"
+      "picture": "land-kid-front.webp"
      },
      "groups": [
       {
@@ -2208,7 +2208,7 @@ window.TAMA = {
          "Raise a Land Kid in the Land Field",
          "Have majority Meat icons in its Tama Cells"
         ],
-        "picture": "roar-young.webp",
+        "picture": "roar-young-land-front.webp",
         "field": "Land Field",
         "species": "Roar",
         "sprite": "RoarYoung Paradise Field sprite.png",
@@ -2238,7 +2238,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "meowtchi.webp",
+         "picture": "meowtchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2254,7 +2254,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "pochitchi-paradise.webp",
+         "picture": "pochitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2269,7 +2269,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "gumax-paradise.webp",
+         "picture": "gumax-front.webp",
          "role": "Predator"
         },
         {
@@ -2284,7 +2284,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "ratchi-paradise.webp",
+         "picture": "ratchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -2303,7 +2303,7 @@ window.TAMA = {
          "Raise a Land Kid in the Land Field",
          "Have majority Carrot icons in its Tama Cells"
         ],
-        "picture": "toddle-young.webp",
+        "picture": "toddle-young-land-front.webp",
         "field": "Land Field",
         "species": "Toddle",
         "sprite": "ToddleYoung Paradise Field sprite.png",
@@ -2334,7 +2334,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mametchi-paradise.webp",
+         "picture": "mametchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2350,7 +2350,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mimitchi-paradise.webp",
+         "picture": "mimitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2365,7 +2365,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "molmotchi-paradise.webp",
+         "picture": "molmotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2380,7 +2380,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "sheeptchi-paradise.webp",
+         "picture": "sheeptchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -2399,7 +2399,7 @@ window.TAMA = {
          "Raise a Land Kid in the Land Field",
          "Have majority Worm icons in its Tama Cells"
         ],
-        "picture": "lick-young.webp",
+        "picture": "lick-young-land-front.webp",
         "field": "Land Field",
         "species": "Lick",
         "sprite": "LickYoung Paradise Field sprite.png",
@@ -2429,7 +2429,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "leopatchi-paradise.webp",
+         "picture": "leopatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2445,7 +2445,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "sebiretchi-paradise.webp",
+         "picture": "sebiretchi-front.webp",
          "role": "Predator"
         },
         {
@@ -2460,7 +2460,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "elizardotchi-paradise.webp",
+         "picture": "elizardotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2475,7 +2475,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "heavytchi-paradise.webp",
+         "picture": "heavytchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -2493,7 +2493,7 @@ window.TAMA = {
         "get": [
          "Appears if a Land Kid's diet is indeterminate"
         ],
-        "picture": "sprout-young.webp",
+        "picture": "sprout-young-land-front.webp",
         "field": "Land Field",
         "species": "Sprout",
         "sprite": "SproutYoung Paradise Field sprite.png",
@@ -2517,7 +2517,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "furawatchi-paradise-artwork.webp",
+         "picture": "furawatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2533,7 +2533,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "potsunentchi-paradise.webp",
+         "picture": "potsunentchi-front.webp",
          "role": "Prey"
         },
         {
@@ -2548,7 +2548,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tustustchi-paradise.webp",
+         "picture": "tustustchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2563,7 +2563,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "shigemisan-paradise.webp",
+         "picture": "shigemi-san-front.webp",
          "role": "Neutral"
         }
        ]
@@ -2586,7 +2586,7 @@ window.TAMA = {
       "Connect a Blue Water version with two different versions during the Young Stage",
       "Cannot evolve from Float Young"
      ],
-     "picture": "mermarintchi-paradise.webp",
+     "picture": "mermarintchi-front.webp",
      "role": "Neutral"
     },
     "kid": {
@@ -2602,7 +2602,7 @@ window.TAMA = {
       "Raise Babymarutchi in the Water Field",
       "Evolution is prompted when there are 4 bubble icons in its Tama Cells"
      ],
-     "picture": "water-kid.webp"
+     "picture": "water-kid-front.webp"
     },
     "youngs": [
      {
@@ -2618,7 +2618,7 @@ window.TAMA = {
        "Raise a Water Kid in the Water Field",
        "Have majority Seafood icons in its Tama Cells"
       ],
-      "picture": "glide-young.webp",
+      "picture": "glide-young-water-front.webp",
       "field": "Water Field",
       "species": "Glide",
       "sprite": "GlideYoung Paradise Field sprite.png",
@@ -2648,7 +2648,7 @@ window.TAMA = {
        "Raise a Water Kid in the Water Field",
        "Have majority Seaweed icons in its Tama Cells"
       ],
-      "picture": "leap-young.webp",
+      "picture": "leap-young-water-front.webp",
       "field": "Water Field",
       "species": "Leap",
       "sprite": "LeapYoung Paradise Field sprite.png",
@@ -2677,7 +2677,7 @@ window.TAMA = {
        "Raise a Water Kid in the Water Field",
        "Have majority Plankton icons in its Tama Cells"
       ],
-      "picture": "paddle-young.webp",
+      "picture": "paddle-young-water-front.webp",
       "field": "Water Field",
       "species": "Paddle",
       "sprite": "PaddleYoung Paradise Field sprite.png",
@@ -2709,7 +2709,7 @@ window.TAMA = {
      "Can also be obtained from the Kid stage by consistently switching fields and preventing evolution",
      "Cannot breed with other adults"
     ],
-    "picture": "bbmarutchi-paradise-artwork.webp",
+    "picture": "bbmarutchi-front.webp",
     "role": "Neutral"
    }
   },
@@ -2731,7 +2731,7 @@ window.TAMA = {
      "Evolution is prompted upon obtaining 4 of a single field cell type",
      "Automatically evolves if the evolution prompt is missed twice, or after 4 total hours"
     ],
-    "picture": "babymarutchi.webp"
+    "picture": "babymarutchi-front.webp"
    },
    "fields": [
     {
@@ -2750,7 +2750,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Sky Field",
        "Evolution is prompted when there are 4 cloud icons in its Tama Cells"
       ],
-      "picture": "sky-kid.webp"
+      "picture": "sky-kid-front.webp"
      },
      "groups": [
       {
@@ -2767,7 +2767,7 @@ window.TAMA = {
          "Raise a Sky Kid in the Sky Field",
          "Have majority Chicken icons in its Tama Cells"
         ],
-        "picture": "flap-young-paradise-artwork.webp",
+        "picture": "flap-young-sky-front.webp",
         "field": "Sky Field",
         "species": "Flap",
         "sprite": "FlapYoung Paradise Field sprite.png",
@@ -2799,7 +2799,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "horhotchi-paradise.webp",
+         "picture": "horhotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2815,7 +2815,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mongatchi-paradise-artwork.webp",
+         "picture": "mongatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2830,7 +2830,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "eagletchi-paradise.webp",
+         "picture": "eagletchi-front.webp",
          "role": "Predator"
         },
         {
@@ -2845,7 +2845,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "batchi-paradise.webp",
+         "picture": "batchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -2864,7 +2864,7 @@ window.TAMA = {
          "Raise a Sky Kid in the Sky Field",
          "Have majority Corn icons in its Tama Cells"
         ],
-        "picture": "chirp-young-paradise-artwork.webp",
+        "picture": "chirp-young-sky-front.webp",
         "field": "Sky Field",
         "species": "Chirp",
         "sprite": "ChirpYoung Paradise Field sprite.png",
@@ -2897,7 +2897,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "peacotchi-paradise.webp",
+         "picture": "peacotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2913,7 +2913,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "batatchi-paradise.webp",
+         "picture": "batatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -2928,7 +2928,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kuchipatchi-paradise.webp",
+         "picture": "kuchipatchi-front.webp",
          "role": "Predator"
         },
         {
@@ -2943,7 +2943,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "kiwitchi-paradise.webp",
+         "picture": "kiwitchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -2962,7 +2962,7 @@ window.TAMA = {
          "Raise a Sky Kid in the Sky Field",
          "Have majority Syrup icons in its Tama Cells"
         ],
-        "picture": "bumble-young.webp",
+        "picture": "bumble-young-sky-front.webp",
         "field": "Sky Field",
         "species": "Flutter",
         "sprite": "BumbleYoung Paradise Field sprite.png",
@@ -2992,7 +2992,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "papillotchi-paradise.webp",
+         "picture": "papillotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3008,7 +3008,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kabutotchi-paradise.webp",
+         "picture": "kabutotchi-front.webp",
          "role": "Prey"
         },
         {
@@ -3023,7 +3023,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tentotchi-paradise.webp",
+         "picture": "tentotchi-front.webp",
          "role": "Prey"
         },
         {
@@ -3038,7 +3038,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "hatchitchi-paradise.webp",
+         "picture": "hatchitchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -3056,7 +3056,7 @@ window.TAMA = {
         "get": [
          "Appears if a Sky Kid's diet is indeterminate"
         ],
-        "picture": "rocky-young.webp",
+        "picture": "rocky-young-sky-front.webp",
         "field": "Sky Field",
         "species": "Mineral",
         "sprite": "RockyYoung Paradise Field sprite.png",
@@ -3080,7 +3080,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "gemtchi-paradise.webp",
+         "picture": "gemtchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3096,7 +3096,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "oretatchi-paradise.webp",
+         "picture": "oretatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3111,7 +3111,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "ishikorotchi-paradise.webp",
+         "picture": "ishikorotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3126,7 +3126,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "magmatchi-paradise.webp",
+         "picture": "magmatchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -3150,7 +3150,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Land Field",
        "Evolution is prompted when there are 4 leaf icons in its Tama Cells"
       ],
-      "picture": "land-kid.webp"
+      "picture": "land-kid-front.webp"
      },
      "groups": [
       {
@@ -3167,7 +3167,7 @@ window.TAMA = {
          "Raise a Land Kid in the Land Field",
          "Have majority Meat icons in its Tama Cells"
         ],
-        "picture": "roar-young.webp",
+        "picture": "roar-young-land-front.webp",
         "field": "Land Field",
         "species": "Roar",
         "sprite": "RoarYoung Paradise Field sprite.png",
@@ -3197,7 +3197,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "meowtchi.webp",
+         "picture": "meowtchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3213,7 +3213,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "pochitchi-paradise.webp",
+         "picture": "pochitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3228,7 +3228,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "gumax-paradise.webp",
+         "picture": "gumax-front.webp",
          "role": "Predator"
         },
         {
@@ -3243,7 +3243,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "ratchi-paradise.webp",
+         "picture": "ratchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -3262,7 +3262,7 @@ window.TAMA = {
          "Raise a Land Kid in the Land Field",
          "Have majority Carrot icons in its Tama Cells"
         ],
-        "picture": "toddle-young.webp",
+        "picture": "toddle-young-land-front.webp",
         "field": "Land Field",
         "species": "Toddle",
         "sprite": "ToddleYoung Paradise Field sprite.png",
@@ -3293,7 +3293,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mametchi-paradise.webp",
+         "picture": "mametchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3309,7 +3309,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mimitchi-paradise.webp",
+         "picture": "mimitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3324,7 +3324,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "molmotchi-paradise.webp",
+         "picture": "molmotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3339,7 +3339,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "sheeptchi-paradise.webp",
+         "picture": "sheeptchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -3358,7 +3358,7 @@ window.TAMA = {
          "Raise a Land Kid in the Land Field",
          "Have majority Worm icons in its Tama Cells"
         ],
-        "picture": "lick-young.webp",
+        "picture": "lick-young-land-front.webp",
         "field": "Land Field",
         "species": "Lick",
         "sprite": "LickYoung Paradise Field sprite.png",
@@ -3388,7 +3388,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "leopatchi-paradise.webp",
+         "picture": "leopatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3404,7 +3404,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "sebiretchi-paradise.webp",
+         "picture": "sebiretchi-front.webp",
          "role": "Predator"
         },
         {
@@ -3419,7 +3419,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "elizardotchi-paradise.webp",
+         "picture": "elizardotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3434,7 +3434,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "heavytchi-paradise.webp",
+         "picture": "heavytchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -3452,7 +3452,7 @@ window.TAMA = {
         "get": [
          "Appears if a Land Kid's diet is indeterminate"
         ],
-        "picture": "sprout-young.webp",
+        "picture": "sprout-young-land-front.webp",
         "field": "Land Field",
         "species": "Sprout",
         "sprite": "SproutYoung Paradise Field sprite.png",
@@ -3476,7 +3476,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "furawatchi-paradise-artwork.webp",
+         "picture": "furawatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3492,7 +3492,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "potsunentchi-paradise.webp",
+         "picture": "potsunentchi-front.webp",
          "role": "Prey"
         },
         {
@@ -3507,7 +3507,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tustustchi-paradise.webp",
+         "picture": "tustustchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3522,7 +3522,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "shigemisan-paradise.webp",
+         "picture": "shigemi-san-front.webp",
          "role": "Neutral"
         }
        ]
@@ -3546,7 +3546,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Water Field",
        "Evolution is prompted when there are 4 bubble icons in its Tama Cells"
       ],
-      "picture": "water-kid.webp"
+      "picture": "water-kid-front.webp"
      },
      "groups": [
       {
@@ -3563,7 +3563,7 @@ window.TAMA = {
          "Raise a Water Kid in the Water Field",
          "Have majority Seafood icons in its Tama Cells"
         ],
-        "picture": "glide-young.webp",
+        "picture": "glide-young-water-front.webp",
         "field": "Water Field",
         "species": "Glide",
         "sprite": "GlideYoung Paradise Field sprite.png",
@@ -3594,7 +3594,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "irukatchi-paradise.webp",
+         "picture": "irukatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3610,7 +3610,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kametchi-paradise.webp",
+         "picture": "kametchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3625,7 +3625,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kujiratchi-paradise.webp",
+         "picture": "kujiratchi-front.webp",
          "role": "Predator"
         },
         {
@@ -3640,7 +3640,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "uruotchi-paradise.webp",
+         "picture": "uruotchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -3659,7 +3659,7 @@ window.TAMA = {
          "Raise a Water Kid in the Water Field",
          "Have majority Seaweed icons in its Tama Cells"
         ],
-        "picture": "leap-young.webp",
+        "picture": "leap-young-water-front.webp",
         "field": "Water Field",
         "species": "Leap",
         "sprite": "LeapYoung Paradise Field sprite.png",
@@ -3689,7 +3689,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "axolopatchi-paradise.webp",
+         "picture": "axolopatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3705,7 +3705,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "imoritchi-paradise.webp",
+         "picture": "imoritchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3720,7 +3720,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kawazutchi-paradise.webp",
+         "picture": "kawazutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3735,7 +3735,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "beavertchi-paradise.webp",
+         "picture": "beavertchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -3754,7 +3754,7 @@ window.TAMA = {
          "Raise a Water Kid in the Water Field",
          "Have majority Plankton icons in its Tama Cells"
         ],
-        "picture": "paddle-young.webp",
+        "picture": "paddle-young-water-front.webp",
         "field": "Water Field",
         "species": "Paddle",
         "sprite": "PaddleYoung Paradise Field sprite.png",
@@ -3784,7 +3784,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tachutchi-paradise.webp",
+         "picture": "tachutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3800,7 +3800,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "sharktchi-paradise.webp",
+         "picture": "sharktchi-front.webp",
          "role": "Predator"
         },
         {
@@ -3815,7 +3815,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "ankotchi-paradise.webp",
+         "picture": "ankotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3830,7 +3830,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "otototchi-paradise.webp",
+         "picture": "otototchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -3848,7 +3848,7 @@ window.TAMA = {
         "get": [
          "Appears if a Water Kid's diet is indeterminate"
         ],
-        "picture": "float-young.webp",
+        "picture": "float-young-water-front.webp",
         "field": "Water Field",
         "species": "Float",
         "sprite": "FloatYoung Paradise Field sprite.png",
@@ -3872,7 +3872,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kuraratchi-paradise.webp",
+         "picture": "kuraratchi-front.webp",
          "role": "Prey"
         },
         {
@@ -3888,7 +3888,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mendakotchi-paradise.webp",
+         "picture": "mendakotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3903,7 +3903,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "amefuratchi-paradise.webp",
+         "picture": "amefuratchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -3918,7 +3918,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "gusokutchi-paradise.webp",
+         "picture": "gusokutchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -3941,7 +3941,7 @@ window.TAMA = {
       "Connect a Purple Sky version with two different versions during the Young Stage",
       "Cannot evolve from Rocky Young"
      ],
-     "picture": "yayacorntchi-paradise.webp",
+     "picture": "yayacorntchi-front.webp",
      "role": "Neutral"
     },
     "kid": {
@@ -3957,7 +3957,7 @@ window.TAMA = {
       "Raise Babymarutchi in the Sky Field",
       "Evolution is prompted when there are 4 cloud icons in its Tama Cells"
      ],
-     "picture": "sky-kid.webp"
+     "picture": "sky-kid-front.webp"
     },
     "youngs": [
      {
@@ -3973,7 +3973,7 @@ window.TAMA = {
        "Raise a Sky Kid in the Sky Field",
        "Have majority Chicken icons in its Tama Cells"
       ],
-      "picture": "flap-young-paradise-artwork.webp",
+      "picture": "flap-young-sky-front.webp",
       "field": "Sky Field",
       "species": "Flap",
       "sprite": "FlapYoung Paradise Field sprite.png",
@@ -4004,7 +4004,7 @@ window.TAMA = {
        "Raise a Sky Kid in the Sky Field",
        "Have majority Corn icons in its Tama Cells"
       ],
-      "picture": "chirp-young-paradise-artwork.webp",
+      "picture": "chirp-young-sky-front.webp",
       "field": "Sky Field",
       "species": "Chirp",
       "sprite": "ChirpYoung Paradise Field sprite.png",
@@ -4036,7 +4036,7 @@ window.TAMA = {
        "Raise a Sky Kid in the Sky Field",
        "Have majority Syrup icons in its Tama Cells"
       ],
-      "picture": "bumble-young.webp",
+      "picture": "bumble-young-sky-front.webp",
       "field": "Sky Field",
       "species": "Flutter",
       "sprite": "BumbleYoung Paradise Field sprite.png",
@@ -4068,7 +4068,7 @@ window.TAMA = {
      "Can also be obtained from the Kid stage by consistently switching fields and preventing evolution",
      "Cannot breed with other adults"
     ],
-    "picture": "bbmarutchi-paradise-artwork.webp",
+    "picture": "bbmarutchi-front.webp",
     "role": "Neutral"
    }
   },
@@ -4090,7 +4090,7 @@ window.TAMA = {
      "Evolution is prompted upon obtaining 4 of a single field cell type",
      "Automatically evolves if the evolution prompt is missed twice, or after 4 total hours"
     ],
-    "picture": "babymarutchi.webp"
+    "picture": "babymarutchi-front.webp"
    },
    "fields": [
     {
@@ -4109,7 +4109,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Forest Field",
        "Evolution is prompted when there are 4 bamboo icons in its Tama Cells"
       ],
-      "picture": "forestkidparadiseartwork.webp"
+      "picture": "forest-kid-front.webp"
      },
      "groups": [
       {
@@ -4126,7 +4126,7 @@ window.TAMA = {
          "Raise a Forest Kid in the Forest Field",
          "Have majority Peking Meat icons in its Tama Cells"
         ],
-        "picture": "forestroaryoungparadiseartwork.webp",
+        "picture": "roar-young-forest-front.webp",
         "field": "Forest Field",
         "species": "Roar",
         "sprite": "ForestRoarYoung Paradise Field sprite.png",
@@ -4156,7 +4156,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "foresthorhotchifaceforward-artwork.webp",
+         "picture": "forest-horhotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4172,7 +4172,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "konkotchifaceforward-artwork.webp",
+         "picture": "konkotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4187,7 +4187,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tigaotchifaceforward-artwork.webp",
+         "picture": "tigaotchi-front.webp",
          "role": "Predator"
         },
         {
@@ -4202,7 +4202,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "tanoontchifaceforward-artwork.webp",
+         "picture": "tanoontchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -4221,7 +4221,7 @@ window.TAMA = {
          "Raise a Forest Kid in the Forest Field",
          "Have majority Bamboo Grass icons in its Tama Cells"
         ],
-        "picture": "foresttoddleyoungparadiseartwork.webp",
+        "picture": "toddle-young-forest-front.webp",
         "field": "Forest Field",
         "species": "Toddle",
         "sprite": "ForestToddleYoung Paradise Field sprite.png",
@@ -4252,7 +4252,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "lessapantchifaceforward-artwork.webp",
+         "picture": "lessapantchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4268,7 +4268,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kanokotchifaceforward-artwork.webp",
+         "picture": "kanokotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4283,7 +4283,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "sugyutchifaceforward-artwork.webp",
+         "picture": "suigyutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4298,7 +4298,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "panbootchifaceforward-artwork.webp",
+         "picture": "panbootchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -4317,7 +4317,7 @@ window.TAMA = {
          "Raise a Forest Kid in the Forest Field",
          "Have majority Pomegranate icons in its Tama Cells"
         ],
-        "picture": "forestchirpyoungparadiseartwork.webp",
+        "picture": "chirp-young-forest-front.webp",
         "field": "Forest Field",
         "species": "Chirp",
         "sprite": "ForestChirpYoung Paradise Field sprite.png",
@@ -4347,7 +4347,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kachitchifaceforward-artwork.webp",
+         "picture": "kachitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4363,7 +4363,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tokipatchifaceforward-artwork.webp",
+         "picture": "tokipatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4378,7 +4378,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kuchipatchi-paradise.webp",
+         "picture": "kuchipatchi-front.webp",
          "role": "Predator"
         },
         {
@@ -4393,7 +4393,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "sparrotchifaceforward-artwork.webp",
+         "picture": "sparrotchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -4411,7 +4411,7 @@ window.TAMA = {
         "get": [
          "Appears if a Forest Kid's diet is indeterminate"
         ],
-        "picture": "forestsproutyoungparadiseartwork.webp",
+        "picture": "sprout-young-forest-front.webp",
         "field": "Forest Field",
         "species": "Sprout",
         "sprite": "ForestSproutYoung Paradise Field sprite.png",
@@ -4435,7 +4435,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "shitaketchifaceforward-artwork.webp",
+         "picture": "shiitaketchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4451,7 +4451,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "peatchifaceforward-artwork.webp",
+         "picture": "peatchi-front.webp",
          "role": "Prey"
         },
         {
@@ -4466,7 +4466,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "nappatchifaceforward.webp",
+         "picture": "nappatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4481,7 +4481,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "rushraditchifaceforward-artwork.webp",
+         "picture": "rushraditchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -4505,7 +4505,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Land Field",
        "Evolution is prompted when there are 4 leaf icons in its Tama Cells"
       ],
-      "picture": "land-kid.webp"
+      "picture": "land-kid-front.webp"
      },
      "groups": [
       {
@@ -4522,7 +4522,7 @@ window.TAMA = {
          "Raise a Land Kid in the Land Field",
          "Have majority Meat icons in its Tama Cells"
         ],
-        "picture": "roar-young.webp",
+        "picture": "roar-young-land-front.webp",
         "field": "Land Field",
         "species": "Roar",
         "sprite": "RoarYoung Paradise Field sprite.png",
@@ -4552,7 +4552,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "meowtchi.webp",
+         "picture": "meowtchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4568,7 +4568,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "pochitchi-paradise.webp",
+         "picture": "pochitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4583,7 +4583,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "gumax-paradise.webp",
+         "picture": "gumax-front.webp",
          "role": "Predator"
         },
         {
@@ -4598,7 +4598,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "ratchi-paradise.webp",
+         "picture": "ratchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -4617,7 +4617,7 @@ window.TAMA = {
          "Raise a Land Kid in the Land Field",
          "Have majority Carrot icons in its Tama Cells"
         ],
-        "picture": "toddle-young.webp",
+        "picture": "toddle-young-land-front.webp",
         "field": "Land Field",
         "species": "Toddle",
         "sprite": "ToddleYoung Paradise Field sprite.png",
@@ -4648,7 +4648,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mametchi-paradise.webp",
+         "picture": "mametchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4664,7 +4664,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mimitchi-paradise.webp",
+         "picture": "mimitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4679,7 +4679,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "molmotchi-paradise.webp",
+         "picture": "molmotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4694,7 +4694,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "sheeptchi-paradise.webp",
+         "picture": "sheeptchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -4713,7 +4713,7 @@ window.TAMA = {
          "Raise a Land Kid in the Land Field",
          "Have majority Worm icons in its Tama Cells"
         ],
-        "picture": "lick-young.webp",
+        "picture": "lick-young-land-front.webp",
         "field": "Land Field",
         "species": "Lick",
         "sprite": "LickYoung Paradise Field sprite.png",
@@ -4743,7 +4743,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "leopatchi-paradise.webp",
+         "picture": "leopatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4759,7 +4759,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "sebiretchi-paradise.webp",
+         "picture": "sebiretchi-front.webp",
          "role": "Predator"
         },
         {
@@ -4774,7 +4774,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "elizardotchi-paradise.webp",
+         "picture": "elizardotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4789,7 +4789,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "heavytchi-paradise.webp",
+         "picture": "heavytchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -4807,7 +4807,7 @@ window.TAMA = {
         "get": [
          "Appears if a Land Kid's diet is indeterminate"
         ],
-        "picture": "sprout-young.webp",
+        "picture": "sprout-young-land-front.webp",
         "field": "Land Field",
         "species": "Sprout",
         "sprite": "SproutYoung Paradise Field sprite.png",
@@ -4829,7 +4829,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "furawatchi-paradise-artwork.webp",
+         "picture": "furawatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4845,7 +4845,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "potsunentchi-paradise.webp",
+         "picture": "potsunentchi-front.webp",
          "role": "Prey"
         },
         {
@@ -4860,7 +4860,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tustustchi-paradise.webp",
+         "picture": "tustustchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4875,7 +4875,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "shigemisan-paradise.webp",
+         "picture": "shigemi-san-front.webp",
          "role": "Neutral"
         }
        ]
@@ -4899,7 +4899,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Water Field",
        "Evolution is prompted when there are 4 bubble icons in its Tama Cells"
       ],
-      "picture": "water-kid.webp"
+      "picture": "water-kid-front.webp"
      },
      "groups": [
       {
@@ -4916,7 +4916,7 @@ window.TAMA = {
          "Raise a Water Kid in the Water Field",
          "Have majority Seafood icons in its Tama Cells"
         ],
-        "picture": "glide-young.webp",
+        "picture": "glide-young-water-front.webp",
         "field": "Water Field",
         "species": "Glide",
         "sprite": "GlideYoung Paradise Field sprite.png",
@@ -4947,7 +4947,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "irukatchi-paradise.webp",
+         "picture": "irukatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4963,7 +4963,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kametchi-paradise.webp",
+         "picture": "kametchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -4978,7 +4978,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kujiratchi-paradise.webp",
+         "picture": "kujiratchi-front.webp",
          "role": "Predator"
         },
         {
@@ -4993,7 +4993,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "uruotchi-paradise.webp",
+         "picture": "uruotchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -5012,7 +5012,7 @@ window.TAMA = {
          "Raise a Water Kid in the Water Field",
          "Have majority Seaweed icons in its Tama Cells"
         ],
-        "picture": "leap-young.webp",
+        "picture": "leap-young-water-front.webp",
         "field": "Water Field",
         "species": "Leap",
         "sprite": "LeapYoung Paradise Field sprite.png",
@@ -5042,7 +5042,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "axolopatchi-paradise.webp",
+         "picture": "axolopatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5058,7 +5058,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "imoritchi-paradise.webp",
+         "picture": "imoritchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5073,7 +5073,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kawazutchi-paradise.webp",
+         "picture": "kawazutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5088,7 +5088,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "beavertchi-paradise.webp",
+         "picture": "beavertchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -5107,7 +5107,7 @@ window.TAMA = {
          "Raise a Water Kid in the Water Field",
          "Have majority Plankton icons in its Tama Cells"
         ],
-        "picture": "paddle-young.webp",
+        "picture": "paddle-young-water-front.webp",
         "field": "Water Field",
         "species": "Paddle",
         "sprite": "PaddleYoung Paradise Field sprite.png",
@@ -5137,7 +5137,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tachutchi-paradise.webp",
+         "picture": "tachutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5153,7 +5153,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "sharktchi-paradise.webp",
+         "picture": "sharktchi-front.webp",
          "role": "Predator"
         },
         {
@@ -5168,7 +5168,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "ankotchi-paradise.webp",
+         "picture": "ankotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5183,7 +5183,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "otototchi-paradise.webp",
+         "picture": "otototchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -5201,7 +5201,7 @@ window.TAMA = {
         "get": [
          "Appears if a Water Kid's diet is indeterminate"
         ],
-        "picture": "float-young.webp",
+        "picture": "float-young-water-front.webp",
         "field": "Water Field",
         "species": "Float",
         "sprite": "FloatYoung Paradise Field sprite.png",
@@ -5223,7 +5223,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kuraratchi-paradise.webp",
+         "picture": "kuraratchi-front.webp",
          "role": "Prey"
         },
         {
@@ -5239,7 +5239,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mendakotchi-paradise.webp",
+         "picture": "mendakotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5254,7 +5254,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "amefuratchi-paradise.webp",
+         "picture": "amefuratchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5269,7 +5269,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "gusokutchi-paradise.webp",
+         "picture": "gusokutchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -5292,7 +5292,7 @@ window.TAMA = {
       "Connect a Jade Forest version with two different versions during the Young Stage",
       "Cannot evolve from a Forest Sprout Young"
      ],
-     "picture": "tatsutchi-front-facing-artwork.webp",
+     "picture": "tatsutchi-front.webp",
      "role": "Neutral"
     },
     "kid": {
@@ -5308,7 +5308,7 @@ window.TAMA = {
       "Raise Babymarutchi in the Forest Field",
       "Evolution is prompted when there are 4 bamboo icons in its Tama Cells"
      ],
-     "picture": "forestkidparadiseartwork.webp"
+     "picture": "forest-kid-front.webp"
     },
     "youngs": [
      {
@@ -5324,7 +5324,7 @@ window.TAMA = {
        "Raise a Forest Kid in the Forest Field",
        "Have majority Peking Meat icons in its Tama Cells"
       ],
-      "picture": "forestroaryoungparadiseartwork.webp",
+      "picture": "roar-young-forest-front.webp",
       "field": "Forest Field",
       "species": "Roar",
       "sprite": "ForestRoarYoung Paradise Field sprite.png",
@@ -5353,7 +5353,7 @@ window.TAMA = {
        "Raise a Forest Kid in the Forest Field",
        "Have majority Bamboo Grass icons in its Tama Cells"
       ],
-      "picture": "foresttoddleyoungparadiseartwork.webp",
+      "picture": "toddle-young-forest-front.webp",
       "field": "Forest Field",
       "species": "Toddle",
       "sprite": "ForestToddleYoung Paradise Field sprite.png",
@@ -5383,7 +5383,7 @@ window.TAMA = {
        "Raise a Forest Kid in the Forest Field",
        "Have majority Pomegranate icons in its Tama Cells"
       ],
-      "picture": "forestchirpyoungparadiseartwork.webp",
+      "picture": "chirp-young-forest-front.webp",
       "field": "Forest Field",
       "species": "Chirp",
       "sprite": "ForestChirpYoung Paradise Field sprite.png",
@@ -5415,7 +5415,7 @@ window.TAMA = {
      "Can also be obtained from the Kid stage by consistently switching fields and preventing evolution",
      "Cannot breed with other adults"
     ],
-    "picture": "bbmarutchi-paradise-artwork.webp",
+    "picture": "bbmarutchi-front.webp",
     "role": "Neutral"
    }
   },
@@ -5437,7 +5437,7 @@ window.TAMA = {
      "Evolution is prompted upon obtaining 4 of a single field cell type",
      "Automatically evolves if the evolution prompt is missed twice, or after 4 total hours"
     ],
-    "picture": "babymarutchi.webp"
+    "picture": "babymarutchi-front.webp"
    },
    "fields": [
     {
@@ -5456,7 +5456,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Tropical Field",
        "Evolution is prompted when there are 4 hibiscus icons in its Tama Cells"
       ],
-      "picture": "tropicalkidparadiseartwork.webp"
+      "picture": "tropical-kid-front.webp"
      },
      "groups": [
       {
@@ -5473,7 +5473,7 @@ window.TAMA = {
          "Raise a Tropical Kid in the Tropical Field",
          "Have majority Tropical Meat icons in its Tama Cells"
         ],
-        "picture": "tropicalroaryoungparadiseartwork.webp",
+        "picture": "roar-young-tropical-front.webp",
         "field": "Tropical Field",
         "species": "Roar",
         "sprite": "TropicalRoarYoung Paradise Field sprite.png",
@@ -5503,7 +5503,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tropicalmeowtchiparadiseartwork.webp",
+         "picture": "tropical-meowtchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5519,7 +5519,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "madillotchiparadiseartwork.webp",
+         "picture": "madillotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5534,7 +5534,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tarantytchiparadiseartwork.webp",
+         "picture": "tarantytchi-front.webp",
          "role": "Predator"
         },
         {
@@ -5549,7 +5549,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "crocotchiparadiseartwork.webp",
+         "picture": "crocotchi-front.webp",
          "role": "Predator"
         }
        ]
@@ -5568,7 +5568,7 @@ window.TAMA = {
          "Raise a Tropical Kid in the Tropical Field",
          "Have majority Banana icons in its Tama Cells"
         ],
-        "picture": "tropicaltoddleyoungparadiseartwork.webp",
+        "picture": "toddle-young-tropical-front.webp",
         "field": "Tropical Field",
         "species": "Toddle",
         "sprite": "TropicalToddleYoung Paradise Field sprite.png",
@@ -5599,7 +5599,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tropicalmametchiparadiseartwork.webp",
+         "picture": "tropical-mametchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5615,7 +5615,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "parorotchiparadiseartwork.webp",
+         "picture": "parorotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5630,7 +5630,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tenatchiparadiseartwork.webp",
+         "picture": "tenatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5645,7 +5645,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "namakemotchiparadiseartwork.webp",
+         "picture": "namakemotchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -5664,7 +5664,7 @@ window.TAMA = {
          "Raise a Tropical Kid in the Tropical Field",
          "Have majority Butterflies icons in its Tama Cells"
         ],
-        "picture": "tropicallickyoungparadiseartwork.webp",
+        "picture": "lick-young-tropical-front.webp",
         "field": "Tropical Field",
         "species": "Lick",
         "sprite": "TropicalLickYoung Paradise Field sprite.png",
@@ -5694,7 +5694,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kuikuitchiparadiseartwork.webp",
+         "picture": "kuikuitchi-front.webp",
          "role": "Predator"
         },
         {
@@ -5710,7 +5710,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "poizutchiparadiseartwork.webp",
+         "picture": "poizutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5725,7 +5725,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "chameleotchi.webp",
+         "picture": "chameleotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5740,7 +5740,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "iguanatchiparadiseartwork.webp",
+         "picture": "iguanatchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -5758,7 +5758,7 @@ window.TAMA = {
         "get": [
          "Appears if a Tropical Kid's diet is indeterminate"
         ],
-        "picture": "tropicalsproutyoungparadiseartwork.webp",
+        "picture": "sprout-young-tropical-front.webp",
         "field": "Tropical Field",
         "species": "Sprout",
         "sprite": "TropicalSproutYoung Paradise Field sprite.png",
@@ -5782,7 +5782,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "yashikitchiparadiseartwork.webp",
+         "picture": "yashikitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5798,7 +5798,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tropicalpotsunentchiparadiseartwork.webp",
+         "picture": "tropical-potsunentchi-front.webp",
          "role": "Prey"
         },
         {
@@ -5813,7 +5813,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "ananatchiparadiseartwork.webp",
+         "picture": "ananatchi-front.webp",
          "role": "Prey"
         },
         {
@@ -5828,7 +5828,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "avovotchiparadiseartwork.webp",
+         "picture": "avovotchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -5852,7 +5852,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Ice Field",
        "Evolution is prompted when there are 4 snowflake icons in its Tama Cells"
       ],
-      "picture": "frozenkidparadiseartwork.webp"
+      "picture": "frozen-kid-front.webp"
      },
      "groups": [
       {
@@ -5869,7 +5869,7 @@ window.TAMA = {
          "Raise a Frozen Kid in the Ice Field",
          "Have majority Frozen Meat icons in its Tama Cells"
         ],
-        "picture": "frozenroaryoungparadiseartwork.webp",
+        "picture": "roar-young-ice-front.webp",
         "field": "Ice Field",
         "species": "Roar",
         "sprite": "FrozenRoarYoung Paradise Field sprite.png",
@@ -5899,7 +5899,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "okojotchiparadiseartwork.webp",
+         "picture": "okojotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5915,7 +5915,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "wolftchiparadiseartwork.webp",
+         "picture": "wolftchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -5930,7 +5930,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "polakumatchiparadiseartwork.webp",
+         "picture": "polakumatchi-front.webp",
          "role": "Predator"
         },
         {
@@ -5945,7 +5945,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "azaratchiparadiseartwork.webp",
+         "picture": "azaratchi-front.webp",
          "role": "Predator"
         }
        ]
@@ -5964,7 +5964,7 @@ window.TAMA = {
          "Raise a Frozen Kid in the Ice Field",
          "Have majority Northern Seafood icons in its Tama Cells"
         ],
-        "picture": "frozenglideyoungparadiseartwork.webp",
+        "picture": "glide-young-ice-front.webp",
         "field": "Ice Field",
         "species": "Glide",
         "sprite": "FrozenGlideYoung Paradise Field sprite.png",
@@ -5994,7 +5994,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "shiroirukatchiparadiseartwork.webp",
+         "picture": "icy-irukatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6010,7 +6010,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "ginjirotchiparadiseartwork.webp",
+         "picture": "ginjirotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6025,7 +6025,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "rakkotchiparadiseartwork.webp",
+         "picture": "rakkotchi-front.webp",
          "role": "Predator"
         },
         {
@@ -6040,7 +6040,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "hoppentchiparadiseartwork.webp",
+         "picture": "hoppentchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -6059,7 +6059,7 @@ window.TAMA = {
          "Raise a Frozen Kid in the Ice Field",
          "Have majority Red Berries icons in its Tama Cells"
         ],
-        "picture": "frozentoddleyoungparadiseartwork.webp",
+        "picture": "toddle-young-ice-front.webp",
         "field": "Ice Field",
         "species": "Toddle",
         "sprite": "FrozenToddleYoung Paradise Field sprite.png",
@@ -6090,7 +6090,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "lemmingtchiparadiseartwork.webp",
+         "picture": "lemmingtchi-front.webp",
          "role": "Prey"
         },
         {
@@ -6106,7 +6106,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "moosetchiparadiseartwork.webp",
+         "picture": "moosetchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6121,7 +6121,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "raichotchiparadiseartwork.webp",
+         "picture": "raichotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6136,7 +6136,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "yukiusatchiparadiseartwork.webp",
+         "picture": "yukiusatchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -6154,7 +6154,7 @@ window.TAMA = {
         "get": [
          "Appears if a Frozen Kid's diet is indeterminate"
         ],
-        "picture": "frozenfloatyoungparadiseartwork.webp",
+        "picture": "float-young-ice-front.webp",
         "field": "Ice Field",
         "species": "Float",
         "sprite": "FrozenFloatYoung Paradise Field sprite.png",
@@ -6178,7 +6178,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "nerinetchiparadiseartwork.webp",
+         "picture": "nerinetchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6194,7 +6194,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "dangouotchiparadiseartwork.webp",
+         "picture": "dangouotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6209,7 +6209,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "yaytytchiparadiseartwork.webp",
+         "picture": "yaytytchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6224,7 +6224,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "yukiraratchiparadiseartwork.webp",
+         "picture": "yukiraratchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -6248,7 +6248,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Forest Field",
        "Evolution is prompted when there are 4 bamboo icons in its Tama Cells"
       ],
-      "picture": "forestkidparadiseartwork.webp"
+      "picture": "forest-kid-front.webp"
      },
      "groups": [
       {
@@ -6265,7 +6265,7 @@ window.TAMA = {
          "Raise a Forest Kid in the Forest Field",
          "Have majority Peking Meat icons in its Tama Cells"
         ],
-        "picture": "forestroaryoungparadiseartwork.webp",
+        "picture": "roar-young-forest-front.webp",
         "field": "Forest Field",
         "species": "Roar",
         "sprite": "ForestRoarYoung new Paradise Field sprite.png",
@@ -6295,7 +6295,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "foresthorhotchifaceforward-artwork.webp",
+         "picture": "forest-horhotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6311,7 +6311,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "konkotchifaceforward-artwork.webp",
+         "picture": "konkotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6326,7 +6326,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tigaotchifaceforward-artwork.webp",
+         "picture": "tigaotchi-front.webp",
          "role": "Predator"
         },
         {
@@ -6341,7 +6341,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "tanoontchifaceforward-artwork.webp",
+         "picture": "tanoontchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -6360,7 +6360,7 @@ window.TAMA = {
          "Raise a Forest Kid in the Forest Field",
          "Have majority Bamboo Grass icons in its Tama Cells"
         ],
-        "picture": "foresttoddleyoungparadiseartwork.webp",
+        "picture": "toddle-young-forest-front.webp",
         "field": "Forest Field",
         "species": "Toddle",
         "sprite": "ForestToddleYoung Paradise Field sprite.png",
@@ -6391,7 +6391,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "lessapantchifaceforward-artwork.webp",
+         "picture": "lessapantchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6407,7 +6407,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kanokotchifaceforward-artwork.webp",
+         "picture": "kanokotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6422,7 +6422,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "sugyutchifaceforward-artwork.webp",
+         "picture": "suigyutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6437,7 +6437,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "panbootchifaceforward-artwork.webp",
+         "picture": "panbootchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -6456,7 +6456,7 @@ window.TAMA = {
          "Raise a Forest Kid in the Forest Field",
          "Have majority Pomegranate icons in its Tama Cells"
         ],
-        "picture": "forestchirpyoungparadiseartwork.webp",
+        "picture": "chirp-young-forest-front.webp",
         "field": "Forest Field",
         "species": "Chirp",
         "sprite": "ForestChirpYoung Paradise Field sprite.png",
@@ -6486,7 +6486,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kachitchifaceforward-artwork.webp",
+         "picture": "kachitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6502,7 +6502,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tokipatchifaceforward-artwork.webp",
+         "picture": "tokipatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6517,7 +6517,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kuchipatchi-paradise.webp",
+         "picture": "kuchipatchi-front.webp",
          "role": "Predator"
         },
         {
@@ -6532,7 +6532,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "sparrotchifaceforward-artwork.webp",
+         "picture": "sparrotchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -6550,7 +6550,7 @@ window.TAMA = {
         "get": [
          "Appears if a Forest Kid's diet is indeterminate"
         ],
-        "picture": "forestsproutyoungparadiseartwork.webp",
+        "picture": "sprout-young-forest-front.webp",
         "field": "Forest Field",
         "species": "Sprout",
         "sprite": "ForestSproutYoung Paradise Field sprite.png",
@@ -6572,7 +6572,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "shitaketchifaceforward-artwork.webp",
+         "picture": "shiitaketchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6588,7 +6588,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "peatchifaceforward-artwork.webp",
+         "picture": "peatchi-front.webp",
          "role": "Prey"
         },
         {
@@ -6603,7 +6603,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "nappatchifaceforward.webp",
+         "picture": "nappatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6618,7 +6618,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "rushraditchifaceforward-artwork.webp",
+         "picture": "rushraditchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -6641,7 +6641,7 @@ window.TAMA = {
       "Connect an Orange Tropics version with two different versions during the Young Stage",
       "Cannot evolve from a Tropical Sprout Young"
      ],
-     "picture": "manapatchiparadiseartwork.webp",
+     "picture": "manapatchi-front.webp",
      "role": "Neutral"
     },
     "kid": {
@@ -6657,7 +6657,7 @@ window.TAMA = {
       "Raise Babymarutchi in the Tropical Field",
       "Evolution is prompted when there are 4 hibiscus icons in its Tama Cells"
      ],
-     "picture": "tropicalkidparadiseartwork.webp"
+     "picture": "tropical-kid-front.webp"
     },
     "youngs": [
      {
@@ -6673,7 +6673,7 @@ window.TAMA = {
        "Raise a Tropical Kid in the Tropical Field",
        "Have majority Tropical Meat icons in its Tama Cells"
       ],
-      "picture": "tropicalroaryoungparadiseartwork.webp",
+      "picture": "roar-young-tropical-front.webp",
       "field": "Tropical Field",
       "species": "Roar",
       "sprite": "TropicalRoarYoung Paradise Field sprite.png",
@@ -6702,7 +6702,7 @@ window.TAMA = {
        "Raise a Tropical Kid in the Tropical Field",
        "Have majority Banana icons in its Tama Cells"
       ],
-      "picture": "tropicaltoddleyoungparadiseartwork.webp",
+      "picture": "toddle-young-tropical-front.webp",
       "field": "Tropical Field",
       "species": "Toddle",
       "sprite": "TropicalToddleYoung Paradise Field sprite.png",
@@ -6732,7 +6732,7 @@ window.TAMA = {
        "Raise a Tropical Kid in the Tropical Field",
        "Have majority Butterflies icons in its Tama Cells"
       ],
-      "picture": "tropicallickyoungparadiseartwork.webp",
+      "picture": "lick-young-tropical-front.webp",
       "field": "Tropical Field",
       "species": "Lick",
       "sprite": "TropicalLickYoung Paradise Field sprite.png",
@@ -6764,7 +6764,7 @@ window.TAMA = {
      "Can also be obtained from the Kid stage by consistently switching fields and preventing evolution",
      "Cannot breed with other adults"
     ],
-    "picture": "bbmarutchi-paradise-artwork.webp",
+    "picture": "bbmarutchi-front.webp",
     "role": "Neutral"
    }
   },
@@ -6786,7 +6786,7 @@ window.TAMA = {
      "Evolution is prompted upon obtaining 4 of a single field cell type",
      "Automatically evolves if the evolution prompt is missed twice, or after 4 total hours"
     ],
-    "picture": "babymarutchi.webp"
+    "picture": "babymarutchi-front.webp"
    },
    "fields": [
     {
@@ -6805,7 +6805,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Ice Field",
        "Evolution is prompted when there are 4 snowflake icons in its Tama Cells"
       ],
-      "picture": "frozenkidparadiseartwork.webp"
+      "picture": "frozen-kid-front.webp"
      },
      "groups": [
       {
@@ -6822,7 +6822,7 @@ window.TAMA = {
          "Raise a Frozen Kid in the Ice Field",
          "Have majority Frozen Meat icons in its Tama Cells"
         ],
-        "picture": "frozenroaryoungparadiseartwork.webp",
+        "picture": "roar-young-ice-front.webp",
         "field": "Ice Field",
         "species": "Roar",
         "sprite": "FrozenRoarYoung Paradise Field sprite.png",
@@ -6852,7 +6852,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "okojotchiparadiseartwork.webp",
+         "picture": "okojotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6868,7 +6868,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "wolftchiparadiseartwork.webp",
+         "picture": "wolftchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6883,7 +6883,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "polakumatchiparadiseartwork.webp",
+         "picture": "polakumatchi-front.webp",
          "role": "Predator"
         },
         {
@@ -6898,7 +6898,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "azaratchiparadiseartwork.webp",
+         "picture": "azaratchi-front.webp",
          "role": "Predator"
         }
        ]
@@ -6917,7 +6917,7 @@ window.TAMA = {
          "Raise a Frozen Kid in the Ice Field",
          "Have majority Northern Seafood icons in its Tama Cells"
         ],
-        "picture": "frozenglideyoungparadiseartwork.webp",
+        "picture": "glide-young-ice-front.webp",
         "field": "Ice Field",
         "species": "Glide",
         "sprite": "FrozenGlideYoung Paradise Field sprite.png",
@@ -6947,7 +6947,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "shiroirukatchiparadiseartwork.webp",
+         "picture": "icy-irukatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6963,7 +6963,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "ginjirotchiparadiseartwork.webp",
+         "picture": "ginjirotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -6978,7 +6978,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "rakkotchiparadiseartwork.webp",
+         "picture": "rakkotchi-front.webp",
          "role": "Predator"
         },
         {
@@ -6993,7 +6993,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "hoppentchiparadiseartwork.webp",
+         "picture": "hoppentchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -7012,7 +7012,7 @@ window.TAMA = {
          "Raise a Frozen Kid in the Ice Field",
          "Have majority Red Berries icons in its Tama Cells"
         ],
-        "picture": "frozentoddleyoungparadiseartwork.webp",
+        "picture": "toddle-young-ice-front.webp",
         "field": "Ice Field",
         "species": "Toddle",
         "sprite": "FrozenToddleYoung Paradise Field sprite.png",
@@ -7043,7 +7043,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "lemmingtchiparadiseartwork.webp",
+         "picture": "lemmingtchi-front.webp",
          "role": "Prey"
         },
         {
@@ -7059,7 +7059,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "moosetchiparadiseartwork.webp",
+         "picture": "moosetchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7074,7 +7074,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "raichotchiparadiseartwork.webp",
+         "picture": "raichotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7089,7 +7089,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "yukiusatchiparadiseartwork.webp",
+         "picture": "yukiusatchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -7107,7 +7107,7 @@ window.TAMA = {
         "get": [
          "Appears if a Frozen Kid's diet is indeterminate"
         ],
-        "picture": "frozenfloatyoungparadiseartwork.webp",
+        "picture": "float-young-ice-front.webp",
         "field": "Ice Field",
         "species": "Float",
         "sprite": "FrozenFloatYoung Paradise Field sprite.png",
@@ -7131,7 +7131,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "nerinetchiparadiseartwork.webp",
+         "picture": "nerinetchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7147,7 +7147,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "dangouotchiparadiseartwork.webp",
+         "picture": "dangouotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7162,7 +7162,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "yaytytchiparadiseartwork.webp",
+         "picture": "yaytytchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7177,7 +7177,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "yukiraratchiparadiseartwork.webp",
+         "picture": "yukiraratchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -7201,7 +7201,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Tropical Field",
        "Evolution is prompted when there are 4 hibiscus icons in its Tama Cells"
       ],
-      "picture": "tropicalkidparadiseartwork.webp"
+      "picture": "tropical-kid-front.webp"
      },
      "groups": [
       {
@@ -7218,7 +7218,7 @@ window.TAMA = {
          "Raise a Tropical Kid in the Tropical Field",
          "Have majority Tropical Meat icons in its Tama Cells"
         ],
-        "picture": "tropicalroaryoungparadiseartwork.webp",
+        "picture": "roar-young-tropical-front.webp",
         "field": "Tropical Field",
         "species": "Roar",
         "sprite": "TropicalRoarYoung Paradise Field sprite.png",
@@ -7248,7 +7248,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tropicalmeowtchiparadiseartwork.webp",
+         "picture": "tropical-meowtchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7264,7 +7264,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "madillotchiparadiseartwork.webp",
+         "picture": "madillotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7279,7 +7279,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tarantytchiparadiseartwork.webp",
+         "picture": "tarantytchi-front.webp",
          "role": "Predator"
         },
         {
@@ -7294,7 +7294,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "crocotchiparadiseartwork.webp",
+         "picture": "crocotchi-front.webp",
          "role": "Predator"
         }
        ]
@@ -7313,7 +7313,7 @@ window.TAMA = {
          "Raise a Tropical Kid in the Tropical Field",
          "Have majority Banana icons in its Tama Cells"
         ],
-        "picture": "tropicaltoddleyoungparadiseartwork.webp",
+        "picture": "toddle-young-tropical-front.webp",
         "field": "Tropical Field",
         "species": "Toddle",
         "sprite": "TropicalToddleYoung Paradise Field sprite.png",
@@ -7344,7 +7344,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tropicalmametchiparadiseartwork.webp",
+         "picture": "tropical-mametchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7360,7 +7360,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "parorotchiparadiseartwork.webp",
+         "picture": "parorotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7375,7 +7375,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tenatchiparadiseartwork.webp",
+         "picture": "tenatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7390,7 +7390,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "namakemotchiparadiseartwork.webp",
+         "picture": "namakemotchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -7409,7 +7409,7 @@ window.TAMA = {
          "Raise a Tropical Kid in the Tropical Field",
          "Have majority Butterflies icons in its Tama Cells"
         ],
-        "picture": "tropicallickyoungparadiseartwork.webp",
+        "picture": "lick-young-tropical-front.webp",
         "field": "Tropical Field",
         "species": "Lick",
         "sprite": "TropicalLickYoung Paradise Field sprite.png",
@@ -7439,7 +7439,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kuikuitchiparadiseartwork.webp",
+         "picture": "kuikuitchi-front.webp",
          "role": "Predator"
         },
         {
@@ -7455,7 +7455,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "poizutchiparadiseartwork.webp",
+         "picture": "poizutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7470,7 +7470,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "chameleotchi.webp",
+         "picture": "chameleotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7485,7 +7485,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "iguanatchiparadiseartwork.webp",
+         "picture": "iguanatchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -7503,7 +7503,7 @@ window.TAMA = {
         "get": [
          "Appears if a Tropical Kid's diet is indeterminate"
         ],
-        "picture": "tropicalsproutyoungparadiseartwork.webp",
+        "picture": "sprout-young-tropical-front.webp",
         "field": "Tropical Field",
         "species": "Sprout",
         "sprite": "TropicalSproutYoung Paradise Field sprite.png",
@@ -7527,7 +7527,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "yashikitchiparadiseartwork.webp",
+         "picture": "yashikitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7543,7 +7543,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tropicalpotsunentchiparadiseartwork.webp",
+         "picture": "tropical-potsunentchi-front.webp",
          "role": "Prey"
         },
         {
@@ -7558,7 +7558,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "ananatchiparadiseartwork.webp",
+         "picture": "ananatchi-front.webp",
          "role": "Prey"
         },
         {
@@ -7573,7 +7573,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "avovotchiparadiseartwork.webp",
+         "picture": "avovotchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -7597,7 +7597,7 @@ window.TAMA = {
        "Raise Babymarutchi in the Forest Field",
        "Evolution is prompted when there are 4 bamboo icons in its Tama Cells"
       ],
-      "picture": "forestkidparadiseartwork.webp"
+      "picture": "forest-kid-front.webp"
      },
      "groups": [
       {
@@ -7614,7 +7614,7 @@ window.TAMA = {
          "Raise a Forest Kid in the Forest Field",
          "Have majority Peking Meat icons in its Tama Cells"
         ],
-        "picture": "forestroaryoungparadiseartwork.webp",
+        "picture": "roar-young-forest-front.webp",
         "field": "Forest Field",
         "species": "Roar",
         "sprite": "ForestRoarYoung new Paradise Field sprite.png",
@@ -7644,7 +7644,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "foresthorhotchifaceforward-artwork.webp",
+         "picture": "forest-horhotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7660,7 +7660,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "konkotchifaceforward-artwork.webp",
+         "picture": "konkotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7675,7 +7675,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "tigaotchifaceforward-artwork.webp",
+         "picture": "tigaotchi-front.webp",
          "role": "Predator"
         },
         {
@@ -7690,7 +7690,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "tanoontchifaceforward-artwork.webp",
+         "picture": "tanoontchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -7709,7 +7709,7 @@ window.TAMA = {
          "Raise a Forest Kid in the Forest Field",
          "Have majority Bamboo Grass icons in its Tama Cells"
         ],
-        "picture": "foresttoddleyoungparadiseartwork.webp",
+        "picture": "toddle-young-forest-front.webp",
         "field": "Forest Field",
         "species": "Toddle",
         "sprite": "ForestToddleYoung Paradise Field sprite.png",
@@ -7740,7 +7740,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "lessapantchifaceforward-artwork.webp",
+         "picture": "lessapantchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7756,7 +7756,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kanokotchifaceforward-artwork.webp",
+         "picture": "kanokotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7771,7 +7771,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "sugyutchifaceforward-artwork.webp",
+         "picture": "suigyutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7786,7 +7786,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "panbootchifaceforward-artwork.webp",
+         "picture": "panbootchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -7805,7 +7805,7 @@ window.TAMA = {
          "Raise a Forest Kid in the Forest Field",
          "Have majority Pomegranate icons in its Tama Cells"
         ],
-        "picture": "forestchirpyoungparadiseartwork.webp",
+        "picture": "chirp-young-forest-front.webp",
         "field": "Forest Field",
         "species": "Chirp",
         "sprite": "ForestChirpYoung Paradise Field sprite.png",
@@ -7835,7 +7835,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "kachitchifaceforward-artwork.webp",
+         "picture": "kachitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7851,7 +7851,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "tokipatchifaceforward-artwork.webp",
+         "picture": "tokipatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7866,7 +7866,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kuchipatchi-paradise.webp",
+         "picture": "kuchipatchi-front.webp",
          "role": "Predator"
         },
         {
@@ -7881,7 +7881,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "sparrotchifaceforward-artwork.webp",
+         "picture": "sparrotchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -7899,7 +7899,7 @@ window.TAMA = {
         "get": [
          "Appears if a Forest Kid's diet is indeterminate"
         ],
-        "picture": "forestsproutyoungparadiseartwork.webp",
+        "picture": "sprout-young-forest-front.webp",
         "field": "Forest Field",
         "species": "Sprout",
         "sprite": "ForestSproutYoung Paradise Field sprite.png",
@@ -7921,7 +7921,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "shitaketchifaceforward-artwork.webp",
+         "picture": "shiitaketchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7937,7 +7937,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "peatchifaceforward-artwork.webp",
+         "picture": "peatchi-front.webp",
          "role": "Prey"
         },
         {
@@ -7952,7 +7952,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "nappatchifaceforward.webp",
+         "picture": "nappatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -7967,7 +7967,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "rushraditchifaceforward-artwork.webp",
+         "picture": "rushraditchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -7990,7 +7990,7 @@ window.TAMA = {
       "Connect a White Glacier version with two different versions during the Young Stage",
       "Cannot evolve from a Frozen Float Young"
      ],
-     "picture": "hobohorntchiparadiseartwork.webp",
+     "picture": "hobohorntchi-front.webp",
      "role": "Neutral"
     },
     "kid": {
@@ -8006,7 +8006,7 @@ window.TAMA = {
       "Raise Babymarutchi in the Ice Field",
       "Evolution is prompted when there are 4 snowflake icons in its Tama Cells"
      ],
-     "picture": "frozenkidparadiseartwork.webp"
+     "picture": "frozen-kid-front.webp"
     },
     "youngs": [
      {
@@ -8022,7 +8022,7 @@ window.TAMA = {
        "Raise a Frozen Kid in the Ice Field",
        "Have majority Frozen Meat icons in its Tama Cells"
       ],
-      "picture": "frozenroaryoungparadiseartwork.webp",
+      "picture": "roar-young-ice-front.webp",
       "field": "Ice Field",
       "species": "Roar",
       "sprite": "FrozenRoarYoung Paradise Field sprite.png",
@@ -8051,7 +8051,7 @@ window.TAMA = {
        "Raise a Frozen Kid in the Ice Field",
        "Have majority Northern Seafood icons in its Tama Cells"
       ],
-      "picture": "frozenglideyoungparadiseartwork.webp",
+      "picture": "glide-young-ice-front.webp",
       "field": "Ice Field",
       "species": "Glide",
       "sprite": "FrozenGlideYoung Paradise Field sprite.png",
@@ -8080,7 +8080,7 @@ window.TAMA = {
        "Raise a Frozen Kid in the Ice Field",
        "Have majority Red Berries icons in its Tama Cells"
       ],
-      "picture": "frozentoddleyoungparadiseartwork.webp",
+      "picture": "toddle-young-ice-front.webp",
       "field": "Ice Field",
       "species": "Toddle",
       "sprite": "FrozenToddleYoung Paradise Field sprite.png",
@@ -8113,7 +8113,7 @@ window.TAMA = {
      "Can also be obtained from the Kid stage by consistently switching fields and preventing evolution",
      "Cannot breed with other adults"
     ],
-    "picture": "bbmarutchi-paradise-artwork.webp",
+    "picture": "bbmarutchi-front.webp",
     "role": "Neutral"
    }
   },
@@ -8135,7 +8135,7 @@ window.TAMA = {
      "Evolution is prompted upon obtaining 4 of a single planet cell type",
      "Automatically evolves if the evolution prompt is missed twice, or after 4 total hours"
     ],
-    "picture": "babymarutchi.webp"
+    "picture": "babymarutchi-front.webp"
    },
    "fields": [
     {
@@ -8154,7 +8154,7 @@ window.TAMA = {
        "Raise Babymarutchi on Cosmic Planet",
        "Evolution is prompted when there are 4 Cosmic Planet icons in its Tama Cells"
       ],
-      "picture": "galaxy-kid-paradise-artwork.webp"
+      "picture": "galaxy-kid-front.webp"
      },
      "groups": [
       {
@@ -8171,7 +8171,7 @@ window.TAMA = {
          "Raise a Galaxy Kid on Cosmic Planet",
          "Have majority Sparkle Fruit icons in its Tama Cells"
         ],
-        "picture": "piko-young-paradise-artwork.webp",
+        "picture": "piko-young-cosmic-front.webp",
         "field": "Cosmic Planet",
         "species": "Pikopiko",
         "sprite": "PikoYoung Paradise Field sprite.png",
@@ -8202,7 +8202,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "cosmitchi-paradise-artwork.webp",
+         "picture": "cosmitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8218,7 +8218,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "hoshimortchi-paradise-artwork.webp",
+         "picture": "hoshimortchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8233,7 +8233,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "uchutchi-paradise-artwork.webp",
+         "picture": "uchutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8248,7 +8248,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "kumamutchi-paradise-artwork.webp",
+         "picture": "kumamutchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -8267,7 +8267,7 @@ window.TAMA = {
          "Raise a Galaxy Kid on Cosmic Planet",
          "Have majority Squiggle Ham icons in its Tama Cells"
         ],
-        "picture": "slithr-young-paradise-artwork.webp",
+        "picture": "slithr-young-cosmic-front.webp",
         "field": "Cosmic Planet",
         "species": "Slither",
         "sprite": "SlithrYoung Paradise Field sprite.png",
@@ -8297,7 +8297,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "ukiukitchi-paradise-artwork.webp",
+         "picture": "ukiukitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8313,7 +8313,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "pochipotchi-paradise-artwork.webp",
+         "picture": "pochipotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8328,7 +8328,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "takonyatchi-paradise.webp",
+         "picture": "takonyatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8343,7 +8343,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "kumarstchi-paradise-artwork.webp",
+         "picture": "kumarstchi-front.webp",
          "role": "Predator"
         }
        ]
@@ -8362,7 +8362,7 @@ window.TAMA = {
          "Raise a Galaxy Kid on Cosmic Planet",
          "Have majority Mobius Donut icons in its Tama Cells"
         ],
-        "picture": "orbit-young-paradise-artwork.webp",
+        "picture": "orbit-young-cosmic-front.webp",
         "field": "Cosmic Planet",
         "species": "Orbit",
         "sprite": "OrbitYoung Paradise Field sprite.png",
@@ -8392,7 +8392,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "hanawatchi-paradise-artwork.webp",
+         "picture": "hanawatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8408,7 +8408,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "nagarebotchi-paradise-artwork.webp",
+         "picture": "nagarebotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8423,7 +8423,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "planetchi-paradise-artwork.webp",
+         "picture": "planetchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8438,7 +8438,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "quepealetchi-paradise-artwork.webp",
+         "picture": "quepealetchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -8456,7 +8456,7 @@ window.TAMA = {
         "get": [
          "Appears if a Galaxy Kid's diet is indeterminate"
         ],
-        "picture": "mech-young-paradise-artwork.webp",
+        "picture": "mech-young-cosmic-front.webp",
         "field": "Cosmic Planet",
         "species": "Mech",
         "sprite": "MechYoung Paradise Field sprite.png",
@@ -8480,7 +8480,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mamerobotchi-paradise-artwork.webp",
+         "picture": "mamerobotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8496,7 +8496,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "uchuhikotchi-paradise-artwork.webp",
+         "picture": "uchuhikotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8511,7 +8511,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "satelatchi-paradise-artwork.webp",
+         "picture": "satelatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8526,7 +8526,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "parabolatchi-paradise-artwork.webp",
+         "picture": "parabolatchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -8550,7 +8550,7 @@ window.TAMA = {
        "Raise Babymarutchi on New Tamagotchi Planet",
        "Evolution is prompted when there are 4 New Tamagotchi Planet icons in its Tama Cells"
       ],
-      "picture": "newtama-kid-paradise-artwork.webp"
+      "picture": "newtama-kid-front.webp"
      },
      "groups": [
       {
@@ -8567,7 +8567,7 @@ window.TAMA = {
          "Raise a Newtama Kid on New Tamagotchi Planet",
          "Have majority Land icons in its Tama Cells"
         ],
-        "picture": "land-young-paradise-artwork.webp",
+        "picture": "land-young-new-tamagotchi-front.webp",
         "field": "New Tamagotchi Planet",
         "species": "Land",
         "sprite": "LandYoung Paradise Field sprite.png",
@@ -8597,7 +8597,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "meowtchi.webp",
+         "picture": "meowtchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8613,7 +8613,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "okojotchiparadiseartwork.webp",
+         "picture": "okojotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8628,7 +8628,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "molmotchi-paradise.webp",
+         "picture": "molmotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8643,7 +8643,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "tenatchiparadiseartwork.webp",
+         "picture": "tenatchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -8662,7 +8662,7 @@ window.TAMA = {
          "Raise a Newtama Kid on New Tamagotchi Planet",
          "Have majority Water icons in its Tama Cells"
         ],
-        "picture": "water-young-paradise-artwork.webp",
+        "picture": "water-young-new-tamagotchi-front.webp",
         "field": "New Tamagotchi Planet",
         "species": "Water",
         "sprite": "WaterYoung Paradise Field sprite.png",
@@ -8693,7 +8693,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "irukatchi-paradise.webp",
+         "picture": "irukatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8709,7 +8709,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "axolopatchi-paradise.webp",
+         "picture": "axolopatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8724,7 +8724,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "mendakotchi-paradise.webp",
+         "picture": "mendakotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8739,7 +8739,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "kawazutchi-paradise.webp",
+         "picture": "kawazutchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -8758,7 +8758,7 @@ window.TAMA = {
          "Raise a Newtama Kid on New Tamagotchi Planet",
          "Have majority Sky icons in its Tama Cells"
         ],
-        "picture": "sky-young-paradise-artwork.webp",
+        "picture": "sky-young-new-tamagotchi-front.webp",
         "field": "New Tamagotchi Planet",
         "species": "Sky",
         "sprite": "SkyYoung Paradise Field sprite.png",
@@ -8788,7 +8788,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "horhotchi-paradise.webp",
+         "picture": "horhotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8804,7 +8804,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "gemtchi-paradise.webp",
+         "picture": "gemtchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8819,7 +8819,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "mongatchi-paradise-artwork.webp",
+         "picture": "mongatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8834,7 +8834,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "batchi-paradise.webp",
+         "picture": "batchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -8852,7 +8852,7 @@ window.TAMA = {
         "get": [
          "Appears if a Newtama Kid's diet is indeterminate"
         ],
-        "picture": "forest-young-paradise-artwork.webp",
+        "picture": "forest-young-new-tamagotchi-front.webp",
         "field": "New Tamagotchi Planet",
         "species": "Forest",
         "sprite": "ForestYoung Paradise Field sprite.png",
@@ -8874,7 +8874,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "lessapantchifaceforward-artwork.webp",
+         "picture": "lessapantchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8890,7 +8890,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "parorotchiparadiseartwork.webp",
+         "picture": "parorotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8905,7 +8905,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kanokotchifaceforward-artwork.webp",
+         "picture": "kanokotchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -8920,7 +8920,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "yukiusatchiparadiseartwork.webp",
+         "picture": "yukiusatchi-front.webp",
          "role": "Prey"
         }
        ]
@@ -8944,7 +8944,7 @@ window.TAMA = {
        "Raise Babymarutchi on Tamagotchi Planet",
        "Evolution is prompted when there are 4 Tamagotchi Planet icons in its Tama Cells"
       ],
-      "picture": "marutchi-paradise-artwork.webp"
+      "picture": "marutchi-front.webp"
      },
      "groups": [
       {
@@ -8961,7 +8961,7 @@ window.TAMA = {
          "Raise Marutchi on Tamagotchi Planet",
          "Have majority Curl icons in its Tama Cells"
         ],
-        "picture": "curl-young-paradise-artwork.webp",
+        "picture": "curl-young-tamagotchi-front.webp",
         "field": "Tamagotchi Planet",
         "species": "Curl",
         "sprite": "CurlYoung Paradise Field sprite.png",
@@ -8991,7 +8991,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "memetchi-paradise-artwork.webp",
+         "picture": "memetchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -9007,7 +9007,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "furawatchi-paradise-artwork.webp",
+         "picture": "furawatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -9022,7 +9022,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "makiko-paradise-artwork.webp",
+         "picture": "makiko-front.webp",
          "role": "Neutral"
         },
         {
@@ -9037,7 +9037,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "gozarutchi-paradise-artwork.webp",
+         "picture": "gozarutchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -9056,7 +9056,7 @@ window.TAMA = {
          "Raise Marutchi on Tamagotchi Planet",
          "Have majority Sparkl icons in its Tama Cells"
         ],
-        "picture": "sparkl-young-paradise-artwork.webp",
+        "picture": "sparkl-young-tamagotchi-front.webp",
         "field": "Tamagotchi Planet",
         "species": "Sparkle",
         "sprite": "SparklYoung Paradise Field sprite.png",
@@ -9086,7 +9086,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "lovelitchi-paradise-artwork.webp",
+         "picture": "lovelitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -9102,7 +9102,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "melodytchi-paradise-artwork.webp",
+         "picture": "melodytchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -9117,7 +9117,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "moriritchi-paradise-artwork.webp",
+         "picture": "moriritchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -9132,7 +9132,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "kuromametchi-paradise-artwork.webp",
+         "picture": "kuromametchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -9151,7 +9151,7 @@ window.TAMA = {
          "Raise Marutchi on Tamagotchi Planet",
          "Have majority Fluffy icons in its Tama Cells"
         ],
-        "picture": "fluffy-young-paradise-artwork.webp",
+        "picture": "fluffy-young-tamagotchi-front.webp",
         "field": "Tamagotchi Planet",
         "species": "Fluffy",
         "sprite": "FluffyYoung Paradise Field sprite.png",
@@ -9182,7 +9182,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "neliatchi-paradise-artwork.webp",
+         "picture": "neliatchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -9198,7 +9198,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "milktchi-paradise-artwork.webp",
+         "picture": "milktchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -9213,7 +9213,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "unimarutchi-paradise-artwork.webp",
+         "picture": "unimarutchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -9228,7 +9228,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "weeptchi-paradise-artwork.webp",
+         "picture": "weeptchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -9246,7 +9246,7 @@ window.TAMA = {
         "get": [
          "Appears if a Marutchi's diet is indeterminate"
         ],
-        "picture": "tama-young-paradise-artwork.webp",
+        "picture": "tama-young-tamagotchi-front.webp",
         "field": "Tamagotchi Planet",
         "species": "Tama",
         "sprite": "TamaYoung Paradise Field sprite.png",
@@ -9268,7 +9268,7 @@ window.TAMA = {
           "0 care mistakes",
           "Fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mametchi-paradise.webp",
+         "picture": "mametchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -9284,7 +9284,7 @@ window.TAMA = {
           "0-1 care mistakes",
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
-         "picture": "mimitchi-paradise.webp",
+         "picture": "mimitchi-front.webp",
          "role": "Neutral"
         },
         {
@@ -9299,7 +9299,7 @@ window.TAMA = {
          "get": [
           "2-5 care mistakes"
          ],
-         "picture": "kuchipatchi-paradise.webp",
+         "picture": "kuchipatchi-front.webp",
          "role": "Predator"
         },
         {
@@ -9314,7 +9314,7 @@ window.TAMA = {
          "get": [
           "6+ care mistakes"
          ],
-         "picture": "pochitchi-paradise.webp",
+         "picture": "pochitchi-front.webp",
          "role": "Neutral"
         }
        ]
@@ -9337,7 +9337,7 @@ window.TAMA = {
       "Connect a Neon Planets version with two different versions during the Young Stage",
       "Cannot evolve from a Mech Young"
      ],
-     "picture": "mimimimitchi-paradise-sprite.webp",
+     "picture": "mimimimitchi-front.webp",
      "role": "Neutral"
     },
     "kid": {
@@ -9353,7 +9353,7 @@ window.TAMA = {
       "Raise Babymarutchi on Cosmic Planet",
       "Evolution is prompted when there are 4 Cosmic Planet icons in its Tama Cells"
      ],
-     "picture": "galaxy-kid-paradise-artwork.webp"
+     "picture": "galaxy-kid-front.webp"
     },
     "youngs": [
      {
@@ -9369,7 +9369,7 @@ window.TAMA = {
        "Raise a Galaxy Kid on Cosmic Planet",
        "Have majority Sparkle Fruit icons in its Tama Cells"
       ],
-      "picture": "piko-young-paradise-artwork.webp",
+      "picture": "piko-young-cosmic-front.webp",
       "field": "Cosmic Planet",
       "species": "Pikopiko",
       "sprite": "PikoYoung Paradise Field sprite.png",
@@ -9399,7 +9399,7 @@ window.TAMA = {
        "Raise a Galaxy Kid on Cosmic Planet",
        "Have majority Squiggle Ham icons in its Tama Cells"
       ],
-      "picture": "slithr-young-paradise-artwork.webp",
+      "picture": "slithr-young-cosmic-front.webp",
       "field": "Cosmic Planet",
       "species": "Slither",
       "sprite": "SlithrYoung Paradise Field sprite.png",
@@ -9428,7 +9428,7 @@ window.TAMA = {
        "Raise a Galaxy Kid on Cosmic Planet",
        "Have majority Mobius Donut icons in its Tama Cells"
       ],
-      "picture": "orbit-young-paradise-artwork.webp",
+      "picture": "orbit-young-cosmic-front.webp",
       "field": "Cosmic Planet",
       "species": "Orbit",
       "sprite": "OrbitYoung Paradise Field sprite.png",
@@ -11153,7 +11153,7 @@ window.TAMA = {
     "young": "land-young",
     "place": "Land Field",
     "food": "Big Meat",
-    "picture": "shyontchi-my-lab.webp"
+    "picture": "shyontchi-front.webp"
    },
    {
     "id": "t-retchi",
@@ -11163,7 +11163,7 @@ window.TAMA = {
     "young": "land-young",
     "place": "Land Field",
     "food": "Big Meat",
-    "picture": "t-retchi-my-lab.webp"
+    "picture": "t-retchi-front.webp"
    },
    {
     "id": "carbuclutchi",
@@ -11173,7 +11173,7 @@ window.TAMA = {
     "young": "land-young",
     "place": "Land Field",
     "food": "Apples",
-    "picture": "carbuclutchi-my-lab.webp"
+    "picture": "carbuclutchi-front.webp"
    },
    {
     "id": "plesiotchi",
@@ -11183,7 +11183,7 @@ window.TAMA = {
     "young": "water-young",
     "place": "Water Field",
     "food": "Seafood",
-    "picture": "plesiotchi-my-lab.webp"
+    "picture": "plesiotchi-front.webp"
    },
    {
     "id": "platyputchi",
@@ -11193,7 +11193,7 @@ window.TAMA = {
     "young": "water-young",
     "place": "Water Field",
     "food": "Meal Shrimp",
-    "picture": "platyputchi-my-lab.webp"
+    "picture": "platyputchi-front.webp"
    },
    {
     "id": "ammonotchi",
@@ -11203,7 +11203,7 @@ window.TAMA = {
     "young": "water-young",
     "place": "Water Field",
     "food": "Meal Shrimp",
-    "picture": "ammonotchi-my-lab.webp"
+    "picture": "ammonotchi-front.webp"
    },
    {
     "id": "griffintchi",
@@ -11213,7 +11213,7 @@ window.TAMA = {
     "young": "sky-young",
     "place": "Sky Field",
     "food": "Whole Chicken",
-    "picture": "griffintchi-my-lab.webp"
+    "picture": "griffintchi-front.webp"
    },
    {
     "id": "ptetchi",
@@ -11223,7 +11223,7 @@ window.TAMA = {
     "young": "sky-young",
     "place": "Sky Field",
     "food": "Whole Chicken",
-    "picture": "ptetchi-my-lab.webp"
+    "picture": "ptetchi-front.webp"
    },
    {
     "id": "phoenitchi",
@@ -11233,7 +11233,7 @@ window.TAMA = {
     "young": "sky-young",
     "place": "Sky Field",
     "food": "Pellets",
-    "picture": "phoenitchi-my-lab.webp"
+    "picture": "phoenitchi-front.webp"
    },
    {
     "id": "kokokontchi",
@@ -11243,7 +11243,7 @@ window.TAMA = {
     "young": "forest-young",
     "place": "Forest Field",
     "food": "Chashu Pork",
-    "picture": "kokokontchi-my-lab.webp"
+    "picture": "kokokontchi-front.webp"
    },
    {
     "id": "luvkappatchi",
@@ -11253,7 +11253,7 @@ window.TAMA = {
     "young": "forest-young",
     "place": "Forest Field",
     "food": "Bamboo Grass",
-    "picture": "luvkappatchi-my-lab.webp"
+    "picture": "luvkappatchi-front.webp"
    },
    {
     "id": "qilintchi",
@@ -11263,7 +11263,7 @@ window.TAMA = {
     "young": "forest-young",
     "place": "Forest Field",
     "food": "Pellets",
-    "picture": "qilintchi-my-lab.webp"
+    "picture": "qilintchi-front.webp"
    },
    {
     "id": "koalabutchi",
@@ -11273,7 +11273,7 @@ window.TAMA = {
     "young": "land-young",
     "place": "Tropical Field",
     "food": "Tropical Fruits",
-    "picture": "koalabutchi-my-lab.webp"
+    "picture": "koalabutchi-front.webp"
    },
    {
     "id": "gorimatchi",
@@ -11283,7 +11283,7 @@ window.TAMA = {
     "young": "land-young",
     "place": "Tropical Field",
     "food": "Tropical Fruits",
-    "picture": "gorimatchi-my-lab.webp"
+    "picture": "gorimatchi-front.webp"
    },
    {
     "id": "meertchi",
@@ -11293,7 +11293,7 @@ window.TAMA = {
     "young": "land-young",
     "place": "Tropical Field",
     "food": "Butterfly Snacks",
-    "picture": "meertchi-my-lab.webp"
+    "picture": "meertchi-front.webp"
    },
    {
     "id": "yukitytchi",
@@ -11303,7 +11303,7 @@ window.TAMA = {
     "young": "land-young",
     "place": "Ice Field",
     "food": "Frozen Meat",
-    "picture": "yukitytchi-my-lab.webp"
+    "picture": "yukitytchi-front.webp"
    },
    {
     "id": "mothmothtchi",
@@ -11313,7 +11313,7 @@ window.TAMA = {
     "young": "land-young",
     "place": "Ice Field",
     "food": "Beets",
-    "picture": "mothmothtchi-my-lab.webp"
+    "picture": "mothmothtchi-front.webp"
    },
    {
     "id": "flatoohtchi",
@@ -11323,7 +11323,7 @@ window.TAMA = {
     "young": "slithr-young",
     "place": "Cosmic Planet",
     "food": "Pellets",
-    "picture": "flatoohtchi-my-lab.webp"
+    "picture": "flatoohtchi-front.webp"
    },
    {
     "id": "zatchi",
@@ -11333,7 +11333,7 @@ window.TAMA = {
     "young": "piko-young",
     "place": "Cosmic Planet",
     "food": "Pellets",
-    "picture": "zatchi-my-lab.webp"
+    "picture": "zatchi-front.webp"
    },
    {
     "id": "shykutchi",
@@ -11343,7 +11343,7 @@ window.TAMA = {
     "young": "fluffy-young",
     "place": "Tamagotchi Planet",
     "food": "Rice Ball",
-    "picture": "shykutchi-my-lab.webp"
+    "picture": "shykutchi-front.webp"
    },
    {
     "id": "omarutchi",
@@ -11353,7 +11353,7 @@ window.TAMA = {
     "young": "fluffy-young",
     "place": "Tamagotchi Planet",
     "food": "Cereal",
-    "picture": "omarutchi-my-lab.webp"
+    "picture": "omarutchi-front.webp"
    },
    {
     "id": "pooptchi",
@@ -11363,7 +11363,7 @@ window.TAMA = {
     "young": "fluffy-young",
     "place": "Tamagotchi Planet",
     "food": "Cereal",
-    "picture": "pooptchi-my-lab.webp"
+    "picture": "pooptchi-front.webp"
    }
   ],
   "readOn": "2026-12-20"

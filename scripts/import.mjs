@@ -21,18 +21,40 @@ export const pictureName = (wikiName) =>
 
 // chart.js finds the picture of a field or planet by the same rule, see placeId there.
 export const placePicture = (place) => `${place.toLowerCase().replaceAll(' ', '-')}.webp`;
+// Fields and planets have one for each time of the day, see sky.js. There is none of an evening with clouds.
+const SKIES = ['morning', 'morning-clouds', 'day', 'day-clouds', 'evening', 'night', 'night-clouds'];
+const placePictures = (place) => SKIES.map((sky) => placePicture(place).replace('.webp', `-${sky}.webp`));
+
+// Every picture of a character, a field or a planet the app can ask for. Whoever stands on the picture of a field sleeps there at
+// night, and the kids walk on the card of all fields. Data is what data.js holds.
+export function picturesOf({ versions, myLab, ...rest }) {
+  const names = new Set(['zzz.webp', ...(myLab ? [placePicture(myLab.name)] : [])]);
+  const asleep = (c) => { for (const way of c?.picture ? ['lies', 'away', 'sits'] : []) names.add(c.picture.replace('-front.', `-${way}.`)); };
+  for (const v of versions) {
+    for (const f of v.fields) {
+      placePictures(f.name).forEach((n) => names.add(n));
+      [f.kid, ...(f.groups ?? []).flatMap((g) => g.adults)].forEach(asleep);
+      if (f.kid?.picture) for (const step of [1, 2]) names.add(f.kid.picture.replace('-front.', `-step-${step}.`));
+    }
+    [v.baby, v.cannotBreed, v.special?.adult].forEach(asleep);
+  }
+  JSON.stringify({ versions, myLab, ...rest }, (key, value) => {
+    if (key === 'picture' && value) names.add(value);
+    return value;
+  });
+  return [...names];
+}
 
 // What is in data.js without a picture, and which files it names that are not there. Files is null without an images folder.
 export function pictureReport(data, files) {
-  const { versions, ...rest } = JSON.parse(data.slice(data.indexOf('{'), data.lastIndexOf(';')));
+  const all = JSON.parse(data.slice(data.indexOf('{'), data.lastIndexOf(';')));
   const none = new Set();
-  const named = new Set([...versions.flatMap((v) => v.fields), ...(rest.myLab ? [rest.myLab] : [])].map((f) => placePicture(f.name)));
-  JSON.stringify({ versions, ...rest }, (key, value) => {
-    if (value && typeof value === 'object' && 'picture' in value) (value.picture ? named.add(value.picture) : none.add(value.name));
+  JSON.stringify(all, (key, value) => {
+    if (value && typeof value === 'object' && 'picture' in value && !value.picture) none.add(value.name);
     return value;
   });
   const words = (list) => list.join(', ') || 'none';
-  const missing = files && `Missing in images: ${words([...named].filter((n) => !files.includes(n)))}.`;
+  const missing = files && `Missing in images: ${words(picturesOf(all).filter((n) => !files.includes(n)))}.`;
   return `Characters without a picture on the wiki: ${words([...none])}. ${missing ?? 'There is no images folder, so the app shows drawings.'}`;
 }
 
@@ -90,8 +112,26 @@ export function readAll({ list, article, items, search }) {
   return { ...paradise, myLab: readSearch(search, paradise, readSource('my-lab'), same) };
 }
 
+// The characters have the pictures of the toy, see scripts/make-pictures.mjs. A young form has one for each field it lives in.
+const youngPicture = ({ id }, field) => `${id}-${field.replace(/ (Field|Planet)$/, '').toLowerCase().replaceAll(' ', '-')}-front.webp`;
+function toyPictures({ versions, myLab, ...rest }) {
+  const front = (c) => c && { ...c, picture: `${c.id}-front.webp` };
+  const young = (y, field) => ({ ...y, picture: youngPicture(y, field) });
+  return {
+    versions: versions.map((v) => ({
+      ...v,
+      baby: front(v.baby),
+      cannotBreed: front(v.cannotBreed),
+      fields: v.fields.map((f) => ({ ...f, kid: front(f.kid), groups: f.groups.map((g) => ({ young: young(g.young, f.name), adults: g.adults.map(front) })) })),
+      special: { ...v.special, kid: front(v.special.kid), adult: front(v.special.adult), youngs: v.special.youngs.map((y) => young(y, y.field)) },
+    })),
+    ...rest,
+    myLab: { ...myLab, newcomers: myLab.newcomers.map(front) },
+  };
+}
+
 export function dataFile(texts, { version, readOn, myLab }) {
-  const out = { version, readOn, ...choosePictures(readAll(texts)) };
+  const out = { version, readOn, ...toyPictures(choosePictures(readAll(texts))) };
   out.myLab.readOn = myLab;
   return `// Written by npm run import. Do not change it by hand.\nwindow.TAMA = ${JSON.stringify(out, null, 1)};\n`;
 }

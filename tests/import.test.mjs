@@ -397,17 +397,23 @@ test('the names of the pictures come from the wiki text, also in a copy without 
   const made = dataFile({ list, article, items, search }, { version: '9.9.9', readOn: '2026-01-02', myLab: '2026-01-02' });
   const { versions } = JSON.parse(made.slice(made.indexOf('{'), made.lastIndexOf(';')));
   const mametchi = versions[0].fields[0].groups.flatMap((g) => g.adults).find((a) => a.name === 'Mametchi');
-  assert.equal(mametchi.picture, 'mametchi-paradise.webp');
-  // The wiki has only a placeholder as its drawing, so its picture from the toy's screen is named.
-  assert.equal(versions[6].special.adult.picture, 'mimimimitchi-paradise-sprite.webp');
+  assert.equal(mametchi.picture, 'mametchi-front.webp');
+  assert.equal(versions[6].special.adult.picture, 'mimimimitchi-front.webp');
+  // Young forms of the same name look different on each field.
+  const youngs = versions.flatMap((v) => v.fields.flatMap((f) => f.groups.map((g) => [f.name, g.young.name, g.young.picture])));
+  assert.equal(new Set(youngs.map(([, , p]) => p)).size, new Set(youngs.map(([f, n]) => `${f} ${n}`)).size);
+  assert.deepEqual(youngs.filter(([f, n]) => n === 'Roar Young' && /Land|Tropical/.test(f)).slice(0, 1), [['Land Field', 'Roar Young', 'roar-young-land-front.webp']]);
   assert.ok(!made.includes('"picture": null'));
 });
 
 test('the import names the characters without a picture, and the files that are missing', () => {
   const data = (picture) => `window.TAMA = ${JSON.stringify({ versions: [{ fields: [{ name: 'Land Field' }], baby: { name: 'Madeuptchi', picture } }] }, null, 1)};\n`;
-  assert.equal(pictureReport(data('a.webp'), ['a.webp', 'land-field.webp']), 'Characters without a picture on the wiki: none. Missing in images: none.');
-  assert.equal(pictureReport(data(null), []), 'Characters without a picture on the wiki: Madeuptchi. Missing in images: land-field.webp.');
-  assert.equal(pictureReport(data('a.webp'), null), 'Characters without a picture on the wiki: none. There is no images folder, so the app shows drawings.');
+  const skies = ['morning', 'morning-clouds', 'day', 'day-clouds', 'evening', 'night', 'night-clouds'].map((sky) => `land-field-${sky}.webp`);
+  const all = ['zzz.webp', ...skies, 'a-front.webp', 'a-lies.webp', 'a-away.webp', 'a-sits.webp'];
+  assert.equal(pictureReport(data('a-front.webp'), all), 'Characters without a picture on the wiki: none. Missing in images: none.');
+  assert.equal(pictureReport(data('a-front.webp'), all.filter((n) => n !== 'a-lies.webp')), 'Characters without a picture on the wiki: none. Missing in images: a-lies.webp.');
+  assert.equal(pictureReport(data(null), ['zzz.webp', ...skies.slice(1)]), 'Characters without a picture on the wiki: Madeuptchi. Missing in images: land-field-morning.webp.');
+  assert.equal(pictureReport(data('a-front.webp'), null), 'Characters without a picture on the wiki: none. There is no images folder, so the app shows drawings.');
 });
 
 // What people mark is saved under the version and the character, such as pink-land/meowtchi. No place may get lost or change unseen.

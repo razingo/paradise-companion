@@ -8,11 +8,13 @@ const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf
 const site = () => read('.github/workflows/site.yml');
 const part = (text, name) => text.split(`\n  ${name}:\n`)[1].split(/\n  \w[\w-]*:\n/)[0];
 
-test('the header and the page have the same rule on what may load, and the header keeps others from framing the app', () => {
+test('the header and the page have the same rule on what may load from where, and the header keeps others from framing the app', () => {
   const [all] = headerRules(read('_headers'));
   const inPage = read('index.html').match(/Content-Security-Policy" content="([^"]+)"/)[1];
   assert.equal(all.path, '/*');
-  assert.equal(all.headers['content-security-policy'], `${inPage}; frame-ancestors 'none'`);
+  // On the website the scripts and the look stand in the page itself, and its own rule names the hash of each, see site.test.
+  const loose = inPage.replace(/(script|style)-src 'self'/g, "$& 'unsafe-inline'");
+  assert.equal(all.headers['content-security-policy'], `${loose}; frame-ancestors 'none'`);
   assert.equal(all.headers['x-robots-tag'], 'noindex, nofollow');
   assert.equal(all.headers['referrer-policy'], 'no-referrer');
   // No subdomains: other names of the domain are not the business of this app.

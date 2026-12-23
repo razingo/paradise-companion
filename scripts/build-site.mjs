@@ -1,23 +1,18 @@
 // npm run site: puts the files of the website into the folder site, and nothing else.
 // With --drawn it leaves out the pictures, and the app shows drawings of its own.
-import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { placePicture } from './import.mjs';
+import { picturesOf } from './import.mjs';
 
 const root = new URL('../', import.meta.url);
 const site = new URL('site/', root);
-const FILES = ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'data.js', 'events.js', 'save.js', 'lab.js', 'privacy.js', 'settings.js', 'app.webmanifest', 'icon.svg', 'icon.png', 'icon-192.png', 'icon-512.png', 'icon-round.png'];
+const FILES = ['app.webmanifest', 'icon.svg', 'icon.png', 'icon-192.png', 'icon-512.png', 'icon-round.png'];
 
 async function pictureNames() {
   globalThis.window = {};
   await import(new URL('data.js', root));
-  const names = new Set();
-  for (const version of window.TAMA.versions) for (const { name } of version.fields) names.add(placePicture(name));
-  names.add(placePicture(window.TAMA.myLab.name));
-  JSON.stringify(window.TAMA, (key, value) => {
-    if (key === 'picture' && value) names.add(value);
-    return value;
-  });
+  const names = new Set(picturesOf(window.TAMA));
   for (const [name] of readFileSync(new URL('events.js', root), 'utf8').matchAll(/event-[a-z-]+\.webp/g)) names.add(name);
   return [...names];
 }
@@ -35,15 +30,30 @@ if (missing.length) throw new Error(`Missing in images: ${missing.join(', ')}`);
 mkdirSync(site, { recursive: true });
 copyFileSync(new URL('_headers', root), new URL('_headers', site));
 for (const file of FILES) copyFileSync(new URL(file, root), new URL(file, site));
-// Tells the browser the name and the icons for installing the app. A page opened from a folder may not load this file, so only the
-// website names it.
-const start = readFileSync(new URL('index.html', root), 'utf8').replaceAll('\r\n', '\n');
-const named = start.replace('<link rel="stylesheet"', '<link rel="manifest" href="app.webmanifest">\n<link rel="stylesheet"');
-if (named === start) throw new Error('index.html has no place for the file of the app');
-writeFileSync(new URL('index.html', site), named);
+// For a moment after an upload the host hands out old and new files side by side. So the scripts and the look go into index.html, and
+// nobody gets the parts of two versions. The rule of the page names the hash of each part, so nothing else runs in it.
+const read = (file) => readFileSync(new URL(file, root), 'utf8').replaceAll('\r\n', '\n');
+const hashes = { script: [], style: [] };
+function part(tag, file) {
+  const inside = `\n${read(file)}${file === 'data.js' && drawn ? 'window.TAMA.drawn = true;\n' : ''}`;
+  if (/<\/(script|style)|<!--/i.test(inside)) throw new Error(`${file} holds signs that would end its part of the page`);
+  hashes[tag].push(`'sha256-${createHash('sha256').update(inside).digest('base64')}'`);
+  return `<${tag}>${inside}</${tag}>`;
+}
+let start = read('index.html');
+function change(what, by) {
+  const next = start.replace(what, by);
+  if (next === start) throw new Error(`index.html has no place for ${what}`);
+  start = next;
+}
+// The file of the app tells the browser its name and icons for installing it. A page opened from a folder may not load this file, so
+// only the website names it.
+change(/<link rel="stylesheet" href="([^"]+)">/, (_, file) => `<link rel="manifest" href="app.webmanifest">\n${part('style', file)}`);
+change(/<script src="([^"]+)"><\/script>/g, (_, file) => part('script', file));
+for (const tag of ['script', 'style']) change(`${tag}-src 'self'`, () => `${tag}-src ${hashes[tag].join(' ')}`);
+writeFileSync(new URL('index.html', site), start);
 // The letters, each with its licence.
 cpSync(new URL('fonts/', root), new URL('fonts/', site), { recursive: true });
-if (drawn) appendFileSync(new URL('data.js', site), 'window.TAMA.drawn = true;\n');
-else mkdirSync(new URL('images/', site));
+if (!drawn) mkdirSync(new URL('images/', site));
 for (const name of pictures) copyFileSync(new URL(`images/${name}`, root), new URL(`images/${name}`, site));
 console.log(`The website is in ${fileURLToPath(site)}, ${drawn ? 'with drawings only' : `with ${pictures.length} pictures`}.`);

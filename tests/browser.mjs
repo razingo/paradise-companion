@@ -103,6 +103,19 @@ export async function openBrowser() {
     await run('document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))))');
     await until('the save to be read', () => run('!document.documentElement.classList.contains("waiting")'));
   };
+  // Every page thinks it is noon to begin with, or the sky and the sleep would hang on the hour of the test. The date stays.
+  const setClock = async (moment) => {
+    const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `{
+      const Real = Date;
+      const ahead = ${moment};
+      window.Date = class extends Real {
+        constructor(...parts) { if (parts.length) super(...parts); else super(Real.now() + ahead); }
+        static now() { return Real.now() + ahead; }
+      };
+    }` });
+    return () => send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+  };
+  await setClock(new Date().setHours(12, 0, 0, 0) - Date.now());
   return {
     errors,
     requests,
@@ -112,15 +125,7 @@ export async function openBrowser() {
     // From now on every page thinks it is this moment, such as '2026-12-20T10:30', and its clock goes on from there.
     async clock(moment, zone = '') {
       await send('Emulation.setTimezoneOverride', { timezoneId: zone });
-      const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `{
-        const Real = Date;
-        const ahead = new Real(${JSON.stringify(moment)}).getTime() - Real.now();
-        window.Date = class extends Real {
-          constructor(...parts) { if (parts.length) super(...parts); else super(Real.now() + ahead); }
-          static now() { return Real.now() + ahead; }
-        };
-      }` });
-      return () => send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+      return setClock(`new Real(${JSON.stringify(moment)}).getTime() - Real.now()`);
     },
     // Dots is how many dots of the screen one point has, 2 or 3 on a phone.
     size: (width, height = 900, dots = 1) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dots, mobile: false }),

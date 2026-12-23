@@ -344,3 +344,19 @@ test('without the pictures My Lab and the 22 have drawings', async () => {
   await calm();
   assert.deepEqual(faults(s.browser), []);
 });
+
+test('after several pages back at once, the way back is the one of the visit reached', async () => {
+  await goTo('#neon-planets');
+  // The browser keeps no more than 50 pages, and the tests before have filled them.
+  await s.browser.send('Page.resetNavigationHistory');
+  await run(`document.querySelector('.guests a[href="#neon-planets/zatchi"]').click()`);
+  await calm();
+  assert.deepEqual([await s.said('h1'), await s.said('.back')], ['The life of Zatchi', 'Back to Neon Planets']);
+  await run('location.hash = "my-lab"');
+  await calm();
+  await run(`document.querySelector('#lab-new a[href="#neon-planets/zatchi"]').click()`);
+  await calm();
+  assert.deepEqual([await s.said('h1'), await s.said('.back')], ['The life of Zatchi', 'Back to My Lab']);
+  await run('history.go(-2); new Promise((r) => setTimeout(r, 300))');
+  assert.deepEqual([await s.said('h1'), await s.said('.back')], ['The life of Zatchi', 'Back to Neon Planets']);
+});

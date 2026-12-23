@@ -11,10 +11,22 @@ const dayOf = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-GB',
 const orGap = (text) => (text ? safe(text) : GAP);
 const list = (lines) => (lines.length ? `<ul>${lines.map((l) => `<li>${safe(l)}</li>`).join('')}</ul>` : `<p>${GAP}</p>`);
 
-function face({ name, picture }) {
+function face({ name, picture }, asleep = false) {
   return picture && !TAMA.drawn
     ? `<img class="face" src="images/${encodeURIComponent(picture)}" data-name="${safe(name)}" alt="" loading="lazy">`
-    : standIn(name);
+    : standIn(name, asleep);
+}
+
+// A character on the picture of a field or planet. At night it sleeps there, in one of the three ways that have a picture of their
+// own, see scripts/make-pictures.mjs.
+const ASLEEP = ['lies', 'away', 'sits'];
+const ZZZ = '<path d="M3 13h8l-8 9h8M13 3h8l-8 9h8" fill="none" stroke="#1c2150" stroke-width="6" stroke-linejoin="round"/><path d="M3 13h8l-8 9h8M13 3h8l-8 9h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>';
+function resident({ name, picture }) {
+  const [way] = anyOf(ASLEEP, 1);
+  const inside = SKY.isNight()
+    ? `${face({ name, picture: picture.replace('-front.', `-${way}.`) }, true)}<i class="zzz">${TAMA.drawn ? sign(ZZZ) : '<img src="images/zzz.webp" alt="">'}</i>`
+    : face({ name, picture });
+  return `<span class="resident${SKY.isNight() ? ' asleep' : ''}" data-name="${safe(name)}" data-picture="${safe(picture)}">${inside}</span>`;
 }
 
 // Drawn where a picture is missing: a small creature, always the same one for the same name.
@@ -33,22 +45,25 @@ const BODIES = [
   '<path d="M30 12C44 12 51 21 51 32V52L44 47 37 53 30 47 23 53 16 47 9 52V32C9 21 16 12 30 12Z"/>',
 ];
 const MOUTHS = ['M25 39q5 5 10 0', 'M27 40h6', 'M24 38q3 4 6 0q3 4 6 0', 'M26 38q4 7 8 0z'];
-function standIn(name) {
+const EYES = '<circle cx="21" cy="31" r="3"/><circle cx="39" cy="31" r="3"/><circle cx="22" cy="30" r="1" fill="#fff"/><circle cx="40" cy="30" r="1" fill="#fff"/>';
+const SHUT = '<path d="M17 31q4 3 8 0M35 31q4 3 8 0" stroke="#33222c" stroke-width="2" fill="none" stroke-linecap="round"/>';
+function standIn(name, asleep = false) {
   let seed = [...name].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 1000003, 0);
   const pick = (n) => { const i = seed % n; seed = (seed * 48271 + 11) % 2147483647; return i; };
   const hue = pick(24) * 15;
   const [ears, body, mouth, spots] = [EARS[pick(EARS.length)], BODIES[pick(BODIES.length)], MOUTHS[pick(MOUTHS.length)], pick(2)];
   const belly = spots ? `<ellipse cx="30" cy="47" rx="11" ry="6" fill="hsl(${hue} 80% 90%)"/>` : '';
-  return `<svg class="face" data-name="${safe(name)}" viewBox="0 0 60 56" aria-hidden="true"><g color="hsl(${(hue + 25) % 360} 62% 62%)" fill="hsl(${(hue + 25) % 360} 62% 62%)">${ears}</g><g fill="hsl(${hue} 70% 74%)">${body}</g>${belly}<circle cx="21" cy="31" r="3"/><circle cx="39" cy="31" r="3"/><circle cx="22" cy="30" r="1" fill="#fff"/><circle cx="40" cy="30" r="1" fill="#fff"/><ellipse cx="16" cy="37" rx="3" ry="2" fill="#ff9ec4"/><ellipse cx="44" cy="37" rx="3" ry="2" fill="#ff9ec4"/><path d="${mouth}" stroke="#33222c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+  return `<svg class="face" data-name="${safe(name)}" viewBox="0 0 60 56" aria-hidden="true"><g color="hsl(${(hue + 25) % 360} 62% 62%)" fill="hsl(${(hue + 25) % 360} 62% 62%)">${ears}</g><g fill="hsl(${hue} 70% 74%)">${body}</g>${belly}${asleep ? SHUT : EYES}<ellipse cx="16" cy="37" rx="3" ry="2" fill="#ff9ec4"/><ellipse cx="44" cy="37" rx="3" ry="2" fill="#ff9ec4"/><path d="${mouth}" stroke="#33222c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 }
 
 const STAR = '<path d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z" fill="currentColor"/>';
 const stars = `<svg class="star" viewBox="0 0 20 20" aria-hidden="true">${STAR}</svg>`.repeat(3);
 
-// The picture of a field or planet. Its file has the name of the place.
+// The picture of a field or planet. Its file has the name of the place and of the sky over it. My Lab has no sky.
+const scenePicture = (place) => (SCENES[place] && place !== LAB.name ? `${placeId(place)}-${SKY.look()}.webp` : `${placeId(place)}.webp`);
 const scene = (place) => (TAMA.drawn
   ? drawnScene(place)
-  : `<img class="scene" src="images/${placeId(place)}.webp" data-place="${safe(place)}" alt="" loading="lazy">`);
+  : `<img class="scene" src="images/${scenePicture(place)}" data-place="${safe(place)}" alt="" loading="lazy">`);
 
 // Drawn where the picture of a place is missing: the sky, the ground, and what stands there.
 const hills = (far, near) => `<path d="M0 62Q25 38 52 58T100 50V100H0Z" fill="${far}"/><path d="M0 80Q35 60 64 76T100 72V100H0Z" fill="${near}"/>`;
@@ -118,7 +133,7 @@ const listOf = (versions) => versions.map((v) => safe(v.name)).join(', ').replac
 const anyOf = (list, many) => list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, many).map(([, x]) => x);
 function crowd() {
   const [{ v, f }] = anyOf(lands, 1);
-  return `<div class="behind">${scene(f.name)}</div><div class="crowd">${anyOf(adultsIn(v, f), 3).map(face).join('')}</div>`;
+  return `<div class="behind">${scene(f.name)}</div><div class="crowd">${anyOf(adultsIn(v, f), 3).map(resident).join('')}</div>`;
 }
 
 // The button All fields. Its field and its kid change, see playFields().
@@ -126,7 +141,7 @@ const everyoneTile = () => '<a class="everyone" href="#all-fields"><span class="
 
 function startPage() {
   const devices = mineFirst().map((v) => `<div class="owner" data-version="${v.id}"><a class="version" data-version="${v.id}" href="#${v.id}">${scene(v.fields ? v.fields[0].name : v.name)}${stars}<i class="dial"></i><b>${safe(v.name)}</b></a>${tickBox(v)}</div>`).join('');
-  const places = lands.map(({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${face(f.kid)}<b>${safe(f.name)}</b></a>`).join('');
+  const places = lands.map(({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${resident(f.kid)}<b>${safe(f.name)}</b></a>`).join('');
   return `<div class="corner">${LAMP}</div>
     <header class="hello"><h1 tabindex="-1">Paradise Companion</h1><p>Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.</p>${crowd()}${stars}</header>
     <a class="strip" id="strip" href="#calendar"></a>
@@ -198,7 +213,7 @@ const TOGETHER = 'A predator and a prey cannot breed with each other on one devi
 function versionPage(v, id = 'all') {
   const some = v.fields.filter((f) => id === 'all' || placeId(f.name) === id);
   if (!some.length) return notOn(v);
-  const fields = some.map((f) => `<section><div class="field"><div class="view">${scene(f.name)}</div>${stars}${face(f.kid)}<h2 tabindex="-1">${safe(f.name)} ${whenOpen(v, f)}</h2>${howManyHere(adultsIn(v, f), [v.id])}</div>${growing(v, f, v.id, [v.id])}</section>`);
+  const fields = some.map((f) => `<section><div class="field"><div class="view">${scene(f.name)}</div>${stars}${resident(f.kid)}<h2 tabindex="-1">${safe(f.name)} ${whenOpen(v, f)}</h2>${howManyHere(adultsIn(v, f), [v.id])}</div>${growing(v, f, v.id, [v.id])}</section>`);
   const many = id === 'all' ? `${adultsOf(v).length} characters you can breed` : `${adultsIn(v, some[0]).length} characters you can breed ${safe(inPlace(some[0].name))}`;
   const apart = v.cannotBreed && id === 'all'
     ? `<section class="apart"><h2>Cannot breed</h2><p>You can raise this one, but it cannot breed with other adults.</p><div class="cards">${card(v.cannotBreed)}</div></section>`
@@ -217,7 +232,7 @@ function fieldPage({ v, f }) {
   const ids = versionsWith(f.name).map((x) => x.id);
   const on = versionsWith(f.name).map((x) => `<a class="on" data-version="${x.id}" href="#${x.id}">${safe(x.name)}${f.name === x.fields[0].name ? ', start' : ''}</a>`).join(' ');
   return `${bar(safe(f.name))}
-    <div class="field"><div class="view">${scene(f.name)}</div>${stars}${face(f.kid)}<a class="button to-chart" href="#${here}/chart">${TREE}Growth chart</a></div>
+    <div class="field"><div class="view">${scene(f.name)}</div>${stars}${resident(f.kid)}<a class="button to-chart" href="#${here}/chart">${TREE}Growth chart</a></div>
     <p class="count">${safe(f.name)} is on ${on}</p>
     ${howMany(everyone, ids)}${FILTER}
     <p class="count">${TOGETHER}</p>${hint()}
@@ -228,7 +243,7 @@ function fieldPage({ v, f }) {
 // The characters of all fields and planets, small. A tick counts for every version a character lives on.
 function everyonePage() {
   const tile = (a, base) => `<a class="tile" href="#${base}/${a.id}" ${holds(a, CHARACTERS.get(a.id).on)} data-kind="${a.role ?? ''}">${marked(a, mark(a.role))}<b>${safe(a.name)}</b></a>`;
-  const part = ({ v, f }) => `<section class="part"><div class="band">${scene(f.name)}${face(f.kid)}<h2>${safe(f.name)}</h2></div><div class="tiles">${adultsIn(v, f).map((a) => tile(a, `field/${placeId(f.name)}`)).join('')}</div></section>${guestPart(v, f, `field/${placeId(f.name)}`, 'h3')}`;
+  const part = ({ v, f }) => `<section class="part"><div class="band">${scene(f.name)}${resident(f.kid)}<h2>${safe(f.name)}</h2></div><div class="tiles">${adultsIn(v, f).map((a) => tile(a, `field/${placeId(f.name)}`)).join('')}</div></section>${guestPart(v, f, `field/${placeId(f.name)}`, 'h3')}`;
   return `${bar('All fields')}
     ${howMany([...CHARACTERS.values()].filter((c) => !c.guest), TAMA.versions.map((v) => v.id))}${andGuests(LAB.newcomers)}${FILTER}${hint()}
     ${lands.map(part).join('')}
@@ -757,12 +772,18 @@ document.addEventListener('click', ({ target }) => {
 // A picture file that is not there gets the drawing too.
 document.addEventListener('error', ({ target }) => {
   if (target.matches?.('img.face')) {
-    target.insertAdjacentHTML('afterend', standIn(target.dataset.name));
+    target.insertAdjacentHTML('afterend', standIn(target.dataset.name, Boolean(target.closest('.asleep'))));
     // It goes on with the move of the picture.
     target.nextElementSibling.style.cssText = target.style.cssText;
     target.remove();
   }
-  if (target.matches?.('img.scene')) target.outerHTML = drawnScene(target.dataset.place);
+  if (target.matches?.('.zzz img')) target.outerHTML = sign(ZZZ);
+  if (target.matches?.('img.scene')) {
+    // The place by day stands in for a sky that is missing.
+    const day = target.src.replace(/-(morning|day|evening|night)(-clouds)?\.webp$/, '-day.webp');
+    if (day !== target.src) target.src = day;
+    else target.outerHTML = drawnScene(target.dataset.place);
+  }
   if (target.matches?.('.event img')) target.parentNode.outerHTML = drawnSign(target.parentNode.dataset.sign);
   if (target.matches?.('img.cell, img.meal')) target.outerHTML = drawnArt(target.classList[0], target.dataset.name);
 }, true);
@@ -1164,15 +1185,20 @@ async function playFields() {
   const order = anyOf(lands, lands.length);
   const put = (ground, { f }) => { ground.innerHTML = scene(f.name); };
   let [now, after] = tile.querySelectorAll('.ground');
+  // It can have been moving until now.
+  for (const a of walker.getAnimations?.() ?? []) a.cancel();
+  walker.classList.remove('there');
+  after.classList.remove('in');
   put(now, order[0]);
   now.classList.add('in');
-  if (still.matches || !walker.animate) {
-    walker.innerHTML = face(order[0].f.kid);
+  // At night one field stays, and its kid sleeps.
+  if (still.matches || SKY.isNight() || !walker.animate) {
+    walker.innerHTML = resident(order[0].f.kid);
     walker.classList.add('there');
     return;
   }
   const pause = (ms) => new Promise((yes) => { setTimeout(yes, ms); });
-  const loaded = async (box) => { await box.querySelector('img')?.decode?.().catch(() => {}); };
+  const loaded = (box) => Promise.all([...box.querySelectorAll('img')].map((i) => i.decode?.().catch(() => {})));
   // Waits until somebody can see the button. False when the page is gone.
   const seen = async () => {
     while (turn === playing) {
@@ -1194,16 +1220,29 @@ async function playFields() {
       [now, after] = [after, now];
     }
     await pause(2000);
-    walker.innerHTML = face(land.f.kid);
+    // The two steps to the side lie over it, unseen until it goes.
+    const { kid } = land.f;
+    const steps = TAMA.drawn ? '' : [1, 2].map((n) => `<img class="pace" src="images/${encodeURIComponent(kid.picture.replace('-front.', `-step-${n}.`))}" alt="">`).join('');
+    walker.innerHTML = face(kid) + steps;
     await loaded(walker);
     if (!(await seen())) return;
     const lean = between(2, 5) * either();
     walker.classList.add('there');
-    await move([at(0, 110), { ...at(0, -between(8, 14)), offset: 0.6, easing: 'ease-in' }, { ...at(0, 3), offset: 0.85 }, at(0, 0)], 750, 'cubic-bezier(.2, .7, .4, 1)');
+    await move([at(0, 110), { ...at(0, -between(4, 8)), offset: 0.6, easing: 'ease-in' }, { ...at(0, 3), offset: 0.85 }, at(0, 0)], 750, 'cubic-bezier(.2, .7, .4, 1)');
     await move([at(0, 0), at(0, -5, lean), at(0, 0), at(0, -4, -lean), at(0, 0)], between(2100, 2700), 'ease-in-out');
     const way = tile.clientWidth - walker.offsetLeft + 12;
+    const time = Math.min(3000, way * 8);
     const paces = 2 * Math.max(3, Math.round(way / 34));
-    await move(Array.from({ length: paces + 1 }, (_, n) => at((way * n) / paces, n % 2 ? -6 : 0, n % 2 ? 5 : 0)), Math.min(3000, way * 8));
+    const feet = [...walker.querySelectorAll('.pace')].filter((e) => e.naturalWidth);
+    if (feet.length === 2) {
+      walker.querySelector('.face').hidden = true;
+      feet.forEach((foot, i) => foot.animate([{ opacity: i ? 0 : 1 }, { opacity: i ? 1 : 0 }], { duration: (2 * time) / paces, easing: 'steps(2, jump-none)', iterations: Infinity }));
+      await move([at(0, 0), at(way, 0)], time);
+    } else {
+      // Without pictures of the steps it hops along.
+      await move(Array.from({ length: paces + 1 }, (_, n) => at((way * n) / paces, n % 2 ? -6 : 0, n % 2 ? 5 : 0)), time);
+    }
+    if (turn !== playing) return;
     walker.classList.remove('there');
   }
 }
@@ -1227,6 +1266,39 @@ document.addEventListener('load', ({ target }) => {
   if (!still.matches) target.animate?.([{ opacity: 0.25 }, { opacity: getComputedStyle(target).opacity }], { duration: 380, easing: 'ease-out' });
 }, true);
 
+// The sky moves on while a page is open: the new one takes the place of the old one as soon as it is there, and at the borders of the
+// night the characters fall asleep or wake up. A device that slept looks again when somebody comes back to the page.
+let skyNow = SKY.look();
+function turnSky() {
+  const [before, look] = [skyNow, SKY.look()];
+  if (look === before) return;
+  skyNow = look;
+  if (!TAMA.drawn) {
+    for (const old of document.querySelectorAll('#page img.scene')) {
+      const next = new Image();
+      next.onload = () => { old.src = next.src; };
+      next.src = `images/${scenePicture(old.dataset.place)}`;
+    }
+  }
+  if (before.startsWith('night') === look.startsWith('night')) return;
+  for (const old of document.querySelectorAll('#page .resident')) {
+    const { name, picture } = old.dataset;
+    old.insertAdjacentHTML('afterend', resident({ name, picture }));
+    const next = old.nextElementSibling;
+    old.remove();
+    liven(next);
+  }
+  playFields();
+  soften();
+}
+// Not longer than a minute at a time, as somebody can set the clock.
+function waitForSky() {
+  setTimeout(() => { turnSky(); waitForSky(); }, Math.min(SKY.rest() + 20, 60000));
+}
+waitForSky();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) turnSky(); });
+addEventListener('pageshow', turnSky);
+
 // The pictures somebody will probably need next, one after the other while nothing else is going on. Not when the device asks to
 // save data, and not for a page opened as a file.
 let ahead = 0;
@@ -1238,7 +1310,7 @@ async function fetchAhead(address) {
   if (TAMA.drawn || !location.protocol.startsWith('http') || line?.saveData || /2g/.test(line?.effectiveType ?? '')) return;
   if (document.readyState !== 'complete') await new Promise((yes) => { addEventListener('load', yes, { once: true }); });
   await queue;
-  const ofField = (f) => [`${placeId(f.name)}.webp`, f.kid.picture, ...f.groups.flatMap((g) => [g.young.picture, ...g.adults.map((a) => a.picture)])];
+  const ofField = (f) => [scenePicture(f.name), f.kid.picture, ...(SKY.isNight() ? ASLEEP.map((way) => f.kid.picture.replace('-front.', `-${way}.`)) : []), ...f.groups.flatMap((g) => [g.young.picture, ...g.adults.map((a) => a.picture)])];
   const base = baseOf(address);
   let fields = TAMA.versions.find((v) => v.id === base)?.fields ?? lands.filter((l) => base === `field/${placeId(l.f.name)}`).map((l) => l.f);
   // From the welcome page it goes on with the devices somebody has.
@@ -1282,7 +1354,7 @@ function keepPlace() {
 addEventListener('pagehide', keepPlace);
 document.addEventListener('visibilitychange', keepPlace);
 // The letters come a moment after the first page and change how high and wide things are.
-const letters = Promise.all(['600 16px "Fredoka"', '400 16px "Pixelify Sans"', '400 16px "MPLUS Rounded 1c"', '700 16px "MPLUS Rounded 1c"'].map((f) => document.fonts.load(f))).catch(() => {});
+const letters = Promise.all(['16px "Start Cut"', '16px "Cubic 11"'].map((f) => document.fonts.load(f))).catch(() => {});
 // From the first touch on, nothing moves the page under the reader.
 let touched = false;
 for (const kind of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(kind, () => { touched = true; }, { once: true, passive: true });
@@ -1356,7 +1428,12 @@ function goTo(address, from, isLife, link) {
 }
 addEventListener('hashchange', follow);
 // The same address entered once more is the same visit, but the browser forgets its number.
-addEventListener('popstate', () => { if (!history.state && location.hash.slice(1) === shown) history.replaceState(visitNow, ''); });
+addEventListener('popstate', () => {
+  if (location.hash.slice(1) !== shown) return;
+  if (!history.state) history.replaceState(visitNow, '');
+  // Several pages back at once can lead to another visit of the same life, with another way back.
+  else if (history.state !== visitNow) follow();
+});
 follow();
 startSave();
 

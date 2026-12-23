@@ -70,7 +70,7 @@ test('a look that another page has saved does not count', async () => {
 });
 
 test('the lightbulb changes the look, and the app remembers it', async () => {
-  const look = () => browser.run(`({ words: document.getElementById('look').innerText.trim(), dark: document.documentElement.classList.contains('dark'), paper: getComputedStyle(document.body).getPropertyValue('--card').trim() !== '#fff' })`);
+  const look = () => browser.run(`({ words: document.getElementById('look').innerText.trim(), dark: document.documentElement.classList.contains('dark'), paper: parseInt(getComputedStyle(document.body).getPropertyValue('--card').trim().slice(1, 3), 16) < 128 })`);
   const press = () => browser.run('document.getElementById("look").click()');
   await browser.dark(false);
   const forgets = await browser.onEveryPage('if (!sessionStorage.clean) { localStorage.removeItem("paradise-look"); indexedDB.deleteDatabase("paradise-companion"); sessionStorage.clean = 1; }');
@@ -393,7 +393,7 @@ test('words stand out enough from their background in every version, in the ligh
       const out = [];
       for (const v of [...TAMA.versions, { id: '', name: 'start' }]) {
         document.body.dataset.version = v.id;
-        for (const [words, on] of [['--on', '--shell'], ['--on', '--light'], ['--strong', '--tint'], ['--strong', '--card'], ['--quiet', '--tint'], ['--quiet', '--card'], ['--ink', '--tint'], ['--ink', '--card'], ['--on-strong', '--strong']]) {
+        for (const [words, on] of [['--on', '--shell'], ['--on', '--light'], ['--strong', '--tint'], ['--strong', '--card'], ['--quiet', '--tint'], ['--quiet', '--card'], ['--ink', '--tint'], ['--ink', '--card'], ['--on-strong', '--strong'], ['--strong', '--floor'], ['--strong', '--floor-mid'], ['--quiet', '--floor'], ['--quiet', '--floor-mid'], ['--ink', '--floor']]) {
           const r = ratio(colour('var(' + words + ')'), colour('var(' + on + ')'));
           if (!(r >= 4.5)) out.push([v.name, words, on, r.toFixed(2)].join(' '));
         }
