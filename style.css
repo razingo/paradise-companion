@@ -307,6 +307,10 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .box ol { padding-left: 22px; }
 .box li { margin-top: 6px; }
 .box p { margin-top: 8px; }
+.privacy { max-width: 720px; margin: 0 auto; }
+.privacy > p:first-child { margin-top: 14px; }
+.privacy > .hint { margin-top: 14px; }
+.last { display: inline-block; padding: 10px 0; }
 .can table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.25; }
 .can th, .can td { padding: 7px 1px; text-align: center; vertical-align: middle; }
 .can tr > :first-child { width: 28%; text-align: left; }

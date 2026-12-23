@@ -1,0 +1,47 @@
+# Puts one of the two pages of the folder old-address online at the old address, razingo.github.io. It only starts by hand.
+name: Old address
+on:
+  workflow_dispatch:
+    inputs:
+      page:
+        description: pop-up helps to take a save along. redirect deletes what is left and only leads on, from 31 December 2026, 12:00 UTC.
+        type: choice
+        options:
+          - pop-up
+          - redirect
+
+permissions: {}
+
+jobs:
+  online:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency: old-address
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The pop-up promises that people can export until 30 December 2026. The day ends last twelve hours behind UTC.
+      - name: Is it time for this page
+        env:
+          PAGE: ${{ inputs.page }}
+        run: |
+          case "$PAGE" in
+            pop-up) ;;
+            redirect) if [ "$(TZ=UTC+12 date +%Y%m%d)" -lt 20261231 ]; then echo "The redirect goes up on 31 December 2026 at 12:00 UTC or later."; exit 1; fi ;;
+            *) echo "Choose pop-up or redirect."; exit 1 ;;
+          esac
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: old-address/${{ inputs.page }}
+          retention-days: 1
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -317,7 +317,7 @@ test('All fields shows everybody in small, counts each once, and its window has 
 test('the numbers and the four buttons of the filter work together', async () => {
   await openWith(['raised/pink-land/meowtchi', 'raised/pink-land/gumax', 'raised/pink-land/eagletchi', 'raised/blue-water/ratchi', 'favourite/gumax', 'favourite/ratchi'], '#pink-land');
   assert.equal(await s.said('.far'), 'You raised 3 of 49');
-  assert.deepEqual(await run('[...document.querySelectorAll(".some")].map((e) => e.innerText)'), ['2 of 17 raised', '1 of 16 raised', '0 of 16 raised']);
+  assert.deepEqual(await run('[...document.querySelectorAll(".some")].map((e) => e.innerText)'), ['2 of 17 raised', '0 of 16 raised', '1 of 16 raised']);
   const words = () => run('[...document.querySelectorAll(".filter .label")].map((e) => e.innerText.replace(/\\s+/g, " "))');
   const pressed = () => run('[...document.querySelectorAll(".filter button")].map((b) => b.getAttribute("aria-pressed") === "true")');
   assert.deepEqual([await words(), await pressed()], [['All', 'Favourites', 'Raised or missing', 'Any kind'], [true, false, false, false]]);

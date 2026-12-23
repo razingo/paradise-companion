@@ -192,9 +192,9 @@ test('a change is always later than the one before it, also with a clock that we
   assert.deepEqual((await s.kept('save-1')).entries['device/pink-land'], entry(false, future + 1));
 });
 
-test('the save can be deleted after one more question, and the look stays', async () => {
+test('the save can be deleted after one more question, and the look goes with it', async () => {
   assert.equal(await s.browser.run('document.querySelector("[data-keep=delete]")'), null);
-  await s.browser.run('localStorage["paradise-look"] = "dark"');
+  await s.press('#look');
   await s.press('[data-own="pink-land"]');
   await s.press('[data-keep="delete"]');
   assert.match(await s.said('.foot'), /Delete everything you have saved in this browser\? This cannot be undone here\. With a save file you exported earlier you can bring it back\. Delete Cancel/);
@@ -203,14 +203,13 @@ test('the save can be deleted after one more question, and the look stays', asyn
   await s.press('[data-keep="delete"]');
   await s.press('[data-keep="gone"]');
   assert.match(await s.said('.foot'), /Deleted\. Nothing you ticked or entered is saved in this browser any more\./);
-  assert.deepEqual([await s.ticked(), await s.keys(), await s.browser.run('localStorage["paradise-look"]')], [[], [], 'dark']);
-  await s.browser.run('localStorage.clear()');
+  assert.deepEqual([await s.ticked(), await s.keys(), await s.browser.run('localStorage["paradise-look"] ?? null')], [[], [], null]);
 });
 
 test('the site leads to its https address, and a copy does not', async () => {
   const leads = (address) => s.browser.run(`secureAddress(${JSON.stringify(address)})`);
-  assert.equal(await leads('http://razingo.github.io/paradise-companion/#pink-land'), 'https://razingo.github.io/paradise-companion/#pink-land');
-  for (const other of ['https://razingo.github.io/paradise-companion/', 'http://127.0.0.1:8080/paradise-companion/', 'http://localhost/', 'file:///C:/x.github.io/index.html', 'http://192.168.0.2/x.github.io/']) assert.equal(await leads(other), '', other);
+  assert.equal(await leads('http://paradise-companion.mk-compute.com/#pink-land'), 'https://paradise-companion.mk-compute.com/#pink-land');
+  for (const other of ['https://paradise-companion.mk-compute.com/', 'http://paradise-companion.mk-compute.com.example/', 'http://127.0.0.1:8080/paradise-companion/', 'http://localhost/', 'file:///C:/paradise-companion.mk-compute.com/index.html', 'http://192.168.0.2/paradise-companion.mk-compute.com/']) assert.equal(await leads(other), '', other);
 });
 
 test('what depends on the save stays hidden until it has been read, and not for longer than half a second', async () => {

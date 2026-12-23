@@ -121,10 +121,10 @@ test('the keyboard goes on from the character you came from', async () => {
 test('a version shows its fields in order, its special character and Bbmarutchi apart', async () => {
   await browser.open(`${page}#pink-land`);
   const text = await browser.text();
-  const order = ['A predator and a prey cannot breed with each other on one device.', 'Land Field', 'Special character, only on Pink Land', 'Sky Field', 'Water Field', 'Cannot breed'].map((t) => text.indexOf(t));
+  const order = ['A predator and a prey cannot breed with each other on one device.', 'Land Field', 'Special character, only on Pink Land', 'Water Field', 'Sky Field', 'Cannot breed'].map((t) => text.indexOf(t));
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
   assert.ok(order.every((i) => i >= 0), String(order));
-  has(text, 'start field', 'unlocks as the planet levels up', 'From Roar Young', 'Chodracotchi',
+  has(text, 'start field', 'unlocks at Planet Level 4', 'unlocks at Planet Level 6', 'From Roar Young', 'Chodracotchi',
     '49 characters you can breed. A predator and a prey cannot breed with each other on one device.',
     'You can raise this one, but it cannot breed with other adults.');
   hasNot(text, 'Mermarintchi', 'Yayacorntchi', 'start planet');
@@ -154,7 +154,7 @@ test('the three needs stand side by side, each value above its name', async () =
 test('Neon Planets speaks of planets and has no Bbmarutchi', async () => {
   await browser.open(`${page}#neon-planets`);
   const text = await browser.text();
-  has(text, 'start planet', 'unlocks as the Tama Galaxy levels up', 'Special character, only on Neon Planets', 'Prey');
+  has(text, 'start planet', 'unlocks at Galaxy Level 4', 'unlocks at Galaxy Level 6', 'Special character, only on Neon Planets', 'Prey');
   hasNot(text, 'start field', 'Bbmarutchi', 'Cannot breed');
 });
 

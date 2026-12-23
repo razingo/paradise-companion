@@ -1,10 +1,15 @@
-# Tests every pull request. After a merge into main it also puts the website online.
+# Tests every pull request. After a merge into main it also puts the website online, at Cloudflare.
 name: Site
 on:
   pull_request:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      try_old_address:
+        description: For a try only. The page for the old address stands at the start, the app in app. Run it again without the tick afterwards.
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -31,11 +36,8 @@ jobs:
     concurrency: site
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    # Holds the key for the pictures and the one for Cloudflare. Only main may use it.
+    environment: github-pages
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -54,15 +56,18 @@ jobs:
       - name: Make the website
         env:
           PICTURES: ${{ vars.PICTURES }}
+          TRY: ${{ inputs.try_old_address && '--try-old-address' || '' }}
         run: |
           case "$PICTURES" in
-            on) npm run site ;;
-            off) npm run site -- --drawn ;;
+            on) npm run site -- $TRY ;;
+            off) npm run site -- --drawn $TRY ;;
             *) echo "Set the variable PICTURES to on or off."; exit 1 ;;
           esac
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: site
-          retention-days: 1
-      - id: deploy
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - run: npm ci --ignore-scripts --prefix deploy
+      # The key can only change this one website.
+      - name: Put it online
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: deploy/node_modules/.bin/wrangler deploy

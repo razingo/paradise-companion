@@ -114,8 +114,7 @@ test('each visit to a life keeps its own way back', async () => {
   assert.deepEqual(await here(), [zatchi, 'Back to Neon Planets'], 'the first visit');
   await go(1);
   assert.deepEqual(await here(), [zatchi, 'Back to My Lab'], 'the second visit');
-  await run('location.reload()').catch(() => {});
-  await run('new Promise((r) => setTimeout(r, 400))');
+  await s.browser.reload();
   assert.deepEqual(await here(), [zatchi, 'Back to My Lab'], 'loaded again');
 });
 

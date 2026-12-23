@@ -2,3 +2,5 @@
 /images
 # Made by npm run site.
 /site/
+# The tool that puts the website online, see deploy.
+/deploy/node_modules/

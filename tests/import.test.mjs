@@ -24,9 +24,9 @@ test('there are seven versions with their fields, start field first', () => {
   assert.deepEqual(
     data.versions.map((v) => [v.name, v.fields.map((f) => f.name), v.special.adult.name]),
     [
-      ['Pink Land', ['Land Field', 'Sky Field', 'Water Field'], 'Chodracotchi'],
-      ['Blue Water', ['Water Field', 'Land Field', 'Sky Field'], 'Mermarintchi'],
-      ['Purple Sky', ['Sky Field', 'Water Field', 'Land Field'], 'Yayacorntchi'],
+      ['Pink Land', ['Land Field', 'Water Field', 'Sky Field'], 'Chodracotchi'],
+      ['Blue Water', ['Water Field', 'Sky Field', 'Land Field'], 'Mermarintchi'],
+      ['Purple Sky', ['Sky Field', 'Land Field', 'Water Field'], 'Yayacorntchi'],
       ['Jade Forest', ['Forest Field', 'Land Field', 'Water Field'], 'Tatsutchi'],
       ['Orange Tropics', ['Tropical Field', 'Ice Field', 'Forest Field'], 'Manapatchi'],
       ['White Glacier', ['Ice Field', 'Tropical Field', 'Forest Field'], 'Hobohorntchi'],
@@ -35,6 +35,19 @@ test('there are seven versions with their fields, start field first', () => {
   );
   assert.equal(version('neon-planets').unlocks, 'the Tama Galaxy levels up');
   assert.equal(version('pink-land').unlocks, 'the planet levels up');
+  for (const v of data.versions) assert.deepEqual(v.fields.map((f) => f.level), [1, 4, 6], v.name);
+});
+
+test('the import stops when the article has another order of the fields than source/fields.json remembers', () => {
+  const other = (from, to) => {
+    assert.ok(article.includes(from), from);
+    return () => readAll({ list, article: article.replace(from, to), items, search });
+  };
+  // The three with an order of their own, also when the article has come round to it, and one that follows the article.
+  for (const [from, to, name] of [
+    ['Land Field and unlock Sky and Water as', 'Land Field and unlock Water and Sky as', 'Pink Land'],
+    ['Forest Field and unlock Land and Water as', 'Forest Field and unlock Water and Land as', 'Jade Forest'],
+  ]) assert.throws(other(from, to), (e) => e.message.includes('source/fields.json') && e.message.includes(name) && e.message.includes('Nothing is written'), name);
 });
 
 test('every version has 48 adults in three fields, four from each young form', () => {
@@ -129,9 +142,9 @@ const food = (type, name) => data.foods[type].find((f) => f.name === name);
 
 test('each field has its icon, and each type of food too', () => {
   assert.deepEqual(data.versions.map((v) => v.fields.map((f) => f.icon)), [
-    ['leaf', 'cloud', 'bubble'],
-    ['bubble', 'leaf', 'cloud'],
-    ['cloud', 'bubble', 'leaf'],
+    ['leaf', 'bubble', 'cloud'],
+    ['bubble', 'cloud', 'leaf'],
+    ['cloud', 'leaf', 'bubble'],
     ['bamboo', 'leaf', 'bubble'],
     ['hibiscus', 'snowflake', 'bamboo'],
     ['snowflake', 'hibiscus', 'bamboo'],
@@ -165,7 +178,7 @@ test('foods, points and ways read by hand', () => {
     { name: 'Big Meat', points: 2, way: { egg: 'Land Field', at: ['volcano'], level: 1 }, pictures: ['02 BigMeat Paradise sprite.png'] },
     { name: 'Steak', points: 4, way: { cook: 'Small Meat', level: 5, price: '600G', shopLevel: 6 }, pictures: ['20 Steak Paradise sprite.png'] },
   ]);
-  // The fan charts have these two the other way round. The wiki counts.
+  // Other charts have these two the other way round. The wiki counts.
   assert.equal(food('Pomegranate', 'Persimmon').points, 2);
   assert.equal(food('Pomegranate', 'Pomegranate').points, 1);
   // The wiki names them Carrot, Beet and Northen Seafood on its other page.

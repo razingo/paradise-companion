@@ -1,0 +1,6 @@
+{
+  "name": "paradise-companion-deploy",
+  "description": "The tool that puts the website online. The app itself needs none.",
+  "private": true,
+  "dependencies": { "wrangler": "4.177.0" }
+}

@@ -19,7 +19,7 @@ beforeEach(() => s.fresh());
 
 test('Export Save gives a file with everything saved, also under the rule of the page', async () => {
   await s.browser.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: s.folder });
-  assert.match(await s.said('.foot'), /^Your save What you tick or enter in this app is saved only in this browser on this device\. Export Save gives you a copy as a file, which you can also import on another device\. Export Save Import Save You have not used Export Save yet\. Facts from/);
+  assert.match(await s.said('.foot'), /^Your save What you tick, enter or set in this app is saved only in this browser on this device\. Export Save gives you a copy as a file, which you can also import on another device\. Export Save Import Save You have not used Export Save yet\. Facts from/);
   await s.press('[data-keep="export"]');
   assert.match(await s.said('.foot'), /There is nothing to export yet\./);
   await s.press('[data-own="pink-land"]');
@@ -27,14 +27,33 @@ test('Export Save gives a file with everything saved, also under the rule of the
   await s.browser.reload();
   await s.press('[data-keep="export"]');
   const day = await s.browser.run('(() => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-"); })()');
-  const name = `paradise-save-${day}.json`;
-  for (let i = 0; i < 200 && !existsSync(join(s.folder, name)); i += 1) await new Promise((r) => setTimeout(r, 25));
+  const files = () => readdirSync(s.folder).filter((f) => /^paradise-save.*\.json$/.test(f));
+  for (let i = 0; i < 200 && !files().length; i += 1) await new Promise((r) => setTimeout(r, 25));
+  const [name] = files();
+  assert.match(name, new RegExp(`^paradise-save-${day}-\\d{6}\\.json$`));
   const made = JSON.parse(readFileSync(join(s.folder, name), 'utf8'));
   assert.ok(Math.abs(new Date(made.saved) - Date.now()) < 60000);
   assert.deepEqual([made.app, made.format, made.later, made.entries['device/pink-land'].value], ['paradise-companion', 1, 'kept', true]);
   assert.match(await s.said('.foot'), /You last used Export Save today\./);
-  assert.deepEqual(readdirSync(s.folder).filter((f) => f.startsWith('paradise-save')), [name]);
+  assert.deepEqual(files(), [name]);
   assert.deepEqual(faults(s.browser), []);
+});
+
+test('the name of a file has the date and the time, so that two of one day are not the same', async () => {
+  const end = await s.browser.onEveryPage(`{ const Real = Date; let now = new Real(2026, 11, 22, 8, 4, 9).getTime();
+    window.later = (ms) => { now += ms; };
+    window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(now); } static now() { return now; } };
+    HTMLAnchorElement.prototype.click = function () { (window.gave ??= []).push(this.download); }; }`);
+  try {
+    await s.put('unread-5', { raw: 'broken' });
+    await s.browser.open(page);
+    await s.press('[data-own="pink-land"]');
+    await s.press('[data-keep="export"]');
+    await s.browser.run('later(12 * 3600e3 + 40 * 60e3 + 3e3)');
+    await s.press('[data-keep="export"]');
+    await s.press('[data-keep="unread"]');
+    assert.deepEqual(await s.browser.run('gave'), ['paradise-save-2026-12-22-080409.json', 'paradise-save-2026-12-22-204412.json', 'paradise-unreadable-save-2026-12-22-204412.json']);
+  } finally { await end(); }
 });
 
 test('a save file of 1.4.0 can be read, shows first what is different, and can be undone', async () => {
@@ -209,7 +228,7 @@ test('from the Home Screen of an iPhone the file goes to the share sheet', () =>
   assert.match(await s.said('.foot'), /You have not used Export Save yet\./);
   await s.browser.run('window.shut = false');
   await s.press('[data-keep="export"]');
-  assert.deepEqual(await s.browser.run('(async () => [shared.length, Object.keys(shared[1]), shared[1].files[0].name.replace(/\\d/g, "0"), JSON.parse(await shared[1].files[0].text()).app])()'), [2, ['files'], 'paradise-save-0000-00-00.json', 'paradise-companion']);
+  assert.deepEqual(await s.browser.run('(async () => [shared.length, Object.keys(shared[1]), shared[1].files[0].name.replace(/\\d/g, "0"), JSON.parse(await shared[1].files[0].text()).app])()'), [2, ['files'], 'paradise-save-0000-00-00-000000.json', 'paradise-companion']);
   assert.match(await s.said('.foot'), /You last used Export Save today\./);
   await end();
 }));

@@ -1,7 +1,7 @@
 // Draws the page for the address behind the #. Nothing is the welcome page. A version can have a character, or one of its
 // two views, list and chart, with a field. field/ and a name is the page of a field or planet, which has characters and a chart too.
 // all-fields has the characters of every field and planet. calendar is the page of the calendar, see events.js,
-// and my-lab the one of My Lab Tamagotchi, see lab.js.
+// my-lab the one of My Lab Tamagotchi, see lab.js, and privacy the one on privacy, see privacy.js.
 const GAP = 'not on the wiki';
 const WIKI = 'https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise';
 
@@ -136,10 +136,10 @@ function startPage() {
     </div>`;
 }
 
-// Whether a version starts with this field, or when it unlocks.
+// Whether a version starts with this field, or at which level it unlocks.
 function whenOpen(v, f) {
   const kind = f.name.endsWith('Planet') ? 'planet' : 'field';
-  return f === v.fields[0] ? `<span class="tag">start ${kind}</span>` : `<span class="tag later">unlocks as ${safe(v.unlocks)}</span>`;
+  return f === v.fields[0] ? `<span class="tag">start ${kind}</span>` : `<span class="tag later">unlocks at ${levelOf(v)} ${f.level}</span>`;
 }
 
 // The two views of a version, the list and the growth chart. Both have the same buttons for its fields. Below the bar
@@ -323,6 +323,7 @@ function show(address) {
   let page = startPage();
   const from = openedFrom;
   if (address === 'calendar') page = calendarPage();
+  else if (address === 'privacy') page = privacyPage();
   else if (address === 'all-fields') page = everyonePage();
   else if (address === LAB.id) page = labPage();
   else if (land && third === 'chart') page = landChart(land);
@@ -686,9 +687,10 @@ document.addEventListener('keydown', ({ key }) => {
   openLinks(false);
   links.querySelector('.pull').focus();
 });
-document.getElementById('facts').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a>, the <a href="${WIKI}/Item_list">item list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p>`;
+document.getElementById('facts').innerHTML = `<p>Facts from the <a href="${WIKI}/Character_list">character list</a>, the <a href="${WIKI}/Item_list">item list</a> and the <a href="${WIKI}">Tamagotchi Paradise article</a> on the Tamagotchi Wiki, read on ${readOn}, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. Tamagotchi, its characters, fields, foods, icons and their pictures belong to Bandai. This is an unofficial fan page, not affiliated with or endorsed by Bandai. Version ${safe(TAMA.version)}</p><p><a class="last" href="#privacy">Privacy</a></p>`;
 
-// The look follows the device until somebody picks one. The browser remembers the pick, where it allows that.
+// The look follows the device until somebody picks one. The pick belongs to the save. The browser remembers a copy of it, which is there
+// before the save has been read, so that a dark page does not come up light. It is written at once, the save a moment later.
 const GLASS = 'M12 2.5a6.8 6.8 0 0 0-4 12.3c.7.6 1 1.2 1 2.2h6c0-1 .3-1.6 1-2.2a6.8 6.8 0 0 0-4-12.3z';
 const bulb = (fill, more = '') => sign(`<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${GLASS}" fill="${fill}"/>${more}<path d="M9.5 19.5h5M10.5 22h3"/></g>`);
 const LOOKS = [
@@ -698,15 +700,28 @@ const LOOKS = [
   ['dark', 'Dark look', bulb('none')],
 ];
 const darkDevice = matchMedia('(prefers-color-scheme: dark)');
-let look = '';
-try { look = localStorage['paradise-look'] ?? ''; } catch { /* no storage */ }
 // Something that is none of the three looks does not count.
-if (!LOOKS.some(([n]) => n === look)) look = '';
+const isLook = (name) => LOOKS.some(([n]) => n === name);
+const nameOfLook = (name) => LOOKS.find(([n]) => n === name)[1];
+function rememberedLook() {
+  try { return isLook(localStorage['paradise-look']) ? localStorage['paradise-look'] : undefined; } catch { return undefined; }
+}
+let look = rememberedLook() ?? '';
 function showLook() {
   const [name, words, picture] = LOOKS.find(([n]) => n === look);
   document.documentElement.classList.toggle('dark', name ? name === 'dark' : darkDevice.matches);
   const button = document.getElementById('look');
   if (button) button.innerHTML = `<span class="words">${words}</span>${picture}`;
+}
+// Undefined when nothing is saved about it.
+function useLook(name) {
+  try {
+    if (name === undefined) localStorage.removeItem('paradise-look');
+    else localStorage['paradise-look'] = name;
+  } catch { /* no storage */ }
+  if ((name ?? '') === look) return;
+  look = name ?? '';
+  showLook();
 }
 darkDevice.addEventListener('change', showLook);
 let telling;
@@ -714,13 +729,13 @@ let turning;
 document.addEventListener('click', ({ target }) => {
   const button = target.closest?.('#look');
   if (!button) return;
-  [look] = LOOKS[(LOOKS.findIndex(([n]) => n === look) + 1) % LOOKS.length];
-  try { localStorage['paradise-look'] = look; } catch { /* no storage */ }
+  const [next] = LOOKS[(LOOKS.findIndex(([n]) => n === look) + 1) % LOOKS.length];
   // The colours change softly, and only now: nothing else on the page is slowed down by it.
   document.documentElement.classList.add('turning');
   clearTimeout(turning);
   turning = setTimeout(() => document.documentElement.classList.remove('turning'), 350);
-  showLook();
+  useLook(next);
+  setLook(next);
   // Nothing hovers on a tablet, so after a tap the words stay for a moment. On a phone only a screen reader has them.
   button.classList.add('told');
   clearTimeout(telling);

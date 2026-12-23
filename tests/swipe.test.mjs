@@ -43,8 +43,8 @@ const through = async (ahead) => {
     // Past the first one it gives way and comes back.
     await drag([100, 300], [200, 0]);
     assert.equal(await here(), `#pink-land/${view}/land-field`);
-    for (const to of ['sky-field', 'water-field', 'all']) {
-      if (ahead) assert.ok(await lies(to === 'sky-field' ? 1 : 2), to);
+    for (const to of ['water-field', 'sky-field', 'all']) {
+      if (ahead) assert.ok(await lies(to === 'water-field' ? 1 : 2), to);
       await drag([300, 300], [-220, 4]);
       assert.equal(await here(), view === 'list' && to === 'all' ? '#pink-land' : `#pink-land/${view}/${to}`);
       assert.deepEqual(await clean(), [1, 0, false, false], to);
@@ -56,7 +56,7 @@ const through = async (ahead) => {
   await drag([300, 300], [-220, 0]);
   assert.equal(await here(), '#pink-land', 'All is the last one');
   await drag([100, 300], [220, 0]);
-  assert.deepEqual([await here(), await tab()], ['#pink-land/list/water-field', 'Water']);
+  assert.deepEqual([await here(), await tab()], ['#pink-land/list/sky-field', 'Sky']);
   // Every swipe is a step for the way back of the browser.
   await run('history.back(); new Promise((r) => setTimeout(r, 120))');
   assert.equal(await here(), '#pink-land');
@@ -69,26 +69,26 @@ test('what lies ready is not seen, reached or heard, makes the page no larger, a
   await s.browser.size(390, 844);
   await s.browser.open(page);
   await s.empty();
-  await s.browser.open(`${page}#pink-land/list/sky-field`);
+  await s.browser.open(`${page}#pink-land/list/water-field`);
   const size = () => run('[document.documentElement.scrollWidth, document.documentElement.scrollHeight]');
   assert.ok(await lies(2));
   const there = await size();
-  assert.deepEqual(await run('[...document.querySelectorAll(".panel.beside")].map((p) => { const c = getComputedStyle(p); return [c.opacity, c.pointerEvents, p.inert, p.getAttribute("aria-hidden"), p.querySelector(".field h2").innerText.split(" ")[0]].join(); }).sort()'), ['0,none,true,true,Land', '0,none,true,true,Water']);
+  assert.deepEqual(await run('[...document.querySelectorAll(".panel.beside")].map((p) => { const c = getComputedStyle(p); return [c.opacity, c.pointerEvents, p.inert, p.getAttribute("aria-hidden"), p.querySelector(".field h2").innerText.split(" ")[0]].join(); }).sort()'), ['0,none,true,true,Land', '0,none,true,true,Sky']);
   await run('document.querySelectorAll(".panel.beside").forEach((p) => { p.style.display = "none"; }); 0');
   assert.deepEqual(await size(), there);
   await run('document.querySelectorAll(".panel.beside").forEach((p) => { p.style.display = ""; p.known = true; }); 0');
   // Marks and the filter reach it too.
-  await run('setMarks([["raised/pink-land/kujiratchi", true]])');
+  await run('setMarks([["raised/pink-land/eagletchi", true]])');
   await run('document.querySelector("[data-sift=raised]").click(); scrollTo(0, 0)');
   await drag([300, 300], [-240, 0]);
-  assert.deepEqual([await here(), await run('document.querySelector(".panel:not(.beside)").known ?? false')], ['#pink-land/list/water-field', true]);
-  assert.deepEqual(await run('[...document.querySelectorAll(".panel:not(.beside) .card")].filter((c) => c.offsetHeight).map((c) => c.dataset.who)'), ['kujiratchi']);
+  assert.deepEqual([await here(), await run('document.querySelector(".panel:not(.beside)").known ?? false')], ['#pink-land/list/sky-field', true]);
+  assert.deepEqual(await run('[...document.querySelectorAll(".panel:not(.beside) .card")].filter((c) => c.offsetHeight).map((c) => c.dataset.who)'), ['eagletchi']);
   assert.deepEqual(await run('(() => { const p = document.querySelector(".panel:not(.beside)"); return [p.inert, p.hasAttribute("aria-hidden"), p.style.length, p.className]; })()'), [false, false, 0, 'panel']);
   // A swipe that is taken back leaves it ready.
   await run('document.querySelector("[data-sift=all]").click(); scrollTo(0, 0)');
   assert.ok(await lies(2));
   await drag([300, 300], [-70, 0], { rest: true });
-  assert.deepEqual([await here(), await run('document.querySelectorAll(".panel.beside").length'), await clean()], ['#pink-land/list/water-field', 2, [1, 0, false, false]]);
+  assert.deepEqual([await here(), await run('document.querySelectorAll(".panel.beside").length'), await clean()], ['#pink-land/list/sky-field', 2, [1, 0, false, false]]);
   await s.empty();
 }));
 
@@ -100,7 +100,7 @@ test('what lies ready follows the page: filtered, without the hint, and turned a
   await s.browser.open(page);
   await s.empty();
   await run('localStorage.removeItem("paradise-marked"); 0');
-  await s.browser.open(`${page}#pink-land/list/sky-field`);
+  await s.browser.open(`${page}#pink-land/list/water-field`);
   assert.ok(await lies(2));
   // A page that gets short leaves no empty room below it.
   await run('document.querySelector("[data-sift=favourite]").click()');
@@ -117,7 +117,7 @@ test('what lies ready follows the page: filtered, without the hint, and turned a
   await run('document.querySelector("[data-sift=all]").click()');
   assert.ok(await until(`document.querySelector(".panel.beside").offsetHeight > ${short} && document.querySelector(".panel.beside").getBoundingClientRect().bottom >= innerHeight`), String(short));
   // In the chart the hint goes with the first mark, and the next page starts as high as this one.
-  await s.browser.open(`${page}#pink-land/chart/sky-field`);
+  await s.browser.open(`${page}#pink-land/chart/water-field`);
   assert.ok(await lies(2));
   await run('setMarks([["favourite/meowtchi", true]])');
   const level = 'new Set([...document.querySelectorAll(".panel")].map((p) => Math.round(p.getBoundingClientRect().top))).size === 1';
@@ -139,7 +139,7 @@ test('what lies ready follows the page: filtered, without the hint, and turned a
       await touch('touchEnd');
     }
     await done();
-    assert.deepEqual([await here(), await run('document.querySelectorAll(".panel").length'), await clean(), await run(level)], ['#pink-land/chart/sky-field', 3, [1, 0, false, false], true], how);
+    assert.deepEqual([await here(), await run('document.querySelectorAll(".panel").length'), await clean(), await run(level)], ['#pink-land/chart/water-field', 3, [1, 0, false, false], true], how);
   }
   await s.empty();
 }));
@@ -152,7 +152,7 @@ test('a browser that cannot keep the keyboard off what lies ready does without i
     await run('new Promise((r) => setTimeout(r, 500))');
     assert.equal(await run('document.querySelectorAll(".panel").length'), 1);
     await drag([300, 300], [-220, 0]);
-    assert.deepEqual([await here(), await clean()], ['#pink-land/list/sky-field', [1, 0, false, false]]);
+    assert.deepEqual([await here(), await clean()], ['#pink-land/list/water-field', [1, 0, false, false]]);
   } finally { await end(); }
 }));
 
@@ -163,7 +163,7 @@ test('a window that changes its width in the moment a page arrives keeps that pa
   // Between the end of the slide and the new address.
   await run('{ const real = endSwipe; endSwipe = (arrives) => { real(arrives); if (arrives) { width = 1; keepWidth(); } }; } 0');
   await drag([300, 300], [-240, 0]);
-  assert.deepEqual([await here(), await run('document.querySelector(".panel:not(.beside) .field h2").innerText.split(" ")[0]'), (await clean())[0]], ['#pink-land/list/sky-field', 'Sky', 1]);
+  assert.deepEqual([await here(), await run('document.querySelector(".panel:not(.beside) .field h2").innerText.split(" ")[0]'), (await clean())[0]], ['#pink-land/list/water-field', 'Water', 1]);
 }));
 
 test('both pages move with the finger, the next one right beside this one and from its top', async () => {
@@ -174,7 +174,7 @@ test('both pages move with the finger, the next one right beside this one and fr
   const r = await run(`(() => { const [a, b] = [...document.querySelectorAll('.panel')].map((p) => p.getBoundingClientRect()); const bar = document.querySelector('.top').getBoundingClientRect();
     return { moved: Math.round(a.left - 16) + swipe.lead, waits: Math.abs(swipe.lead) >= 10, gap: Math.round(b.left - a.left) - document.documentElement.clientWidth, top: Math.round(b.top - bar.bottom), bar: Math.round(bar.top), scrolled: scrollY, heads: [...document.querySelectorAll('.panel')].map((p) => p.querySelector('.field h2').innerText.split(' ')[0]) }; })()`);
   // The first points only show that it is a swipe. The page starts from there and does not jump after the finger.
-  assert.deepEqual(r, { moved: -120, waits: true, gap: 0, top: 0, bar: 0, scrolled: 900, heads: ['Land', 'Sky'] });
+  assert.deepEqual(r, { moved: -120, waits: true, gap: 0, top: 0, bar: 0, scrolled: 900, heads: ['Land', 'Water'] });
   // Let go after a rest, less than a third of the way: it goes back.
   await run('new Promise((r) => setTimeout(r, 120))');
   await touch('touchEnd');
@@ -185,7 +185,7 @@ test('both pages move with the finger, the next one right beside this one and fr
   const before = await run('Math.round(document.querySelectorAll(".panel")[1].getBoundingClientRect().top)');
   await touch('touchEnd');
   await done();
-  assert.deepEqual([await here(), await run('Math.round(document.querySelector(".panel").getBoundingClientRect().top)')], ['#pink-land/list/sky-field', before]);
+  assert.deepEqual([await here(), await run('Math.round(document.querySelector(".panel").getBoundingClientRect().top)')], ['#pink-land/list/water-field', before]);
 });
 
 test('the bar, the two views, the numbers and the filter stay while a finger swipes, and are not drawn anew', async () => {
@@ -231,12 +231,12 @@ test('a quick flick is enough, and a slow short one is not', async () => {
   await run('swipe.speed = -1.2; swipe.last[1] = performance.now(); 0');
   await touch('touchEnd');
   await done();
-  assert.equal(await here(), '#pink-land/list/sky-field');
+  assert.equal(await here(), '#pink-land/list/water-field');
 });
 
 test('a finger from the edge, up and down, or on the charts of All does not swipe', async () => {
   await s.browser.size(390, 844);
-  await s.browser.open(`${page}#pink-land/list/sky-field`);
+  await s.browser.open(`${page}#pink-land/list/water-field`);
   // The browser may have a way back of its own there, so the finger does not go on.
   for (const x of [10, 380]) {
     await touch('touchStart', x, 300);
@@ -244,7 +244,7 @@ test('a finger from the edge, up and down, or on the charts of All does not swip
     await touch('touchCancel');
   }
   await drag([200, 500], [-40, -200]);
-  assert.equal(await here(), '#pink-land/list/sky-field');
+  assert.equal(await here(), '#pink-land/list/water-field');
   await s.browser.open(`${page}#pink-land/chart/all`);
   const y = await run('Math.round(document.querySelector(".charts").getBoundingClientRect().top + 300)');
   await touch('touchStart', 100, y);
@@ -252,7 +252,7 @@ test('a finger from the edge, up and down, or on the charts of All does not swip
   await touch('touchCancel');
   const above = await run('Math.round(document.querySelector(".views").getBoundingClientRect().top + 15)');
   await drag([100, above], [250, 0]);
-  assert.equal(await here(), '#pink-land/chart/water-field');
+  assert.equal(await here(), '#pink-land/chart/sky-field');
   assert.deepEqual(await clean(), [1, 0, false, false]);
 });
 
@@ -295,13 +295,13 @@ test('with less motion a swipe shows the next page at once', async () => {
     assert.deepEqual(await run('[document.querySelectorAll(".panel").length, document.querySelector(".panel").style.length]'), [1, 0]);
     await touch('touchEnd');
     await done();
-    assert.deepEqual([await here(), await clean()], ['#pink-land/list/sky-field', [1, 0, false, false]]);
+    assert.deepEqual([await here(), await clean()], ['#pink-land/list/water-field', [1, 0, false, false]]);
   } finally { await s.browser.stillness(false); }
 });
 
 test('a second finger ends a swipe and leaves one page', async () => {
   await s.browser.size(390, 844);
-  for (const address of ['#pink-land/list/land-field', '#pink-land/chart/sky-field', '']) {
+  for (const address of ['#pink-land/list/land-field', '#pink-land/chart/water-field', '']) {
     await s.browser.open(page + address);
     const y = address ? 300 : await run('Math.round(document.querySelector(".door.chosen").getBoundingClientRect().top + 200)');
     const before = await run('[location.hash, document.documentElement.scrollHeight, document.querySelector(".door.chosen")?.id ?? ""].join()');
@@ -349,16 +349,16 @@ test('a page made larger with two fingers still moves to the sides', async () =>
 
 test('a window that changes its width ends a swipe', async () => {
   await s.browser.size(1100, 800);
-  await s.browser.open(`${page}#pink-land/chart/water-field`);
+  await s.browser.open(`${page}#pink-land/chart/sky-field`);
   await drag([600, 300], [-60, 0], { hold: true });
   await s.browser.size(900, 800);
   await done();
-  const rests = async () => assert.deepEqual([await clean(), await run('scrollY'), await here()], [[1, 0, false, false], 0, '#pink-land/chart/water-field']);
+  const rests = async () => assert.deepEqual([await clean(), await run('scrollY'), await here()], [[1, 0, false, false], 0, '#pink-land/chart/sky-field']);
   await rests();
   await touch('touchEnd');
   // Also while the page is still on its way back.
   await s.browser.size(1100, 800);
-  await s.browser.open(`${page}#pink-land/chart/water-field`);
+  await s.browser.open(`${page}#pink-land/chart/sky-field`);
   await drag([600, 300], [-100, 0], { hold: true, rest: true });
   await touch('touchEnd');
   assert.equal(await run('sliding'), true);
@@ -371,7 +371,7 @@ test('on a wide tablet a swipe between one chart and all three changes neither u
   const look = () => run('[...document.querySelectorAll(".panel")].map((p) => [p.querySelector(".plant").className, Math.round(p.getBoundingClientRect().width), Math.round(p.querySelector(".chart").getBoundingClientRect().height)].join(" "))');
   for (const width of [1180, 1366]) {
     await s.browser.size(width, 900);
-    for (const [from, to, dx] of [['water-field', 'all', -500], ['all', 'water-field', 500]]) {
+    for (const [from, to, dx] of [['sky-field', 'all', -500], ['all', 'sky-field', 500]]) {
       await s.browser.open(`${page}#pink-land/chart/${from}`);
       const [alone] = await look();
       // On All the finger starts beside the charts.
@@ -391,12 +391,12 @@ test('the filter and the marks hold on the page a swipe brings', async () => {
   await s.browser.open(page);
   await s.empty();
   await s.browser.open(`${page}#pink-land/list/land-field`);
-  await run('setMarks([["raised/pink-land/eagletchi", true], ["raised/pink-land/gumax", true]])');
+  await run('setMarks([["raised/pink-land/kujiratchi", true], ["raised/pink-land/gumax", true]])');
   await run('document.querySelector("[data-sift=raised]").click(); scrollTo(0, 0)');
   await drag([300, 300], [-220, 0]);
-  assert.equal(await here(), '#pink-land/list/sky-field');
-  assert.deepEqual(await run('[...document.querySelectorAll(".card")].filter((c) => c.offsetHeight).map((c) => c.dataset.who)'), ['eagletchi']);
-  assert.equal(await run('document.querySelector(".card[data-who=eagletchi] .had").hidden'), false);
+  assert.equal(await here(), '#pink-land/list/water-field');
+  assert.deepEqual(await run('[...document.querySelectorAll(".card")].filter((c) => c.offsetHeight).map((c) => c.dataset.who)'), ['kujiratchi']);
+  assert.equal(await run('document.querySelector(".card[data-who=kujiratchi] .had").hidden'), false);
   await s.empty();
 });
 
