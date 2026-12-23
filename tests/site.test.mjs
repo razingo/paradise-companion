@@ -118,27 +118,6 @@ test('the website can be made with drawings only', async () => {
   } finally { site?.stop(); remove(copy); }
 });
 
-test('for a try the page of the old address can stand at the start, with the app beside it', async () => {
-  const copy = copyOfProject({ withPictures: false });
-  let site;
-  try {
-    const done = build(copy, '--drawn', '--try-old-address');
-    assert.equal(done.status, 0, done.stderr);
-    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), ['_headers', 'app', 'index.html', 'moved.css', 'moved.js']);
-    assert.deepEqual(readdirSync(join(copy, 'site/app')).sort(), [...PAGE.filter((f) => f !== '_headers'), 'fonts'].sort());
-    site = await serve(join(copy, 'site'));
-    browser.errors.length = 0;
-    // The save of the app beside it is the one that the page finds.
-    await browser.open(`${site.url}app/`);
-    await browser.run('document.querySelector(\'[data-own="pink-land"]\').click(); new Promise((r) => setTimeout(r, 0)).then(() => queue)');
-    await browser.open(site.url);
-    assert.match(await browser.run('new Promise((r) => setTimeout(r, 200)).then(() => document.body.innerText)'), /You have a save here\./);
-    assert.equal(await browser.run('document.querySelector("a.button").href'), 'https://paradise-companion.mk-compute.com/app/');
-    assert.deepEqual(browser.errors, []);
-    assert.deepEqual(site.failed.filter((u) => !u.endsWith('favicon.ico')), []);
-  } finally { site?.stop(); remove(copy); }
-});
-
 test('a missing picture or a misspelled option stops the build and leaves no website', () => {
   const copy = copyOfProject({ withPictures: false });
   try {

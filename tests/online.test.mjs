@@ -62,6 +62,10 @@ test('the test site has a project of its own at Cloudflare, and nothing of a bra
   assert.match(online, /if: github\.ref == 'refs\/heads\/main'\n/);
   assert.match(online, /permissions:\n {6}contents: read\n {4}[\w#]/);
   assert.match(online, /ref: \$\{\{ inputs\.branch \}\}\n {10}path: version\n/);
+  // Only the version to try is taken from the branch. The tool and the settings are those of main.
+  assert.equal(online.split('inputs.branch').length, 2);
+  assert.doesNotMatch(online.split('\n      - ')[1], /ref:/);
+  assert.match(online, /npm ci --ignore-scripts --prefix deploy\n/);
   // What somebody types must not get into a command.
   for (const [, command] of online.matchAll(/run: (\|\n(?: {10}.*\n)+|.+)/g)) assert.doesNotMatch(command, /\$\{\{/);
   // The keys for Cloudflare are given to the last step alone, and that one takes the tool and the settings of main.

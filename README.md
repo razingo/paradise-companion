@@ -35,7 +35,6 @@ You need Node.js 22 or later. There is nothing to install.
 - `source/fields.json` has the order in which the fields of three versions open, and the levels for all seven. The wiki's article has another order for the three. The import stops when the article changes its sentences on the order, so that somebody looks again.
 - `npm test` runs the tests. They open the app in a hidden Chrome or Edge. The checks of the pictures are left out when there is no `images` folder.
 - `npm run site` puts the files of the website into the folder `site`. It stops when a picture is missing.
-- `npm run site -- --try-old-address` puts the page for the old address at the start and the app into the folder `app`, to try the move on a phone.
 - `npm run site -- --drawn` makes the website without the pictures, with drawings only.
 
-Every merge into main runs the tests and then puts the site online at Cloudflare, with the tool in `deploy`. `_headers` holds the rules that go along with every file. The page at the old address lies in `old-address`. Its workflow, Old address, only starts by hand. So does Test site: it puts a branch online at trypc.mk-compute.com, to try it on a phone before the merge.
+Every merge into main runs the tests and then puts the site online at Cloudflare, with the tool in `deploy`. `_headers` holds the rules that go along with every file. The page at the old address lies in `old-address`. Its workflow, Old address, only starts by hand. So does Test site: it puts a branch online at paradise-companion.try.mk-compute.com, to try it on a phone before the merge.

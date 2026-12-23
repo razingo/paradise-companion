@@ -58,7 +58,7 @@ jobs:
             *) echo "Set the variable PICTURES to on or off."; exit 1 ;;
           esac
       - run: npm ci --ignore-scripts --prefix deploy
-      # The key can only change this one website.
+      # The key can only change this website and the test site.
       - name: Put it online
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

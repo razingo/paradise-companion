@@ -1,5 +1,6 @@
-# Puts one branch online at the test site, trypc.mk-compute.com, to try it on a phone before it is merged. It only starts by hand.
+# Puts one branch online at the test site, paradise-companion.try.mk-compute.com, to try it on a phone before it is merged. It only starts by hand.
 # It runs from main, as the keys do. Only the version to try comes from the branch.
+# Only for branches of our own: the code of the branch runs in the job that has the keys.
 name: Test site
 on:
   workflow_dispatch:
