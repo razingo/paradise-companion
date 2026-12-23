@@ -331,6 +331,12 @@ test('no name breaks in the headline of a life, nor on its cards, also on a narr
       assert.deepEqual(broken[1], [], String(width));
     }
   } finally { await browser.send('Emulation.setScrollbarsHidden', { hidden: false }); }
+  // Only the headline of a life gives up its letters for that.
+  await browser.size(320);
+  for (const [address, letters] of [['#pink-land/mametchi', 'Cubic 11'], ['#field/land-field/chart', 'Start Cut'], ['#pink-land/chart', 'Start Cut'], ['#pink-land/nobody', 'Start Cut']]) {
+    await browser.open(page + address);
+    assert.ok((await browser.run('getComputedStyle(document.querySelector(".top h1")).fontFamily')).startsWith(`"${letters}"`), address);
+  }
   // On a computer the bar for scrolling takes some of the room.
   for (const width of [700, 720, 739, 740]) {
     await browser.size(width);

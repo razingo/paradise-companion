@@ -94,7 +94,7 @@ const ARROW = sign('<path d="M14.5 5l-7 7 7 7" fill="none" stroke="currentColor"
 const backTo = (address, name) => `<a class="button back" href="#${safe(address)}">${ARROW}<span class="long">Back to ${safe(name)}</span></a>`;
 // The lightbulb. showLook() fills it.
 const LAMP = '<div class="lamp"><button class="button" type="button" id="look"></button></div>';
-const bar = (title, back = '', buttons = '') => `<header class="top">${HOME}${back}<h1 tabindex="-1">${title}</h1>${buttons}${LAMP}</header>`;
+const bar = (title, back = '', buttons = '', kind = '') => `<header class="top">${HOME}${back}<h1 tabindex="-1"${kind && ` class="${kind}"`}>${title}</h1>${buttons}${LAMP}</header>`;
 
 // A sign for prey and predator, with a shape of its own, so that nobody needs the colour.
 const ROLES = {
@@ -317,7 +317,7 @@ function lifePage(v, id, from, land) {
   const STAGES = ['Baby', 'Kid', 'Young', 'Adult'];
   const stages = guest ? guestLife(v, guest) : [form(v.baby), form(life.kid), special ? youngOnes(life.youngs) : form(life.youngs[0]), form(life.adult)];
   const jumps = STAGES.map((s, i) => `<button class="button" type="button" data-jump="part-${i}">${s}</button>`).join('');
-  return `${bar(`The life of ${safe(life.adult.name)}`, back, `<div class="jumps stages">${jumps}</div>`)}${mine}${same && `<p class="count same">${same}</p>`}${guest ? `<p class="notice">${safe(guest.name)} comes from <a href="#my-lab">My Lab Tamagotchi</a>. Choose it there three times in the Docking Simulator, and try to raise it on ${safe(guest.planet)} with Special Food.${sureOf(guest) ? '' : ' The planet is not certain yet.'} If your device shows another planet, follow your device.</p>` : ''}
+  return `${bar(`The life of ${safe(life.adult.name)}`, back, `<div class="jumps stages">${jumps}</div>`, 'of-life')}${mine}${same && `<p class="count same">${same}</p>`}${guest ? `<p class="notice">${safe(guest.name)} comes from <a href="#my-lab">My Lab Tamagotchi</a>. Choose it there three times in the Docking Simulator, and try to raise it on ${safe(guest.planet)} with Special Food.${sureOf(guest) ? '' : ' The planet is not certain yet.'} If your device shows another planet, follow your device.</p>` : ''}
     <div class="steps">${stages.map((inside, i) => step(i, STAGES[i], inside)).join('')}</div>
     ${guest ? guestFood(guest) : `<section class="foods"><h3>Foods, their points and how to get them</h3><div class="lists">${life.youngs.map((y) => feeding(v, y)).join('')}</div></section>`}`;
 }
@@ -1301,7 +1301,10 @@ function turnSky() {
   }
   for (const old of document.querySelectorAll('#page img.scene')) {
     const name = scenePicture(old.dataset.place);
-    if (!old.closest('.everyone') && old.getAttribute('src') !== `images/${name}`) swap(old, [name], () => { old.src = `images/${name}`; });
+    // At the borders of the night the card All fields changes with its kid, see above.
+    const walker = old.closest('.everyone')?.querySelector('.walker');
+    if (walker && walker.dataset.night !== String(night)) continue;
+    if (old.getAttribute('src') !== `images/${name}`) swap(old, [name], () => { old.src = `images/${name}`; });
   }
   for (const old of document.querySelectorAll('#page .resident')) {
     if (old.closest('.walker') || old.matches('.asleep') === night) continue;

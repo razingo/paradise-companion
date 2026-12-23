@@ -115,6 +115,45 @@ test('the card All fields sleeps from 19 on, whatever its kid was doing', { skip
   seen.forEach((r, i) => assert.deepEqual(r, ['true,true,true,true'], `18:59:${seconds[i]}`));
 });
 
+test('the card All fields changes its sky with the other fields, also standing still or out of sight', { skip: pictures }, async () => {
+  const trials = [['09:59:57', 'day', true], ['15:59:57', 'evening', true], ['09:59:57', 'day', false], ['15:59:57', 'evening', false]];
+  await Promise.all(trials.map(async ([clock, after, still]) => {
+    const own = await openBrowser();
+    try {
+      if (still) await own.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+      await own.clock(`2026-12-20T${clock}`);
+      await own.size(390, still ? 800 : 300);
+      await own.open(page);
+      if (!still) await own.run('scrollTo(0, document.body.scrollHeight)');
+      const skies = await own.run(`(async () => {
+        await new Promise((r) => setTimeout(r, 5000));
+        return ['.everyone .ground.in img.scene', '.places .field:not(.everyone) img.scene, .land:not(.everyone) img.scene'].map((q) => document.querySelector(q).getAttribute('src'));
+      })()`);
+      for (const src of skies) assert.match(src, new RegExp(`-${after}(-clouds)?\\.webp$`), `${clock}, ${still ? 'standing still' : 'out of sight'}`);
+    } finally { await own.close(); }
+  }));
+});
+
+test('no walk begins on the card All fields at night, also while the pictures of the night cannot come', { skip: pictures }, async () => {
+  const own = await openBrowser();
+  try {
+    await own.clock('2026-12-20T18:59:59');
+    await own.size(1200, 800);
+    await own.open(page);
+    await own.send('Network.enable');
+    await own.send('Network.setBlockedURLs', { urls: ['*.webp'] });
+    const seen = await own.run(`(async () => {
+      const walker = document.querySelector('.walker'); let walks = 0;
+      for (let n = 0; n < 60; n += 1) {
+        await new Promise((r) => setTimeout(r, 100));
+        if (walker.matches('.there')) walks += 1;
+      }
+      return [SKY.isNight(), walker.dataset.night, walks];
+    })()`);
+    assert.deepEqual(seen, [true, 'false', 0]);
+  } finally { await own.close(); }
+});
+
 test('without internet at 19 the page stays as it is, and falls asleep once the internet is back', { skip: pictures }, async () => {
   await when('2026-12-20T18:59:58', '#field/land-field', async () => {
     const look = () => browser.run('[document.querySelectorAll("#page .resident img.face").length, document.querySelectorAll("#page .resident svg.face").length, document.querySelectorAll("#page .asleep").length, document.querySelector(".field img.scene").src.includes("-night")]');
