@@ -52,7 +52,8 @@ document.addEventListener('click', ({ target }) => {
   chooseFirst(button.dataset.first);
   document.querySelector('.switch [aria-pressed="true"]').focus({ preventScroll: true });
 });
-document.addEventListener('change', ({ target }) => { if (target.matches?.('[name="first"]')) chooseFirst(target.value); });
+// A click, as the browser reports no change for a tap on the default. The arrow keys count as clicks too.
+document.addEventListener('click', ({ target }) => { if (target.matches?.('[name="first"]')) chooseFirst(target.value); });
 
 // Installing the app. Some browsers offer it with an event, and only then there is a button. The installed app and a copy opened from
 // a folder say nothing about it.

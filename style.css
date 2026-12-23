@@ -325,7 +325,6 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .pick-one { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .pick-one input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--strong); }
 .pick-one input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.last { display: inline-block; padding: 10px 0; }
 .can table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.25; }
 .can th, .can td { padding: 7px 1px; text-align: center; vertical-align: middle; }
 .can tr > :first-child { width: 28%; text-align: left; }

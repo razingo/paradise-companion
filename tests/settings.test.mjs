@@ -116,6 +116,19 @@ test('the settings have Your device as the default, and a new choice shows at on
   assert.deepEqual(faults(s.browser), []);
 });
 
+test('a tap on the default in the settings is an answer too, and only opening them is none', async () => {
+  // Somebody has moved to the fields before.
+  await s.press('.switch [data-way="place"]');
+  await s.go('settings');
+  await s.go('');
+  assert.deepEqual([await asks(), await part(), await view()], [true, PLACE, undefined]);
+  await s.go('settings');
+  await s.browser.run('(async () => { document.querySelector("[name=first][value=device]").closest("label").click(); await new Promise((r) => setTimeout(r, 0)); await queue; })()');
+  assert.deepEqual([await picked(), await view()], ['device', 'device']);
+  await s.go('');
+  assert.deepEqual([await asks(), await part()], [false, DEVICE]);
+});
+
 test('the import has a line for the first part, takes it over at once and can undo it', async () => {
   await s.go('settings');
   await s.bring(s.file(withView('place', { birthday: entry('01-14', 5) })));
