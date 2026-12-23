@@ -134,6 +134,23 @@ test('the card All fields changes its sky with the other fields, also standing s
   }));
 });
 
+test('the card All fields turns to night only together with its kid', { skip: pictures }, async () => {
+  const own = await openBrowser();
+  try {
+    await own.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await own.clock('2026-12-20T18:59:58');
+    await own.size(1200, 800);
+    await own.open(page);
+    await own.send('Network.enable');
+    // The sky of the night can come, the sleeping kid cannot.
+    await own.send('Network.setBlockedURLs', { urls: ['*-lies.webp', '*-away.webp', '*-sits.webp'] });
+    const look = '[SKY.isNight(), document.querySelector(".everyone .ground.in img.scene").src.includes("-night"), Boolean(document.querySelector(".walker .asleep")), document.querySelector(".land img.scene").src.includes("-night")]';
+    assert.deepEqual(await own.run(`new Promise((r) => setTimeout(r, 4000)).then(() => ${look})`), [true, false, false, true]);
+    await own.send('Network.setBlockedURLs', { urls: [] });
+    assert.deepEqual(await own.run(`dispatchEvent(new Event('online')); new Promise((r) => setTimeout(r, 1000)).then(() => ${look})`), [true, true, true, true]);
+  } finally { await own.close(); }
+});
+
 test('no walk begins on the card All fields at night, also while the pictures of the night cannot come', { skip: pictures }, async () => {
   const own = await openBrowser();
   try {
