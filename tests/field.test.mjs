@@ -261,7 +261,7 @@ test('prey and predator have a frame on their card, a sign of their own shape, a
 test('an empty cell on the wiki is shown as a gap on the life, not as neutral', async () => {
   const copy = mkdtempSync(join(tmpdir(), 'tama-role-'));
   try {
-    for (const f of ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'events.js', 'save.js', 'lab.js', 'fonts']) cpSync(join(root, f), join(copy, f), { recursive: true });
+    for (const f of ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'events.js', 'save.js', 'lab.js', 'settings.js', 'fonts']) cpSync(join(root, f), join(copy, f), { recursive: true });
     writeFileSync(join(copy, 'data.js'), `${readFileSync(join(root, 'data.js'), 'utf8')}\nTAMA.drawn = true; TAMA.versions[0].fields[0].groups[0].adults[0].role = null;`);
     const url = pathToFileURL(join(copy, 'index.html')).href;
     await browser.open(`${url}#pink-land/meowtchi`);

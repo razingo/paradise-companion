@@ -1,0 +1,33 @@
+{
+ "app": "paradise-companion",
+ "format": 1,
+ "entries": {
+  "device/blue-water": {
+   "value": true,
+   "at": 1798022979197
+  },
+  "device/my-lab": {
+   "value": true,
+   "at": 1798022979201
+  },
+  "favourite/zatchi": {
+   "value": true,
+   "at": 1798022979204
+  },
+  "raised/pink-land/meowtchi": {
+   "value": true,
+   "at": 1798022979204
+  },
+  "birthday": {
+   "value": "05-09",
+   "at": 1798022979276
+  }
+ },
+ "settings": {
+  "look": {
+   "value": "dark",
+   "at": 1798022979210
+  }
+ },
+ "saved": "2026-12-23T10:49:39.280Z"
+}
