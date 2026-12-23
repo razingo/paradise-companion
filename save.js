@@ -594,9 +594,7 @@ function importNow() {
         part[plain] = { ...theirs.get(name), ...part[plain] };
       });
     }
-    // A first part that is only the default here is answered by the file too, though there is nothing to pick.
-    const answered = theirs.has(VIEW) && own(...placeIn(s, VIEW)) === undefined ? [[VIEW]] : [];
-    for (const [name] of [...foreign, ...answered]) note(name, (part, plain) => { part[plain] = theirs.get(name); });
+    for (const [name] of foreign) note(name, (part, plain) => { part[plain] = theirs.get(name); });
     h.undo = undo;
     visit = mark;
   }).then(() => {
@@ -663,6 +661,7 @@ function deleteSave() {
       unwritten = unwritten.filter((edit) => !old.includes(edit));
       if (!newer) firstTime = false;
       takeOver({ newer, save: blank(), here: {}, unread: [] });
+      if (!newer) visitAnew();
       told = newer || unwritten.length ? '' : 'deleted';
       others?.postMessage('changed');
     } catch {
@@ -697,6 +696,7 @@ function removeAll() {
       for (const name of Object.keys(localStorage)) if (name.startsWith('paradise-')) localStorage.removeItem(name);
       for (const name of ['places', 'imported']) sessionStorage.removeItem(name);
     } catch { /* no storage */ }
+    visitAnew();
     openWindow(`<p id="window-head"><b>Removed.</b> The app has deleted everything it had stored in this browser.</p>${closing()}`);
   });
 }

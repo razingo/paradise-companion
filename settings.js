@@ -1,13 +1,17 @@
-// The pages Settings and Credits, and the question on the welcome page that is answered there from then on: which of its two parts a phone shows
-// first. The answer belongs to the save. The browser remembers a copy of it, like the one of the look, see app.js.
+// The pages Settings and Credits, and the question on the welcome page which of its two parts a phone shows first. It is asked on the first
+// visit only, and stands in the settings from then on. The answer belongs to the save. The browser remembers a copy of it, like the one of
+// the look, see app.js.
 const PARTS = new Map([['device', 'Your device'], ['place', 'Fields and planets']]);
 const FIRST = 'device';
 const isFirst = (name) => PARTS.has(name);
 function rememberedFirst() {
   try { return isFirst(localStorage['paradise-view']) ? localStorage['paradise-view'] : undefined; } catch { return undefined; }
 }
-// Undefined until somebody has answered.
+// Undefined until somebody has chosen. The default counts then, as Follow device does for the look.
 let firstPart = rememberedFirst();
+// The browser remembers that the question has been shown. The save knows nothing of it.
+let firstVisit = true;
+try { firstVisit = !localStorage['paradise-asked']; } catch { /* no storage */ }
 
 const CROSS = '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>';
 const askFirst = () => `<section class="ask" aria-labelledby="ask-head" hidden><h2 id="ask-head">What do you want to see first?</h2><button class="shut" type="button" data-first="close" aria-label="Close">${sign(CROSS)}</button>
@@ -21,10 +25,27 @@ function settingsPage() {
     <section class="box" id="install">${installPart()}</section></div>`;
 }
 
+function noteAsked() {
+  try { localStorage['paradise-asked'] = '1'; } catch { /* no storage */ }
+}
 function showFirst() {
   const question = document.querySelector('.ask');
-  if (question) question.hidden = firstPart !== undefined;
+  if (question) question.hidden = !firstVisit || firstPart !== undefined;
+  // Neither in a wide window nor on another page has anybody seen it.
+  if (question?.getClientRects().length) noteAsked();
   for (const choice of document.querySelectorAll('[name="first"]')) choice.checked = choice.value === (firstPart ?? FIRST);
+}
+// After an answer, the x or a look at the settings the question does not come back.
+function askNoMore() {
+  firstVisit = false;
+  noteAsked();
+  showFirst();
+}
+// With the save the browser forgets the visit too.
+function visitAnew() {
+  firstVisit = true;
+  try { localStorage.removeItem('paradise-asked'); } catch { /* no storage */ }
+  showFirst();
 }
 // Undefined when nothing is saved about it.
 function useFirst(name) {
@@ -37,12 +58,13 @@ function useFirst(name) {
   showFirst();
   showWay();
 }
-// A choice shows at once, also when somebody has used the other part before. The x leaves the default in, and the part in view.
+// A choice shows at once, also when somebody has used the other part before. The x leaves everything as it is.
 function chooseFirst(name) {
-  if (name !== 'close') delete places.way;
-  const value = name === 'close' ? FIRST : name;
-  useFirst(value);
-  setFirst(value);
+  askNoMore();
+  if (name === 'close') return;
+  delete places.way;
+  useFirst(name);
+  setFirst(name);
   showWay();
 }
 document.addEventListener('click', ({ target }) => {
@@ -52,10 +74,9 @@ document.addEventListener('click', ({ target }) => {
   chooseFirst(button.dataset.first);
   document.querySelector('.switch [aria-pressed="true"]').focus({ preventScroll: true });
 });
-// A click, as the browser reports no change for a tap on the default. The arrow keys count as clicks too.
-document.addEventListener('click', ({ target }) => { if (target.matches?.('[name="first"]')) chooseFirst(target.value); });
-// The space bar on the default is no click in Chrome.
-document.addEventListener('keyup', ({ key, target }) => { if (key === ' ' && target.matches?.('[name="first"]')) chooseFirst(target.value); });
+document.addEventListener('change', ({ target }) => { if (target.matches?.('[name="first"]')) chooseFirst(target.value); });
+// A window that gets narrow can show the question for the first time.
+matchMedia('(max-width: 699px)').addEventListener('change', showFirst);
 
 // Installing the app. Some browsers offer it with an event, and only then there is a button. The installed app and a copy opened from
 // a folder say nothing about it.

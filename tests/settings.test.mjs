@@ -11,7 +11,7 @@ after(async () => { await s?.close(); });
 beforeEach(async () => {
   await s.fresh();
   await s.browser.size(390, 800);
-  await anew();
+  await firstVisit();
 });
 const QUESTION = 'What do you want to see first?';
 const asks = () => s.browser.run('(() => { const q = document.querySelector(".ask"); return Boolean(q?.getClientRects().length) && getComputedStyle(q).visibility === "visible"; })()');
@@ -25,6 +25,10 @@ const anew = async (address = '') => {
   await s.browser.run('sessionStorage.clear(); places = {}; 0');
   await s.browser.open(page + address);
   await s.browser.run('queue');
+};
+const firstVisit = async () => {
+  await s.browser.run('localStorage.removeItem("paradise-asked")');
+  await anew();
 };
 const withView = (value, entries = {}) => saveOf(entries, { settings: { view: entry(value, 5) } });
 const take = async (which = 'file') => {
@@ -50,11 +54,32 @@ test('the question comes on a phone, and after an answer the welcome page opens 
   assert.deepEqual(faults(s.browser), []);
 });
 
+test('the question belongs to the first visit, also when nobody answers', async () => {
+  await s.go('pink-land');
+  await s.go('');
+  assert.equal(await asks(), true);
+  await anew();
+  assert.deepEqual([await asks(), await part(), await s.keys()], [false, DEVICE, []]);
+  // Whoever has only seen the other pages or a wide window has not been asked yet.
+  await s.browser.run('localStorage.removeItem("paradise-asked")');
+  await anew('#pink-land');
+  await s.browser.size(1200);
+  await anew();
+  assert.equal(await asks(), false);
+  await anew();
+  await s.browser.size(390, 800);
+  await s.browser.run('new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)))');
+  assert.equal(await asks(), true);
+  await anew();
+  assert.equal(await asks(), false);
+  assert.deepEqual(faults(s.browser), []);
+});
+
 test('the x leaves the default in, and the part that is in view stays', async () => {
   await s.press('.switch [data-way="place"]');
   assert.equal(await s.browser.run('document.querySelector("[data-first=close]").getAttribute("aria-label")'), 'Close');
   await s.press('[data-first="close"]');
-  assert.deepEqual([await asks(), await part(), await view()], [false, PLACE, 'device']);
+  assert.deepEqual([await asks(), await part(), await s.keys()], [false, PLACE, []]);
   await anew();
   assert.deepEqual([await asks(), await part()], [false, DEVICE]);
   await s.go('settings');
@@ -81,7 +106,7 @@ test('the question fits a small phone, and all of it is easy to hit', async () =
   for (const [width, dark] of [[320, false], [390, true], [699, false]]) {
     await s.browser.size(width, 700);
     await s.browser.dark(dark);
-    await s.browser.open(page);
+    await firstVisit();
     const r = await s.browser.run(`(() => {
       const box = (e) => e.getBoundingClientRect();
       const q = box(document.querySelector('.ask'));
@@ -116,26 +141,13 @@ test('the settings have Your device as the default, and a new choice shows at on
   assert.deepEqual(faults(s.browser), []);
 });
 
-test('a tap on the default in the settings is an answer too, and only opening them is none', async () => {
+test('whoever has seen the settings is not asked any more, and nothing is saved by that', async () => {
   // Somebody has moved to the fields before.
   await s.press('.switch [data-way="place"]');
   await s.go('settings');
   await s.go('');
-  assert.deepEqual([await asks(), await part(), await view()], [true, PLACE, undefined]);
-  await s.go('settings');
-  await s.browser.run('(async () => { document.querySelector("[name=first][value=device]").closest("label").click(); await new Promise((r) => setTimeout(r, 0)); await queue; })()');
-  assert.deepEqual([await picked(), await view()], ['device', 'device']);
-  await s.go('');
-  assert.deepEqual([await asks(), await part()], [false, DEVICE]);
-  // The same with the space bar.
-  await s.fresh();
-  await s.browser.size(390, 800);
-  await anew('#settings');
-  await s.browser.run('document.querySelector("[name=first]:checked").focus()');
-  for (const type of ['keyDown', 'keyUp']) await s.browser.send('Input.dispatchKeyEvent', { type, key: ' ', code: 'Space', windowsVirtualKeyCode: 32, ...(type === 'keyDown' && { text: ' ' }) });
-  await s.browser.run('queue');
-  assert.deepEqual([await picked(), await view()], ['device', 'device']);
-  await s.go('');
+  assert.deepEqual([await asks(), await part(), await s.keys()], [false, PLACE, []]);
+  await anew();
   assert.deepEqual([await asks(), await part()], [false, DEVICE]);
 });
 
@@ -148,8 +160,6 @@ test('the import has a line for the first part, takes it over at once and can un
   await s.press('[data-keep="undo"]');
   assert.deepEqual([await view(), await picked()], [undefined, 'device']);
   await s.press('[data-keep="close"]');
-  await s.go('');
-  assert.equal(await asks(), true);
   assert.deepEqual(faults(s.browser), []);
 });
 
@@ -161,13 +171,25 @@ test('the first part of the app can stay while the rest of the file comes in', a
   assert.deepEqual([await view(), await s.values(), await part()], ['device', { birthday: '01-14' }, DEVICE]);
 });
 
-test('a file that says Your device ends the question, without a line about it', async () => {
+test('Your device stays too when nobody has chosen it, and a file with the other part ends the question', async () => {
+  const file = s.file(withView('place', { birthday: entry('01-14', 5) }));
+  await s.bring(file);
+  await s.press('[data-side="app"][data-lines="@view"]');
+  await take('custom');
+  assert.deepEqual([await view(), await s.values(), await part(), await asks()], [undefined, { birthday: '01-14' }, DEVICE, true]);
+  await s.press('[data-keep="close"]');
+  await s.bring(file);
+  await take();
+  assert.deepEqual([await view(), await part(), await asks()], ['place', PLACE, false]);
+});
+
+test('a file that says Your device changes nothing about the first part, and has no line about it', async () => {
   await s.bring(s.file(withView('device', { birthday: entry('01-14', 5) })));
   assert.doesNotMatch(await s.said('dialog'), /First on the welcome page|newer version/);
   await take();
-  assert.deepEqual([await view(), await asks()], ['device', false]);
+  assert.deepEqual([await view(), await part(), await s.values()], [undefined, DEVICE, { birthday: '01-14' }]);
   await s.press('[data-keep="undo"]');
-  assert.deepEqual([await view(), await asks(), await s.values()], [undefined, true, {}]);
+  assert.deepEqual([await view(), await s.values()], [undefined, {}]);
 });
 
 test('a file without the first part leaves the one of the app, whoever made it', async () => {
@@ -183,13 +205,15 @@ test('a file without the first part leaves the one of the app, whoever made it',
   assert.equal(await s.browser.run('look'), 'dark');
 });
 
-test('a save of 1.7.0 opens as it was, and the question comes', async () => {
+test('a save of 1.7.0 opens as it was, and the question comes once', async () => {
   await s.bring(join(root, 'tests/saves/1.7.0.json'));
   await take();
   const { settings, entries } = await s.kept('save-1');
   await s.put('save-1', { ...saveOf(entries), settings });
-  await anew();
+  await firstVisit();
   assert.deepEqual([(await s.ticked()).sort(), await s.browser.run('look'), await asks(), (await s.kept('save-1')).settings], [['blue-water', 'my-lab'], 'dark', true, settings]);
+  await anew();
+  assert.equal(await asks(), false);
 });
 
 test('Export Save has the first part, and on an iPhone the answer opens no window', async () => {
@@ -204,7 +228,7 @@ test('Export Save has the first part, and on an iPhone the answer opens no windo
   } finally { await back(); }
 });
 
-test('Delete my save and Remove my data bring the question back, in another open tab too', async () => {
+test('Delete my save and Remove my data bring the question back, and another open tab forgets the answer', async () => {
   await s.press('[data-first="place"]');
   const other = await s.otherTab(page);
   try {
@@ -216,6 +240,14 @@ test('Delete my save and Remove my data bring the question back, in another open
     await s.press('[data-first="place"]');
     await other.until(() => other.run('firstPart === "place"'), 'the answer in the other tab');
   } finally { await other.close(); }
+  // Also on the page Settings, which has the choice itself.
+  await s.go('settings');
+  await s.press('[data-keep="delete"]');
+  await s.press('[data-keep="gone"]');
+  await s.go('');
+  assert.equal(await asks(), true);
+  await anew();
+  assert.equal(await asks(), false);
   await s.go('privacy');
   await s.press('[data-keep="remove"]');
   await s.press('[data-keep="remove-all"]');

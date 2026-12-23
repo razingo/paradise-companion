@@ -344,7 +344,8 @@ function show(address) {
   showPick(0);
   showLook();
   showWay();
-  showFirst();
+  if (address === 'settings') askNoMore();
+  else showFirst();
   showPlace();
   showMine();
   arrangeBar();
