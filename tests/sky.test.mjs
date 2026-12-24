@@ -153,31 +153,52 @@ test('no picture of the sign of sleep reaches into the next one, also not when i
   // The app itself takes no picture from inside a page, so this looks at it on an empty one.
   await browser.open('data:text/html,');
   const strip = readFileSync(new URL('../images/zzz.webp', import.meta.url)).toString('base64');
-  const edges = await browser.run(`(async () => {
+  // Draws each of the four in a box of its own, in sizes the app shows, once out of the strip and once without the other three.
+  // What differs has come over from the next one. In its full size nothing may touch the edge of the box, or the rim is cut off.
+  const [edge, ...over] = await browser.run(`(async () => {
     const i = new Image(); i.src = 'data:image/webp;base64,${strip}'; await i.decode();
-    const [w, h] = [i.naturalWidth / 4, i.naturalHeight];
-    const x = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
-    return [0, 1, 2, 3].map((n) => {
-      x.clearRect(0, 0, w, h); x.drawImage(i, -n * w, 0);
-      // How far the drawing stays away from the four edges, three points being one dot of the toy.
-      const there = []; const { data } = x.getImageData(0, 0, w, h);
-      for (let k = 0; k < w * h; k += 1) if (data[k * 4 + 3]) there.push([k % w, Math.floor(k / w)]);
-      const [xs, ys] = [there.map((t) => t[0]), there.map((t) => t[1])];
-      return Math.min(Math.min(...xs), Math.min(...ys), w - 1 - Math.max(...xs), h - 1 - Math.max(...ys));
-    });
+    const own = i.naturalHeight;
+    const drawn = (what, n, size) => {
+      const c = Object.assign(document.createElement('canvas'), { width: Math.floor(size), height: Math.floor(size) });
+      const x = c.getContext('2d', { willReadFrequently: true });
+      x.imageSmoothingQuality = 'high';
+      x.drawImage(what, -n * size, 0, size * 4, size);
+      return x.getImageData(0, 0, c.width, c.height).data;
+    };
+    const some = (which) => {
+      const c = Object.assign(document.createElement('canvas'), { width: own * 4, height: own });
+      for (const n of which) c.getContext('2d').drawImage(i, n * own, 0, own, own, n * own, 0, own, own);
+      return c;
+    };
+    const all = some([0, 1, 2, 3]);
+    const alone = [0, 1, 2, 3].map((n) => some([n]));
+    const most = (list) => list.reduce((a, b) => Math.max(a, b), 0);
+    const edge = most(alone.map((c, n) => most([...drawn(c, n, own)].filter((_, k) => {
+      const [x, y] = [(k >> 2) % own, Math.floor((k >> 2) / own)];
+      return k % 4 === 3 && (x === 0 || y === 0 || x === own - 1 || y === own - 1);
+    }))));
+    return [edge, ...[17, 21.7, 27.2, 32.3, 36.1, 46.8, 65.1, 81.6].map((size) => most(alone.map((c, n) => {
+      const a = drawn(all, n, size); const b = drawn(c, n, size);
+      return most([...a].map((v, k) => (k % 4 === 3 ? Math.abs(v - b[k]) : 0)));
+    })))];
   })()`);
-  assert.ok(edges.length === 4 && edges.every((e) => e >= 3), edges.join());
+  assert.equal(edge, 0, 'the rim is cut off');
+  assert.ok(over.length === 8 && over.every((v) => v <= 8), over.join());
 });
 
 test('the sign of sleep stands to the right of the middle, as large as before, also when it is drawn', async () => {
   for (const drawn of [false, true]) {
     await when('2026-12-20T21:00', '#field/land-field', async () => {
       if (drawn) await browser.run('document.querySelector(".field .zzz").innerHTML = sign(ZZZ)');
-      const r = await browser.run(`(() => {
-        const [all, box, own] = ['.field .resident', '.field .zzz', '.field .zzz > *'].map((q) => document.querySelector(q).getBoundingClientRect());
-        return [box.left + box.width / 2 > all.left + all.width / 2, box.right < all.right + all.width * 0.05, Math.round(own.width / all.width * 100)];
+      const r = await browser.run(`(async () => {
+        const [all, box, own] = ['.field .resident', '.field .zzz', '.field .zzz > *'].map((q) => document.querySelector(q));
+        await own.decode?.();
+        const [a, b, o] = [all, box, own].map((e) => e.getBoundingClientRect());
+        // A character is as wide as 47 dots of the sign. In the file a dot is three points.
+        const dots = own.naturalWidth ? a.width / (o.width / (own.naturalWidth / 3)) : a.width / (o.width / 16);
+        return [b.left + b.width / 2 > a.left + a.width / 2, b.right < a.right + a.width * 0.05, Math.round(dots)];
       })()`);
-      assert.deepEqual(r, [true, true, drawn || pictures ? 34 : 170]);
+      assert.deepEqual(r, [true, true, 47]);
     });
   }
 });
