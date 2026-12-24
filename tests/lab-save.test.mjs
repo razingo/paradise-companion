@@ -28,13 +28,14 @@ test('My Lab can be ticked like a version, stays ticked and comes first', async 
 test('My Lab alone changes nothing in the calendar', async () => {
   const end = await s.browser.clock('2026-06-19T08:00', 'Europe/Warsaw');
   await s.browser.open(page);
-  const before = await s.said('.strip');
+  const before = await s.said('#next');
+  assert.match(before, /Meteor shower/);
   await s.press('[data-own="my-lab"]');
-  assert.equal(await s.said('.strip'), before);
+  assert.equal(await s.said('#next'), before);
   await s.press('[data-own="neon-planets"]');
-  const neon = await s.said('.strip');
+  const neon = await s.said('#next');
   await s.press('[data-own="my-lab"]');
-  assert.equal(await s.said('.strip'), neon);
+  assert.equal(await s.said('#next'), neon);
   await end();
 });
 

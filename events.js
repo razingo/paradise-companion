@@ -86,10 +86,17 @@ function startName({ start, events }, now) {
   const near = sameDay(start, now) ? 'Today, ' : sameDay(start, dayAfter(now)) ? 'Tomorrow, ' : '';
   return `${near}${dayName(start)}${events[0].from ? `, ${hourName(events[0].from)}` : ''}`;
 }
-// The strip on the welcome page.
-function strip() {
+// The button on the welcome page: what comes next and when, on the last day in hours and in the last hour in minutes.
+function whenShort(start) {
+  const left = start - Date.now();
+  const days = Math.round((dayAfter(start, 0) - dayAfter(new Date(), 0)) / 86400000);
+  if (left < 3600000) return `in ${Math.max(1, Math.ceil(left / 60000))} min`;
+  if (!days) return `in ${Math.floor(left / 3600000)} h`;
+  return days === 1 ? 'tomorrow' : `in ${days} days`;
+}
+function calendarButton() {
   const next = nextUp(new Date(), myEvents());
-  return `${eventSign(next.events[0])}<span class="what"><small>${headOf(next)}</small><b>${listOf(next.events)}</b></span>${clock(next.start, 3)}`;
+  return `<span class="pic">${eventSign(next.events[0])}</span><b>Calendar</b>${next.events.map((one) => `<small>${safe(one.name)}</small>`).join('')}<small>${whenShort(next.start)}</small>`;
 }
 // The next event, and what is on now.
 function soon() {
@@ -157,7 +164,7 @@ function showEvents() {
     box.innerHTML = html;
     if (turned || day) box.querySelector(turned ? `[data-leaf="${turned}"]` : `[data-day="${day}"]`)?.focus({ preventScroll: true });
   };
-  draw('strip', strip);
+  draw('next', calendarButton);
   draw('soon', soon);
   draw('month', month);
   draw('day', chosenDay);
@@ -167,8 +174,10 @@ function showEvents() {
 }
 function runClocks() { document.querySelectorAll('.clock').forEach(fillClock); }
 function tick() {
-  if (!document.querySelector('.clock')) return;
-  if (Date.now() >= turnsAt) showEvents();
+  // The button on the welcome page has no clock, and says something else every minute at most.
+  const button = document.getElementById('next');
+  if (!button && !document.querySelector('.clock')) return;
+  if (button || Date.now() >= turnsAt) showEvents();
   else runClocks();
 }
 setInterval(tick, 1000);

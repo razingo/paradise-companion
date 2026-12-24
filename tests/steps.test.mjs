@@ -18,7 +18,9 @@ const FIELDS = {
 };
 const RARE = { 'pink-land': 'Chodracotchi', 'blue-water': 'Mermarintchi', 'purple-sky': 'Yayacorntchi', 'jade-forest': 'Tatsutchi', 'orange-tropics': 'Manapatchi', 'white-glacier': 'Hobohorntchi', 'neon-planets': 'Mimimimitchi' };
 const PEACH = ['orange-tropics', 'white-glacier', 'neon-planets'];
-const OPENS = [null, 'Level 4. That is with your second Tama', 'Level 6. That is with your third Tama'];
+// How one gets to the level that opens a field. For three devices only one source says it.
+const opens = (v, nth) => (nth === 1 ? 'Level 4. You reach it when you start your second Tama, from a new egg or by breeding.'
+  : `Level 6. ${PEACH.includes(v) ? 'One source says that you' : 'You'} reach level 5 when you change the ${v === 'neon-planets' ? 'planet' : 'field'} for the first time, and level 6 when your second Tama is an adult. That is for your third Tama at the earliest.`);
 // What a stage says, steps and tips as one text.
 const said = (life, name) => { const s = life.stages.find((x) => x.name === name); return [...s.steps, ...s.tips.map((t) => t.text ?? t)].join('\n'); };
 const everyone = TAMA.versions.flatMap((v) => [
@@ -43,7 +45,7 @@ test('everybody one can raise has steps for all stages, with three tips at most 
     }
     const before = said(life, 'Before you start');
     assert.match(before, /check that the clock of your device is right/, about);
-    if (nth) assert.ok(before.includes(`${v.id === 'neon-planets' ? 'Galaxy' : 'Planet'} ${OPENS[nth]}`), about);
+    if (nth) assert.ok(before.includes(`${v.id === 'neon-planets' ? 'Galaxy' : 'Planet'} ${opens(v.id, nth)}`), about);
     else assert.doesNotMatch(before, /opens at/, about);
     const baby = said(life, 'Baby');
     assert.ok(baby.includes(f.name) && baby.includes(`Now it is a ${f.kid.name}.`), about);
@@ -64,6 +66,13 @@ test('the food makes exactly the one icon the young form needs, and what is give
     }
     const foods = TAMA.foods[young.foods.type];
     const points = (name) => foods.find((x) => x.name === name)?.points;
+    // The sources do not agree on which food of the Forest gives two points. Both of them twice is enough either way.
+    if (f.name === 'Forest Field') {
+      const [, one, two, icon] = kid.match(/Feed (.+) twice and (.+) twice\. That makes one (.+) icon/);
+      assert.deepEqual([points(one) + points(two), icon], [3, young.foods.type], about);
+      assert.match(kid, /foods\? Feed it until the icon comes, five times at most\. Or .+ twice, once you can cook/, about);
+      continue;
+    }
     const [, twice, once, icon] = kid.match(/Feed (.+) twice and (.+) once\. That makes one (.+) icon/);
     assert.deepEqual([2 * points(twice) + points(once), icon], [5, young.foods.type], about);
     const [, three, five, dish] = kid.match(/foods\? (.+) three times or (.+) five times also makes an icon\. Or (.+) twice, once you can cook/);

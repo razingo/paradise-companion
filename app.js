@@ -144,13 +144,32 @@ function crowd() {
 // The button All fields. Its field and its kid change, see playFields().
 const everyoneTile = () => '<a class="everyone" href="#all-fields"><span class="ground"></span><span class="ground"></span><span class="walker"></span><b>All fields</b></a>';
 
+// The middle of a Tama Cell, for where the pictures of the toy are missing.
+function drawnCell() {
+  return '<svg class="drawn-cell" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fcbcd4"/><circle cx="24" cy="24" r="14" fill="#fc9cc4"/><g fill="#1c1c5c"><circle cx="17" cy="20" r="2.4"/><circle cx="31" cy="20" r="2.4"/></g><ellipse cx="24" cy="27" rx="5" ry="4" fill="#f8dc3c" stroke="#1c1c5c" stroke-width="1.5"/></svg>';
+}
+// On the button it has the eyes of another one of twelve adults each time. showEyes() moves their picture, as the rule of the page
+// refuses a style that is written into it.
+const cellByChance = () => `<span class="some-cell">${TAMA.drawn ? drawnCell() : '<img src="images/nucleus.webp" alt=""><span class="some-eyes"></span><img class="beak" src="images/nucleus-beak.webp" alt="">'}</span>`;
+function showEyes() {
+  const eyes = document.querySelector('.some-eyes');
+  if (eyes) eyes.style.backgroundPosition = `${(Math.floor(Math.random() * 12) / 11) * 100}% 0`;
+}
+// The Tamas of the queue on the button that leads to Plan.
+function showQueued() {
+  const button = document.getElementById('queued');
+  const inside = button && PLAN.onButton();
+  if (!button || button.drawn === inside) return;
+  button.drawn = inside;
+  button.innerHTML = inside;
+  liven(button);
+}
 function startPage() {
   const devices = mineFirst().map((v) => `<div class="owner" data-version="${v.id}"><a class="version" data-version="${v.id}" href="#${v.id}">${scene(v.fields ? v.fields[0].name : v.name)}${stars}<i class="dial"></i><b>${safe(v.name)}</b></a>${tickBox(v)}</div>`).join('');
   const places = lands.map(({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${resident(f.kid)}<b>${safe(f.name)}</b></a>`).join('');
   return `<div class="corner">${LAMP}</div>
     <header class="hello"><h1 tabindex="-1">Paradise Companion</h1><p>Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.</p>${crowd()}${stars}</header>
-    <a class="strip" id="strip" href="#calendar"></a>
-    <a class="button to-plan" href="#plan">${sign(PLAN.LIST)}Plan</a>
+    <nav class="trios" aria-label="More"><a class="trio" id="next" href="#calendar"></a><a class="trio" id="queued" href="#plan"></a><a class="trio" href="#simulation"><span class="pic">${cellByChance()}</span><b>Simulation</b></a></nav>
     ${askFirst()}
     <div class="switch"><button class="button" type="button" data-way="device">Your device</button><button class="button" type="button" data-way="place">Fields and planets</button></div>
     <div class="ways">
@@ -352,6 +371,7 @@ function show(address) {
   else if (address === 'settings') page = settingsPage();
   else if (address === 'credits') page = creditsPage();
   else if (address === 'plan') page = PLAN.page();
+  else if (address === 'simulation') page = SIM.page();
   else if (address === 'all-fields') page = everyonePage();
   else if (address === LAB.id) page = labPage();
   else if (land && third === 'chart') page = landChart(land);
@@ -372,6 +392,7 @@ function show(address) {
   else showFirst();
   showPlace();
   showMine();
+  showEyes();
   arrangeBar();
   arrangeCharts();
   playFields();
@@ -803,6 +824,8 @@ document.addEventListener('error', ({ target }) => {
     target.nextElementSibling.style.cssText = target.style.cssText;
     target.remove();
   }
+  if (target.matches?.('.nucleus img, .some-cell img')) target.parentNode.innerHTML = drawnCell();
+  if (target.matches?.('.dish-back')) target.remove();
   if (target.matches?.('img.plus')) target.outerHTML = sign(PLAN.PLUS);
   if (target.matches?.('.zzz img')) target.outerHTML = sign(ZZZ);
   if (target.matches?.('img.scene')) {
@@ -1318,6 +1341,7 @@ async function swap(old, names, change) {
 }
 function turnSky() {
   const night = SKY.isNight();
+  showQueued();
   for (const old of document.querySelectorAll('#page .walker')) {
     if (old.dataset.look === SKY.look()) continue;
     // The card All fields begins again with the field that is there. A drawing has no picture to wait for.

@@ -26,20 +26,25 @@ const SKIES = ['morning', 'morning-clouds', 'day', 'day-clouds', 'evening', 'nig
 const placePictures = (place) => SKIES.map((sky) => placePicture(place).replace('.webp', `-${sky}.webp`));
 
 // Every picture of a character, a field or a planet the app can ask for. Whoever stands on the picture of a field sleeps there at
-// night, and the kids walk on the card of all fields. Data is what data.js holds.
+// night, and the kids walk on the card of all fields. Whoever can be queued looks happy while a finger drags them on the page Plan. The
+// rest are signs, buttons and the screen of the page Simulation. Data is what data.js holds.
+const SINGLE = ['zzz', 'plus', 'cells', 'dish', 'floating', 'nucleus', 'nucleus-beak', 'some-eyes'].map((n) => `${n}.webp`);
 export function picturesOf({ versions, myLab, ...rest }) {
-  const names = new Set(['zzz.webp', 'plus.webp', ...(myLab ? [placePicture(myLab.name)] : [])]);
+  const names = new Set([...SINGLE, ...(myLab ? [placePicture(myLab.name)] : [])]);
   const asleep = (c) => { for (const way of c?.picture ? ['lies', 'away', 'sits'] : []) names.add(c.picture.replace('-front.', `-${way}.`)); };
+  const happy = (c) => { if (c?.picture) names.add(c.picture.replace('-front.', '-happy.')); };
   for (const v of versions) {
     for (const f of v.fields) {
       placePictures(f.name).forEach((n) => names.add(n));
       [f.kid, ...(f.groups ?? []).flatMap((g) => g.adults)].forEach(asleep);
+      (f.groups ?? []).flatMap((g) => g.adults).forEach(happy);
       if (f.kid?.picture) for (const step of [1, 2]) names.add(f.kid.picture.replace('-front.', `-step-${step}.`));
     }
     [v.baby, v.cannotBreed, v.special?.adult].forEach(asleep);
+    happy(v.special?.adult);
   }
   // They sleep on the page Plan.
-  (myLab?.newcomers ?? []).forEach(asleep);
+  for (const n of myLab?.newcomers ?? []) { asleep(n); happy(n); }
   JSON.stringify({ versions, myLab, ...rest }, (key, value) => {
     if (key === 'picture' && value) names.add(value);
     return value;
@@ -121,17 +126,19 @@ export function toyPictures({ versions, myLab, ...rest }) {
   // Null for somebody new without sprites. The app draws them then.
   const known = (picture) => (characters[picture.replace('-front.webp', '')] ? picture : null);
   const front = (c) => c && { ...c, picture: known(`${c.id}-front.webp`) };
+  // Children take the eyes and the colour of their parents. Eyes of is the first one with the same eyes.
+  const adult = (c) => c && { ...front(c), colour: characters[c.id]?.colour, eyesOf: characters[c.id]?.eyesOf };
   const young = (y, field) => ({ ...y, picture: known(youngPicture(y, field)) });
   return {
     versions: versions.map((v) => ({
       ...v,
       baby: front(v.baby),
       cannotBreed: front(v.cannotBreed),
-      fields: v.fields.map((f) => ({ ...f, kid: front(f.kid), groups: f.groups.map((g) => ({ young: young(g.young, f.name), adults: g.adults.map(front) })) })),
-      special: { ...v.special, kid: front(v.special.kid), adult: front(v.special.adult), youngs: v.special.youngs.map((y) => young(y, y.field)) },
+      fields: v.fields.map((f) => ({ ...f, kid: front(f.kid), groups: f.groups.map((g) => ({ young: young(g.young, f.name), adults: g.adults.map(adult) })) })),
+      special: { ...v.special, kid: front(v.special.kid), adult: adult(v.special.adult), youngs: v.special.youngs.map((y) => young(y, y.field)) },
     })),
     ...rest,
-    myLab: { ...myLab, newcomers: myLab.newcomers.map(front) },
+    myLab: { ...myLab, newcomers: myLab.newcomers.map(adult) },
   };
 }
 

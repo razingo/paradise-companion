@@ -39,7 +39,7 @@ if (unknown.length) throw new Error(`I do not know the option ${unknown.join(', 
 const drawn = options.includes('--drawn');
 
 const pictures = drawn ? [] : [...new Set([...await pictureNames(), ...(existsSync(before) ? await picturesBefore() : [])])];
-const missing = pictures.filter((name) => !existsSync(new URL(`images/${name}`, root)));
+const missing = [...pictures, ...(drawn ? [] : ['breeding.js'])].filter((name) => !existsSync(new URL(`images/${name}`, root)));
 if (missing.length) throw new Error(`Missing in images: ${missing.join(', ')}`);
 
 mkdirSync(site, { recursive: true });
@@ -64,6 +64,15 @@ function change(what, by) {
 // The file of the app tells the browser its name and icons for installing it. A page opened from a folder may not load this file, so
 // only the website names it.
 change(/<link rel="stylesheet" href="([^"]+)">/, (_, file) => `<link rel="manifest" href="app.webmanifest">\n${part('style', file)}`);
+// The drawings for breeding are a large file, which only the page Simulation loads. Its name goes with what is in it, and a line of
+// index.html tells the app this name and its hash.
+const drawings = drawn ? null : readFileSync(new URL('images/breeding.js', root));
+const hashOf = (way) => createHash('sha256').update(drawings).digest(way);
+const drawingsName = drawings && `breeding-${hashOf('hex').slice(0, 10)}.js`;
+if (drawings) {
+  change('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta name="breeding" content="${drawingsName} sha256-${hashOf('base64')}">`);
+  hashes.script.push(`'sha256-${hashOf('base64')}'`);
+}
 change(/<script src="([^"]+)"><\/script>/g, (_, file) => part('script', file));
 for (const tag of ['script', 'style']) change(`${tag}-src 'self'`, () => `${tag}-src ${hashes[tag].join(' ')}`);
 writeFileSync(new URL('index.html', site), start);
@@ -73,6 +82,9 @@ if (existsSync(before)) {
   cpSync(before, site, { recursive: true, filter: (file) => !file.endsWith('index.html') });
   if (drawn) appendFileSync(new URL('data.js', site), 'window.TAMA.drawn = true;\n');
 }
-if (!drawn) mkdirSync(new URL('images/', site));
+if (!drawn) {
+  mkdirSync(new URL('images/', site));
+  writeFileSync(new URL(`images/${drawingsName}`, site), drawings);
+}
 for (const name of pictures) copyFileSync(new URL(`images/${name}`, root), new URL(`images/${name}`, site));
 console.log(`The website is in ${fileURLToPath(site)}, ${drawn ? 'with drawings only' : `with ${pictures.length} pictures`}.`);

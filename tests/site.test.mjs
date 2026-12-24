@@ -15,7 +15,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
 const PAGE = ['_headers', 'app.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg', 'index.html'];
 // These stand in index.html on the website.
-const INSIDE = ['app.js', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'lab.js', 'plan.js', 'privacy.js', 'save.js', 'settings.js', 'sky.js', 'steps.js', 'style.css'];
+const INSIDE = ['app.js', 'breed.js', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'grow.js', 'lab.js', 'plan.js', 'privacy.js', 'save.js', 'settings.js', 'sim.js', 'sky.js', 'steps.js', 'style.css'];
 const FONTS = ['cubic-11-license.txt', 'cubic-11.woff2', 'press-start-2p-license.txt', 'start-cut.woff2'];
 // What only the start page of 1.8.0 asks for. It stays on the website for one version.
 const BEFORE = ['app.js', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'lab.js', 'privacy.js', 'save.js', 'settings.js', 'style.css'];
@@ -73,7 +73,7 @@ async function lookAround(site) {
   browser.errors.length = 0;
   browser.requests.length = 0;
   const seen = { faces: 0, drawings: 0 };
-  for (const address of ['', '#calendar', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', '#neon-planets/zatchi', '#my-lab', '#privacy', '#settings', '#credits', '#plan', ...CHARTS]) {
+  for (const address of ['', '#calendar', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', '#neon-planets/zatchi', '#my-lab', '#privacy', '#settings', '#credits', '#plan', '#simulation', ...CHARTS]) {
     await browser.open(site.url + address);
     const found = await browser.run(`(async () => {
       const pictures = [...document.querySelectorAll('main img')];
@@ -103,13 +103,37 @@ test('the website holds the app and its pictures, and nothing else', { skip: pic
     assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), [...FONTS, ...FONTS_BEFORE].sort());
     const names = readdirSync(join(copy, 'site/images'));
     // Everybody awake, everybody who can stand on the picture of a field in three ways of sleep, the steps of the kids, the places at
-    // seven times of the day, the sign of sleep, the plus of the queue, the lab, icons, foods and events. Then the characters and places of 1.8.0.
-    assert.equal(names.length, 198 + 3 * (140 + 22) + 2 * 9 + 7 * 9 + 1 + 1 + 1 + 36 + 87 + 6 + 176 + 22 + 9);
-    assert.ok(names.every((n) => n.endsWith('.webp')));
+    // seven times of the day, the sign of sleep, the plus of the queue, the lab, all adults happy, the Tama Cell and some eyes, the drawings for breeding, icons, foods and events. Then the characters and places of 1.8.0.
+    assert.equal(names.length, 198 + 3 * (140 + 22) + 2 * 9 + 7 * 9 + 1 + 1 + 1 + 151 + 6 + 1 + 36 + 87 + 6 + 176 + 22 + 9);
+    assert.deepEqual(names.filter((n) => !n.endsWith('.webp')).map((n) => n.replace(/-[0-9a-f]{10}\./, '-.')), ['breeding-.js']);
     site = await serve(join(copy, 'site'));
     const seen = await lookAround(site);
     assert.ok(seen.faces > 200);
     assert.equal(seen.drawings, 0);
+  } finally { site?.stop(); remove(copy); }
+});
+
+test('the drawings for breeding come under the rule of the page, only where they are needed, and a changed copy is refused', { skip: pictures }, async () => {
+  const copy = copyOfProject({ withPictures: true });
+  let site;
+  try {
+    assert.equal(build(copy).status, 0);
+    const [name] = readdirSync(join(copy, 'site/images')).filter((n) => n.endsWith('.js'));
+    site = await serve(join(copy, 'site'));
+    browser.errors.length = 0;
+    browser.requests.length = 0;
+    await browser.open(site.url);
+    await browser.run('new Promise((r) => setTimeout(r, 300))');
+    assert.equal(browser.requests.some((u) => u.includes('breeding')), false);
+    await browser.open(`${site.url}#simulation`);
+    assert.equal(await browser.run('BREED.load()'), true);
+    assert.deepEqual(browser.requests.filter((u) => u.includes('breeding')), [`${site.url}images/${name}`]);
+    await browser.run('document.querySelector("[data-sim=way][data-value=breed]").click()');
+    assert.equal(await browser.run('document.querySelectorAll(".parent canvas").length'), 2);
+    assert.deepEqual(browser.errors, []);
+    writeFileSync(join(copy, 'site/images', name), `${readFileSync(join(copy, 'site/images', name), 'utf8')}//`);
+    await browser.open(`${site.url}?again#simulation`);
+    assert.deepEqual([await browser.run('BREED.load()'), await browser.run('typeof window.BRED')], [false, 'undefined']);
   } finally { site?.stop(); remove(copy); }
 });
 
@@ -120,7 +144,7 @@ test('the start of the website is one file, so that old and new parts never meet
       assert.equal(build(copy, '--drawn').status, 0);
       const html = readFileSync(join(copy, 'site/index.html'), 'utf8');
       const rule = html.match(/Content-Security-Policy" content="([^"]+)"/)[1];
-      for (const [tag, many] of [['script', 12], ['style', 1]]) {
+      for (const [tag, many] of [['script', 15], ['style', 1]]) {
         const inside = [...html.matchAll(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, 'g'))].map((m) => m[1]);
         const named = rule.match(new RegExp(`${tag}-src ([^;]+)`))[1].split(' ');
         assert.deepEqual(named, inside.map((x) => `'sha256-${createHash('sha256').update(x).digest('base64')}'`), tag);

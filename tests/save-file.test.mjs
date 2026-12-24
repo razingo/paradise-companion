@@ -19,7 +19,7 @@ beforeEach(() => s.fresh());
 
 test('Export Save gives a file with everything saved, also under the rule of the page', async () => {
   await s.browser.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: s.folder });
-  assert.match(await s.said('.foot'), /^Your save What you tick, enter, queue or set in this app is saved only in this browser on this device\. Export Save gives you a copy as a file, which you can also import on another device\. Export Save Import Save You have not used Export Save yet\. Facts from/);
+  assert.match(await s.said('.foot'), /^Your save What you tick, enter, queue or set in this app is saved only in this browser on this device\. What you do on the page Simulation is not saved\. Export Save gives you a copy as a file, which you can also import on another device\. Export Save Import Save You have not used Export Save yet\. Facts from/);
   await s.press('[data-keep="export"]');
   assert.match(await s.said('.foot'), /There is nothing to export yet\./);
   await s.press('[data-own="pink-land"]');

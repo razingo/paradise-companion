@@ -190,7 +190,7 @@ test('whoever is marked as raised on a device leaves the queue for it, wherever 
 
 test('the page Plan shows five places, leads to the life on that device and back, and says when it is empty', async () => {
   await openWith('', { queue: THREE, own: ['pink-land', 'jade-forest'] });
-  await run('document.querySelector(".to-plan").click()');
+  await run('document.querySelector("#queued").click()');
   await waitFor('Boolean(document.querySelector(".seats"))');
   assert.deepEqual(await seats(), [...THREE.split(' '), '+', '+']);
   assert.equal(await s.said('.plan .hint'), 'The Tamas you want to raise next. Drag the dots to change the order, or tap them.');
@@ -308,6 +308,39 @@ test('dragging the dots changes the order, with a finger and with a mouse, and o
     await settled();
     assert.equal((await seats())[3], 'pink-land/gumax');
   }
+});
+
+test('by day a Tama looks happy while it is dragged, and at night it sleeps on', { skip: pictures }, async () => {
+  for (const [moment, held] of [['2026-12-20T12:00', '-happy.webp'], ['2026-12-20T22:00', null]]) {
+    const end = await s.browser.clock(moment);
+    try {
+      await s.browser.size(390, 900);
+      await openWith('plan', { queue: THREE, own: ['pink-land'] });
+      const looks = () => run('document.querySelector(".seat[data-pair=\'pink-land/meowtchi\'] .resident img").getAttribute("src").split("/").pop()');
+      const usual = await looks();
+      const [x, y] = await middle('.seat:nth-child(1) .dots');
+      await touch('touchStart', x, y);
+      await touch('touchMove', x + 40, y);
+      await run('new Promise((r) => setTimeout(r, 300))');
+      const during = await looks();
+      if (held) assert.ok(during.endsWith(held), during);
+      else assert.equal(during, usual);
+      await touch('touchEnd');
+      await settled();
+      assert.equal(await looks(), usual, moment);
+    } finally { await end(); }
+  }
+});
+
+test('the button on the welcome page shows the first three of the queue and how many more, or a plus, and follows the night', async () => {
+  const end = await s.browser.clock('2026-12-20T18:59:58');
+  try {
+    await openWith('', { queue: '', own: ['pink-land'] });
+    assert.deepEqual([await s.said('#queued'), await run('document.querySelectorAll("#queued .plus, #queued .sign").length')], ['Plan', 1]);
+    await openWith('', { queue: FIVE, own: ['pink-land'] });
+    assert.deepEqual([await s.said('#queued'), await run('document.querySelectorAll("#queued .small-one:not(.asleep)").length')], ['+2 Plan', 3]);
+    await waitFor('document.querySelectorAll("#queued .small-one.asleep").length === 3');
+  } finally { await end(); }
 });
 
 test('a drag that the phone takes away changes nothing, and what another tab does meanwhile shows afterwards', async () => {

@@ -1,6 +1,6 @@
 # Changelog
 
-## Version 1.9.0: sprites of the toy, day and night, Plan
+## Version 1.9.0: sprites of the toy, day and night, Plan, Simulation
 
 - Every character, field and planet has the picture it has on the toy, with sharp dots. Babies, kids and young forms are smaller than adults, as they are there.
 - The sky over the fields and planets changes with the clock of your device: morning, day, evening and night, now and then with clouds.
@@ -14,6 +14,13 @@
 - To add a character, press and hold it and choose Queue. The page of its life has a button for that too. A small number at its picture shows its place.
 - Under the queue stand the steps for the first character, from the egg to the adult, with tips.
 - The queue is part of your save and of the save file.
+- A page Simulation shows who a Tama becomes. Put in cells for fields, food and care and see the kid, the young and the adult.
+- With Breeding you choose two parents and see which eyes and colours their children can have.
+- Nothing of the Simulation is saved.
+- Calendar, Plan and Simulation stand in one row on the welcome page.
+- By day a Tama looks happy while you drag it on Plan.
+- The steps on Plan say how to reach the level that opens a field.
+- The steps for the Forest feed each of its two foods twice, which is right by every source.
 
 ## Version 1.8.0: settings and credits
 

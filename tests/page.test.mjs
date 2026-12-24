@@ -412,7 +412,7 @@ test('nothing is cut off on a phone, and the steps stand below each other there'
 test('a value the wiki does not have is shown as a gap, and a missing picture as a drawing', async () => {
   const copy = mkdtempSync(join(tmpdir(), 'tama-gap-'));
   try {
-    for (const f of ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'sky.js', 'events.js', 'save.js', 'lab.js', 'settings.js', 'steps.js', 'plan.js']) cpSync(join(root, f), join(copy, f));
+    for (const f of ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'sky.js', 'events.js', 'save.js', 'lab.js', 'settings.js', 'steps.js', 'plan.js', 'grow.js', 'breed.js', 'sim.js']) cpSync(join(root, f), join(copy, f));
     const data = readFileSync(join(root, 'data.js'), 'utf8');
     writeFileSync(join(copy, 'data.js'), `${data}
       const a = TAMA.versions[0].fields[0].groups[0].adults[0];

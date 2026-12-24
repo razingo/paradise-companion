@@ -119,11 +119,13 @@ test('the page moves, and holds still where the device asks for less motion', as
 test('the lightbulb stays in the top right corner of the window, has a picture for each look and never covers a button or a headline', async () => {
   await browser.stillness(true);
   for (const address of ['', '#pink-land', '#field/land-field', '#pink-land/mametchi', '#pink-land/chart/all', '#neon-planets/chart/all', '#pink-land/nobody']) {
-    await browser.size(2400, 700);
+    // The page that says somebody is not there is nearly empty. Its bar stays as long as the footer does not push it away.
+    const height = address.endsWith('nobody') ? 800 : 700;
+    await browser.size(2400, height);
     await browser.open(page + address);
     // The window gets narrower on the open page.
     for (const width of [2200, 1920, 1536, 1440, 1300, 1200, 900, 899, 820, 744, 700, 390]) {
-      await browser.size(width, 700);
+      await browser.size(width, height);
       await browser.run('new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)))');
       const where = `${width} ${address}`;
       const at = () => browser.run(`(() => {

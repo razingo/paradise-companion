@@ -356,7 +356,9 @@ function showMine() {
   showBirthday();
   showKept();
   showEvents();
+  showQueued();
   PLAN.show();
+  SIM.show();
   PLAN.showWindow();
   showMarks();
   if (wasRead) {
@@ -370,7 +372,7 @@ let told = '';
 const choice = (what, words) => `<button class="button" type="button" data-keep="${what}">${words}</button>`;
 const link = (what, words) => `<button class="plain" type="button" data-keep="${what}">${words}</button>`;
 // No headline of the page: it stands below every one.
-const SAVE_PART = `<p class="save-head" id="keep-head">Your save</p><p class="hint">What you tick, enter, queue or set in this app is saved only in this browser on this device. Export Save gives you a copy as a file, which you can also import on another device.</p>
+const SAVE_PART = `<p class="save-head" id="keep-head">Your save</p><p class="hint">What you tick, enter, queue or set in this app is saved only in this browser on this device. What you do on the page Simulation is not saved. Export Save gives you a copy as a file, which you can also import on another device.</p>
   ${choice('export', 'Export Save')}${choice('import', 'Import Save')}<input type="file" id="file" accept=".json,application/json,.txt,text/plain" hidden>`;
 const dateName = (date) => `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
 // What a window says after something that should have been saved.

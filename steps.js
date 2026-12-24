@@ -34,7 +34,10 @@ const STEPS = (() => {
     const tips = [];
     if (field.level > 1) {
       const place = isPlanet(field.name) ? field.name : `The ${field.name}`;
-      steps.push(`${place} opens at ${levelOf(v)} ${field.level}. That is with your ${field.level === 4 ? 'second' : 'third'} Tama at the earliest.`);
+      const kind = isPlanet(field.name) ? 'planet' : 'field';
+      const say = PEACH.includes(v.id) ? 'One source says that you' : 'You';
+      steps.push(`${place} opens at ${levelOf(v)} ${field.level}. ${field.level === 4 ? 'You reach it when you start your second Tama, from a new egg or by breeding.'
+        : `${say} reach level 5 when you change the ${kind} for the first time, and level 6 when your second Tama is an adult. That is for your third Tama at the earliest.`}`);
     }
     if (guest) {
       steps.push(`Meet ${name} on My Lab. In Tama Search it can come to ${guest.food} ${at(guest.place)}.`);
@@ -90,9 +93,11 @@ const STEPS = (() => {
       const big = foods.find((f) => f.points === 2);
       const dish = foods.find((f) => f.points === 4 && f.way.cook);
       steps.push(`Go on an Egg Hunt before 19:00, to the ${big.way.at.join(' or the ')} ${isPlanet(field.name) ? 'on' : 'of the'} ${field.name}. Bring ${big.name} and ${small.name}.`);
-      steps.push(`Feed ${big.name} ${TIMES[2]} and ${small.name} ${TIMES[1]}. That makes one ${icon(young)} icon in the Tama Cell, and one is enough.`);
+      // The sources do not agree on which food of the Forest gives two points, so there both are given twice.
+      const even = field.name === 'Forest Field';
+      steps.push(`Feed ${big.name} ${TIMES[2]} and ${small.name} ${TIMES[even ? 2 : 1]}. That makes one ${icon(young)} icon in the Tama Cell, and one is enough.`);
       steps.push(`From then on give only ${daily} and snacks. They change nothing.`);
-      tips.push(`Only one of the two foods? ${big.name} three times or ${small.name} five times also makes an icon. Or ${dish.name} twice, once you can cook (${levelOf(v)} ${dish.way.level}).`);
+      tips.push(`Only one of the two foods? ${even ? 'Feed it until the icon comes, five times at most.' : `${big.name} three times or ${small.name} five times also makes an icon.`} Or ${dish.name} twice, once you can cook (${levelOf(v)} ${dish.way.level}).`);
     } else {
       steps.push(`Feed only ${daily} and snacks. No food icon may come into the Tama Cell.`);
       tips.push(`Is a food icon there already? Feed another kind until both have the same number. A tie gives ${young.name} too.`);

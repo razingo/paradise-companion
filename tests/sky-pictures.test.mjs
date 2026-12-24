@@ -199,14 +199,33 @@ test('the list of sprites has everybody the app shows, in every way it shows the
   const window = {};
   vm.runInNewContext(read('data.js'), { window });
   const { characters, scenes } = JSON.parse(read('source/sprites.json'));
-  const needed = picturesOf(window.TAMA).filter((n) => /-(front|lies|away|sits|step-[12])\.webp$/.test(n));
-  assert.equal(needed.length, 198 + 3 * (140 + 22) + 2 * 9);
-  const keys = { front: ['large', 0], lies: ['large', 14], away: ['large', 15], sits: ['large', 16], 'step-1': ['small', 12], 'step-2': ['small', 13] };
+  const needed = picturesOf(window.TAMA).filter((n) => /-(front|lies|away|sits|happy|step-[12])\.webp$/.test(n));
+  // On the page Plan everybody who can be queued looks happy while a finger drags them.
+  assert.equal(needed.length, 198 + 3 * (140 + 22) + 2 * 9 + 151);
+  const keys = { front: ['large', 0], lies: ['large', 14], away: ['large', 15], sits: ['large', 16], happy: ['large', 3], 'step-1': ['small', 12], 'step-2': ['small', 13] };
   for (const name of needed) {
-    const [, id, way] = name.match(/^(.+)-(front|lies|away|sits|step-[12])\.webp$/);
+    const [, id, way] = name.match(/^(.+)-(front|lies|away|sits|happy|step-[12])\.webp$/);
     const [size, pose] = keys[way];
     assert.ok(characters[id]?.[size]?.[pose], name);
   }
   const names = new Set(window.TAMA.versions.flatMap((v) => v.fields.map((f) => f.name)));
   assert.deepEqual(Object.keys(scenes).sort(), [...names].map((n) => n.toLowerCase().replaceAll(' ', '-')).sort());
+});
+
+test('the list of sprites has the cells in the order of the app, and the colour of everybody', () => {
+  const window = {};
+  vm.runInNewContext(read('data.js'), { window });
+  const { characters, cells, someEyes } = JSON.parse(read('source/sprites.json'));
+  // The page Simulation finds a cell in the one picture of all cells by its place in this order.
+  assert.deepEqual(Object.keys(cells), Object.keys(window.TAMA.icons));
+  const colours = new Set(Object.values(characters).map((c) => c.colour));
+  assert.equal(colours.size, 16);
+  assert.ok(!colours.has(undefined));
+  const adults = [...window.TAMA.versions.flatMap((v) => [...v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults)), v.special.adult]), ...window.TAMA.myLab.newcomers];
+  for (const a of adults) assert.equal(a.colour, characters[a.id].colour, a.name);
+  // Two with the same eyes have children with one kind of eyes.
+  assert.equal(adults.find((a) => a.id === 'tropical-meowtchi').eyesOf, 'meowtchi');
+  assert.equal(new Set(adults.filter((a) => a.eyesOf).map((a) => a.id)).size, 6);
+  assert.equal(new Set(someEyes).size, 12);
+  assert.ok(someEyes.every((id) => characters[id]));
 });

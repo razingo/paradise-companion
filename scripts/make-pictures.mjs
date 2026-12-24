@@ -1,7 +1,8 @@
-// Makes the pictures of the characters and of the fields and planets from the sprites of the toy:
+// Makes the pictures of the characters, of the fields and planets and of the page Simulation from the sprites of the toy:
 //   node scripts/make-pictures.mjs <folder of the sprites>
 // The sprites are not part of this project. source/sprites.json says where each one lies in that folder, and where the eyes and
-// the mouth go on a body. Every dot becomes three by three, and nothing of it is lost in the file. The pictures go into images.
+// the mouth go on a body. Every dot becomes three by three, and nothing of it is lost in the file. The pictures go into images,
+// and beside them breeding.js, from which breed.js puts bred characters together.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { openBrowser } from '../tests/browser.mjs';
@@ -11,7 +12,7 @@ if (!folder || !existsSync(join(folder, 'catalog.js'))) throw new Error('Name th
 const root = new URL('../', import.meta.url);
 const images = new URL('images/', root);
 mkdirSync(images, { recursive: true });
-const { characters, scenes, signs, buttons } = JSON.parse(readFileSync(new URL('source/sprites.json', root), 'utf8'));
+const { characters, scenes, signs, buttons, cells, screen, someEyes } = JSON.parse(readFileSync(new URL('source/sprites.json', root), 'utf8'));
 const catalog = readFileSync(join(folder, 'catalog.js'), 'utf8');
 const records = new Map(JSON.parse(catalog.slice(catalog.indexOf('{'), catalog.lastIndexOf('}') + 1)).records
   .filter((r) => r.pack === 'main').map((r) => [`${r.source} ${r.id}`, r]));
@@ -73,10 +74,10 @@ function save(kind, name, data) {
 const picture = (width, height, layers) => browser.run(`file(draw(${width}, ${height}, ${JSON.stringify(layers)}))`);
 
 // Every one keeps the whole frame of the toy, so that babies, kids and young forms are smaller than adults, as they are there.
-const POSES = { front: 0, lies: 14, away: 15, sits: 16 };
+const POSES = { front: 0, happy: 3, lies: 14, away: 15, sits: 16 };
 const STEPS = { 'step-1': 12, 'step-2': 13 };
 for (const [name, { from, large, small }] of Object.entries(characters)) {
-  // Young forms are only shown awake.
+  // Young forms are only shown awake, and only adults are ever dragged.
   for (const [way, n] of Object.entries(POSES).filter(([, n]) => large[n])) save(way, `${name}-${way}`, await picture(64, 64, await pose(from, large[n])));
   // The steps to the side are only in the small kind of sprite, three places on.
   if (small) for (const [way, n] of Object.entries(STEPS)) save('steps', `${name}-${way}`, await picture(32, 32, await pose([from[0], from[1] + 3], small[n])));
@@ -97,5 +98,81 @@ for (const [name, [from, frame]] of Object.entries(buttons)) {
   const { width, height } = records.get(from.join(' '));
   save('buttons', name, await picture(width, height, [await layer(from, frame)]));
 }
+// All cells of the Tama Cell side by side, each with the second picture of its movement below the first.
+save('screen', 'cells', await picture(Object.keys(cells).length * 16, 32, (await Promise.all(Object.values(cells).map(async (from, i) =>
+  [await layer(from, 0, i * 16, 0), await layer(from, 1, i * 16, 16)]))).flat()));
+for (const [name, { from, cut }] of Object.entries(screen)) {
+  const { width, height, columns, frames } = records.get(from.join(' '));
+  const [x, y, w, h] = cut ?? [0, 0, width * Math.min(columns, frames), height];
+  save('screen', name, await picture(w, h, [{ ...await layer(from, 0), sx: x, sy: y, w, h }]));
+}
+// The eyes of some adults, for the button on the welcome page, which does not load breeding.js.
+save('screen', 'some-eyes', await picture(someEyes.length * 48, 48, await Promise.all(someEyes.map(async (id, i) => {
+  const [source, body] = characters[id].from;
+  return { ...await layer([source, body + 1], 0, i * 48, 0), sx: 8, w: 48 };
+}))));
 await browser.close();
+
+// What a bred character is put together from, as numbers. A body, a mouth or eyes are lines of dots, 64 wide: the number of the colour,
+// and behind it a letter when more dots of it follow, A for one and Z for 26. The numbers 2 to 7 take the colour that is chosen, all
+// others stand beside the line.
+const hex = (v) => [[v >> 11, 31], [(v >> 5) & 63, 63], [v & 31, 31]].map(([x, most]) => Math.round((x * 255) / most).toString(16).padStart(2, '0')).join('');
+function rawSheet(source, id) {
+  const r = records.get(`${source} ${id}`);
+  const bytes = readFileSync(join(folder, r.raw));
+  const own = Array.from({ length: 16 }, (_, i) => hex(bytes.readUInt16LE(r.po + 2 * i)));
+  const dotsOf = (frame) => {
+    const start = r.px + bytes.readUInt32LE(r.px + 8 * frame);
+    const end = start + bytes.readUInt32LE(r.px + 8 * frame + 4);
+    const dots = [];
+    const two = (v) => dots.push(v & 15, v >> 4);
+    for (let at = start; at < end && dots.length < r.tw * r.th;) {
+      const head = bytes[at++] ^ 0x53;
+      if (head & 128) for (let n = head & 127; n; n -= 1) two(bytes[at++] ^ 0x53);
+      else { const v = bytes[at++] ^ 0x53; for (let n = head; n; n -= 1) two(v); }
+    }
+    return dots;
+  };
+  return { own, dotsOf };
+}
+function line(dots) {
+  let text = '';
+  const end = dots.findLastIndex((n) => n) + 1;
+  for (let i = 0; i < end;) {
+    let n = 1;
+    while (n < 26 && i + n < end && dots[i + n] === dots[i]) n += 1;
+    text += dots[i].toString(16) + (n > 1 ? String.fromCharCode(64 + n) : '');
+    i += n;
+  }
+  return text;
+}
+const fronts = Object.values(characters).map(({ large }) => large[0]);
+const eyeFrames = [...new Set(fronts.flatMap(([, eyes]) => (eyes ? [eyes[0]] : [])))];
+const pal = {};
+const all = {};
+for (const [name, { from: [source, id], colour, large }] of Object.entries(characters)) {
+  const [frame, eyes, mouth] = large[0];
+  const body = rawSheet(source, id);
+  const part = (sheet, n, stays) => {
+    const dots = sheet.dotsOf(n);
+    return [line(dots), Object.fromEntries([...new Set(dots)].filter((v) => v && stays(v)).map((v) => [v, sheet.own[v]]))];
+  };
+  const stays = (v) => v === 1 || v > 7;
+  const look = rawSheet(source, id + 1);
+  all[name] = {
+    b: part(body, frame, stays),
+    m: mouth && part(rawSheet(source, id + 2), mouth[0], stays),
+    e: Object.fromEntries(eyeFrames.map((n) => [n, part(look, n, () => true)])),
+    p: [eyes, mouth?.slice(1)],
+  };
+  pal[colour] ??= Array(6).fill(null);
+  body.own.slice(2, 8).forEach((x, i) => {
+    if (x === '000000') return;
+    if (pal[colour][i] && pal[colour][i] !== x) throw new Error(`${name} is not ${colour}`);
+    pal[colour][i] = x;
+  });
+}
+const bred = `window.BRED = ${JSON.stringify({ pal, all })};\n`;
+writeFileSync(new URL('breeding.js', images), bred);
+sizes.breeding = [1, Buffer.byteLength(bred)];
 console.log(Object.entries(sizes).map(([kind, [many, bytes]]) => `${kind}: ${many}, ${Math.round(bytes / 1000)} KB`).join('\n'));

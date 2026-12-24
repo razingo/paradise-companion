@@ -88,7 +88,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "meowtchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Hot Pink"
         },
         {
          "id": "pochitchi",
@@ -104,7 +105,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "pochitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "gumax",
@@ -119,7 +121,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "gumax-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Gray"
         },
         {
          "id": "ratchi",
@@ -134,7 +137,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "ratchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Light Pink"
         }
        ]
       },
@@ -184,7 +188,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mametchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "mimitchi",
@@ -200,7 +205,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mimitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "molmotchi",
@@ -215,7 +221,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "molmotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "sheeptchi",
@@ -230,7 +237,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sheeptchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         }
        ]
       },
@@ -279,7 +287,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "leopatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "sebiretchi",
@@ -295,7 +304,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "sebiretchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Yellow"
         },
         {
          "id": "elizardotchi",
@@ -310,7 +320,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "elizardotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         },
         {
          "id": "heavytchi",
@@ -325,7 +336,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "heavytchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       },
@@ -367,7 +379,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "furawatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "potsunentchi",
@@ -383,7 +396,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "potsunentchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Teal"
         },
         {
          "id": "tustustchi",
@@ -398,7 +412,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tustustchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         },
         {
          "id": "shigemi-san",
@@ -413,7 +428,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "shigemi-san-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       }
@@ -485,7 +501,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "irukatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Sky Blue"
         },
         {
          "id": "kametchi",
@@ -501,7 +518,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kametchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "kujiratchi",
@@ -516,7 +534,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kujiratchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Blue"
         },
         {
          "id": "uruotchi",
@@ -531,7 +550,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "uruotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         }
        ]
       },
@@ -580,7 +600,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "axolopatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "imoritchi",
@@ -596,7 +617,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "imoritchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Gray"
         },
         {
          "id": "kawazutchi",
@@ -611,7 +633,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kawazutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         },
         {
          "id": "beavertchi",
@@ -626,7 +649,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "beavertchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         }
        ]
       },
@@ -675,7 +699,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tachutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         },
         {
          "id": "sharktchi",
@@ -691,7 +716,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "sharktchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Gray"
         },
         {
          "id": "ankotchi",
@@ -706,7 +732,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ankotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         },
         {
          "id": "otototchi",
@@ -721,7 +748,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "otototchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Green"
         }
        ]
       },
@@ -763,7 +791,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kuraratchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Orange"
         },
         {
          "id": "mendakotchi",
@@ -779,7 +808,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mendakotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         },
         {
          "id": "amefuratchi",
@@ -794,7 +824,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "amefuratchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "gusokutchi",
@@ -809,7 +840,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "gusokutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         }
        ]
       }
@@ -882,7 +914,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "horhotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Lavender"
         },
         {
          "id": "mongatchi",
@@ -898,7 +931,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mongatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "eagletchi",
@@ -913,7 +947,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "eagletchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Gray"
         },
         {
          "id": "batchi",
@@ -928,7 +963,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "batchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         }
        ]
       },
@@ -980,7 +1016,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "peacotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "batatchi",
@@ -996,7 +1033,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "batatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "kuchipatchi",
@@ -1011,7 +1049,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kuchipatchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Green"
         },
         {
          "id": "kiwitchi",
@@ -1026,7 +1065,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kiwitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       },
@@ -1075,7 +1115,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "papillotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "kabutotchi",
@@ -1091,7 +1132,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kabutotchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Orange"
         },
         {
          "id": "tentotchi",
@@ -1106,7 +1148,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tentotchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Yellow"
         },
         {
          "id": "hatchitchi",
@@ -1121,7 +1164,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "hatchitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         }
        ]
       },
@@ -1163,7 +1207,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "gemtchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "oretatchi",
@@ -1179,7 +1224,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "oretatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Purple"
         },
         {
          "id": "ishikorotchi",
@@ -1194,7 +1240,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ishikorotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Gray"
         },
         {
          "id": "magmatchi",
@@ -1209,7 +1256,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "magmatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         }
        ]
       }
@@ -1232,7 +1280,8 @@ window.TAMA = {
       "Cannot evolve from Sprout Young"
      ],
      "picture": "chodracotchi-front.webp",
-     "role": "Neutral"
+     "role": "Neutral",
+     "colour": "Light Pink"
     },
     "kid": {
      "id": "land-kid",
@@ -1444,7 +1493,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "irukatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Sky Blue"
         },
         {
          "id": "kametchi",
@@ -1460,7 +1510,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kametchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "kujiratchi",
@@ -1475,7 +1526,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kujiratchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Blue"
         },
         {
          "id": "uruotchi",
@@ -1490,7 +1542,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "uruotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         }
        ]
       },
@@ -1539,7 +1592,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "axolopatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "imoritchi",
@@ -1555,7 +1609,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "imoritchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Gray"
         },
         {
          "id": "kawazutchi",
@@ -1570,7 +1625,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kawazutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         },
         {
          "id": "beavertchi",
@@ -1585,7 +1641,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "beavertchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         }
        ]
       },
@@ -1634,7 +1691,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tachutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         },
         {
          "id": "sharktchi",
@@ -1650,7 +1708,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "sharktchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Gray"
         },
         {
          "id": "ankotchi",
@@ -1665,7 +1724,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ankotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         },
         {
          "id": "otototchi",
@@ -1680,7 +1740,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "otototchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Green"
         }
        ]
       },
@@ -1722,7 +1783,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kuraratchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Orange"
         },
         {
          "id": "mendakotchi",
@@ -1738,7 +1800,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mendakotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         },
         {
          "id": "amefuratchi",
@@ -1753,7 +1816,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "amefuratchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "gusokutchi",
@@ -1768,7 +1832,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "gusokutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         }
        ]
       }
@@ -1841,7 +1906,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "horhotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Lavender"
         },
         {
          "id": "mongatchi",
@@ -1857,7 +1923,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mongatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "eagletchi",
@@ -1872,7 +1939,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "eagletchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Gray"
         },
         {
          "id": "batchi",
@@ -1887,7 +1955,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "batchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         }
        ]
       },
@@ -1939,7 +2008,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "peacotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "batatchi",
@@ -1955,7 +2025,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "batatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "kuchipatchi",
@@ -1970,7 +2041,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kuchipatchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Green"
         },
         {
          "id": "kiwitchi",
@@ -1985,7 +2057,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kiwitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       },
@@ -2034,7 +2107,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "papillotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "kabutotchi",
@@ -2050,7 +2124,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kabutotchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Orange"
         },
         {
          "id": "tentotchi",
@@ -2065,7 +2140,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tentotchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Yellow"
         },
         {
          "id": "hatchitchi",
@@ -2080,7 +2156,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "hatchitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         }
        ]
       },
@@ -2122,7 +2199,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "gemtchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "oretatchi",
@@ -2138,7 +2216,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "oretatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Purple"
         },
         {
          "id": "ishikorotchi",
@@ -2153,7 +2232,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ishikorotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Gray"
         },
         {
          "id": "magmatchi",
@@ -2168,7 +2248,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "magmatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         }
        ]
       }
@@ -2239,7 +2320,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "meowtchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Hot Pink"
         },
         {
          "id": "pochitchi",
@@ -2255,7 +2337,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "pochitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "gumax",
@@ -2270,7 +2353,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "gumax-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Gray"
         },
         {
          "id": "ratchi",
@@ -2285,7 +2369,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "ratchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Light Pink"
         }
        ]
       },
@@ -2335,7 +2420,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mametchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "mimitchi",
@@ -2351,7 +2437,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mimitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "molmotchi",
@@ -2366,7 +2453,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "molmotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "sheeptchi",
@@ -2381,7 +2469,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sheeptchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         }
        ]
       },
@@ -2430,7 +2519,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "leopatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "sebiretchi",
@@ -2446,7 +2536,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "sebiretchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Yellow"
         },
         {
          "id": "elizardotchi",
@@ -2461,7 +2552,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "elizardotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         },
         {
          "id": "heavytchi",
@@ -2476,7 +2568,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "heavytchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       },
@@ -2518,7 +2611,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "furawatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "potsunentchi",
@@ -2534,7 +2628,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "potsunentchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Teal"
         },
         {
          "id": "tustustchi",
@@ -2549,7 +2644,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tustustchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         },
         {
          "id": "shigemi-san",
@@ -2564,7 +2660,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "shigemi-san-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       }
@@ -2587,7 +2684,8 @@ window.TAMA = {
       "Cannot evolve from Float Young"
      ],
      "picture": "mermarintchi-front.webp",
-     "role": "Neutral"
+     "role": "Neutral",
+     "colour": "Sky Blue"
     },
     "kid": {
      "id": "water-kid",
@@ -2800,7 +2898,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "horhotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Lavender"
         },
         {
          "id": "mongatchi",
@@ -2816,7 +2915,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mongatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "eagletchi",
@@ -2831,7 +2931,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "eagletchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Gray"
         },
         {
          "id": "batchi",
@@ -2846,7 +2947,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "batchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         }
        ]
       },
@@ -2898,7 +3000,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "peacotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "batatchi",
@@ -2914,7 +3017,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "batatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "kuchipatchi",
@@ -2929,7 +3033,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kuchipatchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Green"
         },
         {
          "id": "kiwitchi",
@@ -2944,7 +3049,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kiwitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       },
@@ -2993,7 +3099,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "papillotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "kabutotchi",
@@ -3009,7 +3116,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kabutotchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Orange"
         },
         {
          "id": "tentotchi",
@@ -3024,7 +3132,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tentotchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Yellow"
         },
         {
          "id": "hatchitchi",
@@ -3039,7 +3148,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "hatchitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         }
        ]
       },
@@ -3081,7 +3191,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "gemtchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "oretatchi",
@@ -3097,7 +3208,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "oretatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Purple"
         },
         {
          "id": "ishikorotchi",
@@ -3112,7 +3224,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ishikorotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Gray"
         },
         {
          "id": "magmatchi",
@@ -3127,7 +3240,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "magmatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         }
        ]
       }
@@ -3198,7 +3312,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "meowtchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Hot Pink"
         },
         {
          "id": "pochitchi",
@@ -3214,7 +3329,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "pochitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "gumax",
@@ -3229,7 +3345,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "gumax-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Gray"
         },
         {
          "id": "ratchi",
@@ -3244,7 +3361,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "ratchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Light Pink"
         }
        ]
       },
@@ -3294,7 +3412,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mametchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "mimitchi",
@@ -3310,7 +3429,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mimitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "molmotchi",
@@ -3325,7 +3445,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "molmotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "sheeptchi",
@@ -3340,7 +3461,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sheeptchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         }
        ]
       },
@@ -3389,7 +3511,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "leopatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "sebiretchi",
@@ -3405,7 +3528,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "sebiretchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Yellow"
         },
         {
          "id": "elizardotchi",
@@ -3420,7 +3544,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "elizardotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         },
         {
          "id": "heavytchi",
@@ -3435,7 +3560,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "heavytchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       },
@@ -3477,7 +3603,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "furawatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "potsunentchi",
@@ -3493,7 +3620,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "potsunentchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Teal"
         },
         {
          "id": "tustustchi",
@@ -3508,7 +3636,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tustustchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         },
         {
          "id": "shigemi-san",
@@ -3523,7 +3652,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "shigemi-san-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       }
@@ -3595,7 +3725,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "irukatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Sky Blue"
         },
         {
          "id": "kametchi",
@@ -3611,7 +3742,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kametchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "kujiratchi",
@@ -3626,7 +3758,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kujiratchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Blue"
         },
         {
          "id": "uruotchi",
@@ -3641,7 +3774,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "uruotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         }
        ]
       },
@@ -3690,7 +3824,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "axolopatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "imoritchi",
@@ -3706,7 +3841,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "imoritchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Gray"
         },
         {
          "id": "kawazutchi",
@@ -3721,7 +3857,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kawazutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         },
         {
          "id": "beavertchi",
@@ -3736,7 +3873,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "beavertchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         }
        ]
       },
@@ -3785,7 +3923,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tachutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         },
         {
          "id": "sharktchi",
@@ -3801,7 +3940,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "sharktchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Gray"
         },
         {
          "id": "ankotchi",
@@ -3816,7 +3956,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ankotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         },
         {
          "id": "otototchi",
@@ -3831,7 +3972,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "otototchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Green"
         }
        ]
       },
@@ -3873,7 +4015,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kuraratchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Orange"
         },
         {
          "id": "mendakotchi",
@@ -3889,7 +4032,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mendakotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         },
         {
          "id": "amefuratchi",
@@ -3904,7 +4048,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "amefuratchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "gusokutchi",
@@ -3919,7 +4064,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "gusokutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         }
        ]
       }
@@ -3942,7 +4088,8 @@ window.TAMA = {
       "Cannot evolve from Rocky Young"
      ],
      "picture": "yayacorntchi-front.webp",
-     "role": "Neutral"
+     "role": "Neutral",
+     "colour": "Purple"
     },
     "kid": {
      "id": "sky-kid",
@@ -4157,7 +4304,9 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "forest-horhotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink",
+         "eyesOf": "horhotchi"
         },
         {
          "id": "konkotchi",
@@ -4173,7 +4322,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "konkotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "tigaotchi",
@@ -4188,7 +4338,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tigaotchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Orange"
         },
         {
          "id": "tanoontchi",
@@ -4203,7 +4354,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "tanoontchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Purple"
         }
        ]
       },
@@ -4253,7 +4405,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "lessapantchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "kanokotchi",
@@ -4269,7 +4422,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kanokotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         },
         {
          "id": "suigyutchi",
@@ -4284,7 +4438,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "suigyutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "panbootchi",
@@ -4299,7 +4454,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "panbootchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         }
        ]
       },
@@ -4348,7 +4504,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kachitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "tokipatchi",
@@ -4364,7 +4521,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tokipatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "kuchipatchi",
@@ -4379,7 +4537,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kuchipatchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Green"
         },
         {
          "id": "sparrotchi",
@@ -4394,7 +4553,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sparrotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         }
        ]
       },
@@ -4436,7 +4596,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "shiitaketchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "peatchi",
@@ -4452,7 +4613,9 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "peatchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Light Pink",
+         "eyesOf": "tustustchi"
         },
         {
          "id": "nappatchi",
@@ -4467,7 +4630,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "nappatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         },
         {
          "id": "rushraditchi",
@@ -4482,7 +4646,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "rushraditchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "White"
         }
        ]
       }
@@ -4553,7 +4718,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "meowtchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Hot Pink"
         },
         {
          "id": "pochitchi",
@@ -4569,7 +4735,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "pochitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "gumax",
@@ -4584,7 +4751,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "gumax-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Gray"
         },
         {
          "id": "ratchi",
@@ -4599,7 +4767,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "ratchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Light Pink"
         }
        ]
       },
@@ -4649,7 +4818,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mametchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "mimitchi",
@@ -4665,7 +4835,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mimitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "molmotchi",
@@ -4680,7 +4851,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "molmotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "sheeptchi",
@@ -4695,7 +4867,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sheeptchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         }
        ]
       },
@@ -4744,7 +4917,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "leopatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "sebiretchi",
@@ -4760,7 +4934,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "sebiretchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Yellow"
         },
         {
          "id": "elizardotchi",
@@ -4775,7 +4950,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "elizardotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         },
         {
          "id": "heavytchi",
@@ -4790,7 +4966,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "heavytchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       },
@@ -4830,7 +5007,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "furawatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "potsunentchi",
@@ -4846,7 +5024,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "potsunentchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Teal"
         },
         {
          "id": "tustustchi",
@@ -4861,7 +5040,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tustustchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         },
         {
          "id": "shigemi-san",
@@ -4876,7 +5056,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "shigemi-san-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       }
@@ -4948,7 +5129,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "irukatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Sky Blue"
         },
         {
          "id": "kametchi",
@@ -4964,7 +5146,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kametchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "kujiratchi",
@@ -4979,7 +5162,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kujiratchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Blue"
         },
         {
          "id": "uruotchi",
@@ -4994,7 +5178,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "uruotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         }
        ]
       },
@@ -5043,7 +5228,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "axolopatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "imoritchi",
@@ -5059,7 +5245,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "imoritchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Gray"
         },
         {
          "id": "kawazutchi",
@@ -5074,7 +5261,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kawazutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         },
         {
          "id": "beavertchi",
@@ -5089,7 +5277,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "beavertchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         }
        ]
       },
@@ -5138,7 +5327,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tachutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         },
         {
          "id": "sharktchi",
@@ -5154,7 +5344,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "sharktchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Gray"
         },
         {
          "id": "ankotchi",
@@ -5169,7 +5360,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ankotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         },
         {
          "id": "otototchi",
@@ -5184,7 +5376,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "otototchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Green"
         }
        ]
       },
@@ -5224,7 +5417,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kuraratchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Orange"
         },
         {
          "id": "mendakotchi",
@@ -5240,7 +5434,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mendakotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         },
         {
          "id": "amefuratchi",
@@ -5255,7 +5450,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "amefuratchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "gusokutchi",
@@ -5270,7 +5466,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "gusokutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         }
        ]
       }
@@ -5293,7 +5490,8 @@ window.TAMA = {
       "Cannot evolve from a Forest Sprout Young"
      ],
      "picture": "tatsutchi-front.webp",
-     "role": "Neutral"
+     "role": "Neutral",
+     "colour": "Green"
     },
     "kid": {
      "id": "forest-kid",
@@ -5504,7 +5702,9 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tropical-meowtchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red",
+         "eyesOf": "meowtchi"
         },
         {
          "id": "madillotchi",
@@ -5520,7 +5720,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "madillotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "tarantytchi",
@@ -5535,7 +5736,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tarantytchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Blue"
         },
         {
          "id": "crocotchi",
@@ -5550,7 +5752,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "crocotchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Lavender"
         }
        ]
       },
@@ -5600,7 +5803,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tropical-mametchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "parorotchi",
@@ -5616,7 +5820,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "parorotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Green"
         },
         {
          "id": "tenatchi",
@@ -5631,7 +5836,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tenatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         },
         {
          "id": "namakemotchi",
@@ -5646,7 +5852,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "namakemotchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Green"
         }
        ]
       },
@@ -5695,7 +5902,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kuikuitchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Light Yellow"
         },
         {
          "id": "poizutchi",
@@ -5711,7 +5919,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "poizutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Hot Pink"
         },
         {
          "id": "chameleotchi",
@@ -5726,7 +5935,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "chameleotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         },
         {
          "id": "iguanatchi",
@@ -5741,7 +5951,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "iguanatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         }
        ]
       },
@@ -5783,7 +5994,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "yashikitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "tropical-potsunentchi",
@@ -5799,7 +6011,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tropical-potsunentchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Orange"
         },
         {
          "id": "ananatchi",
@@ -5814,7 +6027,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ananatchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Yellow"
         },
         {
          "id": "avovotchi",
@@ -5829,7 +6043,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "avovotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       }
@@ -5900,7 +6115,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "okojotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "wolftchi",
@@ -5916,7 +6132,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "wolftchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Sky Blue"
         },
         {
          "id": "polakumatchi",
@@ -5931,7 +6148,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "polakumatchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Lavender"
         },
         {
          "id": "azaratchi",
@@ -5946,7 +6164,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "azaratchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Teal"
         }
        ]
       },
@@ -5995,7 +6214,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "icy-irukatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "ginjirotchi",
@@ -6011,7 +6231,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "ginjirotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "rakkotchi",
@@ -6026,7 +6247,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "rakkotchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Yellow"
         },
         {
          "id": "hoppentchi",
@@ -6041,7 +6263,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "hoppentchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Indigo"
         }
        ]
       },
@@ -6091,7 +6314,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "lemmingtchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Orange"
         },
         {
          "id": "moosetchi",
@@ -6107,7 +6331,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "moosetchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "raichotchi",
@@ -6122,7 +6347,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "raichotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Yellow"
         },
         {
          "id": "yukiusatchi",
@@ -6137,7 +6363,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "yukiusatchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "White"
         }
        ]
       },
@@ -6179,7 +6406,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "nerinetchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "dangouotchi",
@@ -6195,7 +6423,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "dangouotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         },
         {
          "id": "yaytytchi",
@@ -6210,7 +6439,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "yaytytchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Sky Blue"
         },
         {
          "id": "yukiraratchi",
@@ -6225,7 +6455,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "yukiraratchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         }
        ]
       }
@@ -6296,7 +6527,9 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "forest-horhotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink",
+         "eyesOf": "horhotchi"
         },
         {
          "id": "konkotchi",
@@ -6312,7 +6545,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "konkotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "tigaotchi",
@@ -6327,7 +6561,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tigaotchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Orange"
         },
         {
          "id": "tanoontchi",
@@ -6342,7 +6577,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "tanoontchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Purple"
         }
        ]
       },
@@ -6392,7 +6628,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "lessapantchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "kanokotchi",
@@ -6408,7 +6645,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kanokotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         },
         {
          "id": "suigyutchi",
@@ -6423,7 +6661,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "suigyutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "panbootchi",
@@ -6438,7 +6677,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "panbootchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         }
        ]
       },
@@ -6487,7 +6727,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kachitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "tokipatchi",
@@ -6503,7 +6744,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tokipatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "kuchipatchi",
@@ -6518,7 +6760,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kuchipatchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Green"
         },
         {
          "id": "sparrotchi",
@@ -6533,7 +6776,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sparrotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         }
        ]
       },
@@ -6573,7 +6817,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "shiitaketchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "peatchi",
@@ -6589,7 +6834,9 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "peatchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Light Pink",
+         "eyesOf": "tustustchi"
         },
         {
          "id": "nappatchi",
@@ -6604,7 +6851,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "nappatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         },
         {
          "id": "rushraditchi",
@@ -6619,7 +6867,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "rushraditchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "White"
         }
        ]
       }
@@ -6642,7 +6891,8 @@ window.TAMA = {
       "Cannot evolve from a Tropical Sprout Young"
      ],
      "picture": "manapatchi-front.webp",
-     "role": "Neutral"
+     "role": "Neutral",
+     "colour": "Teal"
     },
     "kid": {
      "id": "tropical-kid",
@@ -6853,7 +7103,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "okojotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "wolftchi",
@@ -6869,7 +7120,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "wolftchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Sky Blue"
         },
         {
          "id": "polakumatchi",
@@ -6884,7 +7136,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "polakumatchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Lavender"
         },
         {
          "id": "azaratchi",
@@ -6899,7 +7152,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "azaratchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Teal"
         }
        ]
       },
@@ -6948,7 +7202,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "icy-irukatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "ginjirotchi",
@@ -6964,7 +7219,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "ginjirotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "rakkotchi",
@@ -6979,7 +7235,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "rakkotchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Yellow"
         },
         {
          "id": "hoppentchi",
@@ -6994,7 +7251,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "hoppentchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Indigo"
         }
        ]
       },
@@ -7044,7 +7302,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "lemmingtchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Orange"
         },
         {
          "id": "moosetchi",
@@ -7060,7 +7319,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "moosetchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "raichotchi",
@@ -7075,7 +7335,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "raichotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Yellow"
         },
         {
          "id": "yukiusatchi",
@@ -7090,7 +7351,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "yukiusatchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "White"
         }
        ]
       },
@@ -7132,7 +7394,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "nerinetchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "dangouotchi",
@@ -7148,7 +7411,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "dangouotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         },
         {
          "id": "yaytytchi",
@@ -7163,7 +7427,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "yaytytchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Sky Blue"
         },
         {
          "id": "yukiraratchi",
@@ -7178,7 +7443,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "yukiraratchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         }
        ]
       }
@@ -7249,7 +7515,9 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tropical-meowtchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red",
+         "eyesOf": "meowtchi"
         },
         {
          "id": "madillotchi",
@@ -7265,7 +7533,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "madillotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "tarantytchi",
@@ -7280,7 +7549,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tarantytchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Blue"
         },
         {
          "id": "crocotchi",
@@ -7295,7 +7565,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "crocotchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Lavender"
         }
        ]
       },
@@ -7345,7 +7616,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tropical-mametchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "parorotchi",
@@ -7361,7 +7633,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "parorotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Green"
         },
         {
          "id": "tenatchi",
@@ -7376,7 +7649,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tenatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         },
         {
          "id": "namakemotchi",
@@ -7391,7 +7665,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "namakemotchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Green"
         }
        ]
       },
@@ -7440,7 +7715,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kuikuitchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Light Yellow"
         },
         {
          "id": "poizutchi",
@@ -7456,7 +7732,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "poizutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Hot Pink"
         },
         {
          "id": "chameleotchi",
@@ -7471,7 +7748,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "chameleotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         },
         {
          "id": "iguanatchi",
@@ -7486,7 +7764,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "iguanatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         }
        ]
       },
@@ -7528,7 +7807,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "yashikitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "tropical-potsunentchi",
@@ -7544,7 +7824,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tropical-potsunentchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Orange"
         },
         {
          "id": "ananatchi",
@@ -7559,7 +7840,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "ananatchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Yellow"
         },
         {
          "id": "avovotchi",
@@ -7574,7 +7856,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "avovotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         }
        ]
       }
@@ -7645,7 +7928,9 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "forest-horhotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink",
+         "eyesOf": "horhotchi"
         },
         {
          "id": "konkotchi",
@@ -7661,7 +7946,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "konkotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "tigaotchi",
@@ -7676,7 +7962,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "tigaotchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Orange"
         },
         {
          "id": "tanoontchi",
@@ -7691,7 +7978,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "tanoontchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Purple"
         }
        ]
       },
@@ -7741,7 +8029,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "lessapantchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "kanokotchi",
@@ -7757,7 +8046,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kanokotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         },
         {
          "id": "suigyutchi",
@@ -7772,7 +8062,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "suigyutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "panbootchi",
@@ -7787,7 +8078,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "panbootchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         }
        ]
       },
@@ -7836,7 +8128,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "kachitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Blue"
         },
         {
          "id": "tokipatchi",
@@ -7852,7 +8145,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "tokipatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "kuchipatchi",
@@ -7867,7 +8161,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kuchipatchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Green"
         },
         {
          "id": "sparrotchi",
@@ -7882,7 +8177,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "sparrotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         }
        ]
       },
@@ -7922,7 +8218,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "shiitaketchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "peatchi",
@@ -7938,7 +8235,9 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "peatchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Light Pink",
+         "eyesOf": "tustustchi"
         },
         {
          "id": "nappatchi",
@@ -7953,7 +8252,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "nappatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         },
         {
          "id": "rushraditchi",
@@ -7968,7 +8268,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "rushraditchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "White"
         }
        ]
       }
@@ -7991,7 +8292,8 @@ window.TAMA = {
       "Cannot evolve from a Frozen Float Young"
      ],
      "picture": "hobohorntchi-front.webp",
-     "role": "Neutral"
+     "role": "Neutral",
+     "colour": "Lavender"
     },
     "kid": {
      "id": "frozen-kid",
@@ -8203,7 +8505,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "cosmitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Lavender"
         },
         {
          "id": "hoshimortchi",
@@ -8219,7 +8522,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "hoshimortchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "uchutchi",
@@ -8234,7 +8538,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "uchutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         },
         {
          "id": "kumamutchi",
@@ -8249,7 +8554,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kumamutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Gray"
         }
        ]
       },
@@ -8298,7 +8604,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "ukiukitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Hot Pink"
         },
         {
          "id": "pochipotchi",
@@ -8314,7 +8621,9 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "pochipotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green",
+         "eyesOf": "yashikitchi"
         },
         {
          "id": "takonyatchi",
@@ -8329,7 +8638,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "takonyatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         },
         {
          "id": "kumarstchi",
@@ -8344,7 +8654,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kumarstchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Red"
         }
        ]
       },
@@ -8393,7 +8704,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "hanawatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Hot Pink"
         },
         {
          "id": "nagarebotchi",
@@ -8409,7 +8721,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "nagarebotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "planetchi",
@@ -8424,7 +8737,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "planetchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Green"
         },
         {
          "id": "quepealetchi",
@@ -8439,7 +8753,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "quepealetchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "Orange"
         }
        ]
       },
@@ -8481,7 +8796,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mamerobotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Lavender"
         },
         {
          "id": "uchuhikotchi",
@@ -8497,7 +8813,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "uchuhikotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Hot Pink"
         },
         {
          "id": "satelatchi",
@@ -8512,7 +8829,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "satelatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "parabolatchi",
@@ -8527,7 +8845,9 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "parabolatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Sky Blue",
+         "eyesOf": "yukiusatchi"
         }
        ]
       }
@@ -8598,7 +8918,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "meowtchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Hot Pink"
         },
         {
          "id": "okojotchi",
@@ -8614,7 +8935,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "okojotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "molmotchi",
@@ -8629,7 +8951,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "molmotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "tenatchi",
@@ -8644,7 +8967,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "tenatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         }
        ]
       },
@@ -8694,7 +9018,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "irukatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Sky Blue"
         },
         {
          "id": "axolopatchi",
@@ -8710,7 +9035,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "axolopatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "mendakotchi",
@@ -8725,7 +9051,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "mendakotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         },
         {
          "id": "kawazutchi",
@@ -8740,7 +9067,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kawazutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Teal"
         }
        ]
       },
@@ -8789,7 +9117,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "horhotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Lavender"
         },
         {
          "id": "gemtchi",
@@ -8805,7 +9134,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "gemtchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "mongatchi",
@@ -8820,7 +9150,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "mongatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "batchi",
@@ -8835,7 +9166,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "batchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         }
        ]
       },
@@ -8875,7 +9207,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "lessapantchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "parorotchi",
@@ -8891,7 +9224,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "parorotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Green"
         },
         {
          "id": "kanokotchi",
@@ -8906,7 +9240,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kanokotchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Red"
         },
         {
          "id": "yukiusatchi",
@@ -8921,7 +9256,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "yukiusatchi-front.webp",
-         "role": "Prey"
+         "role": "Prey",
+         "colour": "White"
         }
        ]
       }
@@ -8992,7 +9328,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "memetchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         },
         {
          "id": "furawatchi",
@@ -9008,7 +9345,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "furawatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Pink"
         },
         {
          "id": "makiko",
@@ -9023,7 +9361,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "makiko-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Purple"
         },
         {
          "id": "gozarutchi",
@@ -9038,7 +9377,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "gozarutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Orange"
         }
        ]
       },
@@ -9087,7 +9427,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "lovelitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "melodytchi",
@@ -9103,7 +9444,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "melodytchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Yellow"
         },
         {
          "id": "moriritchi",
@@ -9118,7 +9460,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "moriritchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Light Yellow"
         },
         {
          "id": "kuromametchi",
@@ -9133,7 +9476,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "kuromametchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Gray"
         }
        ]
       },
@@ -9183,7 +9527,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "neliatchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Green"
         },
         {
          "id": "milktchi",
@@ -9199,7 +9544,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "milktchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "unimarutchi",
@@ -9214,7 +9560,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "unimarutchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Hot Pink"
         },
         {
          "id": "weeptchi",
@@ -9229,7 +9576,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "weeptchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Indigo"
         }
        ]
       },
@@ -9269,7 +9617,8 @@ window.TAMA = {
           "Fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mametchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         },
         {
          "id": "mimitchi",
@@ -9285,7 +9634,8 @@ window.TAMA = {
           "If 0 care mistakes, do not fill Hunger and Happy meters 5+ times each"
          ],
          "picture": "mimitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "White"
         },
         {
          "id": "kuchipatchi",
@@ -9300,7 +9650,8 @@ window.TAMA = {
           "2-5 care mistakes"
          ],
          "picture": "kuchipatchi-front.webp",
-         "role": "Predator"
+         "role": "Predator",
+         "colour": "Green"
         },
         {
          "id": "pochitchi",
@@ -9315,7 +9666,8 @@ window.TAMA = {
           "6+ care mistakes"
          ],
          "picture": "pochitchi-front.webp",
-         "role": "Neutral"
+         "role": "Neutral",
+         "colour": "Yellow"
         }
        ]
       }
@@ -9338,7 +9690,8 @@ window.TAMA = {
       "Cannot evolve from a Mech Young"
      ],
      "picture": "mimimimitchi-front.webp",
-     "role": "Neutral"
+     "role": "Neutral",
+     "colour": "Light Pink"
     },
     "kid": {
      "id": "galaxy-kid",
@@ -11153,7 +11506,8 @@ window.TAMA = {
     "young": "land-young",
     "place": "Land Field",
     "food": "Big Meat",
-    "picture": "shyontchi-front.webp"
+    "picture": "shyontchi-front.webp",
+    "colour": "Yellow"
    },
    {
     "id": "t-retchi",
@@ -11163,7 +11517,8 @@ window.TAMA = {
     "young": "land-young",
     "place": "Land Field",
     "food": "Big Meat",
-    "picture": "t-retchi-front.webp"
+    "picture": "t-retchi-front.webp",
+    "colour": "Red"
    },
    {
     "id": "carbuclutchi",
@@ -11173,7 +11528,8 @@ window.TAMA = {
     "young": "land-young",
     "place": "Land Field",
     "food": "Apples",
-    "picture": "carbuclutchi-front.webp"
+    "picture": "carbuclutchi-front.webp",
+    "colour": "Red"
    },
    {
     "id": "plesiotchi",
@@ -11183,7 +11539,8 @@ window.TAMA = {
     "young": "water-young",
     "place": "Water Field",
     "food": "Seafood",
-    "picture": "plesiotchi-front.webp"
+    "picture": "plesiotchi-front.webp",
+    "colour": "Teal"
    },
    {
     "id": "platyputchi",
@@ -11193,7 +11550,8 @@ window.TAMA = {
     "young": "water-young",
     "place": "Water Field",
     "food": "Meal Shrimp",
-    "picture": "platyputchi-front.webp"
+    "picture": "platyputchi-front.webp",
+    "colour": "Orange"
    },
    {
     "id": "ammonotchi",
@@ -11203,7 +11561,8 @@ window.TAMA = {
     "young": "water-young",
     "place": "Water Field",
     "food": "Meal Shrimp",
-    "picture": "ammonotchi-front.webp"
+    "picture": "ammonotchi-front.webp",
+    "colour": "Light Pink"
    },
    {
     "id": "griffintchi",
@@ -11213,7 +11572,8 @@ window.TAMA = {
     "young": "sky-young",
     "place": "Sky Field",
     "food": "Whole Chicken",
-    "picture": "griffintchi-front.webp"
+    "picture": "griffintchi-front.webp",
+    "colour": "Lavender"
    },
    {
     "id": "ptetchi",
@@ -11223,7 +11583,8 @@ window.TAMA = {
     "young": "sky-young",
     "place": "Sky Field",
     "food": "Whole Chicken",
-    "picture": "ptetchi-front.webp"
+    "picture": "ptetchi-front.webp",
+    "colour": "Light Pink"
    },
    {
     "id": "phoenitchi",
@@ -11233,7 +11594,8 @@ window.TAMA = {
     "young": "sky-young",
     "place": "Sky Field",
     "food": "Pellets",
-    "picture": "phoenitchi-front.webp"
+    "picture": "phoenitchi-front.webp",
+    "colour": "Red"
    },
    {
     "id": "kokokontchi",
@@ -11243,7 +11605,8 @@ window.TAMA = {
     "young": "forest-young",
     "place": "Forest Field",
     "food": "Chashu Pork",
-    "picture": "kokokontchi-front.webp"
+    "picture": "kokokontchi-front.webp",
+    "colour": "White"
    },
    {
     "id": "luvkappatchi",
@@ -11253,7 +11616,8 @@ window.TAMA = {
     "young": "forest-young",
     "place": "Forest Field",
     "food": "Bamboo Grass",
-    "picture": "luvkappatchi-front.webp"
+    "picture": "luvkappatchi-front.webp",
+    "colour": "Light Pink"
    },
    {
     "id": "qilintchi",
@@ -11263,7 +11627,9 @@ window.TAMA = {
     "young": "forest-young",
     "place": "Forest Field",
     "food": "Pellets",
-    "picture": "qilintchi-front.webp"
+    "picture": "qilintchi-front.webp",
+    "colour": "Teal",
+    "eyesOf": "manapatchi"
    },
    {
     "id": "koalabutchi",
@@ -11273,7 +11639,8 @@ window.TAMA = {
     "young": "land-young",
     "place": "Tropical Field",
     "food": "Tropical Fruits",
-    "picture": "koalabutchi-front.webp"
+    "picture": "koalabutchi-front.webp",
+    "colour": "Green"
    },
    {
     "id": "gorimatchi",
@@ -11283,7 +11650,8 @@ window.TAMA = {
     "young": "land-young",
     "place": "Tropical Field",
     "food": "Tropical Fruits",
-    "picture": "gorimatchi-front.webp"
+    "picture": "gorimatchi-front.webp",
+    "colour": "Hot Pink"
    },
    {
     "id": "meertchi",
@@ -11293,7 +11661,8 @@ window.TAMA = {
     "young": "land-young",
     "place": "Tropical Field",
     "food": "Butterfly Snacks",
-    "picture": "meertchi-front.webp"
+    "picture": "meertchi-front.webp",
+    "colour": "Blue"
    },
    {
     "id": "yukitytchi",
@@ -11303,7 +11672,8 @@ window.TAMA = {
     "young": "land-young",
     "place": "Ice Field",
     "food": "Frozen Meat",
-    "picture": "yukitytchi-front.webp"
+    "picture": "yukitytchi-front.webp",
+    "colour": "Sky Blue"
    },
    {
     "id": "mothmothtchi",
@@ -11313,7 +11683,8 @@ window.TAMA = {
     "young": "land-young",
     "place": "Ice Field",
     "food": "Beets",
-    "picture": "mothmothtchi-front.webp"
+    "picture": "mothmothtchi-front.webp",
+    "colour": "Teal"
    },
    {
     "id": "flatoohtchi",
@@ -11323,7 +11694,8 @@ window.TAMA = {
     "young": "slithr-young",
     "place": "Cosmic Planet",
     "food": "Pellets",
-    "picture": "flatoohtchi-front.webp"
+    "picture": "flatoohtchi-front.webp",
+    "colour": "Indigo"
    },
    {
     "id": "zatchi",
@@ -11333,7 +11705,8 @@ window.TAMA = {
     "young": "piko-young",
     "place": "Cosmic Planet",
     "food": "Pellets",
-    "picture": "zatchi-front.webp"
+    "picture": "zatchi-front.webp",
+    "colour": "Green"
    },
    {
     "id": "shykutchi",
@@ -11343,7 +11716,8 @@ window.TAMA = {
     "young": "fluffy-young",
     "place": "Tamagotchi Planet",
     "food": "Rice Ball",
-    "picture": "shykutchi-front.webp"
+    "picture": "shykutchi-front.webp",
+    "colour": "Blue"
    },
    {
     "id": "omarutchi",
@@ -11353,7 +11727,8 @@ window.TAMA = {
     "young": "fluffy-young",
     "place": "Tamagotchi Planet",
     "food": "Cereal",
-    "picture": "omarutchi-front.webp"
+    "picture": "omarutchi-front.webp",
+    "colour": "White"
    },
    {
     "id": "pooptchi",
@@ -11363,7 +11738,8 @@ window.TAMA = {
     "young": "fluffy-young",
     "place": "Tamagotchi Planet",
     "food": "Cereal",
-    "picture": "pooptchi-front.webp"
+    "picture": "pooptchi-front.webp",
+    "colour": "Light Pink"
    }
   ],
   "readOn": "2026-12-20"

@@ -40,6 +40,16 @@ const PLAN = (() => {
   const plus = () => (TAMA.drawn ? sign(PLUS) : '<img class="plus" src="images/plus.webp" alt="">');
   const free = (i) => `<li class="seat free"><button type="button" data-plan="add" aria-label="Add a Tama, place ${i + 1}">${plus()}</button></li>`;
   const button = (what, inside, off = false) => `<button class="button" type="button" data-plan="${what}"${off ? ' disabled' : ''}>${inside}</button>`;
+  // The button on the welcome page: the first three of the queue and how many more, or the plus.
+  function onButton() {
+    const all = myQueue();
+    const small = (pair) => {
+      const { name, picture } = characterOf(pair);
+      const asleep = SKY.isNight();
+      return `<span class="${asleep ? 'small-one asleep' : 'small-one'}">${face({ name, picture: asleep && picture ? otherPicture(picture, 'sits') : picture }, true)}</span>`;
+    };
+    return `<span class="pic">${all.length ? all.slice(0, 3).map(small).join('') : plus()}${all.length > 3 ? `<small>+${all.length - 3}</small>` : ''}</span><b>Plan</b>`;
+  }
   function queueNow(all) {
     const at = all.indexOf(open);
     const about = at < 0 ? '' : `<p class="whose" id="whose">${safe(words(open))}</p><div class="row" role="group" aria-labelledby="whose">${button('earlier', 'Earlier', at === 0)}${button('later', 'Later', at === all.length - 1)}${button('fav', `${sign(HEART)}${isFavourite(split(open)[1]) ? 'No favourite' : 'Favourite'}`)}${button('out', 'Take out')}</div>`;
@@ -233,6 +243,20 @@ const PLAN = (() => {
 
   // Dragging at the dots. The others make room while the finger moves, and the order counts when it lets go.
   let drag = null;
+  // Whoever is awake looks happy while they are held up. The picture is fetched when the finger comes down.
+  function cheer(mine) {
+    const picture = mine.querySelector('.resident:not(.asleep) img');
+    if (!picture) return;
+    const usual = picture.src;
+    const happy = new Image();
+    happy.onload = () => {
+      if (drag?.mine !== mine) return;
+      drag.smile = () => { picture.src = happy.src; drag.smile = null; };
+      drag.usual = () => { picture.src = usual; };
+      if (drag.moved) drag.smile();
+    };
+    happy.src = otherPicture(usual, 'happy');
+  }
   document.addEventListener('pointerdown', (event) => {
     const dots = event.target.closest?.('.dots');
     if (!dots || drag || event.button || !event.isPrimary) return;
@@ -241,6 +265,7 @@ const PLAN = (() => {
     const at = seats.indexOf(mine);
     const step = seats.length > 1 ? seats[1].offsetLeft - seats[0].offsetLeft : mine.offsetWidth;
     drag = { mine, seats, at, to: at, step, x: event.clientX, y: event.clientY, id: event.pointerId, moved: false, away: false };
+    cheer(mine);
     try { dots.setPointerCapture(event.pointerId); } catch { /* the finger is gone already */ }
   });
   document.addEventListener('pointermove', (event) => {
@@ -251,6 +276,7 @@ const PLAN = (() => {
     if (Math.abs(event.clientY - drag.y) > 10) drag.away = true;
     if (!drag.moved && Math.abs(event.clientX - drag.x) < 6) return;
     drag.moved = true;
+    drag.smile?.();
     mine.parentNode.classList.add('moving');
     mine.classList.add('lifted');
     mine.style.transform = still.matches ? `translateX(${way}px)` : `translate(${way}px, -6px) scale(1.06) rotate(${Math.max(-4, Math.min(4, way / 20))}deg)`;
@@ -265,6 +291,7 @@ const PLAN = (() => {
     if (!drag || (event && event.pointerId !== drag.id)) return;
     const { mine, seats, at, to, moved, away } = drag;
     const { pair } = mine.dataset;
+    drag.usual?.();
     const before = middles(document.getElementById('queue') ?? mine.parentNode);
     drag = null;
     if (!mine.isConnected) return;
@@ -373,5 +400,5 @@ const PLAN = (() => {
     } else if (target.closest?.('#window a')) closeWindow();
   });
 
-  return { LIST, PLUS, page, show, showWindow, words, mark, forget, press, tickAndAdd, deviceHere, placeOf };
+  return { LIST, PLUS, onButton, page, show, showWindow, words, mark, forget, press, tickAndAdd, deviceHere, placeOf };
 })();

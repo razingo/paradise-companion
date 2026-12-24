@@ -10,7 +10,7 @@ import { openBrowser } from './browser.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const page = pathToFileURL(join(root, 'index.html')).href;
 const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
-const FILES = ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'sky.js', 'events.js', 'save.js', 'lab.js', 'privacy.js', 'settings.js', 'steps.js', 'plan.js'];
+const FILES = ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'sky.js', 'events.js', 'save.js', 'lab.js', 'privacy.js', 'settings.js', 'steps.js', 'plan.js', 'grow.js', 'breed.js', 'sim.js'];
 
 let browser;
 before(async () => { browser = await openBrowser(); });

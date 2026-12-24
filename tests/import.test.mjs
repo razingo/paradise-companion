@@ -417,10 +417,11 @@ test('a character without sprites has no picture, and the import names it', () =
 test('the import names the characters without a picture, and the files that are missing', () => {
   const data = (picture) => `window.TAMA = ${JSON.stringify({ versions: [{ fields: [{ name: 'Land Field' }], baby: { name: 'Madeuptchi', picture } }] }, null, 1)};\n`;
   const skies = ['morning', 'morning-clouds', 'day', 'day-clouds', 'evening', 'night', 'night-clouds'].map((sky) => `land-field-${sky}.webp`);
-  const all = ['zzz.webp', 'plus.webp', ...skies, 'a-front.webp', 'a-lies.webp', 'a-away.webp', 'a-sits.webp'];
+  const signs = ['zzz.webp', 'plus.webp', 'cells.webp', 'dish.webp', 'floating.webp', 'nucleus.webp', 'nucleus-beak.webp', 'some-eyes.webp'];
+  const all = [...signs, ...skies, 'a-front.webp', 'a-lies.webp', 'a-away.webp', 'a-sits.webp'];
   assert.equal(pictureReport(data('a-front.webp'), all), 'Characters without sprites in source/sprites.json: none. Missing in images: none.');
   assert.equal(pictureReport(data('a-front.webp'), all.filter((n) => n !== 'a-lies.webp')), 'Characters without sprites in source/sprites.json: none. Missing in images: a-lies.webp.');
-  assert.equal(pictureReport(data(null), ['zzz.webp', 'plus.webp', ...skies.slice(1)]), 'Characters without sprites in source/sprites.json: Madeuptchi. Missing in images: land-field-morning.webp.');
+  assert.equal(pictureReport(data(null), [...signs, ...skies.slice(1)]), 'Characters without sprites in source/sprites.json: Madeuptchi. Missing in images: land-field-morning.webp.');
   assert.equal(pictureReport(data('a-front.webp'), null), 'Characters without sprites in source/sprites.json: none. There is no images folder, so the app shows drawings.');
 });
 

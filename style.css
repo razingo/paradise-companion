@@ -26,7 +26,7 @@ footer { position: relative; padding-bottom: calc(max(14px, env(safe-area-inset-
 .up { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center; }
 .up .button { gap: 6px; vertical-align: top; } .up .sign { width: 16px; height: 16px; }
 /* What depends on the save, until it has been read. */
-.waiting .versions, .waiting .strip, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept, .unsure .plan, .waiting .far, .waiting .some, .waiting .ask { visibility: hidden; }
+.waiting .versions, .waiting .trios, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept, .unsure .plan, .waiting .far, .waiting .some, .waiting .ask { visibility: hidden; }
 a { color: var(--strong); }
 h1:focus, h2:focus { outline: none; }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -40,7 +40,7 @@ ul { padding-left: 20px; }
 .top > * { flex: none; }
 .top h1 { flex: 1 1 0; font-size: 24px; line-height: 1.2; min-width: 0; overflow-wrap: break-word; }
 .button { font-family: inherit; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; background: linear-gradient(var(--shine), #fff0 55%) var(--cap); color: var(--on-cap); font-size: inherit; font-weight: 600; line-height: 1.15; text-align: center; text-decoration: none; border: 2px solid #ffffffb0; box-shadow: 0 3px 0 var(--cap-edge); border-radius: 16px; padding: 4px 14px; cursor: pointer; transition: transform .15s, box-shadow .15s; }
-.version:active, .land:active, .everyone:active, .strip:active, a.card:active, .tile:active { transform: scale(.97); }
+.version:active, .land:active, .everyone:active, .trio:active, a.card:active, .tile:active { transform: scale(.97); }
 /* A character that is held gives way until the menu comes. The phone does not open its own menu and marks no words. */
 a[data-who] .face { pointer-events: none; }
 a[data-who] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
@@ -150,23 +150,19 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .dial { position: relative; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--cap); border: 3px solid #fff; box-shadow: 0 1px 3px #0005; }
 .scene { object-fit: cover; }
 
-/* The events: the strip on the welcome page, the card of the next one, the lists, and the month with a sign on each day. */
+/* The events: the card of the next one, the lists, and the month with a sign on each day. */
 .event { width: 44px; height: 44px; flex: none; }
 .event img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .pair { display: flex; width: 62px; }
 .pair img { width: 38px; }
 .pair img + img { margin-left: -14px; }
-.strip { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-height: 60px; margin-top: 16px; padding: 8px 14px; background: var(--card); color: inherit; text-decoration: none; border-radius: 22px; box-shadow: 0 3px 0 var(--edge); transition: transform .15s; }
 .what { flex: 1 1 110px; min-width: 0; line-height: 1.25; }
-.strip small, .events small { display: block; color: var(--quiet); font-size: 12px; }
-.strip b, .events b, .nextup .when, .clock b { font-family: "Cubic 11", system-ui, sans-serif; font-weight: 600; }
+.events small { display: block; color: var(--quiet); font-size: 12px; }
+.events b, .nextup .when, .clock b { font-family: "Cubic 11", system-ui, sans-serif; font-weight: 600; }
 .clock { display: flex; gap: 8px; }
 .clock span { flex: 1 1 0; max-width: 110px; padding: 6px 2px; background: #fffffff0; color: #33222c; border-radius: 14px; text-align: center; font-size: 12px; line-height: 1.2; }
 .clock i { font-style: normal; }
 .clock b { display: block; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.strip .clock { gap: 4px; }
-.strip .clock span { flex: none; min-width: 38px; padding: 4px 3px; background: var(--tint); color: inherit; font-size: 12px; }
-.strip .clock b { font-size: 16px; }
 .nextup { margin-top: 18px; padding: 16px; background: linear-gradient(110deg, var(--shell) 40%, var(--light)); color: var(--on); border-bottom: 4px solid var(--cap); border-radius: 26px; }
 .nextup .when { font-size: 24px; line-height: 1.2; margin-bottom: 8px; }
 .one { display: flex; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 2px solid #ffffff90; }
@@ -419,10 +415,123 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .box { margin-top: 18px; padding: 14px; background: var(--card); border-radius: 22px; box-shadow: 0 3px 0 var(--edge); }
 .birth { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 16px; }
 .birth select { display: block; min-width: 76px; min-height: 44px; padding: 4px 10px; font: inherit; font-size: 16px; color: inherit; background: var(--tint); border: 2px solid var(--edge); border-radius: 14px; }
+/* The three buttons of the welcome page: the calendar, the queue and the Simulation. */
+.trios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.trio { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 104px; padding: 8px 4px; background: var(--card); color: inherit; text-align: center; text-decoration: none; border-radius: 22px; box-shadow: 0 3px 0 var(--edge); transition: transform .15s; }
+.trio b { font: 600 16px/1.2 "Cubic 11", system-ui, sans-serif; }
+.trio small { max-width: 100%; color: var(--quiet); font-size: 12px; line-height: 1.2; overflow-wrap: break-word; }
+.trio .pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; }
+.trio .event { width: 40px; height: 40px; }
+.trio .plus { width: 40px; }
+.trio .pic small { align-self: end; margin-left: 14px; }
+.small-one { flex: none; width: 40px; margin: 0 -9px; }
+.small-one .face { width: 40px; height: 40px; }
+.some-cell { position: relative; flex: none; width: 48px; height: 48px; }
+.some-cell > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.some-cell .some-eyes { top: 10%; background: url(images/some-eyes.webp) 0 0 / 1200% 100% no-repeat; }
+.some-cell .beak, .nucleus .beak { left: -16.7%; top: 21%; width: 133.3%; height: 66.7%; max-width: none; }
+
+/* The page Simulation. On the screen of the toy the cells float around the middle, which has the eyes of the Tama. */
+.sim { display: grid; gap: 14px; margin-top: 14px; }
+.sim > section:empty { display: none; }
+.sim-both, .sim-dish, #sim-cells, #sim-stages, .sim-says { min-width: 0; }
+.sim-pick { display: flex; align-items: center; gap: 10px; }
+.sim-pick select { flex: 1; min-width: 0; min-height: 44px; padding: 4px 10px; font: inherit; color: inherit; background: var(--card); border: 2px solid var(--edge); border-radius: 14px; }
+.sim-two, .parents, .shades { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sim [aria-pressed="true"].button { background: var(--bar-strong); color: #fff; }
+.dish { position: relative; aspect-ratio: 1; max-width: 420px; margin: 0 auto; overflow: hidden; border-radius: 28px; border: 4px solid var(--shell); background: #63b5d6; }
+.dish-back { position: absolute; width: 100%; height: 100%; }
+.nucleus { position: absolute; left: 31.25%; top: 32.03%; width: 37.5%; height: 37.5%; animation: wander 2s steps(1) infinite; }
+.nucleus > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.nucleus canvas { top: 10%; }
+.drawn-cell { display: block; width: 100%; height: 100%; }
+.drift i { position: absolute; width: 25%; height: 25%; opacity: .5; background-image: url(images/floating.webp); background-size: 700% 100%; animation: sway 2s steps(4) infinite alternate; }
+.drift i:nth-child(1) { background-position: 33.33% 0; left: 62.5%; top: 70.31%; }
+.drift i:nth-child(2) { background-position: 66.67% 0; left: 15.62%; top: 3.91%; }
+.drift i:nth-child(3) { background-position: 83.33% 0; left: 67.97%; top: 11.72%; }
+.drift i:nth-child(4) { background-position: 100% 0; left: 5.47%; top: 61.72%; }
+/* A cell is an eighth of the screen, as on the toy. The room around it takes a finger. */
+.floats { position: absolute; width: 12.5%; height: 12.5%; margin: -6.25% 0 0 -6.25%; padding: 0; background: none; border: 0; border-radius: 50%; cursor: pointer; animation: float 3s ease-in-out infinite alternate; }
+.floats::after { content: ""; position: absolute; left: -4px; right: -4px; top: -4px; bottom: -4px; }
+.floats .cell { width: 100%; height: 100%; }
+.cell-sprite { display: block; width: 100%; aspect-ratio: 1; background: url(images/cells.webp) 0 0 / 3900% 200%; animation: rock 1.2s steps(1) infinite; }
+@keyframes float { from { transform: translate(-3%, -5%); } to { transform: translate(4%, 6%); } }
+@keyframes rock { 50% { background-position-y: 100%; } }
+@keyframes sway { to { transform: translate(-6%, 9%); } }
+/* The way of the middle, read off a recording of the toy. */
+@keyframes wander { 0% { transform: translate(6.2%, 6.2%); } 6% { transform: translate(4.2%, 4.2%); } 11% { transform: translate(2.1%, 4.2%); } 15% { transform: translate(-2.1%, 2.1%); } 20% { transform: translate(-6.2%, 0.0%); } 26% { transform: translate(-10.4%, -2.1%); } 33% { transform: translate(-10.4%, -4.2%); } 38% { transform: translate(-8.3%, -6.2%); } 48% { transform: translate(-6.2%, -8.3%); } 58% { transform: translate(-4.2%, -8.3%); } 65% { transform: translate(-4.2%, -6.2%); } 75% { transform: translate(-2.1%, -4.2%); } 82% { transform: translate(0.0%, -2.1%); } 90% { transform: translate(2.1%, 2.1%); } 95% { transform: translate(4.2%, 4.2%); } }
+#sim-cells { display: grid; gap: 10px; align-content: start; }
+.cell-row h3 { margin: 0 0 4px; }
+.cell-row > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cell-button { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 64px; padding: 4px 2px; background: var(--card); color: inherit; font: 12px/1.15 "Cubic 11", system-ui, sans-serif; border: 2px solid var(--edge); border-radius: 14px; cursor: pointer; }
+.cell-button .cell-sprite { width: 32px; }
+.cell-button:disabled { opacity: .45; }
+.many { position: absolute; right: 3px; top: 3px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--bar-strong); color: #fff; font: 12px/18px "Cubic 11", system-ui, sans-serif; text-align: center; }
+.many:empty { display: none; }
+.sim-turn { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 10px; background: var(--card); color: inherit; font: inherit; text-align: left; border: 2px solid var(--edge); border-radius: 14px; }
+.sim-turn i { flex: none; width: 30px; height: 30px; color: transparent; border: 3px solid var(--strong); border-radius: 9px; }
+.sim-turn[aria-pressed="true"] i { background: var(--strong); color: #fff; }
+.sim-turn svg { display: block; }
+/* Special Food has a line of its own while the switch is there too. */
+.sim-last { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.sim-last > :not(.button) { flex: 1 1 0; min-width: 0; margin: 0; }
+.sim-last > .sim-pick:not(:nth-last-child(2)) { flex-basis: 100%; }
+.sim-last .button { flex: none; margin: 0; }
+.stage-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.stage-box { display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 124px; padding: 6px 1px; background: var(--card); border: 2px solid var(--edge); border-radius: 14px; font-size: 12px; line-height: 1.2; text-align: center; }
+.stage-box .face { width: 100%; max-width: 84px; height: auto; aspect-ratio: 1; }
+.stage-box small { color: var(--quiet); font-size: 12px; }
+.stage-box b { max-width: 100%; font-weight: 400; overflow-wrap: break-word; }
+.stage-box.unknown { border-style: dashed; }
+.ask-mark { display: grid; place-items: center; width: 100%; max-width: 84px; aspect-ratio: 1; font: 28px "Start Cut", system-ui, sans-serif; color: var(--quiet); }
+.unsaid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.parent { display: grid; gap: 6px; justify-items: center; padding: 10px 6px; background: var(--card); border: 2px solid var(--edge); border-radius: 18px; }
+.parent h3 { margin: 0; }
+.parent .bred { width: 96px; }
+.parent .button { width: 100%; flex-direction: column; font-size: 14px; padding: 4px; }
+.parent small { font-size: 12px; }
+.kinds { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.kinds .button { flex: 1; padding: 2px 6px; gap: 4px; }
+.kinds .small { width: 34px; }
+#sim-stages h3 { margin: 12px 0 6px; }
+.shades { margin: 10px 0; }
+.shade { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 8px; background: var(--card); color: inherit; font: inherit; border: 2px solid var(--edge); border-radius: 14px; }
+.shade i { width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 50%; }
+.in-window { margin: 10px 0; }
+button.tile { border: 0; font: 12px "Cubic 11", system-ui, sans-serif; }
+@media (min-width: 700px) {
+  .trios { gap: 14px; }
+  .sim-both { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stage-box { font-size: 16px; }
+  .cell-row > div { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+}
+/* A phone shows the screen, the cells and the Tamas together. */
+@media (max-width: 699px) {
+  .sim { gap: 8px; }
+  .dish { max-width: 300px; }
+  #dish-count { display: none; }
+  .sim-both { display: grid; gap: 8px; }
+  #sim-cells { gap: 6px; }
+  .cell-row { display: grid; grid-template-columns: 58px 1fr; align-items: center; }
+  .cell-row h3 { margin: 0; font: 14px "Cubic 11", system-ui, sans-serif; }
+  .cell-row > div { grid-template-columns: repeat(3, 1fr); }
+  .cell-button { min-height: 50px; padding: 2px; gap: 0; }
+  .cell-button .cell-sprite { width: 28px; }
+  .stage-box { min-height: 0; padding: 3px 1px; }
+  .stage-box .face { max-width: 72px; }
+  #sim-kinds { order: 2; }
+  .sim .sim-last { padding-right: 54px; }
+}
+/* One row of Tamas stays at the lower edge, with the arrow of the corner above it, unless the phone lies on its side. */
+@media (max-width: 699px) and (min-height: 500px) {
+  .row-stays { scroll-padding-bottom: 160px; }
+  .row-stays #sim-stages { position: sticky; bottom: 0; z-index: 1; margin: 0 -8px; padding: 6px 8px 8px; background: var(--floor); border-top: 2px solid var(--shell); border-radius: 16px 16px 0 0; }
+  .row-stays #bottom { bottom: 150px; }
+}
+
 /* The page Plan: five places side by side, the first one with Raised below it, and the steps for it. */
 #menu .queue { color: var(--strong); }
 .pic > .next { top: auto; bottom: -3px; right: -6px; background: var(--strong); color: var(--on-strong); font: 12px/1 "Cubic 11", system-ui, sans-serif; }
-.to-plan { width: 100%; margin-top: 12px; gap: 8px; }
 .plan { max-width: 760px; margin: 0 auto; }
 .plan > .hint { margin-top: 14px; }
 #queue { position: relative; }
@@ -749,7 +858,7 @@ img.face.coming { background: radial-gradient(circle, var(--edge) 48%, transpare
 /* What comes into view pops up. What is as high as a page grows only a little, from its top, so that it does not jump. */
 @keyframes pop { 0% { opacity: 0; transform: scale(.85); } 65% { opacity: 1; transform: scale(1.03); } }
 @keyframes pop-large { 0% { opacity: 0; transform: scale(.95); } 65% { opacity: 1; transform: scale(1.008); } }
-.fresh .version, .fresh .check, .fresh .land, .fresh .everyone, .fresh .tile, .fresh .band, .fresh .card, .fresh .field, .fresh .strip, .fresh .nextup, .sifted .version, .sifted .check, .sifted .land, .sifted .everyone, .sifted .tile, .sifted .card { animation: pop .34s ease-out; }
+.fresh .version, .fresh .check, .fresh .land, .fresh .everyone, .fresh .tile, .fresh .band, .fresh .card, .fresh .field, .fresh .trio, .fresh .nextup, .sifted .version, .sifted .check, .sifted .land, .sifted .everyone, .sifted .tile, .sifted .card { animation: pop .34s ease-out; }
 .fresh .step, .fresh .plant { animation: pop-large .34s ease-out; transform-origin: 50% 0; }
 .turning body, .turning h2, .turning h3, .turning h4, .turning p, .turning li, .turning b, .turning .card, .turning .step, .turning .meals, .turning .chart, .turning .needs span { transition: background-color .3s, color .3s; }
 @media (hover: hover) { .version:hover, .land:hover, .everyone:hover, a.card:hover, .tile:hover { transform: translateY(-2px); } .button:hover { text-decoration: underline; } .lamp .button:hover { text-decoration: none; } .lamp .button:hover .words { opacity: 1; } .lamp-wide .lamp .button:hover .words { max-width: 9em; margin-right: 8px; transition-delay: 0s; } .links .button:hover { text-decoration: none; } .links-out .links .button:hover .words { opacity: 1; } .lamp-wide.links-out .links .button:hover .words { max-width: 11em; margin-right: 8px; transition-delay: 0s; } }
@@ -792,7 +901,7 @@ img.face.coming { background: radial-gradient(circle, var(--edge) 48%, transpare
 }
 @media (max-width: 699px) { .places { grid-template-columns: repeat(4, minmax(min-content, 1fr)); gap: 6px; } .places .button { font-size: 16px; } }
 @media (max-width: 619px) { .steps { grid-template-columns: minmax(0, 1fr); }  }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .version:hover, .land:hover, .everyone:hover, a.card:hover, .tile:hover, .button:active, .pick:active, .version:active, .land:active, .everyone:active, .strip:active, a.card:active, .tile:active, a.pressed { transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .version:hover, .land:hover, .everyone:hover, a.card:hover, .tile:hover, .button:active, .pick:active, .version:active, .land:active, .everyone:active, .trio:active, a.card:active, .tile:active, a.pressed { transform: none; } }
 @media (max-width: 359px) { .filter { grid-template-columns: repeat(4, minmax(min-content, 1fr)); gap: 4px; } .filter .button { padding: 4px 0; font-size: 12px; } .can tbody th { font-size: 12px; } .can .dot { margin-right: 4px; } .land b { font-size: 12px; padding: 4px 10px; } .card { padding: 12px 10px; gap: 8px; } .card .face { width: 56px; height: 56px; } .needs { gap: 4px; } .needs span { font-size: 12px; } .top h1 { font-size: 16px; } }
 @media (max-width: 699px) { .field .resident { width: 100px; height: 100px; right: 4px; bottom: 52px; } .field { height: 164px; } }
 /* A name of two lines leaves less room for the kid. */
