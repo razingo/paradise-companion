@@ -1,6 +1,6 @@
 // The page on privacy: what stays in the browser, who delivers the site, and how to remove everything. Whoever changes what the app
 // stores or sends changes this page too, and the date at its end.
-const PRIVACY_DATE = '2026-12-23';
+const PRIVACY_DATE = '2026-12-24';
 
 function privacyPage() {
   const part = (head, ...inside) => `<section class="box"><h2>${head}</h2>${inside.join('')}</section>`;

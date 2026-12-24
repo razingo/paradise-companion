@@ -236,7 +236,7 @@ test('somebody new without sprites has no colour yet: the page shows who they ar
   } finally { await end(); }
 });
 
-test('a held Enter presses each button of the page once', async () => {
+test('a held Enter presses a cell and the button Colour once, also with the window it opens', async () => {
   await open();
   const down = (autoRepeat) => s.browser.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r', autoRepeat });
   const up = () => s.browser.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
