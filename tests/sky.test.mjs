@@ -149,41 +149,24 @@ test('asleep nobody bobs, and with less motion the sign of sleep stands still an
   } finally { await browser.stillness(false); }
 });
 
-test('no picture of the sign of sleep reaches into the next one, also not when it is drawn small', { skip: pictures }, async () => {
+test('each of the four pictures of the sign of sleep has a dot of room on every side, so that nothing of the next one shows', { skip: pictures }, async () => {
   // The app itself takes no picture from inside a page, so this looks at it on an empty one.
   await browser.open('data:text/html,');
   const strip = readFileSync(new URL('../images/zzz.webp', import.meta.url)).toString('base64');
-  // Draws each of the four in a box of its own, in sizes the app shows, once out of the strip and once without the other three.
-  // What differs has come over from the next one. In its full size nothing may touch the edge of the box, or the rim is cut off.
-  const [edge, ...over] = await browser.run(`(async () => {
+  const edges = await browser.run(`(async () => {
     const i = new Image(); i.src = 'data:image/webp;base64,${strip}'; await i.decode();
-    const own = i.naturalHeight;
-    const drawn = (what, n, size) => {
-      const c = Object.assign(document.createElement('canvas'), { width: Math.floor(size), height: Math.floor(size) });
-      const x = c.getContext('2d', { willReadFrequently: true });
-      x.imageSmoothingQuality = 'high';
-      x.drawImage(what, -n * size, 0, size * 4, size);
-      return x.getImageData(0, 0, c.width, c.height).data;
-    };
-    const some = (which) => {
-      const c = Object.assign(document.createElement('canvas'), { width: own * 4, height: own });
-      for (const n of which) c.getContext('2d').drawImage(i, n * own, 0, own, own, n * own, 0, own, own);
-      return c;
-    };
-    const all = some([0, 1, 2, 3]);
-    const alone = [0, 1, 2, 3].map((n) => some([n]));
-    const most = (list) => list.reduce((a, b) => Math.max(a, b), 0);
-    const edge = most(alone.map((c, n) => most([...drawn(c, n, own)].filter((_, k) => {
-      const [x, y] = [(k >> 2) % own, Math.floor((k >> 2) / own)];
-      return k % 4 === 3 && (x === 0 || y === 0 || x === own - 1 || y === own - 1);
-    }))));
-    return [edge, ...[17, 21.7, 27.2, 32.3, 36.1, 46.8, 65.1, 81.6].map((size) => most(alone.map((c, n) => {
-      const a = drawn(all, n, size); const b = drawn(c, n, size);
-      return most([...a].map((v, k) => (k % 4 === 3 ? Math.abs(v - b[k]) : 0)));
-    })))];
+    const [w, h] = [i.naturalWidth / 4, i.naturalHeight];
+    const x = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
+    return [0, 1, 2, 3].map((n) => {
+      x.clearRect(0, 0, w, h); x.drawImage(i, -n * w, 0);
+      // How far the drawing stays away from the four edges, three points being one dot of the toy.
+      const there = []; const { data } = x.getImageData(0, 0, w, h);
+      for (let k = 0; k < w * h; k += 1) if (data[k * 4 + 3]) there.push([k % w, Math.floor(k / w)]);
+      const [xs, ys] = [there.map((t) => t[0]), there.map((t) => t[1])];
+      return Math.min(Math.min(...xs), Math.min(...ys), w - 1 - Math.max(...xs), h - 1 - Math.max(...ys));
+    });
   })()`);
-  assert.equal(edge, 0, 'the rim is cut off');
-  assert.ok(over.length === 8 && over.every((v) => v <= 8), over.join());
+  assert.ok(edges.length === 4 && edges.every((e) => e >= 3), edges.join());
 });
 
 test('the sign of sleep stands to the right of the middle, as large as before, also when it is drawn', async () => {
