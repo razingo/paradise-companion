@@ -98,6 +98,7 @@ const PLAN = (() => {
   function show() {
     const box = document.getElementById('queue');
     if (!box || drag) return;
+    let outNow = false;
     const all = myQueue();
     if (!all.includes(open)) open = '';
     document.getElementById('plan-hint').textContent = all.length ? 'The Tamas you want to raise next. Drag the dots to change the order, or tap them.' : 'Your queue is empty. Tap a plus to add a Tama.';
@@ -127,6 +128,7 @@ const PLAN = (() => {
       if (used) {
         const same = pair ? box.querySelector(`[data-pair="${pair}"] ${what}`) : box.querySelector(`[data-plan="${what}"]:not(:disabled)`);
         const other = { earlier: 'later', later: 'earlier' }[what];
+        outNow = !same && what === 'out';
         (same ?? box.querySelector(`[data-plan="${other}"]:not(:disabled)`) ?? box.querySelector('.dots, [data-plan]')).focus({ preventScroll: true });
       }
     }
@@ -138,6 +140,7 @@ const PLAN = (() => {
     line.classList.toggle('silent', !said.words);
     undo.hidden = !last;
     if (line.firstElementChild.textContent !== said.words) line.firstElementChild.textContent = said.words;
+    if (outNow && said.words) line.firstElementChild.focus({ preventScroll: true });
     const how = stepsNow(all);
     if (shownSteps === how && document.getElementById('how').firstChild) return;
     shownSteps = how;
@@ -221,9 +224,11 @@ const PLAN = (() => {
     else if (!detail) tapDots(pressed.closest('.seat').dataset.pair);
   });
 
-  // A key that is held presses once.
+  // A key that is held presses once: it belongs to the button on which it went down, also when the focus has moved on since.
+  let heldHere = false;
   document.addEventListener('keydown', (event) => {
-    if (event.repeat && event.target.closest?.('[data-plan]')) event.preventDefault();
+    if (!event.repeat) heldHere = Boolean(event.target.closest?.('[data-plan], .dots, [data-mark="queue"], #window.of-queue'));
+    else if (heldHere && ['Enter', ' '].includes(event.key)) event.preventDefault();
   });
 
   // Dragging at the dots. The others make room while the finger moves, and the order counts when it lets go.
@@ -284,21 +289,25 @@ const PLAN = (() => {
 
   // The windows. Which one comes hangs on where somebody is: on the page of a device that device is meant, elsewhere they choose.
   const owned = () => myDevices();
+  const openMine = (inside) => {
+    openWindow(inside);
+    document.getElementById('window').className = 'of-queue';
+  };
   const leave = (address, name) => `<a class="button" href="#${address}">${name}</a>`;
-  const sayNone = () => openWindow(`<p id="window-head">Please choose owned devices first on the main page.</p><div class="row">${leave('', 'Home')}${choice('close', 'Cancel')}</div>`);
-  const sayFull = (id) => openWindow(`<h2 id="window-head">Your queue is full</h2><p>It has room for five Tamas. Take one out first, then add ${safe(CHARACTERS.get(id).name)}.</p><div class="row">${leave('plan', 'Open Plan')}${choice('close', 'Close')}</div>`);
+  const sayNone = () => openMine(`<p id="window-head">Please choose owned devices first on the main page.</p><div class="row">${leave('', 'Home')}${choice('close', 'Cancel')}</div>`);
+  const sayFull = (id) => openMine(`<h2 id="window-head">Your queue is full</h2><p>It has room for five Tamas. Take one out first, then add ${safe(CHARACTERS.get(id).name)}.</p><div class="row">${leave('plan', 'Open Plan')}${choice('close', 'Close')}</div>`);
   function sayNobody({ name, on, guest }) {
     const where = guest ? `It needs ${safe(nameOf(on[0]))} and ${safe(LAB.name)}.` : `It lives on ${listOf(TAMA.versions.filter((v) => on.includes(v.id)))}.`;
-    openWindow(`<p id="window-head">None of your devices can raise ${safe(name)}. ${where}</p><div class="row">${leave('', 'Home')}${choice('close', 'Cancel')}</div>`);
+    openMine(`<p id="window-head">None of your devices can raise ${safe(name)}. ${where}</p><div class="row">${leave('', 'Home')}${choice('close', 'Cancel')}</div>`);
   }
   let wanted = '';
   function askOwned(pair) {
     wanted = pair;
-    openWindow(`<h2 id="window-head">Do you have ${safe(nameOf(split(pair)[0]))}?</h2><p>It is not ticked among your devices yet.</p><div class="row">${choice('tick-and-add', 'Yes, tick and add')}${choice('close', 'Cancel')}</div>`);
+    openMine(`<h2 id="window-head">Do you have ${safe(nameOf(split(pair)[0]))}?</h2><p>It is not ticked among your devices yet.</p><div class="row">${choice('tick-and-add', 'Yes, tick and add')}${choice('close', 'Cancel')}</div>`);
   }
   function askDevices(id, on) {
     const rows = on.map((v) => `<button class="toy" type="button" data-version="${v}" data-queue="${v}/${id}"><span>${safe(nameOf(v))}</span><i>${CHECK}</i></button>`).join('');
-    openWindow(`<h2 id="window-head">On which device do you want to raise ${safe(CHARACTERS.get(id).name)}?</h2><div class="toys-list">${rows}</div><p class="hint" id="taken" role="status"></p><p class="note" role="status">${NOTES[trouble]}</p>${closing('Done')}`);
+    openMine(`<h2 id="window-head">On which device do you want to raise ${safe(CHARACTERS.get(id).name)}?</h2><div class="toys-list">${rows}</div><p class="hint" id="taken" role="status"></p><p class="note" role="status">${NOTES[trouble]}</p>${closing('Done')}`);
     showWindow();
   }
   function askWhere() {
@@ -306,7 +315,7 @@ const PLAN = (() => {
       sayNone();
       return;
     }
-    openWindow(`<h2 id="window-head">Add a Tama</h2><p>Open one of your devices, press and hold a Tama there and choose Queue.</p><nav class="toys-list" aria-label="Your devices">${owned().map((v) => `<a class="toy" data-version="${v}" href="#${v}"><span>${safe(nameOf(v))}</span></a>`).join('')}</nav>${closing('Cancel')}`);
+    openMine(`<h2 id="window-head">Add a Tama</h2><p>Open one of your devices, press and hold a Tama there and choose Queue.</p><nav class="toys-list" aria-label="Your devices">${owned().map((v) => `<a class="toy" data-version="${v}" href="#${v}"><span>${safe(nameOf(v))}</span></a>`).join('')}</nav>${closing('Cancel')}`);
   }
   // The ticks in the window with the devices.
   function showWindow() {

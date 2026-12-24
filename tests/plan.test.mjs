@@ -544,19 +544,21 @@ test('a quick second tap on Raised does nothing, and a later one marks the next'
   assert.equal((await s.values())[`raised/${first}`], true);
 });
 
+// Presses Enter and holds it, with four repeats after the first moment.
+const holdEnter = async (first = 600) => {
+  const send = (type, autoRepeat = false) => s.browser.send('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: type === 'keyDown' ? '\r' : undefined, autoRepeat });
+  await send('keyDown');
+  await run(`new Promise((r) => setTimeout(r, ${first}))`);
+  for (let i = 0; i < 4; i += 1) await send('keyDown', true);
+  await send('keyUp');
+  await settled();
+};
+
 test('a held key presses Raised only once, and a second press on Undo does nothing', async () => {
-  const hold1 = async (first) => {
-    const send = (type, autoRepeat = false) => s.browser.send('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: type === 'keyDown' ? '\r' : undefined, autoRepeat });
-    await send('keyDown');
-    await run(`new Promise((r) => setTimeout(r, ${first}))`);
-    for (let i = 0; i < 4; i += 1) await send('keyDown', true);
-    await send('keyUp');
-    await settled();
-  };
   const [first, second, third] = THREE.split(' ');
   await openWith('plan', { queue: THREE, own: ['pink-land'] });
   await run('document.querySelector("[data-plan=raised]").focus()');
-  await hold1(600);
+  await holdEnter();
   assert.deepEqual([await queued(), await told()], [`${second} ${third}`, 'Meowtchi is raised on Pink Land.']);
   for (const wait of [80, 600]) {
     await run('document.querySelector("[data-plan=undo]").focus()');
@@ -570,8 +572,50 @@ test('a held key presses Raised only once, and a second press on Undo does nothi
   // The last one in the queue: the keyboard goes on to a plus, and a held key opens no window.
   await openWith('plan', { queue: first, own: ['pink-land'] });
   await run('document.querySelector("[data-plan=raised]").focus()');
-  await hold1(600);
+  await holdEnter();
   assert.deepEqual([await queued(), await window()], ['', '']);
+});
+
+test('a held key presses Queue only once too, also where a window comes up, and never answers it', async () => {
+  const queueButton = 'document.querySelector("[data-mark=queue]").focus()';
+  await openWith('pink-land/meowtchi', { own: ['pink-land'] });
+  await run(queueButton);
+  await holdEnter();
+  assert.equal(await queued(), 'pink-land/meowtchi');
+  await run(queueButton);
+  await holdEnter();
+  assert.equal(await queued(), '');
+  // The device is not ticked: the question stays open.
+  await openWith('pink-land/meowtchi', { own: ['jade-forest'] });
+  await run(queueButton);
+  await holdEnter();
+  assert.match(await window(), /^Do you have Pink Land/);
+  assert.deepEqual(await s.values(), { 'device/jade-forest': true });
+  // Cancel, held, does not open it again.
+  await run('document.querySelector("dialog [data-keep=close]").focus()');
+  await holdEnter();
+  assert.equal(await window(), '');
+  // In the window with the devices a held key ticks once.
+  await openWith('field/land-field/meowtchi', { own: ['pink-land', 'jade-forest'] });
+  await run(queueButton);
+  await holdEnter();
+  await run('document.querySelector("dialog [data-queue]").focus()');
+  await holdEnter();
+  assert.equal(await queued(), await run('document.querySelector("dialog [data-queue]").dataset.queue'));
+});
+
+test('after Take out the keyboard stands on the line that says so, and a held or second key changes nothing', async () => {
+  const [first, , third] = THREE.split(' ');
+  for (const press of [holdEnter, async () => { await key('Enter'); await key('Enter'); await settled(); }]) {
+    await openWith('plan', { queue: THREE, own: ['pink-land'] });
+    await run('document.querySelector(".seat:nth-child(2) .dots").click(); document.querySelector("[data-plan=out]").focus()');
+    await press();
+    assert.deepEqual([await queued(), await told(), await used(), await run('Boolean(document.querySelector("#queue .row"))')], [`${first} ${third}`, 'Kuchipatchi on Jade Forest is out of your queue.', 'P', false]);
+  }
+  // Held on the dots, the buttons open and stay.
+  await run('document.querySelector(".seat .dots").focus()');
+  await holdEnter();
+  assert.equal(await run('Boolean(document.querySelector("#queue .row"))'), true);
 });
 
 test('Undo looks at the save before it writes, also in a browser where tabs cannot send messages', async () => {
