@@ -2,7 +2,8 @@
 // two views, list and chart, with a field. field/ and a name is the page of a field or planet, which has characters and a chart too.
 // all-fields has the characters of every field and planet. calendar is the page of the calendar, see events.js,
 // my-lab the one of My Lab Tamagotchi, see lab.js, privacy the one on privacy, see privacy.js, and settings and
-// credits the ones with these names, see settings.js. plan is the page with the queue, see plan.js.
+// credits the ones with these names, see settings.js. plan is the page with the queue, see plan.js,
+// and simulation the one that shows who grows out of which cells, see sim.js.
 const GAP = 'not on the wiki';
 const WIKI = 'https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise';
 

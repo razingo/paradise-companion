@@ -46,7 +46,7 @@ const PLAN = (() => {
     const small = (pair) => {
       const { name, picture } = characterOf(pair);
       const asleep = SKY.isNight();
-      return `<span class="${asleep ? 'small-one asleep' : 'small-one'}">${face({ name, picture: asleep && picture ? otherPicture(picture, 'sits') : picture }, true)}</span>`;
+      return `<span class="${asleep ? 'small-one asleep' : 'small-one'}">${face({ name, picture: asleep && picture ? otherPicture(picture, 'sits') : picture }, asleep)}</span>`;
     };
     return `<span class="pic">${all.length ? all.slice(0, 3).map(small).join('') : plus()}${all.length > 3 ? `<small>+${all.length - 3}</small>` : ''}</span><b>Plan</b>`;
   }

@@ -4614,8 +4614,7 @@ window.TAMA = {
          ],
          "picture": "peatchi-front.webp",
          "role": "Prey",
-         "colour": "Light Pink",
-         "eyesOf": "tustustchi"
+         "colour": "Light Pink"
         },
         {
          "id": "nappatchi",
@@ -5804,7 +5803,8 @@ window.TAMA = {
          ],
          "picture": "tropical-mametchi-front.webp",
          "role": "Neutral",
-         "colour": "Yellow"
+         "colour": "Yellow",
+         "eyesOf": "mametchi"
         },
         {
          "id": "parorotchi",
@@ -6215,7 +6215,8 @@ window.TAMA = {
          ],
          "picture": "icy-irukatchi-front.webp",
          "role": "Neutral",
-         "colour": "White"
+         "colour": "White",
+         "eyesOf": "irukatchi"
         },
         {
          "id": "ginjirotchi",
@@ -6835,8 +6836,7 @@ window.TAMA = {
          ],
          "picture": "peatchi-front.webp",
          "role": "Prey",
-         "colour": "Light Pink",
-         "eyesOf": "tustustchi"
+         "colour": "Light Pink"
         },
         {
          "id": "nappatchi",
@@ -7203,7 +7203,8 @@ window.TAMA = {
          ],
          "picture": "icy-irukatchi-front.webp",
          "role": "Neutral",
-         "colour": "White"
+         "colour": "White",
+         "eyesOf": "irukatchi"
         },
         {
          "id": "ginjirotchi",
@@ -7617,7 +7618,8 @@ window.TAMA = {
          ],
          "picture": "tropical-mametchi-front.webp",
          "role": "Neutral",
-         "colour": "Yellow"
+         "colour": "Yellow",
+         "eyesOf": "mametchi"
         },
         {
          "id": "parorotchi",
@@ -8236,8 +8238,7 @@ window.TAMA = {
          ],
          "picture": "peatchi-front.webp",
          "role": "Prey",
-         "colour": "Light Pink",
-         "eyesOf": "tustustchi"
+         "colour": "Light Pink"
         },
         {
          "id": "nappatchi",
@@ -8622,8 +8623,7 @@ window.TAMA = {
          ],
          "picture": "pochipotchi-front.webp",
          "role": "Neutral",
-         "colour": "Green",
-         "eyesOf": "yashikitchi"
+         "colour": "Green"
         },
         {
          "id": "takonyatchi",
@@ -8846,8 +8846,7 @@ window.TAMA = {
          ],
          "picture": "parabolatchi-front.webp",
          "role": "Neutral",
-         "colour": "Sky Blue",
-         "eyesOf": "yukiusatchi"
+         "colour": "Sky Blue"
         }
        ]
       }
@@ -11628,8 +11627,7 @@ window.TAMA = {
     "place": "Forest Field",
     "food": "Pellets",
     "picture": "qilintchi-front.webp",
-    "colour": "Teal",
-    "eyesOf": "manapatchi"
+    "colour": "Teal"
    },
    {
     "id": "koalabutchi",

@@ -18,11 +18,11 @@ const COMPARE = `window.dotsOf = (paint) => { const c = document.createElement('
   window.load1 = async (bytes) => { const i = await createImageBitmap(new Blob([Uint8Array.from(atob(bytes), (x) => x.charCodeAt(0))])); return (c) => { c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); }; };
   window.all = new Map([...TAMA.versions.flatMap((v) => [v.baby, ...v.fields.flatMap((f) => [f.kid, ...f.groups.flatMap((g) => [g.young, ...g.adults])]), ...adultsOf(v)]), ...LAB.newcomers].filter((c) => c.picture).map((c) => [c.picture, c]));0`;
 
-test('every character drawn with its own eyes in its own colour is the picture of the app', { skip }, async () => {
+test('every adult drawn with its own eyes in its own colour is the picture of the app', { skip }, async () => {
   await browser.run(COMPARE);
+  // The young ones have the colour of the toy that their picture shows, whichever of the 16 that is.
   const adults = await browser.run('[...all.values()].filter((c) => c.colour).map((c) => c.picture)');
-  const others = await browser.run('[...all.keys()].length');
-  assert.ok(adults.length >= 151 && others >= adults.length, `${adults.length} of ${others}`);
+  assert.equal(adults.length, 151);
   const wrong = [];
   for (let i = 0; i < adults.length; i += 30) {
     const some = adults.slice(i, i + 30).map((n) => [n, dataOf(n)]);
@@ -46,6 +46,11 @@ test('the eyes and the colour of another one change those and nothing else', { s
   assert.ok(eyes > 0 && eyes < own / 4, `${eyes} dots of the eyes of ${own}`);
   assert.ok(colour > eyes, String(colour));
   assert.equal(painted, own);
+});
+
+test('the pairs that count as having the same eyes do', { skip }, async () => {
+  await browser.run(COMPARE);
+  assert.deepEqual(await browser.run('[...all.values()].filter((c) => c.eyesOf).map((c) => apart(dotsOf((x) => BREED.drawEyes(x, c)), dotsOf((x) => BREED.drawEyes(x, [...all.values()].find((o) => o.id === c.eyesOf)))))'), [0, 0, 0, 0]);
 });
 
 test('everybody can be drawn in all 16 colours and with everybody else\'s eyes', { skip }, async () => {

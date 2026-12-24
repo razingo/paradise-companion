@@ -156,7 +156,6 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .pair { display: flex; width: 62px; }
 .pair img { width: 38px; }
 .pair img + img { margin-left: -14px; }
-.what { flex: 1 1 110px; min-width: 0; line-height: 1.25; }
 .events small { display: block; color: var(--quiet); font-size: 12px; }
 .events b, .nextup .when, .clock b { font-family: "Cubic 11", system-ui, sans-serif; font-weight: 600; }
 .clock { display: flex; gap: 8px; }
@@ -423,9 +422,11 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .trio .pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; }
 .trio .event { width: 40px; height: 40px; }
 .trio .plus { width: 40px; }
-.trio .pic small { align-self: end; margin-left: 14px; }
+.trio .pic small { align-self: end; margin-left: 11px; }
 .small-one { flex: none; width: 40px; margin: 0 -9px; }
 .small-one .face { width: 40px; height: 40px; }
+.trio .small-one:first-child { margin-left: 0; }
+.trio .small-one:last-child { margin-right: 0; }
 .some-cell { position: relative; flex: none; width: 48px; height: 48px; }
 .some-cell > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .some-cell .some-eyes { top: 10%; background: url(images/some-eyes.webp) 0 0 / 1200% 100% no-repeat; }
@@ -463,22 +464,21 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 #sim-cells { display: grid; gap: 10px; align-content: start; }
 .cell-row h3 { margin: 0 0 4px; }
 .cell-row > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.cell-button { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 64px; padding: 4px 2px; background: var(--card); color: inherit; font: 12px/1.15 "Cubic 11", system-ui, sans-serif; border: 2px solid var(--edge); border-radius: 14px; cursor: pointer; }
+.cell-button { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 64px; padding: 4px 2px; background: var(--card); color: inherit; font: 12px/1.15 "Cubic 11", system-ui, sans-serif; border: 2px solid var(--edge); border-radius: 14px; cursor: pointer; touch-action: manipulation; }
 .cell-button .cell-sprite { width: 32px; }
-.cell-button:disabled { opacity: .45; }
+.cell-button[aria-disabled="true"], .sim-last .button[aria-disabled="true"] { opacity: .45; cursor: default; }
 .many { position: absolute; right: 3px; top: 3px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--bar-strong); color: #fff; font: 12px/18px "Cubic 11", system-ui, sans-serif; text-align: center; }
 .many:empty { display: none; }
 .sim-turn { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 10px; background: var(--card); color: inherit; font: inherit; text-align: left; border: 2px solid var(--edge); border-radius: 14px; }
 .sim-turn i { flex: none; width: 30px; height: 30px; color: transparent; border: 3px solid var(--strong); border-radius: 9px; }
 .sim-turn[aria-pressed="true"] i { background: var(--strong); color: #fff; }
 .sim-turn svg { display: block; }
-/* Special Food has a line of its own while the switch is there too. */
 .sim-last { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
 .sim-last > :not(.button) { flex: 1 1 0; min-width: 0; margin: 0; }
-.sim-last > .sim-pick:not(:nth-last-child(2)) { flex-basis: 100%; }
+.sim-last > .sim-pick { flex-basis: 100%; }
 .sim-last .button { flex: none; margin: 0; }
 .stage-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.stage-box { display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 124px; padding: 6px 1px; background: var(--card); border: 2px solid var(--edge); border-radius: 14px; font-size: 12px; line-height: 1.2; text-align: center; }
+.stage-box { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 2px; min-height: 124px; padding: 6px 1px; background: var(--card); border: 2px solid var(--edge); border-radius: 14px; font-size: 12px; line-height: 1.2; text-align: center; }
 .stage-box .face { width: 100%; max-width: 84px; height: auto; aspect-ratio: 1; }
 .stage-box small { color: var(--quiet); font-size: 12px; }
 .stage-box b { max-width: 100%; font-weight: 400; overflow-wrap: break-word; }
@@ -526,7 +526,7 @@ button.tile { border: 0; font: 12px "Cubic 11", system-ui, sans-serif; }
 @media (max-width: 699px) and (min-height: 500px) {
   .row-stays { scroll-padding-bottom: 160px; }
   .row-stays #sim-stages { position: sticky; bottom: 0; z-index: 1; margin: 0 -8px; padding: 6px 8px 8px; background: var(--floor); border-top: 2px solid var(--shell); border-radius: 16px 16px 0 0; }
-  .row-stays #bottom { bottom: 150px; }
+  .row-stays #bottom { bottom: 170px; }
 }
 
 /* The page Plan: five places side by side, the first one with Raised below it, and the steps for it. */
@@ -911,6 +911,7 @@ img.face.coming { background: radial-gradient(circle, var(--edge) 48%, transpare
 /* Where the parts have just come side by side, long words need the last bit of room. */
 @media (min-width: 700px) and (max-width: 739px) { .top { gap: 4px; } .top .jumps { gap: 4px; } .top .jumps .button { padding: 4px 8px; } }
 @media (min-width: 1100px) and (max-width: 1139px) { .steps { gap: 8px; } .who { gap: 2px; } }
-@media (max-width: 359px) { .places .button { padding: 4px 2px; font-size: 12px; } .field .some { white-space: normal; text-align: center; line-height: 1.2; } }
+@media (max-width: 359px) { .sim-last .sim-pick { gap: 4px; } .places .button { padding: 4px 2px; font-size: 12px; } .field .some { white-space: normal; text-align: center; line-height: 1.2; } }
+@media (max-width: 389px) { .small-one { width: 30px; margin: 0 -8px; } .small-one .face { width: 30px; height: 30px; } }
 @media (max-width: 389px) { .jumps .tab + .tab { margin-left: -3px; } }
 @media (max-width: 389px) { .early { padding: 10px 4px; gap: 4px; } .early .name { padding: 2px; } .takes { margin: 0 2px; padding: 4px 1px; } }

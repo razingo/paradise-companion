@@ -340,7 +340,30 @@ test('the button on the welcome page shows the first three of the queue and how 
     await openWith('', { queue: FIVE, own: ['pink-land'] });
     assert.deepEqual([await s.said('#queued'), await run('document.querySelectorAll("#queued .small-one:not(.asleep)").length')], ['+2 Plan', 3]);
     await waitFor('document.querySelectorAll("#queued .small-one.asleep").length === 3');
+    // However many there are, they stand in the middle.
+    for (const queue of ['pink-land/meowtchi', THREE, FIVE]) {
+      await run(`editQueue(() => ${JSON.stringify(queue.split(' '))})`);
+      const off = await run('(() => { const o = document.querySelector("#queued").getBoundingClientRect(); const all = [...document.querySelectorAll("#queued .small-one, #queued small")].map((e) => e.getBoundingClientRect()); return Math.abs((Math.min(...all.map((r) => r.left)) + Math.max(...all.map((r) => r.right))) / 2 - (o.left + o.right) / 2); })()');
+      assert.ok(off <= 1, `${queue}: ${off}`);
+    }
+    // With five in the queue nothing sticks out of the button.
+    for (const width of [320, 360, 390]) {
+      await s.browser.size(width, 800);
+      assert.deepEqual(await run('(() => { const o = document.querySelector("#queued").getBoundingClientRect(); return [...document.querySelectorAll("#queued .small-one, #queued small")].map((e) => e.getBoundingClientRect()).filter((r) => r.left < o.left || r.right > o.right).length; })()'), 0, String(width));
+    }
   } finally { await end(); }
+});
+
+test('with the pictures switched off the Tamas on the button of the welcome page are awake by day', async () => {
+  const off = await s.browser.onEveryPage("Object.defineProperty(window, 'TAMA', { configurable: true, set(v) { v.drawn = true; Object.defineProperty(window, 'TAMA', { value: v, writable: true, configurable: true }); } });");
+  try {
+    const faces = {};
+    for (const moment of ['2026-12-20T12:00', '2026-12-20T22:00']) {
+      const end = await s.browser.clock(moment);
+      try { await openWith('', { queue: THREE, own: ['pink-land'] }); faces[moment.slice(11, 13)] = await run('document.querySelector("#queued svg.face").innerHTML === new DOMParser().parseFromString(standIn("Meowtchi", false), "text/html").querySelector("svg").innerHTML'); } finally { await end(); }
+    }
+    assert.deepEqual(faces, { 12: true, 22: false });
+  } finally { await off(); }
 });
 
 test('a drag that the phone takes away changes nothing, and what another tab does meanwhile shows afterwards', async () => {

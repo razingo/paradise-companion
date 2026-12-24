@@ -113,9 +113,8 @@ test('what lies ready follows the page: filtered, without the hint, and turned a
   assert.ok(await until(ends), JSON.stringify(await below()));
   await s.browser.size(412, 915);
   // Once it is long again, what comes fills the screen.
-  const short = await run('document.querySelector(".panel.beside").offsetHeight');
   await run('document.querySelector("[data-sift=all]").click()');
-  assert.ok(await until(`document.querySelector(".panel.beside").offsetHeight > ${short} && document.querySelector(".panel.beside").getBoundingClientRect().bottom >= innerHeight`), String(short));
+  assert.ok(await until('document.querySelector(".panel.beside").offsetHeight >= innerHeight && document.querySelector(".panel.beside").scrollHeight > innerHeight'), JSON.stringify(await run('[document.querySelector(".panel.beside").offsetHeight, innerHeight]')));
   // In the chart the hint goes with the first mark, and the next page starts as high as this one.
   await s.browser.open(`${page}#pink-land/chart/water-field`);
   assert.ok(await lies(2));

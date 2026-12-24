@@ -14,6 +14,8 @@ import { headerRules } from './headers.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
 const PAGE = ['_headers', 'app.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg', 'index.html'];
+// The places of eyes and mouths in breeding.js and the names of the colours have a licence, which goes along.
+const LICENCE = 'sprites-license.txt';
 // These stand in index.html on the website.
 const INSIDE = ['app.js', 'breed.js', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'grow.js', 'lab.js', 'plan.js', 'privacy.js', 'save.js', 'settings.js', 'sim.js', 'sky.js', 'steps.js', 'style.css'];
 const FONTS = ['cubic-11-license.txt', 'cubic-11.woff2', 'press-start-2p-license.txt', 'start-cut.woff2'];
@@ -99,7 +101,7 @@ test('the website holds the app and its pictures, and nothing else', { skip: pic
     writeFileSync(join(copy, 'site/old.txt'), 'left from an earlier build');
     const done = build(copy);
     assert.equal(done.status, 0, done.stderr);
-    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, ...BEFORE, 'fonts', 'images'].sort());
+    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, ...BEFORE, LICENCE, 'fonts', 'images'].sort());
     assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), [...FONTS, ...FONTS_BEFORE].sort());
     const names = readdirSync(join(copy, 'site/images'));
     // Everybody awake, everybody who can stand on the picture of a field in three ways of sleep, the steps of the kids, the places at
@@ -192,7 +194,7 @@ test('the website can be made with drawings only', async () => {
   try {
     const done = build(copy, '--drawn');
     assert.equal(done.status, 0, done.stderr);
-    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, ...BEFORE, 'fonts'].sort());
+    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, ...BEFORE, LICENCE, 'fonts'].sort());
     assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), [...FONTS, ...FONTS_BEFORE].sort());
     site = await serve(join(copy, 'site'));
     const seen = await lookAround(site);

@@ -26,6 +26,8 @@ const BREED = (() => {
     });
   }
   const keyOf = (c) => c.picture?.replace(/-front\.webp$/, '');
+  // Somebody new on the wiki has no sprites yet.
+  const knows = (c) => Boolean(pack?.all[keyOf(c)]);
   // Every dot becomes three by three, so that the picture stays sharp when it moves.
   function big(canvas, image, wide, high) {
     const small = Object.assign(document.createElement('canvas'), { width: SIZE, height: SIZE });
@@ -40,7 +42,7 @@ const BREED = (() => {
     const [at, mouth] = b.p;
     const image = new ImageData(SIZE, SIZE);
     lay(image, b.b, 0, 0, pack.pal[colour]);
-    if (at) lay(image, pack.all[keyOf(eyes)].e[at[0]], at[1], at[2], pack.pal[colour]);
+    if (at) lay(image, (pack.all[keyOf(eyes)] ?? b).e[at[0]], at[1], at[2], pack.pal[colour]);
     if (mouth) lay(image, b.m, mouth[0], mouth[1], pack.pal[colour]);
     const [pen, small] = big(canvas, image, SIZE, SIZE);
     pen.drawImage(small, 0, 0, SIZE * 3, SIZE * 3);
@@ -48,7 +50,7 @@ const BREED = (() => {
   // Only the eyes, for the middle of the Tama Cell screen.
   function drawEyes(canvas, eyes) {
     const image = new ImageData(SIZE, SIZE);
-    lay(image, pack.all[keyOf(eyes)].e[0], 0, 0, []);
+    if (knows(eyes)) lay(image, pack.all[keyOf(eyes)].e[0], 0, 0, []);
     const [pen, small] = big(canvas, image, 48, 48);
     pen.drawImage(small, 8, 0, 48, 48, 0, 0, 48 * 3, 48 * 3);
   }
@@ -81,5 +83,7 @@ const BREED = (() => {
     const colours = [...new Set([a.colour, b.colour])];
     return eyes.flatMap((e) => colours.map((c) => ({ eyes: e, colour: c })));
   }
-  return { load, draw, drawEyes, kinds, colourOf, colours: () => [...new Set([...TAMA.versions.flatMap(adultsOf), ...LAB.newcomers].map(colourOf).filter(Boolean))].sort(), shade: (name) => (pack ? `#${pack.pal[name][2]}` : ''), ready: () => Boolean(pack), failed: () => broken && !pack };
+  const colours = () => [...new Set([...TAMA.versions.flatMap(adultsOf), ...LAB.newcomers].map(colourOf).filter(Boolean))].sort();
+  const shade = (name) => `#${pack.pal[name][2]}`;
+  return { load, knows, draw, drawEyes, kinds, colourOf, colours, shade, ready: () => Boolean(pack), failed: () => broken && !pack };
 })();

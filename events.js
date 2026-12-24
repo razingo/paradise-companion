@@ -65,10 +65,10 @@ const eventTag = ({ only, not }) => (only || not ? ` <span class="tag later">${o
 const eventRow = (e, when = '') => `<li>${eventSign(e)}<div><b>${safe(e.name)}</b>${eventTag(e)}${when && `<small>${when}</small>`}<p>${safe(e.text)}</p></div></li>`;
 
 // A countdown. runClocks() fills it.
-const clock = (start, parts) => `<div class="clock" data-to="${start.getTime()}" data-parts="${parts}"></div>`;
+const clock = (start) => `<div class="clock" data-to="${start.getTime()}"></div>`;
 function fillClock(box) {
   let left = Math.max(0, Math.floor((box.dataset.to - Date.now()) / 1000));
-  const parts = [['day', 86400], ['h', 3600], ['min', 60], ['s', 1]].slice(0, box.dataset.parts);
+  const parts = [['day', 86400], ['h', 3600], ['min', 60], ['s', 1]];
   if (!box.children.length) box.innerHTML = parts.map(() => '<span><b></b> <i></i></span>').join(' ');
   // Only the words change. A number that goes away under a press of the mouse would take the click with it.
   parts.forEach(([word, seconds], i) => {
@@ -105,7 +105,7 @@ function soon() {
   const until = ({ event }) => (event.until ? `until ${event.until} ${MONTHS[event.month - 1]}` : `today${event.to ? ` until ${hourName(event.to)}` : ''}`);
   const on = onNow(now, myEvents());
   const rows = next.events.map((e) => `<div class="one">${eventSign(e)}<div><h2>${safe(e.name)}</h2>${eventTag(e)}<p>${safe(e.text)}</p></div></div>`).join('');
-  return `<section class="nextup"><small>${headOf(next)}</small><p class="when">${startName(next, now)}</p>${clock(next.start, 4)}${rows}</section>
+  return `<section class="nextup"><small>${headOf(next)}</small><p class="when">${startName(next, now)}</p>${clock(next.start)}${rows}</section>
     ${on.length ? `<section class="onnow"><h2>On now</h2><ul class="events">${on.map((r) => eventRow(r.event, until(r))).join('')}</ul></section>` : ''}`;
 }
 

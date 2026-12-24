@@ -225,7 +225,8 @@ test('the list of sprites has the cells in the order of the app, and the colour 
   for (const a of adults) assert.equal(a.colour, characters[a.id].colour, a.name);
   // Two with the same eyes have children with one kind of eyes.
   assert.equal(adults.find((a) => a.id === 'tropical-meowtchi').eyesOf, 'meowtchi');
-  assert.equal(new Set(adults.filter((a) => a.eyesOf).map((a) => a.id)).size, 6);
+  // These four pairs have the same eyes in every pose of the toy. Others only look alike while they stand.
+  assert.deepEqual([...new Set(adults.filter((a) => a.eyesOf).map((a) => `${a.id} ${a.eyesOf}`))].sort(), ['forest-horhotchi horhotchi', 'icy-irukatchi irukatchi', 'tropical-mametchi mametchi', 'tropical-meowtchi meowtchi']);
   assert.equal(new Set(someEyes).size, 12);
   assert.ok(someEyes.every((id) => characters[id]));
 });

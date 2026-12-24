@@ -76,6 +76,8 @@ if (drawings) {
 change(/<script src="([^"]+)"><\/script>/g, (_, file) => part('script', file));
 for (const tag of ['script', 'style']) change(`${tag}-src 'self'`, () => `${tag}-src ${hashes[tag].join(' ')}`);
 writeFileSync(new URL('index.html', site), start);
+// The places of eyes and mouths and the names of the colours have a licence, which goes along.
+copyFileSync(new URL('source/sprites-license.txt', root), new URL('sprites-license.txt', site));
 // The letters, each with its licence.
 cpSync(new URL('fonts/', root), new URL('fonts/', site), { recursive: true });
 if (existsSync(before)) {
