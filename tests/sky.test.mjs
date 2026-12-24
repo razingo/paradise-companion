@@ -1,6 +1,7 @@
 // The sky over the fields by the clock of the device, and the sleep at night.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { openBrowser } from './browser.mjs';
 import { openSky, page, pictures, SKY, SCENES } from './sky.mjs';
 
@@ -146,6 +147,39 @@ test('asleep nobody bobs, and with less motion the sign of sleep stands still an
       assert.equal(r, 3);
     });
   } finally { await browser.stillness(false); }
+});
+
+test('no picture of the sign of sleep reaches into the next one, also not when it is drawn small', { skip: pictures }, async () => {
+  // The app itself takes no picture from inside a page, so this looks at it on an empty one.
+  await browser.open('data:text/html,');
+  const strip = readFileSync(new URL('../images/zzz.webp', import.meta.url)).toString('base64');
+  const edges = await browser.run(`(async () => {
+    const i = new Image(); i.src = 'data:image/webp;base64,${strip}'; await i.decode();
+    const [w, h] = [i.naturalWidth / 4, i.naturalHeight];
+    const x = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
+    return [0, 1, 2, 3].map((n) => {
+      x.clearRect(0, 0, w, h); x.drawImage(i, -n * w, 0);
+      // How far the drawing stays away from the four edges, three points being one dot of the toy.
+      const there = []; const { data } = x.getImageData(0, 0, w, h);
+      for (let k = 0; k < w * h; k += 1) if (data[k * 4 + 3]) there.push([k % w, Math.floor(k / w)]);
+      const [xs, ys] = [there.map((t) => t[0]), there.map((t) => t[1])];
+      return Math.min(Math.min(...xs), Math.min(...ys), w - 1 - Math.max(...xs), h - 1 - Math.max(...ys));
+    });
+  })()`);
+  assert.ok(edges.length === 4 && edges.every((e) => e >= 3), edges.join());
+});
+
+test('the sign of sleep stands to the right of the middle, as large as before, also when it is drawn', async () => {
+  for (const drawn of [false, true]) {
+    await when('2026-12-20T21:00', '#field/land-field', async () => {
+      if (drawn) await browser.run('document.querySelector(".field .zzz").innerHTML = sign(ZZZ)');
+      const r = await browser.run(`(() => {
+        const [all, box, own] = ['.field .resident', '.field .zzz', '.field .zzz > *'].map((q) => document.querySelector(q).getBoundingClientRect());
+        return [box.left + box.width / 2 > all.left + all.width / 2, box.right < all.right + all.width * 0.05, Math.round(own.width / all.width * 100)];
+      })()`);
+      assert.deepEqual(r, [true, true, drawn || pictures ? 34 : 170]);
+    });
+  }
 });
 
 test('the header of a phone has one sleeper beside its words, and nothing gets wider at night', async () => {

@@ -89,8 +89,9 @@ for (const [name, [source, first]] of Object.entries(scenes)) {
 }
 for (const [name, from] of Object.entries(signs)) {
   const { width, height, frames } = records.get(from.join(' '));
-  const layers = await Promise.all(Array.from({ length: frames }, async (_, i) => layer(from, i, i * width)));
-  save('signs', name, await browser.run(`file(outline(draw(${width * frames}, ${height}, ${JSON.stringify(layers)})))`));
+  // Each of its pictures gets two dots of room on every side: one for the rim, and one so that nothing of the next one shows.
+  const layers = await Promise.all(Array.from({ length: frames }, async (_, i) => layer(from, i, i * (width + 4) + 2, 2)));
+  save('signs', name, await browser.run(`file(outline(draw(${(width + 4) * frames}, ${height + 4}, ${JSON.stringify(layers)})))`));
 }
 for (const [name, [from, frame]] of Object.entries(buttons)) {
   const { width, height } = records.get(from.join(' '));

@@ -392,6 +392,20 @@ test('on Plan everybody sleeps from 19 to 6, with a picture of their own, and li
   } finally { await day(); }
 });
 
+test('at night the tick of a raised one lies over its sign of sleep', async () => {
+  const end = await s.browser.clock('2026-12-20T21:00:00');
+  try {
+    await s.browser.size(390, 844);
+    await openWith('plan', { queue: THREE, own: ['pink-land'], marks: ['raised/pink-land/meowtchi'] });
+    const r = await run(`(() => {
+      const [box, tick] = ['.zzz', '.had'].map((q) => document.querySelector('.seat .was ' + q).getBoundingClientRect());
+      const [x, y] = [tick.left + tick.width / 2, tick.top + tick.height / 2];
+      return [box.left < x && x < box.right && box.top < y && y < box.bottom, Boolean(document.elementFromPoint(x, y).closest('.had'))];
+    })()`);
+    assert.deepEqual(r, [true, true]);
+  } finally { await end(); }
+});
+
 test('two tabs do not take each other\'s changes to the queue away', async () => {
   await openWith('', { queue: 'pink-land/meowtchi', own: ['pink-land'] });
   const other = await s.otherTab(page);

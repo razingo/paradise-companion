@@ -106,7 +106,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .behind .scene { width: 100%; height: 100%; object-position: 50% 46%; }
 .crowd .resident { width: 84px; height: 84px; filter: drop-shadow(0 4px 3px #0004); }
 .crowd { position: absolute; right: 70px; bottom: 6px; display: flex; gap: 6px; }
-.crowd .zzz { left: -10%; top: -4%; }
+.crowd .zzz { top: 4%; }
 /* The question which part comes first. In a wide window both parts stand side by side, and nobody is asked. */
 .ask { display: none; position: relative; margin-top: 14px; padding: 14px; background: var(--card); border: 2px dashed var(--strong); border-radius: 22px; }
 .ask h2 { padding-right: 40px; font-size: 16px; }
@@ -358,10 +358,11 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .resident { display: block; position: relative; }
 .resident .face { width: 100%; height: 100%; object-position: 50% 100%; }
 .asleep .face { animation: none; }
-.zzz { position: absolute; left: 0; top: 12%; width: 34%; aspect-ratio: 1; overflow: hidden; }
+/* Its strip has room around each of its four pictures, which the margin takes back. */
+.zzz { position: absolute; left: 66%; top: 12%; width: 42.5%; margin: -4.25% 0 0 -4.25%; aspect-ratio: 1; overflow: hidden; }
 /* Where nothing may move, the last of its four pictures stays. */
 .zzz img { display: block; width: 400%; max-width: none; height: 100%; transform: translateX(-75%); animation: zzz 3.2s steps(4) infinite; }
-.zzz .sign { width: 100%; height: 100%; }
+.zzz .sign { width: 80%; height: 80%; margin: 10%; }
 /* The browser notes its place on the page by something that holds still. */
 .face, .star { overflow-anchor: none; }
 .face { width: 72px; height: 72px; flex: none; object-fit: contain; animation: bob 1.8s ease-in-out infinite; }
@@ -434,8 +435,8 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .seat .pic { align-self: center; width: 80%; max-width: 64px; margin-bottom: 4px; }
 .seat .resident { width: 100%; aspect-ratio: 1; }
 .seat .next { display: none; }
-/* Between the heart and the tick. */
-.seat .zzz { left: 33%; top: -8%; }
+/* The tick of a raised one lies over it. */
+.seat .zzz { top: 0; }
 .seat .dots, .free button { display: grid; place-items: center; width: 100%; min-height: 44px; padding: 0; background: none; color: inherit; border: 0; border-radius: 12px; cursor: pointer; }
 .seat .dots { touch-action: pan-y pinch-zoom; -webkit-touch-callout: none; cursor: grab; }
 .dots .sign { width: 22px; height: 22px; }
