@@ -44,6 +44,11 @@ async function openWith(address, { queue, own = [], marks = [], more = {} } = {}
 const queued = async () => (await s.values()).queue;
 const window = () => run('document.querySelector("dialog[open]") ? document.querySelector("dialog").innerText.replace(/\\s+/g, " ").trim() : ""');
 const seats = () => run('[...document.querySelectorAll(".seats .seat:not(.leaving)")].map((e) => e.dataset.pair ?? "+")');
+// A tap on Raised that is not the quick second one.
+const raiseLater = async () => {
+  await run('new Promise((r) => setTimeout(r, 550))');
+  await s.press('[data-plan="raised"]');
+};
 const told = () => s.said('.undo-line p');
 const used = () => run('document.activeElement.dataset.plan ?? document.activeElement.getAttribute("aria-label") ?? document.activeElement.tagName');
 const numberAt = (selector) => run(`(() => { const e = document.querySelector(${JSON.stringify(selector)}).querySelector('.next'); return e.hidden ? '' : e.getAttribute('aria-label'); })()`);
@@ -245,13 +250,13 @@ test('the line with Undo goes with the next thing somebody does there, and when 
   assert.equal(await run('document.querySelector("[data-plan=undo]").offsetHeight > 0'), true);
   await run('document.querySelector(".dots").click()');
   assert.equal(await told(), '');
-  await s.press('[data-plan="raised"]');
+  await raiseLater();
   await s.go('pink-land');
   await s.go('plan');
   assert.equal(await told(), '');
   // Another tab has filled the place meanwhile: nobody is pushed out.
   await run('editQueue(() => ["pink-land/meowtchi", "pink-land/gumax", "pink-land/ratchi", "pink-land/pochitchi", "blue-water/meowtchi"])');
-  await s.press('[data-plan="raised"]');
+  await raiseLater();
   await run('editQueue((all) => [...all, "blue-water/pochitchi"])');
   await s.press('[data-plan="undo"]');
   assert.match(await window(), /^Your queue is full .* then add Meowtchi\./);
@@ -426,7 +431,7 @@ test('the line with Undo also goes when the save is deleted, imported or taken b
   await take();
   assert.equal(await told(), '');
   await s.press('dialog [data-keep="close"]');
-  await s.press('[data-plan="raised"]');
+  await raiseLater();
   assert.equal(await told(), 'Ratchi is raised on Pink Land.');
   await run('undoImport(); queue');
   await settled();
@@ -451,11 +456,12 @@ test('what a newer version has put into the queue is not shown and not lost', as
   await take();
   assert.equal(await queued(), 'pink-land/meowtchi red-moon/oldtchi');
   await s.press('dialog [data-keep="close"]');
-  // A file with only such ones says nothing about the own queue, but an app without a queue keeps them for later.
+  // A file with only such ones leaves the own queue, and says so. An app without a queue keeps them for later.
   const only = () => s.file(saveOf({ 'raised/pink-land/ratchi': entry(true, 9), 'raised/pink-land/meowtchi': entry(true, 9), 'device/pink-land': entry(true, 9), queue: entry(NEW, 9) }));
   await s.bring(only());
-  assert.match(await window(), /There is nothing to import/);
+  assert.equal(await window(), 'The queue in the save file is for a newer version of the app, so your queue stays as it is. There is nothing else to import. Close');
   await s.press('dialog [data-keep="close"]');
+  assert.equal(await queued(), 'pink-land/meowtchi red-moon/oldtchi');
   await openWith('plan', { own: ['pink-land'], marks: ['raised/pink-land/ratchi', 'raised/pink-land/meowtchi'] });
   await s.bring(only());
   assert.match(await window(), /The save file also has 1 thing for a newer version of the app\. It is kept for later\./);
@@ -466,6 +472,97 @@ test('what a newer version has put into the queue is not shown and not lost', as
   await openWith('plan', { queue: `new-moon/x red-moon/${'n'.repeat(150)} pink-land/meowtchi` });
   await run('editQueue((all) => [...all, "white-glacier/tropical-potsunentchi", "orange-tropics/tropical-potsunentchi"])');
   assert.deepEqual([(await seats()).slice(0, 3), (await queued()).length <= 200], [['pink-land/meowtchi', 'white-glacier/tropical-potsunentchi', 'orange-tropics/tropical-potsunentchi'], true]);
+});
+
+test('nobody is lost who stands behind the fifth place, and the next one moves up', async () => {
+  const six = `${FIVE} pink-land/chodracotchi`;
+  await openWith('plan', { queue: six, own: ['pink-land'] });
+  assert.deepEqual(await seats(), FIVE.split(' '));
+  const [first, second, ...rest] = FIVE.split(' ');
+  await run('document.querySelector(".seat:nth-child(1) .dots").click()');
+  await s.press('[data-plan="later"]');
+  assert.equal(await queued(), [second, first, ...rest, 'pink-land/chodracotchi'].join(' '));
+  await s.press('[data-plan="raised"]');
+  assert.deepEqual(await seats(), [first, ...rest, 'pink-land/chodracotchi']);
+  await s.press('[data-plan="undo"]');
+  assert.deepEqual([await queued(), await window()], [[second, first, ...rest, 'pink-land/chodracotchi'].join(' '), '']);
+  await run('setMarks([["raised/pink-land/chodracotchi", true]])');
+  assert.equal(await queued(), [second, first, ...rest].join(' '));
+});
+
+test('an import names what is for a newer version in a queue, on both sides', async () => {
+  const table = () => run('[...document.querySelectorAll("dialog .pickbox.listed")].map((b) => b.innerText.trim())');
+  await openWith('plan', { queue: 'pink-land/meowtchi', own: ['pink-land'] });
+  const own = { 'device/pink-land': entry(true, 9) };
+  await s.bring(s.file(saveOf({ ...own, queue: entry('red-moon/newtchi pink-land/meowtchi', 9) })));
+  assert.deepEqual(await table(), ['Meowtchi on Pink Land', 'Meowtchi on Pink Land, 1 for a newer version of the app']);
+  await take();
+  assert.equal(await queued(), 'pink-land/meowtchi red-moon/newtchi');
+  await s.press('dialog [data-keep="close"]');
+  await openWith('plan', { queue: 'red-moon/newtchi red-moon/oldtchi', own: ['pink-land'] });
+  await s.bring(s.file(saveOf({ ...own, queue: entry('pink-land/ratchi', 9) })));
+  assert.deepEqual(await table(), ['2 for a newer version of the app', 'Ratchi on Pink Land']);
+  await s.press('[data-keep="ask-app"]');
+  await s.press('[data-keep="yes"]');
+  assert.equal(await queued(), 'red-moon/newtchi red-moon/oldtchi');
+  // The same ones on both sides are no difference.
+  await openWith('plan', { queue: 'red-moon/newtchi', own: ['pink-land'] });
+  await s.bring(s.file(saveOf({ ...own, queue: entry('red-moon/newtchi', 9) })));
+  assert.match(await window(), /^The app and the save file are the same/);
+  await s.press('dialog [data-keep="close"]');
+  // Next to another difference the table says it too.
+  await s.bring(s.file(saveOf({ ...own, 'favourite/meowtchi': entry(true, 9), queue: entry('red-moon/oldtchi', 9) })));
+  assert.match(await window(), /The queue in the save file is for a newer version of the app, so your queue stays as it is\./);
+  await take();
+  assert.equal(await queued(), 'red-moon/newtchi');
+});
+
+test('a raised Tama can be seen well while its buttons are open', async () => {
+  await openWith('plan', { queue: THREE, own: ['pink-land'], marks: ['raised/pink-land/meowtchi', 'raised/jade-forest/kuchipatchi'] });
+  await run('document.querySelector(".seat:nth-child(2) .dots").click()');
+  for (const look of ['light', 'dark']) {
+    await run(`setLook('${look}'); queue`);
+    assert.deepEqual(await run('[1, 2].map((n) => { const { opacity, filter } = getComputedStyle(document.querySelector(`.seat:nth-child(${n}) .face`)); return [opacity, filter.includes("grayscale")]; })'), [['0.45', true], ['1', false]], look);
+  }
+});
+
+test('a quick second tap on Raised does nothing, and a later one marks the next', async () => {
+  await openWith('plan', { queue: THREE, own: ['pink-land'] });
+  await run('document.querySelector(".first-raised").click()');
+  await run('new Promise((r) => setTimeout(r, 120))');
+  await run('document.querySelector(".first-raised").click()');
+  await settled();
+  const [first, ...rest] = THREE.split(' ');
+  assert.deepEqual([await told(), await queued(), (await s.values())[`raised/${rest[0]}`]], ['Meowtchi is raised on Pink Land.', rest.join(' '), undefined]);
+  await raiseLater();
+  assert.equal(await queued(), rest[1]);
+  assert.equal((await s.values())[`raised/${first}`], true);
+});
+
+test('the line with Undo also goes when another tab deletes, imports or takes back', async () => {
+  const file = JSON.stringify(saveOf({ 'raised/pink-land/meowtchi': entry(true, 9), 'device/pink-land': entry(true, 9), queue: entry('pink-land/gumax', 9) }));
+  const bring = `offer(new File([${JSON.stringify(file)}], 'a.json')).then(() => { tickAll('file'); importNow(); return new Promise((r) => setTimeout(r, 200)); })`;
+  const tab = await s.otherTab(page);
+  // A page behind another one is slow.
+  await s.browser.send('Page.bringToFront');
+  const other = async (work) => {
+    await tab.run(work);
+    await run('new Promise((r) => setTimeout(r, 300))');
+  };
+  try {
+    for (const work of ['deleteSave(); queue', 'removeAll(); queue', bring, `${bring}.then(() => { undoImport(); return queue; })`]) {
+      await openWith('plan', { queue: THREE, own: ['pink-land'] });
+      await tab.run('readAgain()');
+      await s.press('[data-plan="raised"]');
+      await other('setDevice("jade-forest", true)');
+      assert.equal(await told(), 'Meowtchi is raised on Pink Land.', 'another change leaves it');
+      await other(work);
+      assert.equal(await told(), '', work.slice(0, 20));
+    }
+  } finally {
+    await tab.close();
+    await s.browser.send('Page.bringToFront');
+  }
 });
 
 test('leaving the page during a drag ends it, and Plan shows the queue again', async () => {
@@ -520,7 +617,24 @@ test('loading Plan again says nothing wrong before the save is there, and keeps 
   await s.browser.reload();
   await settled();
   assert.equal(await run('scrollY'), 872);
-  assert.equal(await run('(() => { document.documentElement.classList.add("waiting"); const seen = [...document.querySelectorAll(".plan, .plan *")].filter((e) => getComputedStyle(e).visibility === "visible").length; document.documentElement.classList.remove("waiting"); return seen; })()'), 0);
+  assert.equal(await run('(() => { document.documentElement.classList.add("unsure"); const seen = [...document.querySelectorAll(".plan, .plan *")].filter((e) => getComputedStyle(e).visibility === "visible").length; document.documentElement.classList.remove("unsure"); return seen; })()'), 0);
+});
+
+test('Plan says nothing about the queue until a slow browser has given out the save', async () => {
+  const off = await s.browser.onEveryPage(`(() => {
+    const { get, set } = Object.getOwnPropertyDescriptor(IDBRequest.prototype, 'onsuccess');
+    Object.defineProperty(IDBOpenDBRequest.prototype, 'onsuccess', { get, set(f) { set.call(this, (e) => setTimeout(() => f.call(this, e), 1200)); } });
+    window.seen = [];
+    setInterval(() => {
+      const plan = document.querySelector('.plan');
+      if (plan && getComputedStyle(plan).visibility === 'visible') seen.push(document.getElementById('plan-hint').textContent.slice(0, 13));
+    }, 20);
+  })()`);
+  try {
+    await openWith('plan', { queue: THREE, own: ['pink-land'] });
+    await waitFor('seen.length > 5');
+    assert.deepEqual(await run('[...new Set(seen)]'), ['The Tamas you']);
+  } finally { await off(); }
 });
 
 test('the line after Undo names the place that somebody really has, also when another tab has changed the queue', async () => {
@@ -713,7 +827,7 @@ test('the page Plan and all its windows fit from 320 wide up, can be read in bot
   await s.press('dialog [data-keep="ask-app"]');
   await s.press('dialog [data-keep="yes"]');
   const LIGHT = (rgb) => { const [r, g, b] = rgb.match(/[\d.]+/g).map((n) => { const c = n / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-  await openWith('plan', { queue: THREE, own: ['pink-land'] });
+  await openWith('plan', { queue: THREE, own: ['pink-land'], marks: THREE.split(' ').map((pair) => `raised/${pair}`) });
   await run('document.querySelector(".seat:nth-child(2) .dots").click()');
   for (const look of ['light', 'dark']) {
     await run(`setLook('${look}')`);

@@ -142,12 +142,14 @@ const PLAN = (() => {
     document.getElementById('how').innerHTML = how;
   }
 
+  // Whether Undo finds room for a pair. Whoever waited behind the fifth place goes back there.
+  const fits = (all, pair, most) => all.includes(pair) || all.length < most;
   // Marks from the menu or from Raised. When they take somebody out of the queue, one tap brings everything back.
   function mark(marks, pair) {
     const at = myQueue().indexOf(pair);
     forget();
     if (at >= 0 && marks.some(([name, on]) => on && name === `raised/${pair}`)) {
-      last = { pair, at, before: marks.map(([name]) => [name, valueOf(name) === true]) };
+      last = { pair, at, places: Math.max(PLACES, pairsIn(valueOf(QUEUE)).length), before: marks.map(([name]) => [name, valueOf(name) === true]) };
       said.words = `${words(pair).replace(' on ', ' is raised on ')}.`;
     }
     return setMarks(marks);
@@ -162,9 +164,12 @@ const PLAN = (() => {
     const line = said;
     return editQueue((all) => sayPlace(line, pair, all.includes(pair) ? placed(all, pair, at) : all));
   }
+  // The next one moves under the finger at once, so a quick second tap is not meant for it.
+  let tapped = -Infinity;
   function undo() {
-    const { pair, at, before } = last;
-    if (myQueue().length >= PLACES && !myQueue().includes(pair)) {
+    tapped = -Infinity;
+    const { pair, at, before, places: most } = last;
+    if (!fits(pairsIn(valueOf(QUEUE)), pair, most)) {
       sayFull(split(pair)[1]);
       return;
     }
@@ -172,7 +177,7 @@ const PLAN = (() => {
     const line = said;
     changeSurely((s) => {
       for (const [name, on] of before) setEntry(s.entries, name, on);
-      putQueue(s, (all) => sayPlace(line, pair, all.length < PLACES || all.includes(pair) ? placed(all, pair, at) : all, `${words(pair)} is back in first place.`));
+      putQueue(s, (all) => sayPlace(line, pair, fits(all, pair, most) ? placed(all, pair, at) : all, `${words(pair)} is back in first place.`));
     });
   }
   const PRESSED = {
@@ -180,7 +185,9 @@ const PLAN = (() => {
     undo,
     raised: () => {
       const [pair] = myQueue();
-      if (pair) firstSave(() => mark([[`raised/${pair}`, true]], pair));
+      const quick = performance.now() - tapped < 500;
+      tapped = performance.now();
+      if (pair && !quick) firstSave(() => mark([[`raised/${pair}`, true]], pair));
     },
     earlier: () => moveTo(open, myQueue().indexOf(open) - 1),
     later: () => moveTo(open, myQueue().indexOf(open) + 1),

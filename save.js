@@ -41,10 +41,11 @@ const favourite = (id) => `favourite/${id}`;
 const raised = (version, id) => `raised/${version}/${id}`;
 const MARKS = new Set([...CHARACTERS.values()].flatMap(({ id, on }) => [favourite(id), ...on.map((v) => raised(v, id))]));
 // The queue of the page Plan is one text in the order somebody chose, such as "pink-land/meowtchi neon-planets/zatchi". What stands
-// there twice is left out. What only a newer version knows is not shown, and stays at the end of the text.
+// there twice is left out. What only a newer version knows is not shown, and stays at the end of the text. Whoever stands behind the
+// fifth place, as an older version did not see somebody, waits there and moves up.
 const QUEUE = 'queue';
 const PLACES = 5;
-const pairsIn = (text) => [...new Set(String(text || '').split(' '))].filter((pair) => MARKS.has(`raised/${pair}`)).slice(0, PLACES);
+const pairsIn = (text) => [...new Set(String(text || '').split(' '))].filter((pair) => MARKS.has(`raised/${pair}`));
 const strangersIn = (text) => [...new Set(String(text || '').split(' '))].filter((pair) => /^[a-z0-9-]+\/[a-z0-9-]+$/.test(pair) && !MARKS.has(`raised/${pair}`));
 // The text for a queue with the strangers of an earlier text, as far as an entry has room for them.
 const queueText = (pairs, earlier) => strangersIn(earlier).reduce((text, pair) => (text.length + pair.length < 200 ? `${text} ${pair}`.trim() : text), pairs.join(' '));
@@ -102,7 +103,7 @@ const hasDevice = (id) => valueOf(`device/${id}`) === true;
 const myDevices = () => TAMA.versions.map((v) => v.id).filter(hasDevice);
 const isFavourite = (id) => valueOf(favourite(id)) === true;
 const raisedOn = (id, on = CHARACTERS.get(id)?.on ?? []) => on.filter((v) => valueOf(raised(v, id)) === true);
-const myQueue = () => pairsIn(valueOf(QUEUE));
+const myQueue = () => pairsIn(valueOf(QUEUE)).slice(0, PLACES);
 const myBirthday = () => valueOf('birthday') || '';
 // Always later than the change before it, also with a clock that went back.
 function setEntry(entries, name, value) {
@@ -240,13 +241,20 @@ function readAgain() {
   queue = queue.then(read).then(showMine);
   return queue;
 }
-if (others) others.onmessage = readAgain;
+if (others) {
+  others.onmessage = ({ data }) => {
+    if (data === 'replaced') PLAN.forget();
+    readAgain();
+  };
+}
 document.addEventListener('visibilitychange', () => { if (!document.hidden) readAgain(); });
 // What depends on the save is hidden until it has been read, for half a second at most, so that nothing jumps.
 const pageRoot = document.documentElement;
 pageRoot.classList.add('waiting');
 function startSave() {
   const ready = () => pageRoot.classList.remove('waiting');
+  // Plan would say that the queue is empty, so it waits as long as it takes.
+  pageRoot.classList.add('unsure');
   setTimeout(ready, 500);
   readAgain().then(() => {
     if (!touched) {
@@ -256,6 +264,7 @@ function startSave() {
       if (shown === 'plan') scrollTo(0, places.plan ?? 0);
     }
     ready();
+    pageRoot.classList.remove('unsure');
   });
 }
 
@@ -509,7 +518,7 @@ function compare(mine, file) {
   // nobody this version knows is kept for later when the app has none.
   const says = (name) => theirs.has(name) && !(name === QUEUE && onlyStrangers(theirs.get(name)));
   const onlyStrangers = ({ value }) => !pairsIn(value).length && strangersIn(value).length > 0;
-  const valueIn = (name, entry) => (name === QUEUE ? pairsIn(entry?.value).join(' ') : entry?.value);
+  const valueIn = (name, entry) => (name === QUEUE ? queueText(pairsIn(entry?.value), entry?.value) : entry?.value);
   const known = GROUPS.flatMap(([, names]) => names).filter((name) => (!isSetting(name) && name !== QUEUE) || says(name))
     .map((name) => ({ name, app: valueIn(name, thingIn(mine, name)) || (name === VIEW ? FIRST : ''), file: valueIn(name, theirs.get(name)) || '' })).filter((r) => r.app !== r.file);
   const foreign = file.entries.filter(([name, entry]) => {
@@ -517,7 +526,10 @@ function compare(mine, file) {
     if (name === QUEUE) return onlyStrangers(entry) && !own?.value;
     return !isKnown(name) && (!own || (own.value !== entry.value && entry.at > own.at));
   });
-  return { known, foreign };
+  // The queue of the file is only for a newer version and the app has one of its own.
+  const [theirQueue, myOwn] = [theirs.get(QUEUE), thingIn(mine, QUEUE)];
+  const left = Boolean(theirQueue && myOwn?.value) && onlyStrangers(theirQueue) && valueIn(QUEUE, theirQueue) !== valueIn(QUEUE, myOwn);
+  return { known, foreign, left };
 }
 const birthdayName = (value) => `${Number(value.slice(3))} ${MONTHS[Number(value.slice(0, 2)) - 1]}`;
 
@@ -532,11 +544,12 @@ const lineName = (name) => {
   return name.startsWith('device/') ? nameOf(name.slice(7)) : CHARACTERS.get(name.split('/').pop()).name;
 };
 function showOffer() {
-  const { known, foreign } = compare(save, offered);
+  const { known, foreign, left } = compare(save, offered);
+  const stays = left ? 'The queue in the save file is for a newer version of the app, so your queue stays as it is.' : '';
   compared = JSON.stringify([known, foreign]);
   asked = '';
   if (!known.length && !foreign.length) {
-    openWindow(`<p id="window-head">The app and the save file are the same. There is nothing to import.</p>${closing()}`);
+    openWindow(`<p id="window-head">${stays ? `${stays} There is nothing else to import.` : 'The app and the save file are the same. There is nothing to import.'}</p>${closing()}`);
     return;
   }
   // When the table comes again, the lines that are still there keep their side.
@@ -545,7 +558,10 @@ function showOffer() {
     if (name === 'birthday') return value ? birthdayName(value) : 'Not entered';
     if (name === LOOK) return nameOfLook(value);
     if (name === VIEW) return PARTS.get(value);
-    if (name === QUEUE) return safe(pairsIn(value).map(PLAN.words).join(', ')) || 'Empty';
+    if (name === QUEUE) {
+      const later = strangersIn(value).length;
+      return safe([...pairsIn(value).map(PLAN.words), ...(later ? [`${later} for a newer version of the app`] : [])].join(', ')) || 'Empty';
+    }
     return value ? 'Yes' : 'No';
   };
   const box = (lines, side, what, about) => `<button class="pickbox${lines[0] === QUEUE ? ' listed' : ''}" type="button" role="checkbox" data-side="${side}" data-lines="${lines.join(' ')}" aria-label="${safe(`${about}, ${side === 'app' ? 'in the app' : 'in the save file'}: ${what}`)}"><i>${CHECK}</i><span>${what}</span></button>`;
@@ -565,6 +581,7 @@ function showOffer() {
     ${known.length ? `<p class="hint">To pick by yourself, tick for each line what you want to have, then tap Load Custom.</p>
     <div class="scroller"><table><thead><tr><td></td><th scope="col">In the app<small>now</small></th><th scope="col">In the save file${offered.saved && `<small>${offered.saved}</small>`}</th></tr></thead>${rows}</table></div>` : ''}
     ${foreign.length ? `<p class="hint">The save file also has ${foreign.length} thing${one ? '' : 's'} for a newer version of the app. ${one ? 'It is' : 'They are'} kept for later.</p>` : ''}
+    ${stays ? `<p class="hint">${stays}</p>` : ''}
     <div id="choose"></div>`);
   document.getElementById('window').className = 'tall';
   showSides();
@@ -624,8 +641,7 @@ function importNow() {
     };
     for (const { name, file: value } of lines) {
       note(name, (part, plain) => {
-        const text = name === QUEUE ? queueText(pairsIn(value), theirs.get(name).value) : value;
-        setEntry(part, plain, text || (['birthday', LOOK, QUEUE].includes(name) ? '' : false));
+        setEntry(part, plain, value || (['birthday', LOOK, QUEUE].includes(name) ? '' : false));
         // What a newer version has written to the same entry comes along.
         part[plain] = { ...theirs.get(name), ...part[plain] };
       });
@@ -651,6 +667,7 @@ function importNow() {
       openWindow(`<p id="window-head">Nothing was changed.</p>${closing()}`);
       return;
     }
+    others?.postMessage('replaced');
     try { sessionStorage.imported = visit; } catch { /* no storage */ }
     // A first part from the file shows at once, like one that is chosen in the settings.
     if (taken.get(VIEW) === 'file') {
@@ -691,6 +708,7 @@ function undoImport() {
       openWindow(`<p id="window-head">Nothing was changed.</p>${closing()}`);
       return;
     }
+    others?.postMessage('replaced');
     openWindow(outcome('<p id="window-head"><b>Undone.</b> The app is as it was before.</p>') + closing());
     undone = true;
   });
@@ -718,7 +736,7 @@ function deleteSave() {
       takeOver({ newer, save: blank(), here: {}, unread: [] });
       if (!newer) visitAnew();
       told = newer || unwritten.length ? '' : 'deleted';
-      others?.postMessage('changed');
+      others?.postMessage('replaced');
     } catch {
       trouble = 'blocked';
       told = '';
@@ -733,6 +751,7 @@ const REMOVE = `<h2 id="window-head">Remove your data from this browser?</h2><p>
   <div class="row">${choice('remove-all', 'Remove')}${choice('close', 'Cancel')}</div>`;
 // Everything the app has stored, also a save of a newer version. What other pages of the same address have stored stays.
 function removeAll() {
+  PLAN.forget();
   queue = queue.then(async () => {
     try {
       await inStorage((store) => { store.clear(); });
@@ -740,7 +759,7 @@ function removeAll() {
       firstTime = false;
       takeOver({ newer: false, save: blank(), here: {}, unread: [] });
       told = '';
-      others?.postMessage('changed');
+      others?.postMessage('replaced');
     } catch {
       sayTrouble('The browser did not let the app delete your save. Nothing was changed.');
       return;

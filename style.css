@@ -26,7 +26,7 @@ footer { position: relative; padding-bottom: calc(max(14px, env(safe-area-inset-
 .up { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center; }
 .up .button { gap: 6px; vertical-align: top; } .up .sign { width: 16px; height: 16px; }
 /* What depends on the save, until it has been read. */
-.waiting .versions, .waiting .strip, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept, .waiting .plan, .waiting .far, .waiting .some, .waiting .ask { visibility: hidden; }
+.waiting .versions, .waiting .strip, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept, .unsure .plan, .waiting .far, .waiting .some, .waiting .ask { visibility: hidden; }
 a { color: var(--strong); }
 h1:focus, h2:focus { outline: none; }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -446,7 +446,8 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .moving .lifted { z-index: 1; transition: none; border-color: var(--strong); box-shadow: 0 14px 22px -6px #0006; }
 .moving .lifted .dots { cursor: grabbing; }
 .leaving { position: absolute; top: 0; z-index: 1; pointer-events: none; }
-/* The one whose buttons are open. */
+/* The one whose buttons are open. Its picture is easy to see on the dark colour, also when it is raised. */
+.seat.in-use .was .face { opacity: 1; filter: none; }
 .seat.in-use { background: var(--bar-strong); color: #fff; }
 .seat.in-use a > span:last-child { color: #fff; }
 .whose { margin: 14px 0 6px; font-weight: 700; }
