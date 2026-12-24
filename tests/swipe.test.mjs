@@ -113,9 +113,8 @@ test('what lies ready follows the page: filtered, without the hint, and turned a
   assert.ok(await until(ends), JSON.stringify(await below()));
   await s.browser.size(412, 915);
   // Once it is long again, what comes fills the screen.
-  const short = await run('document.querySelector(".panel.beside").offsetHeight');
   await run('document.querySelector("[data-sift=all]").click()');
-  assert.ok(await until(`document.querySelector(".panel.beside").offsetHeight > ${short} && document.querySelector(".panel.beside").getBoundingClientRect().bottom >= innerHeight`), String(short));
+  assert.ok(await until('document.querySelector(".panel.beside").offsetHeight >= innerHeight && document.querySelector(".panel.beside").scrollHeight > innerHeight'), JSON.stringify(await run('[document.querySelector(".panel.beside").offsetHeight, innerHeight]')));
   // In the chart the hint goes with the first mark, and the next page starts as high as this one.
   await s.browser.open(`${page}#pink-land/chart/water-field`);
   assert.ok(await lies(2));
@@ -435,6 +434,8 @@ test('a picture that is late leaves its place to a soft shape, moves nothing and
     await s.browser.send('Page.navigate', { url: `${site.url}#pink-land` });
     await until('document.querySelectorAll("img.coming").length > 3');
     const look = () => run('[...document.querySelectorAll(".card, .field, .from-young")].map((e) => { const b = e.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.height)].join(); }).join(" ")');
+    // The letters come late too, and are not what this is about.
+    await run('Promise.all([...document.fonts].map((f) => f.load())).then(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 50))))');
     const before = await look();
     const shapes = await run('[".view .scene", ".card .face"].map((q) => { const e = document.querySelector(q); const c = getComputedStyle(e); return [e.matches(".coming"), c.backgroundImage.includes("gradient"), e.getBoundingClientRect().width > 50]; })');
     assert.deepEqual(shapes, [[true, true, true], [true, true, true]]);

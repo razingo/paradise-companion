@@ -309,16 +309,53 @@ test('the welcome page shows another field each time, and three of its character
   assert.equal(await browser.run('document.querySelectorAll(".crowd .face").length'), 3);
 });
 
-test('headlines, buttons and names have one font and the text another, also opened from the folder', async () => {
+test('no name breaks in the headline of a life, nor on its cards, also on a narrow phone', async () => {
+  await browser.send('Emulation.setScrollbarsHidden', { hidden: true });
+  try {
+    for (const width of [320, 340, 359, 360, 390, 700, 719, 820, 1100, 1120, 1200]) {
+      await browser.size(width);
+      await browser.open(`${page}#pink-land/mametchi`);
+      const broken = await browser.run(`(() => {
+        const names = [...new Set(TAMA.versions.flatMap((v) => v.fields.flatMap((f) => f.groups.flatMap((g) => g.adults.map((a) => a.name)))))];
+        const lines = (e, word) => { const t = e.firstChild; const at = t.data.lastIndexOf(word); const r = document.createRange(); r.setStart(t, at); r.setEnd(t, at + word.length); return new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size; };
+        const out = [];
+        for (const e of [document.querySelector('.top h1'), document.querySelector('#part-3 .name')]) {
+          for (const name of names) {
+            e.textContent = (e.matches('h1') ? 'The life of ' : '') + name;
+            for (const word of name.split(/[ -]/)) if (lines(e, word) > 1) out.push(e.tagName + ' ' + name);
+          }
+        }
+        return [names.length, out];
+      })()`);
+      assert.ok(broken[0] > 100);
+      assert.deepEqual(broken[1], [], String(width));
+    }
+  } finally { await browser.send('Emulation.setScrollbarsHidden', { hidden: false }); }
+  // Only the headline of a life gives up its letters for that.
+  await browser.size(320);
+  for (const [address, letters] of [['#pink-land/mametchi', 'Cubic 11'], ['#field/land-field/chart', 'Start Cut'], ['#pink-land/chart', 'Start Cut'], ['#pink-land/nobody', 'Start Cut']]) {
+    await browser.open(page + address);
+    assert.ok((await browser.run('getComputedStyle(document.querySelector(".top h1")).fontFamily')).startsWith(`"${letters}"`), address);
+  }
+  // On a computer the bar for scrolling takes some of the room.
+  for (const width of [700, 720, 739, 740]) {
+    await browser.size(width);
+    await browser.open(`${page}#my-lab`);
+    const [lines, words] = await browser.run(`(() => { const h = document.querySelector('.top h1'); const r = document.createRange(); r.selectNodeContents(h); return [new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size, h.innerText.split(' ').length]; })()`);
+    assert.ok(lines < words, `${lines} lines at ${width}`);
+  }
+  await browser.size(1200);
+});
+
+test('headlines have the letters of the toy, and everything else another font, also opened from the folder', async () => {
   await browser.open(`${page}#pink-land`);
   const used = await browser.run(`document.fonts.ready.then(() => {
     const font = (s) => getComputedStyle(document.querySelector(s)).fontFamily.split(',')[0].replaceAll('"', '');
-    return { head: ['h1', 'h2', 'h3', '.button'].map(font), text: ['body', '.card b', '.card p', '.needs b'].map(font), loaded: [...document.fonts].every((f) => f.status === 'loaded') };
+    return { head: ['h1', 'h2', 'h3'].map(font), text: ['body', '.button', '.tag', '.card b', '.card p', '.needs b'].map(font), loaded: [...document.fonts].every((f) => f.status === 'loaded') };
   })`);
-  assert.deepEqual(used, { head: Array(4).fill('Fredoka'), text: Array(4).fill('MPLUS Rounded 1c'), loaded: true });
+  assert.deepEqual(used, { head: Array(3).fill('Start Cut'), text: Array(6).fill('Cubic 11'), loaded: true });
   await browser.open(page);
-  // Only the name of the app has the pixels of the toy's screen.
-  assert.deepEqual(await browser.run(`['h1', '.door h2', '.version b', '.land b', '.switch .button'].map((s) => getComputedStyle(document.querySelector(s)).fontFamily.split(',')[0].replaceAll('"', ''))`), ['Pixelify Sans', 'Fredoka', 'Fredoka', 'Fredoka', 'Fredoka']);
+  assert.deepEqual(await browser.run(`['h1', '.door h2', '.version b', '.land b', '.switch .button'].map((s) => getComputedStyle(document.querySelector(s)).fontFamily.split(',')[0].replaceAll('"', ''))`), ['Start Cut', 'Start Cut', 'Cubic 11', 'Cubic 11', 'Cubic 11']);
 });
 
 test('the pictures of the characters and the fields have dots enough, so that nothing has to be drawn in steps', { skip: pictures }, async () => {
@@ -328,11 +365,11 @@ test('the pictures of the characters and the fields have dots enough, so that no
     JSON.stringify(TAMA.versions, (key, v) => { if (v?.needs && v.picture) names.add(v.picture); return v; });
     const side = async (n) => { const i = new Image(); i.src = 'images/' + n; await i.decode(); return Math.max(i.naturalWidth, i.naturalHeight); };
     const sizes = await Promise.all([...names].map(side));
-    const fields = await Promise.all(lands.map((l) => side(placeId(l.f.name) + '.webp')));
+    const fields = await Promise.all(lands.map((l) => side(scenePicture(l.f.name))));
     return { many: names.size, smallest: Math.min(...sizes), fields: [fields.length, Math.min(...fields)], field: getComputedStyle(document.querySelector('.field .scene')).imageRendering, late: [...document.querySelectorAll('img.scene')].every((i) => i.loading === 'lazy') };
   })()`);
   // A field that drifts with "pixelated" jumps from dot to dot. Its sharp dots are in the file.
-  assert.deepEqual(r, { many: 176, smallest: 180, fields: [9, 1536], field: 'auto', late: true });
+  assert.deepEqual(r, { many: 176, smallest: 192, fields: [9, 1536], field: 'auto', late: true });
 });
 
 test('the bottom of the page names the source, the owner and the version', async () => {
@@ -375,7 +412,7 @@ test('nothing is cut off on a phone, and the steps stand below each other there'
 test('a value the wiki does not have is shown as a gap, and a missing picture as a drawing', async () => {
   const copy = mkdtempSync(join(tmpdir(), 'tama-gap-'));
   try {
-    for (const f of ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'events.js', 'save.js', 'lab.js', 'settings.js']) cpSync(join(root, f), join(copy, f));
+    for (const f of ['index.html', 'style.css', 'app.js', 'chart.js', 'drawings.js', 'sky.js', 'events.js', 'save.js', 'lab.js', 'settings.js', 'steps.js', 'plan.js', 'grow.js', 'breed.js', 'sim.js']) cpSync(join(root, f), join(copy, f));
     const data = readFileSync(join(root, 'data.js'), 'utf8');
     writeFileSync(join(copy, 'data.js'), `${data}
       const a = TAMA.versions[0].fields[0].groups[0].adults[0];

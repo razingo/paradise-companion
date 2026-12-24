@@ -181,16 +181,28 @@ test('when the countdown ends, the next event takes its place by itself', async 
 
 test('the welcome page names the next event and leads to the calendar', async () => {
   await openAt('2026-12-20T10:30', '');
-  assert.match(await said('.strip'), /^Next event Shooting stars 0 days 13 h (29|30) min$/);
-  await browser.run('document.querySelector(".strip").click()');
+  assert.equal(await said('#next'), 'Calendar Shooting stars tomorrow');
+  await browser.run('document.querySelector("#next").click()');
   await browser.run('new Promise((r) => setTimeout(r, 50))');
   assert.equal(await browser.run('location.hash'), '#calendar');
   assert.equal(await browser.run('document.querySelector("h1").innerText'), 'Calendar');
   await openAt('2026-06-19T08:00', '');
-  assert.match(await said('.strip'), /^Next events Meteor shower and Blackholetchi 0 days 1 h/);
+  assert.equal(await said('#next'), 'Calendar Meteor shower Blackholetchi in 1 h');
+  // On the days before it counts days, in the last hour minutes.
+  for (const [moment, when] of [['2026-12-25T10:30', 'in 3 days'], ['2026-06-18T23:59', 'tomorrow'], ['2026-06-19T00:01', 'in 9 h'], ['2026-06-19T09:20', 'in 40 min'], ['2026-06-19T09:59', 'in 1 min']]) {
+    await openAt(moment, '');
+    assert.ok((await said('#next')).endsWith(` ${when}`), `${moment}: ${await said('#next')}`);
+  }
 });
 
-test('the calendar and the strip fit at every size, in a wide font too, and their buttons are big enough', async () => {
+test('the button of the calendar goes on by itself, without a new page', async () => {
+  await openAt('2026-06-19T09:58:58', '');
+  assert.match(await said('#next'), /in 2 min$/);
+  await browser.run(`new Promise((r) => { const t = setInterval(() => { if (document.querySelector('#next').innerText.includes('in 1 min')) { clearInterval(t); r(); } }, 50); setTimeout(r, 6000); })`);
+  assert.match(await said('#next'), /in 1 min$/);
+});
+
+test('the calendar and the three buttons of the welcome page fit at every size, in a wide font too, and their buttons are big enough', async () => {
   for (const [width, height] of [[320, 568], [390, 844], [844, 390], [820, 1180], [1200, 900]]) {
     await browser.size(width, height);
     for (const [moment, address] of [['2026-06-19T08:00', '#calendar'], ['2026-12-24T08:00', '#calendar'], ['2026-06-19T08:00', '']]) {
@@ -199,10 +211,10 @@ test('the calendar and the strip fit at every size, in a wide font too, and thei
         await browser.run(`(() => { const s = new CSSStyleSheet(); s.replaceSync(${JSON.stringify(font ? `* { font-family: ${font} !important; }` : '')}); document.adoptedStyleSheets = [s]; })()`);
         const r = await browser.run(`({
           wide: document.documentElement.scrollWidth > innerWidth,
-          small: [...document.querySelectorAll('#page button, #page .button, .strip')].filter((e) => e.offsetHeight && !e.closest('.top') && (e.offsetHeight < 44 || (e.offsetWidth < 44 && !e.matches('.day')))).map((e) => e.className),
-          cut: [...document.querySelectorAll('.clock span, .strip b, .nextup h2, .day, .leaf h2')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.className + e.innerText),
+          small: [...document.querySelectorAll('#page button, #page .button, .trio')].filter((e) => e.offsetHeight && !e.closest('.top') && (e.offsetHeight < 44 || (e.offsetWidth < 44 && !e.matches('.day')))).map((e) => e.className),
+          cut: [...document.querySelectorAll('.clock span, .trio b, .trio small, .nextup h2, .day, .leaf h2')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.className + e.innerText),
         })`);
-        assert.ok(await browser.run('Boolean(document.querySelector(".nextup, .strip"))'));
+        assert.ok(await browser.run('Boolean(document.querySelector(".nextup, .trio"))'));
         assert.deepEqual(r, { wide: false, small: [], cut: [] }, `${width} ${address} ${moment} ${font}`);
       }
     }
@@ -230,9 +242,9 @@ test('every event has its picture, and a drawing where that is missing', async (
 
 test('a second that passes leaves the numbers of the countdown where they are', async () => {
   // A press of the mouse that begins on a number and ends on another element is no click.
-  await openAt('2026-12-20T10:30', '');
+  await openAt('2026-12-20T10:30');
   const r = await browser.run('(async () => { const parts = [...document.querySelectorAll(".clock b")]; await new Promise((r) => setTimeout(r, 1300)); return [parts.length, parts.filter((p) => p.isConnected).length]; })()');
-  assert.deepEqual(r, [3, 3]);
+  assert.deepEqual(r, [4, 4]);
 });
 
 test('nothing is drawn anew, and so read out again, when nothing has changed', async () => {

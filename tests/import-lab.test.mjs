@@ -105,5 +105,5 @@ test('data.js holds the list with its pictures and the day it was read', () => {
   const { myLab: written } = JSON.parse(made.slice(made.indexOf('{'), made.lastIndexOf(';')));
   assert.equal(written.readOn, '2026-01-03');
   assert.equal(written.places[0].foods[0].picture, '02-bigmeat-paradise-sprite.webp');
-  assert.equal(written.newcomers.find((n) => n.id === 'zatchi').picture, 'zatchi-my-lab.webp');
+  assert.equal(written.newcomers.find((n) => n.id === 'zatchi').picture, 'zatchi-front.webp');
 });

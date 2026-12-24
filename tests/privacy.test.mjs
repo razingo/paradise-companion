@@ -25,11 +25,11 @@ test('the page says what is stored, who delivers the site and how to remove ever
   const words = await s.said('#page');
   for (const part of [
     'To tell people from bots, Cloudflare can set the cookies __cf_bm and cf_clearance in your browser. The first one expires after 30 minutes without activity. Cloudflare can also add links to the page that only bots see.',
-    'no accounts, no advertising and no tracking scripts, and sets no cookies of its own. What you tick, enter or set is stored in your browser only.',
+    'no accounts, no advertising and no tracking scripts, and sets no cookies of its own. What you tick, enter, queue or set is stored in your browser only.',
     'Remove my data, below, removes all of this.',
     'The app cannot remove the cookies of Cloudflare. Delete them in the settings of your browser.',
     'Close other tabs with the app first. Remove my data, below, then deletes everything the app has stored in this browser: your save, your settings and the technical notes.',
-    'the characters you have raised, the selected look and the part the welcome page opens with, each with the time of the last change.',
+    'the characters you have raised, your queue, the selected look and the part the welcome page opens with, each with the time of the last change.',
     'When you install the app, the browser can use a service of its maker. Chrome on Android sends Google the address of the app, its name and icons, and the versions of Chrome and Android. Google builds the app that is installed on your device from them.',
     'An entry you have taken back remains marked as removed, with the time.',
     'The app cannot reach files you created with Export Save. Delete them yourself, also copies you have sent to others.',
@@ -67,7 +67,7 @@ test('Remove my data asks first, and then nothing of the app is left in the brow
   const before = await stored();
   assert.ok(before[0].length >= 3 && before[1].length === 2, JSON.stringify(before));
   await s.press('[data-keep="remove"]');
-  assert.equal(await s.said('dialog'), 'Remove your data from this browser? This deletes your birthday, your devices, your favourites, the characters you have raised, your settings and the technical notes. Files you have exported are not deleted. Without such a file you cannot get your save back. Remove Cancel');
+  assert.equal(await s.said('dialog'), 'Remove your data from this browser? This deletes your birthday, your devices, your favourites, the characters you have raised, your queue, your settings and the technical notes. Files you have exported are not deleted. Without such a file you cannot get your save back. Remove Cancel');
   // A careless Enter removes nothing.
   assert.equal(await s.browser.run('document.activeElement.dataset.keep'), 'close');
   await s.press('[data-keep="close"]');

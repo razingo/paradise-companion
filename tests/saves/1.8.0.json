@@ -1,0 +1,41 @@
+{
+ "app": "paradise-companion",
+ "format": 1,
+ "entries": {
+  "device/pink-land": {
+   "value": true,
+   "at": 1798065592510
+  },
+  "device/neon-planets": {
+   "value": true,
+   "at": 1798065592511
+  },
+  "birthday": {
+   "value": "08-24",
+   "at": 1798065592580
+  },
+  "favourite/meowtchi": {
+   "value": true,
+   "at": 1798065592657
+  },
+  "raised/pink-land/meowtchi": {
+   "value": true,
+   "at": 1798065592659
+  },
+  "raised/jade-forest/kuchipatchi": {
+   "value": true,
+   "at": 1798065592735
+  }
+ },
+ "settings": {
+  "look": {
+   "value": "dark",
+   "at": 1798065592816
+  },
+  "view": {
+   "value": "place",
+   "at": 1798065592816
+  }
+ },
+ "saved": "2026-12-23T22:39:52.819Z"
+}

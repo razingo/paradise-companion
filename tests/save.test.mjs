@@ -52,12 +52,12 @@ test('the words about ticking stand beside the headline on a computer, and below
   }
 });
 
-test('the calendar and the strip fit the ticked devices', async () => {
+test('the calendar and its button fit the ticked devices', async () => {
   const end = await s.browser.clock('2026-06-19T08:00', 'Europe/Warsaw');
   await s.browser.open(page);
-  assert.match(await s.said('.strip'), /Meteor shower and Blackholetchi/);
+  assert.equal(await s.said('#next'), 'Calendar Meteor shower Blackholetchi in 1 h');
   await s.press('[data-own="neon-planets"]');
-  assert.match(await s.said('.strip'), /^Next event Blackholetchi 0 days/);
+  assert.equal(await s.said('#next'), 'Calendar Blackholetchi in 1 h');
   await s.browser.open(`${page}#calendar`);
   assert.match(await s.said('#soon'), /Blackholetchi/);
   assert.doesNotMatch(await s.said('#soon'), /Meteor/);
@@ -108,7 +108,7 @@ test('two tabs do not overwrite each other, and each shows what the other one ti
   } finally { await tab.close(); }
 });
 
-const NOT_SAVED = 'This browser does not let the app save. What you tick or enter is gone when you close the page.';
+const NOT_SAVED = 'This browser does not let the app save. What you tick, enter or queue is gone when you close the page.';
 test('when the browser allows no saving, the app says so and goes on until the page is closed', async () => {
   const end = await s.browser.onEveryPage('IDBFactory.prototype.open = () => { throw new DOMException("no", "SecurityError"); };');
   try {
@@ -202,7 +202,7 @@ test('the save can be deleted after one more question, and the look goes with it
   assert.deepEqual(await s.ticked(), ['pink-land']);
   await s.press('[data-keep="delete"]');
   await s.press('[data-keep="gone"]');
-  assert.match(await s.said('.foot'), /Deleted\. Nothing you ticked or entered is saved in this browser any more\./);
+  assert.match(await s.said('.foot'), /Deleted\. Nothing you ticked, entered or queued is saved in this browser any more\./);
   assert.deepEqual([await s.ticked(), await s.keys(), await s.browser.run('localStorage["paradise-look"] ?? null')], [[], [], null]);
 });
 
@@ -333,8 +333,8 @@ test('when nothing could be deleted, a window says why on every page', async () 
 test('a slow deletion does not take the keyboard from where one has gone', async () => {
   await s.press('[data-own="pink-land"]');
   await s.press('[data-keep="delete"]');
-  await s.browser.run('(async () => { document.querySelector("[data-keep=gone]").click(); document.querySelector("#strip").focus(); await new Promise((r) => setTimeout(r, 0)); await queue; })()');
-  assert.equal(await s.browser.run('document.activeElement.id'), 'strip');
+  await s.browser.run('(async () => { document.querySelector("[data-keep=gone]").click(); document.querySelector("#next").focus(); await new Promise((r) => setTimeout(r, 0)); await queue; })()');
+  assert.equal(await s.browser.run('document.activeElement.id'), 'next');
 });
 
 test('a storage that answers late loses nothing', async () => {

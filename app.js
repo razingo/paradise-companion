@@ -2,7 +2,8 @@
 // two views, list and chart, with a field. field/ and a name is the page of a field or planet, which has characters and a chart too.
 // all-fields has the characters of every field and planet. calendar is the page of the calendar, see events.js,
 // my-lab the one of My Lab Tamagotchi, see lab.js, privacy the one on privacy, see privacy.js, and settings and
-// credits the ones with these names, see settings.js.
+// credits the ones with these names, see settings.js. plan is the page with the queue, see plan.js,
+// and simulation the one that shows who grows out of which cells, see sim.js.
 const GAP = 'not on the wiki';
 const WIKI = 'https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise';
 
@@ -11,10 +12,26 @@ const dayOf = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-GB',
 const orGap = (text) => (text ? safe(text) : GAP);
 const list = (lines) => (lines.length ? `<ul>${lines.map((l) => `<li>${safe(l)}</li>`).join('')}</ul>` : `<p>${GAP}</p>`);
 
-function face({ name, picture }) {
+function face({ name, picture }, asleep = false) {
   return picture && !TAMA.drawn
     ? `<img class="face" src="images/${encodeURIComponent(picture)}" data-name="${safe(name)}" alt="" loading="lazy">`
-    : standIn(name);
+    : standIn(name, asleep);
+}
+
+// A character on the picture of a field or planet. At night it sleeps there, in one of the three ways that have a picture of their
+// own, see scripts/make-pictures.mjs.
+const ASLEEP = ['lies', 'away', 'sits'];
+const otherPicture = (picture, way) => picture?.replace('-front.', `-${way}.`);
+// What a kid needs for this part of the day.
+const picturesOfKid = ({ picture }) => (picture ? (SKY.isNight() ? [...ASLEEP.map((way) => otherPicture(picture, way)), 'zzz.webp'] : [picture]) : []);
+const ZZZ = '<path d="M3 13h8l-8 9h8M13 3h8l-8 9h8" fill="none" stroke="#1c2150" stroke-width="6" stroke-linejoin="round"/><path d="M3 13h8l-8 9h8M13 3h8l-8 9h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>';
+const ZZZ_PICTURE = '<img src="images/zzz.webp" alt="">';
+function resident({ name, picture }) {
+  const [way] = anyOf(ASLEEP, 1);
+  const inside = SKY.isNight()
+    ? `${face({ name, picture: otherPicture(picture, way) }, true)}<i class="zzz">${TAMA.drawn ? sign(ZZZ) : ZZZ_PICTURE}</i>`
+    : face({ name, picture });
+  return `<span class="resident${SKY.isNight() ? ' asleep' : ''}" data-name="${safe(name)}" data-picture="${safe(picture ?? '')}">${inside}</span>`;
 }
 
 // Drawn where a picture is missing: a small creature, always the same one for the same name.
@@ -33,22 +50,25 @@ const BODIES = [
   '<path d="M30 12C44 12 51 21 51 32V52L44 47 37 53 30 47 23 53 16 47 9 52V32C9 21 16 12 30 12Z"/>',
 ];
 const MOUTHS = ['M25 39q5 5 10 0', 'M27 40h6', 'M24 38q3 4 6 0q3 4 6 0', 'M26 38q4 7 8 0z'];
-function standIn(name) {
+const EYES = '<circle cx="21" cy="31" r="3"/><circle cx="39" cy="31" r="3"/><circle cx="22" cy="30" r="1" fill="#fff"/><circle cx="40" cy="30" r="1" fill="#fff"/>';
+const SHUT = '<path d="M17 31q4 3 8 0M35 31q4 3 8 0" stroke="#33222c" stroke-width="2" fill="none" stroke-linecap="round"/>';
+function standIn(name, asleep = false) {
   let seed = [...name].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 1000003, 0);
   const pick = (n) => { const i = seed % n; seed = (seed * 48271 + 11) % 2147483647; return i; };
   const hue = pick(24) * 15;
   const [ears, body, mouth, spots] = [EARS[pick(EARS.length)], BODIES[pick(BODIES.length)], MOUTHS[pick(MOUTHS.length)], pick(2)];
   const belly = spots ? `<ellipse cx="30" cy="47" rx="11" ry="6" fill="hsl(${hue} 80% 90%)"/>` : '';
-  return `<svg class="face" data-name="${safe(name)}" viewBox="0 0 60 56" aria-hidden="true"><g color="hsl(${(hue + 25) % 360} 62% 62%)" fill="hsl(${(hue + 25) % 360} 62% 62%)">${ears}</g><g fill="hsl(${hue} 70% 74%)">${body}</g>${belly}<circle cx="21" cy="31" r="3"/><circle cx="39" cy="31" r="3"/><circle cx="22" cy="30" r="1" fill="#fff"/><circle cx="40" cy="30" r="1" fill="#fff"/><ellipse cx="16" cy="37" rx="3" ry="2" fill="#ff9ec4"/><ellipse cx="44" cy="37" rx="3" ry="2" fill="#ff9ec4"/><path d="${mouth}" stroke="#33222c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+  return `<svg class="face" data-name="${safe(name)}" viewBox="0 0 60 56" aria-hidden="true"><g color="hsl(${(hue + 25) % 360} 62% 62%)" fill="hsl(${(hue + 25) % 360} 62% 62%)">${ears}</g><g fill="hsl(${hue} 70% 74%)">${body}</g>${belly}${asleep ? SHUT : EYES}<ellipse cx="16" cy="37" rx="3" ry="2" fill="#ff9ec4"/><ellipse cx="44" cy="37" rx="3" ry="2" fill="#ff9ec4"/><path d="${mouth}" stroke="#33222c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 }
 
 const STAR = '<path d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z" fill="currentColor"/>';
 const stars = `<svg class="star" viewBox="0 0 20 20" aria-hidden="true">${STAR}</svg>`.repeat(3);
 
-// The picture of a field or planet. Its file has the name of the place.
+// The picture of a field or planet. Its file has the name of the place and of the sky over it. My Lab has no sky.
+const scenePicture = (place) => (SCENES[place] && place !== LAB.name ? `${placeId(place)}-${SKY.look()}.webp` : `${placeId(place)}.webp`);
 const scene = (place) => (TAMA.drawn
   ? drawnScene(place)
-  : `<img class="scene" src="images/${placeId(place)}.webp" data-place="${safe(place)}" alt="" loading="lazy">`);
+  : `<img class="scene" src="images/${scenePicture(place)}" data-place="${safe(place)}" alt="" loading="lazy">`);
 
 // Drawn where the picture of a place is missing: the sky, the ground, and what stands there.
 const hills = (far, near) => `<path d="M0 62Q25 38 52 58T100 50V100H0Z" fill="${far}"/><path d="M0 80Q35 60 64 76T100 72V100H0Z" fill="${near}"/>`;
@@ -76,7 +96,7 @@ const ARROW = sign('<path d="M14.5 5l-7 7 7 7" fill="none" stroke="currentColor"
 const backTo = (address, name) => `<a class="button back" href="#${safe(address)}">${ARROW}<span class="long">Back to ${safe(name)}</span></a>`;
 // The lightbulb. showLook() fills it.
 const LAMP = '<div class="lamp"><button class="button" type="button" id="look"></button></div>';
-const bar = (title, back = '', buttons = '') => `<header class="top">${HOME}${back}<h1 tabindex="-1">${title}</h1>${buttons}${LAMP}</header>`;
+const bar = (title, back = '', buttons = '', kind = '') => `<header class="top">${HOME}${back}<h1 tabindex="-1"${kind && ` class="${kind}"`}>${title}</h1>${buttons}${LAMP}</header>`;
 
 // A sign for prey and predator, with a shape of its own, so that nobody needs the colour.
 const ROLES = {
@@ -93,10 +113,11 @@ function shortNeeds({ hunger, happiness, sickness }) {
   return `<p class="needs"><span>Hunger <b>${safe(minutes(hunger))}</b></span> <span>Happiness <b>${safe(minutes(happiness))}</b></span> <span>Sickness <b>${safe(chance)}</b></span></p>`;
 }
 
-// The picture of a character one can mark, with the heart at its left and the tick at its right. showMarks() shows the two.
+// The picture of a character one can mark, with the heart at its left, the tick at its right and its place in the queue below.
+// showMarks() shows them.
 const HEART = '<path d="M12 20.5C2 13.5 3 5 8.300 5 10.200 5 11.400 6.200 12 7.400 12.600 6.200 13.800 5 15.700 5 21 5 22 13.500 12 20.500z" fill="currentColor"/>';
 const TICK = '<path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
-const marked = (character, inside = '') => `<span class="pic">${face(character)}<i class="fav" role="img" aria-label="favourite" hidden>${sign(HEART)}</i><i class="had" role="img" aria-label="raised" hidden>${sign(TICK)}</i>${inside}</span>`;
+const marked = (character, inside = '', picture = face(character)) => `<span class="pic">${picture}<i class="fav" role="img" aria-label="favourite" hidden>${sign(HEART)}</i><i class="had" role="img" aria-label="raised" hidden>${sign(TICK)}</i><i class="next" role="img" hidden></i>${inside}</span>`;
 // On are the versions its tick counts for.
 const holds = (character, on) => `data-who="${character.id}" data-on="${on.join(' ')}" draggable="false"`;
 
@@ -118,18 +139,38 @@ const listOf = (versions) => versions.map((v) => safe(v.name)).join(', ').replac
 const anyOf = (list, many) => list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, many).map(([, x]) => x);
 function crowd() {
   const [{ v, f }] = anyOf(lands, 1);
-  return `<div class="behind">${scene(f.name)}</div><div class="crowd">${anyOf(adultsIn(v, f), 3).map(face).join('')}</div>`;
+  return `<div class="behind">${scene(f.name)}</div><div class="crowd">${anyOf(adultsIn(v, f), 3).map(resident).join('')}</div>`;
 }
 
 // The button All fields. Its field and its kid change, see playFields().
 const everyoneTile = () => '<a class="everyone" href="#all-fields"><span class="ground"></span><span class="ground"></span><span class="walker"></span><b>All fields</b></a>';
 
+// The middle of a Tama Cell, for where the pictures of the toy are missing.
+function drawnCell() {
+  return '<svg class="drawn-cell" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fcbcd4"/><circle cx="24" cy="24" r="14" fill="#fc9cc4"/><g fill="#1c1c5c"><circle cx="17" cy="20" r="2.4"/><circle cx="31" cy="20" r="2.4"/></g><ellipse cx="24" cy="27" rx="5" ry="4" fill="#f8dc3c" stroke="#1c1c5c" stroke-width="1.5"/></svg>';
+}
+// On the button it has the eyes of another one of twelve adults each time. showEyes() moves their picture, as the rule of the page
+// refuses a style that is written into it.
+const cellByChance = () => `<span class="some-cell">${TAMA.drawn ? drawnCell() : '<img src="images/nucleus.webp" alt=""><span class="some-eyes"></span><img class="beak" src="images/nucleus-beak.webp" alt="">'}</span>`;
+function showEyes() {
+  const eyes = document.querySelector('.some-eyes');
+  if (eyes) eyes.style.backgroundPosition = `${(Math.floor(Math.random() * 12) / 11) * 100}% 0`;
+}
+// The Tamas of the queue on the button that leads to Plan.
+function showQueued() {
+  const button = document.getElementById('queued');
+  const inside = button && PLAN.onButton();
+  if (!button || button.drawn === inside) return;
+  button.drawn = inside;
+  button.innerHTML = inside;
+  liven(button);
+}
 function startPage() {
   const devices = mineFirst().map((v) => `<div class="owner" data-version="${v.id}"><a class="version" data-version="${v.id}" href="#${v.id}">${scene(v.fields ? v.fields[0].name : v.name)}${stars}<i class="dial"></i><b>${safe(v.name)}</b></a>${tickBox(v)}</div>`).join('');
-  const places = lands.map(({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${face(f.kid)}<b>${safe(f.name)}</b></a>`).join('');
+  const places = lands.map(({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${resident(f.kid)}<b>${safe(f.name)}</b></a>`).join('');
   return `<div class="corner">${LAMP}</div>
     <header class="hello"><h1 tabindex="-1">Paradise Companion</h1><p>Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.</p>${crowd()}${stars}</header>
-    <a class="strip" id="strip" href="#calendar"></a>
+    <nav class="trios" aria-label="More"><a class="trio" id="next" href="#calendar"></a><a class="trio" id="queued" href="#plan"></a><a class="trio" href="#simulation"><span class="pic">${cellByChance()}</span><b>Simulation</b></a></nav>
     ${askFirst()}
     <div class="switch"><button class="button" type="button" data-way="device">Your device</button><button class="button" type="button" data-way="place">Fields and planets</button></div>
     <div class="ways">
@@ -160,11 +201,13 @@ const listed = (list, on) => `data-list="${list.map((a) => a.id).join(' ')}" dat
 const howMany = (list, on) => `<p class="far" ${listed(list, on)}><span>You raised <b></b> of ${list.length}</span><i><i></i></i></p>`;
 const andGuests = (list) => `<p class="far less" ${listed(list, [list[0].on])}><span>and <b></b> of ${list.length} from My Lab</span></p>`;
 const howManyHere = (list, on) => `<p class="some" ${listed(list, on)}><b></b> of ${list.length} raised</p>`;
-// Only until somebody has marked one. The browser notes that apart from the save, as the save is read a moment too late and the
-// line would push the page down.
-let everMarked = false;
-try { everMarked = Boolean(localStorage['paradise-marked']); } catch { /* no storage */ }
-const hint = () => `<p class="hint hold-hint"${everMarked ? ' hidden' : ''}>Press and hold a character to mark it.</p>`;
+// The line says what is still new to somebody: both, only the queue once they have marked one ("1"), nothing once they have queued
+// one ("2"). The browser notes that apart from the save, as the save is read a moment too late and the line would push the page down.
+const HINTS = { '': 'Press and hold a character to mark it or to put it into your queue.', 1: 'Press and hold a character to put it into your queue.', 2: '' };
+let known = '';
+try { known = localStorage['paradise-marked'] ?? ''; } catch { /* no storage */ }
+if (!(known in HINTS)) known = '1';
+const hint = () => `<p class="hint hold-hint"${HINTS[known] ? '' : ' hidden'}>${HINTS[known]}</p>`;
 
 // Four buttons that show only some characters, and work together. The third and the fourth go on to the next with every tap.
 const KINDS = ['', 'Predator', 'Neutral', 'Prey'];
@@ -198,7 +241,7 @@ const TOGETHER = 'A predator and a prey cannot breed with each other on one devi
 function versionPage(v, id = 'all') {
   const some = v.fields.filter((f) => id === 'all' || placeId(f.name) === id);
   if (!some.length) return notOn(v);
-  const fields = some.map((f) => `<section><div class="field"><div class="view">${scene(f.name)}</div>${stars}${face(f.kid)}<h2 tabindex="-1">${safe(f.name)} ${whenOpen(v, f)}</h2>${howManyHere(adultsIn(v, f), [v.id])}</div>${growing(v, f, v.id, [v.id])}</section>`);
+  const fields = some.map((f) => `<section><div class="field"><div class="view">${scene(f.name)}</div>${stars}${resident(f.kid)}<h2 tabindex="-1">${safe(f.name)} ${whenOpen(v, f)}</h2>${howManyHere(adultsIn(v, f), [v.id])}</div>${growing(v, f, v.id, [v.id])}</section>`);
   const many = id === 'all' ? `${adultsOf(v).length} characters you can breed` : `${adultsIn(v, some[0]).length} characters you can breed ${safe(inPlace(some[0].name))}`;
   const apart = v.cannotBreed && id === 'all'
     ? `<section class="apart"><h2>Cannot breed</h2><p>You can raise this one, but it cannot breed with other adults.</p><div class="cards">${card(v.cannotBreed)}</div></section>`
@@ -217,7 +260,7 @@ function fieldPage({ v, f }) {
   const ids = versionsWith(f.name).map((x) => x.id);
   const on = versionsWith(f.name).map((x) => `<a class="on" data-version="${x.id}" href="#${x.id}">${safe(x.name)}${f.name === x.fields[0].name ? ', start' : ''}</a>`).join(' ');
   return `${bar(safe(f.name))}
-    <div class="field"><div class="view">${scene(f.name)}</div>${stars}${face(f.kid)}<a class="button to-chart" href="#${here}/chart">${TREE}Growth chart</a></div>
+    <div class="field"><div class="view">${scene(f.name)}</div>${stars}${resident(f.kid)}<a class="button to-chart" href="#${here}/chart">${TREE}Growth chart</a></div>
     <p class="count">${safe(f.name)} is on ${on}</p>
     ${howMany(everyone, ids)}${FILTER}
     <p class="count">${TOGETHER}</p>${hint()}
@@ -228,7 +271,7 @@ function fieldPage({ v, f }) {
 // The characters of all fields and planets, small. A tick counts for every version a character lives on.
 function everyonePage() {
   const tile = (a, base) => `<a class="tile" href="#${base}/${a.id}" ${holds(a, CHARACTERS.get(a.id).on)} data-kind="${a.role ?? ''}">${marked(a, mark(a.role))}<b>${safe(a.name)}</b></a>`;
-  const part = ({ v, f }) => `<section class="part"><div class="band">${scene(f.name)}${face(f.kid)}<h2>${safe(f.name)}</h2></div><div class="tiles">${adultsIn(v, f).map((a) => tile(a, `field/${placeId(f.name)}`)).join('')}</div></section>${guestPart(v, f, `field/${placeId(f.name)}`, 'h3')}`;
+  const part = ({ v, f }) => `<section class="part"><div class="band">${scene(f.name)}${resident(f.kid)}<h2>${safe(f.name)}</h2></div><div class="tiles">${adultsIn(v, f).map((a) => tile(a, `field/${placeId(f.name)}`)).join('')}</div></section>${guestPart(v, f, `field/${placeId(f.name)}`, 'h3')}`;
   return `${bar('All fields')}
     ${howMany([...CHARACTERS.values()].filter((c) => !c.guest), TAMA.versions.map((v) => v.id))}${andGuests(LAB.newcomers)}${FILTER}${hint()}
     ${lands.map(part).join('')}
@@ -270,8 +313,8 @@ function withOwners(place, young) {
   return { ...young, note: young.note?.map((n) => (owners(n).length === on.length ? n : `${n} (${listOf(owners(n))})`)) };
 }
 
-// The pages that have characters of all fields.
-const LISTS = { 'all-fields': 'All fields', 'my-lab': 'My Lab' };
+// The pages that have characters of several fields.
+const LISTS = { 'all-fields': 'All fields', 'my-lab': 'My Lab', plan: 'Plan' };
 // From is the view it was opened from, and back leads there. Land is the field when that was the page of one.
 function lifePage(v, id, from, land) {
   const base = land ? `field/${placeId(land.name)}` : v.id;
@@ -294,12 +337,12 @@ function lifePage(v, id, from, land) {
   if (land && !special && !guest) on = from in LISTS ? CHARACTERS.get(id).on : versionsWith(land.name).map((x) => x.id);
   const who = holds(life.adult, on);
   const button = (what, picture, words) => `<button class="button ${what}" type="button" data-mark="${what}" ${who}>${sign(picture)}<span>${words}</span></button>`;
-  const mine = `<div class="mine">${button('fav', HEART, 'Favourite')}${button('had', TICK, on.length === 1 ? `Raised on ${safe(nameOf(on[0]))}` : 'Raised')}</div><p class="elsewhere" ${who} hidden></p>`;
+  const mine = `<div class="mine">${button('fav', HEART, 'Favourite')}${button('had', TICK, on.length === 1 ? `Raised on ${safe(nameOf(on[0]))}` : 'Raised')}${button('queue', PLAN.LIST, 'Queue')}</div><p class="elsewhere" ${who} hidden></p>`;
   const step = (i, stage, inside) => `<section class="step" id="part-${i}"><h2 class="stage" tabindex="-1">${stage}</h2>${inside}</section>`;
   const STAGES = ['Baby', 'Kid', 'Young', 'Adult'];
   const stages = guest ? guestLife(v, guest) : [form(v.baby), form(life.kid), special ? youngOnes(life.youngs) : form(life.youngs[0]), form(life.adult)];
   const jumps = STAGES.map((s, i) => `<button class="button" type="button" data-jump="part-${i}">${s}</button>`).join('');
-  return `${bar(`The life of ${safe(life.adult.name)}`, back, `<div class="jumps stages">${jumps}</div>`)}${mine}${same && `<p class="count same">${same}</p>`}${guest ? `<p class="notice">${safe(guest.name)} comes from <a href="#my-lab">My Lab Tamagotchi</a>. Choose it there three times in the Docking Simulator, and try to raise it on ${safe(guest.planet)} with Special Food.${sureOf(guest) ? '' : ' The planet is not certain yet.'} If your device shows another planet, follow your device.</p>` : ''}
+  return `${bar(`The life of ${safe(life.adult.name)}`, back, `<div class="jumps stages">${jumps}</div>`, 'of-life')}${mine}${same && `<p class="count same">${same}</p>`}${guest ? `<p class="notice">${safe(guest.name)} comes from <a href="#my-lab">My Lab Tamagotchi</a>. Choose it there three times in the Docking Simulator, and try to raise it on ${safe(guest.planet)} with Special Food.${sureOf(guest) ? '' : ' The planet is not certain yet.'} If your device shows another planet, follow your device.</p>` : ''}
     <div class="steps">${stages.map((inside, i) => step(i, STAGES[i], inside)).join('')}</div>
     ${guest ? guestFood(guest) : `<section class="foods"><h3>Foods, their points and how to get them</h3><div class="lists">${life.youngs.map((y) => feeding(v, y)).join('')}</div></section>`}`;
 }
@@ -328,6 +371,8 @@ function show(address) {
   else if (address === 'privacy') page = privacyPage();
   else if (address === 'settings') page = settingsPage();
   else if (address === 'credits') page = creditsPage();
+  else if (address === 'plan') page = PLAN.page();
+  else if (address === 'simulation') page = SIM.page();
   else if (address === 'all-fields') page = everyonePage();
   else if (address === LAB.id) page = labPage();
   else if (land && third === 'chart') page = landChart(land);
@@ -348,6 +393,7 @@ function show(address) {
   else showFirst();
   showPlace();
   showMine();
+  showEyes();
   arrangeBar();
   arrangeCharts();
   playFields();
@@ -428,13 +474,20 @@ function showMarks() {
     const pic = e.querySelector('.pic');
     if (pic) {
       pic.classList.toggle('was', had);
-      for (const [what, is] of [['fav', fav], ['had', had]]) {
+      const nth = PLAN.placeOf(who, scope);
+      const number = pic.querySelector('.next');
+      if (nth) {
+        number.textContent = nth;
+        number.setAttribute('aria-label', `number ${nth} in your queue`);
+      }
+      for (const [what, is] of [['fav', fav], ['had', had], ['next', nth > 0]]) {
         const x = pic.querySelector(`.${what}`);
         x.classList.toggle('new', marking && is && (x.hidden || x.matches('.new')));
         x.hidden = !is;
       }
     }
-    if (e.dataset.mark) e.setAttribute('aria-pressed', e.dataset.mark === 'fav' ? fav : had);
+    if (e.dataset.mark === 'queue') e.querySelector('span').textContent = PLAN.deviceHere(scope) && PLAN.placeOf(who, scope) ? 'Take out' : 'Queue';
+    else if (e.dataset.mark) e.setAttribute('aria-pressed', e.dataset.mark === 'fav' ? fav : had);
     // Where one version counts, the line names the others. Where several do, it names all.
     const line = e.matches('.elsewhere') ? e : e.querySelector('.elsewhere');
     if (line) {
@@ -453,20 +506,29 @@ function showMarks() {
     if (line) line.style.width = `${(100 * many) / all.length}%`;
   }
   if (wasRead || trouble) {
-    const any = !noMarks();
-    if (any !== everMarked) {
-      everMarked = any;
+    const now = thingIn(save, QUEUE) ? '2' : noMarks() ? '' : '1';
+    if (now !== known) {
+      known = now;
       try {
-        if (any) localStorage['paradise-marked'] = '1';
+        if (now) localStorage['paradise-marked'] = now;
         else localStorage.removeItem('paradise-marked');
       } catch { /* no storage */ }
     }
-    document.querySelectorAll('.hold-hint').forEach((e) => { e.hidden = any; });
+    document.querySelectorAll('.hold-hint').forEach((e) => {
+      e.hidden = !HINTS[now];
+      e.textContent = HINTS[now];
+    });
   }
   if (document.querySelector('#page .filter')) showSift(drawnAt);
 }
 // What a part of the menu or a button of a life does. Where a character can be raised on several versions, a window asks which.
 function markOne(what, who, on) {
+  if (what === 'queue') {
+    marking = true;
+    PLAN.press(who, on);
+    marking = false;
+    return;
+  }
   const fav = isFavourite(who);
   const had = raisedOn(who, on).length > 0;
   const marks = [];
@@ -478,7 +540,8 @@ function markOne(what, who, on) {
   firstSave(() => {
     if (marks.length) {
       marking = true;
-      setMarks(marks).finally(() => { marking = false; });
+      // The page Plan offers to take it back.
+      (drawnAt === 'plan' ? PLAN.mark(marks, `${on[0]}/${who}`) : setMarks(marks)).finally(() => { marking = false; });
     }
     if (on.length > 1 && what !== 'fav') askVersions(who, on);
   });
@@ -757,12 +820,21 @@ document.addEventListener('click', ({ target }) => {
 // A picture file that is not there gets the drawing too.
 document.addEventListener('error', ({ target }) => {
   if (target.matches?.('img.face')) {
-    target.insertAdjacentHTML('afterend', standIn(target.dataset.name));
+    target.insertAdjacentHTML('afterend', standIn(target.dataset.name, Boolean(target.closest('.asleep'))));
     // It goes on with the move of the picture.
     target.nextElementSibling.style.cssText = target.style.cssText;
     target.remove();
   }
-  if (target.matches?.('img.scene')) target.outerHTML = drawnScene(target.dataset.place);
+  if (target.matches?.('.nucleus img, .some-cell img')) target.parentNode.innerHTML = drawnCell();
+  if (target.matches?.('.dish-back')) target.remove();
+  if (target.matches?.('img.plus')) target.outerHTML = sign(PLAN.PLUS);
+  if (target.matches?.('.zzz img')) target.outerHTML = sign(ZZZ);
+  if (target.matches?.('img.scene')) {
+    // The place by day stands in for a sky that is missing.
+    const day = target.src.replace(/-(morning|day|evening|night)(-clouds)?\.webp$/, '-day.webp');
+    if (day !== target.src) target.src = day;
+    else target.outerHTML = drawnScene(target.dataset.place);
+  }
   if (target.matches?.('.event img')) target.parentNode.outerHTML = drawnSign(target.parentNode.dataset.sign);
   if (target.matches?.('img.cell, img.meal')) target.outerHTML = drawnArt(target.classList[0], target.dataset.name);
 }, true);
@@ -781,6 +853,7 @@ function openMenu({ card, x, y }) {
   const { who, on } = card.dataset;
   const versions = on.split(' ');
   const fav = isFavourite(who);
+  const planned = PLAN.deviceHere(versions) && PLAN.placeOf(who, versions);
   // On several versions the window takes a tick away, so the part never says Remove there.
   const had = versions.length === 1 && raisedOn(who, versions).length > 0;
   const glyph = (picture, left, top, kind) => `<svg class="${kind}" x="${left - 13}" y="${top - 13}" width="26" height="26" viewBox="0 0 24 24">${picture}</svg>`;
@@ -791,9 +864,10 @@ function openMenu({ card, x, y }) {
   box.id = 'menu';
   // The buttons on the page of a life do the same for the keyboard and for screen readers.
   box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = `<svg viewBox="-108 -108 216 216">${part('both', fav && had, -148, -32, glyph(HEART, -15, -76, 'fav') + glyph(TICK, 15, -76, 'had'), 0, -46, fav && had ? 'Remove both' : 'Both')}${
-    part('fav', fav, 92, 208, glyph(HEART, -60, 22, 'fav'), -58, 50, fav ? 'Remove' : 'Favourite')}${
-    part('had', had, -28, 88, glyph(TICK, 60, 22, 'had'), 58, 50, had ? 'Remove' : 'Raised')}</svg>`;
+  box.innerHTML = `<svg viewBox="-108 -108 216 216">${part('both', fav && had, -133, -47, glyph(HEART, -15, -76, 'fav') + glyph(TICK, 15, -76, 'had'), 0, -46, fav && had ? 'Remove both' : 'Both')}${
+    part('fav', fav, 137, 223, glyph(HEART, -66, -12, 'fav'), -65, 18, fav ? 'Remove' : 'Favourite')}${
+    part('had', had, -43, 43, glyph(TICK, 66, -12, 'had'), 65, 18, had ? 'Remove' : 'Raised')}${
+    part('queue', planned, 47, 133, glyph(PLAN.LIST, 0, 56, 'queue'), 0, 88, planned ? 'Take out' : 'Queue')}</svg>`;
   const within = (value, size) => Math.min(Math.max(value, 112), size - 112);
   menu = { box, who, on: versions, from: [x, y], x: within(x, pageWidth()), y: within(y, innerHeight), moved: false, over: '' };
   Object.assign(box.firstElementChild.style, { left: `${menu.x}px`, top: `${menu.y}px` });
@@ -809,8 +883,7 @@ function overMenu(x, y) {
   const reach = Math.hypot(x - menu.x, y - menu.y);
   menu.over = '';
   if (reach > 26 && reach < 130) {
-    if (way > -150 && way < -30) menu.over = 'both';
-    else menu.over = way >= -30 && way < 90 ? 'had' : 'fav';
+    menu.over = ['had', 'queue', 'fav', 'both'][Math.floor(((way + 405) % 360) / 90)];
   }
   menu.box.querySelectorAll('[data-part]').forEach((p) => p.classList.toggle('over', p.dataset.part === menu.over));
 }
@@ -1155,29 +1228,39 @@ noteZoom();
 // The button All fields: a field fades in, its kid jumps up from the bottom, stays a moment and walks out to the right. The next
 // field comes only when the kid is out of sight. All of it rests while nobody sees the button.
 let playing = 0;
-async function playFields() {
+async function playFields(first = null) {
   playing += 1;
-  const turn = playing;
+  const mine = playing;
+  // Another call has begun since, and this one touches nothing any more.
+  const over = () => mine !== playing;
   const tile = document.querySelector('.everyone');
   if (!tile) return;
   const walker = tile.querySelector('.walker');
   const order = anyOf(lands, lands.length);
+  if (first) order.unshift(...order.splice(order.indexOf(first), 1));
+  walker.dataset.look = SKY.look();
   const put = (ground, { f }) => { ground.innerHTML = scene(f.name); };
   let [now, after] = tile.querySelectorAll('.ground');
+  // It can have been moving until now.
+  for (const a of walker.getAnimations?.() ?? []) a.cancel();
+  walker.classList.remove('there');
+  after.classList.remove('in');
   put(now, order[0]);
   now.classList.add('in');
-  if (still.matches || !walker.animate) {
-    walker.innerHTML = face(order[0].f.kid);
+  // At night one field stays, and its kid sleeps.
+  if (still.matches || SKY.isNight() || !walker.animate) {
+    walker.innerHTML = resident(order[0].f.kid);
     walker.classList.add('there');
     return;
   }
   const pause = (ms) => new Promise((yes) => { setTimeout(yes, ms); });
-  const loaded = async (box) => { await box.querySelector('img')?.decode?.().catch(() => {}); };
+  const loaded = (box) => Promise.all([...box.querySelectorAll('img')].map((i) => i.decode?.().catch(() => {})));
   // Waits until somebody can see the button. False when the page is gone.
   const seen = async () => {
-    while (turn === playing) {
+    while (!over()) {
       const box = tile.getBoundingClientRect();
-      if (!document.hidden && box.width && box.bottom > 0 && box.top < innerHeight) return true;
+      // At night no new walk begins, also when the pictures of the night have not come yet.
+      if (!SKY.isNight() && !document.hidden && box.width && box.bottom > 0 && box.top < innerHeight) return true;
       await pause(400);
     }
     return false;
@@ -1189,21 +1272,38 @@ async function playFields() {
     if (i) {
       put(after, land);
       await loaded(after);
+      if (over()) return;
       after.classList.add('in');
       now.classList.remove('in');
       [now, after] = [after, now];
     }
     await pause(2000);
-    walker.innerHTML = face(land.f.kid);
+    if (over()) return;
+    // The two steps to the side lie over it, unseen until it goes.
+    const { kid } = land.f;
+    const steps = TAMA.drawn || !kid.picture ? '' : [1, 2].map((n) => `<img class="pace" src="images/${encodeURIComponent(otherPicture(kid.picture, `step-${n}`))}" alt="">`).join('');
+    walker.innerHTML = face(kid) + steps;
     await loaded(walker);
     if (!(await seen())) return;
     const lean = between(2, 5) * either();
     walker.classList.add('there');
-    await move([at(0, 110), { ...at(0, -between(8, 14)), offset: 0.6, easing: 'ease-in' }, { ...at(0, 3), offset: 0.85 }, at(0, 0)], 750, 'cubic-bezier(.2, .7, .4, 1)');
+    await move([at(0, 110), { ...at(0, -between(4, 8)), offset: 0.6, easing: 'ease-in' }, { ...at(0, 3), offset: 0.85 }, at(0, 0)], 750, 'cubic-bezier(.2, .7, .4, 1)');
+    if (over()) return;
     await move([at(0, 0), at(0, -5, lean), at(0, 0), at(0, -4, -lean), at(0, 0)], between(2100, 2700), 'ease-in-out');
+    if (over()) return;
     const way = tile.clientWidth - walker.offsetLeft + 12;
+    const time = Math.min(3000, way * 8);
     const paces = 2 * Math.max(3, Math.round(way / 34));
-    await move(Array.from({ length: paces + 1 }, (_, n) => at((way * n) / paces, n % 2 ? -6 : 0, n % 2 ? 5 : 0)), Math.min(3000, way * 8));
+    const feet = [...walker.querySelectorAll('.pace')].filter((e) => e.naturalWidth);
+    if (feet.length === 2) {
+      walker.querySelector('.face').hidden = true;
+      feet.forEach((foot, i) => foot.animate([{ opacity: i ? 0 : 1 }, { opacity: i ? 1 : 0 }], { duration: (2 * time) / paces, easing: 'steps(2, jump-none)', iterations: Infinity }));
+      await move([at(0, 0), at(way, 0)], time);
+    } else {
+      // Without pictures of the steps it hops along.
+      await move(Array.from({ length: paces + 1 }, (_, n) => at((way * n) / paces, n % 2 ? -6 : 0, n % 2 ? 5 : 0)), time);
+    }
+    if (over()) return;
     walker.classList.remove('there');
   }
 }
@@ -1227,6 +1327,70 @@ document.addEventListener('load', ({ target }) => {
   if (!still.matches) target.animate?.([{ opacity: 0.25 }, { opacity: getComputedStyle(target).opacity }], { duration: 380, easing: 'ease-out' });
 }, true);
 
+// The sky moves on while a page is open, and at the borders of the night the characters fall asleep or wake up. What is there stays
+// until the pictures of the new have come. Without internet it is tried again, see below.
+const swapping = new WeakSet();
+async function swap(old, names, change) {
+  if (swapping.has(old)) return;
+  swapping.add(old);
+  const look = SKY.look();
+  const come = (name) => new Promise((yes, no) => { const i = new Image(); i.onload = yes; i.onerror = no; i.src = `images/${encodeURIComponent(name)}`; });
+  try {
+    await Promise.all(names.map(come));
+    if (old.isConnected && look === SKY.look()) change();
+  } catch { /* Next time. */ } finally { swapping.delete(old); }
+}
+function turnSky() {
+  const night = SKY.isNight();
+  showQueued();
+  for (const old of document.querySelectorAll('#page .walker')) {
+    if (old.dataset.look === SKY.look()) continue;
+    // The card All fields begins again with the field that is there. A drawing has no picture to wait for.
+    const place = old.parentElement.querySelector('.ground.in [data-place]');
+    const land = lands.find((l) => l.f.name === place?.dataset.place) ?? lands[0];
+    swap(old, !place?.matches('img') ? [] : [scenePicture(land.f.name), ...picturesOfKid(land.f.kid)], () => { playFields(land); soften(); });
+  }
+  for (const old of document.querySelectorAll('#page img.scene')) {
+    const name = scenePicture(old.dataset.place);
+    // The card All fields turns with its kid, see above. After that a sky that came late still finds its place.
+    const walker = old.closest('.everyone')?.querySelector('.walker');
+    if (walker && walker.dataset.look !== SKY.look()) continue;
+    if (old.getAttribute('src') !== `images/${name}`) swap(old, [name], () => { old.src = `images/${name}`; });
+  }
+  for (const old of document.querySelectorAll('#page .resident')) {
+    const { name, picture } = old.dataset;
+    const drawing = old.querySelector('svg.face');
+    const turns = old.matches('.asleep') !== night;
+    // The kid of the card All fields turns with it, see above.
+    if (turns ? old.closest('.walker') : !drawing || !picture || TAMA.drawn) continue;
+    const next = document.createElement('template');
+    next.innerHTML = resident({ name, picture });
+    // A drawing has no picture to wait for when it turns. After that it stays until its picture comes.
+    const names = turns && drawing ? [] : [...next.content.querySelectorAll('img')].map((i) => decodeURIComponent(i.getAttribute('src').slice('images/'.length)));
+    swap(turns ? old : drawing, names, () => {
+      const fresh = next.content.firstChild;
+      old.replaceWith(fresh);
+      liven(fresh);
+      soften();
+    });
+  }
+  // The same for a sign of sleep and a field that are drawings.
+  if (TAMA.drawn) return;
+  for (const old of document.querySelectorAll('#page .zzz svg')) swap(old, ['zzz.webp'], () => { old.outerHTML = ZZZ_PICTURE; });
+  for (const old of document.querySelectorAll('#page svg.scene')) {
+    const { place } = old.dataset;
+    swap(old, [scenePicture(place)], () => { old.outerHTML = scene(place); soften(); });
+  }
+}
+// Not longer than a minute at a time, as somebody can set the clock.
+function waitForSky() {
+  setTimeout(() => { turnSky(); waitForSky(); }, Math.min(SKY.rest() + 20, 60000));
+}
+waitForSky();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) turnSky(); });
+addEventListener('pageshow', turnSky);
+addEventListener('online', turnSky);
+
 // The pictures somebody will probably need next, one after the other while nothing else is going on. Not when the device asks to
 // save data, and not for a page opened as a file.
 let ahead = 0;
@@ -1238,7 +1402,7 @@ async function fetchAhead(address) {
   if (TAMA.drawn || !location.protocol.startsWith('http') || line?.saveData || /2g/.test(line?.effectiveType ?? '')) return;
   if (document.readyState !== 'complete') await new Promise((yes) => { addEventListener('load', yes, { once: true }); });
   await queue;
-  const ofField = (f) => [`${placeId(f.name)}.webp`, f.kid.picture, ...f.groups.flatMap((g) => [g.young.picture, ...g.adults.map((a) => a.picture)])];
+  const ofField = (f) => [scenePicture(f.name), f.kid.picture, ...picturesOfKid(f.kid), ...f.groups.flatMap((g) => [g.young.picture, ...g.adults.map((a) => a.picture)])];
   const base = baseOf(address);
   let fields = TAMA.versions.find((v) => v.id === base)?.fields ?? lands.filter((l) => base === `field/${placeId(l.f.name)}`).map((l) => l.f);
   // From the welcome page it goes on with the devices somebody has.
@@ -1282,7 +1446,7 @@ function keepPlace() {
 addEventListener('pagehide', keepPlace);
 document.addEventListener('visibilitychange', keepPlace);
 // The letters come a moment after the first page and change how high and wide things are.
-const letters = Promise.all(['600 16px "Fredoka"', '400 16px "Pixelify Sans"', '400 16px "MPLUS Rounded 1c"', '700 16px "MPLUS Rounded 1c"'].map((f) => document.fonts.load(f))).catch(() => {});
+const letters = Promise.all(['16px "Start Cut"', '16px "Cubic 11"'].map((f) => document.fonts.load(f))).catch(() => {});
 // From the first touch on, nothing moves the page under the reader.
 let touched = false;
 for (const kind of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(kind, () => { touched = true; }, { once: true, passive: true });
@@ -1356,7 +1520,12 @@ function goTo(address, from, isLife, link) {
 }
 addEventListener('hashchange', follow);
 // The same address entered once more is the same visit, but the browser forgets its number.
-addEventListener('popstate', () => { if (!history.state && location.hash.slice(1) === shown) history.replaceState(visitNow, ''); });
+addEventListener('popstate', () => {
+  if (location.hash.slice(1) !== shown) return;
+  if (!history.state) history.replaceState(visitNow, '');
+  // Several pages back at once can lead to another visit of the same life, with another way back.
+  else if (history.state !== visitNow) follow();
+});
 follow();
 startSave();
 

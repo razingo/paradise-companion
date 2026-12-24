@@ -28,19 +28,20 @@ test('My Lab can be ticked like a version, stays ticked and comes first', async 
 test('My Lab alone changes nothing in the calendar', async () => {
   const end = await s.browser.clock('2026-06-19T08:00', 'Europe/Warsaw');
   await s.browser.open(page);
-  const before = await s.said('.strip');
+  const before = await s.said('#next');
+  assert.match(before, /Meteor shower/);
   await s.press('[data-own="my-lab"]');
-  assert.equal(await s.said('.strip'), before);
+  assert.equal(await s.said('#next'), before);
   await s.press('[data-own="neon-planets"]');
-  const neon = await s.said('.strip');
+  const neon = await s.said('#next');
   await s.press('[data-own="my-lab"]');
-  assert.equal(await s.said('.strip'), neon);
+  assert.equal(await s.said('#next'), neon);
   await end();
 });
 
 test('a new one can be a favourite and raised, and counts apart from the 49 of Neon Planets', async () => {
   await s.browser.open(`${page}#neon-planets/zatchi`);
-  assert.equal(await s.said('.mine'), 'Favourite Raised on Neon Planets');
+  assert.equal(await s.said('.mine'), 'Favourite Raised on Neon Planets Queue');
   await s.press('[data-mark="fav"]');
   await s.press('[data-mark="had"]');
   assert.deepEqual(await s.values(), { 'favourite/zatchi': true, 'raised/neon-planets/zatchi': true });

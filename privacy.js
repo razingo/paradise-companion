@@ -1,16 +1,16 @@
 // The page on privacy: what stays in the browser, who delivers the site, and how to remove everything. Whoever changes what the app
 // stores or sends changes this page too, and the date at its end.
-const PRIVACY_DATE = '2026-12-23';
+const PRIVACY_DATE = '2026-12-24';
 
 function privacyPage() {
   const part = (head, ...inside) => `<section class="box"><h2>${head}</h2>${inside.join('')}</section>`;
   const p = (words) => `<p>${words}</p>`;
   const out = (address, words) => p(`<a href="${address}" target="_blank" rel="noopener">${words}</a>`);
   return `${bar('Privacy')}<div class="privacy">
-    <p>Paradise Companion has no accounts, no advertising and no tracking scripts, and sets no cookies of its own. What you tick, enter or set is stored in your browser only.</p>
+    <p>Paradise Companion has no accounts, no advertising and no tracking scripts, and sets no cookies of its own. What you tick, enter, queue or set is stored in your browser only. What you do on the page Simulation is not stored.</p>
     ${part('Stored in your browser',
-      p('Your birthday, your devices, your favourites, the characters you have raised, the selected look and the part the welcome page opens with, each with the time of the last change. An entry you have taken back remains marked as removed, with the time. In addition: the date of the last Export Save, the information needed to undo an import, a save that could not be read, and technical notes such as your position on a page.'),
-      p('The app does not transmit any of this. Delete my save, at the bottom of every page, removes what you ticked, entered and set. Remove my data, below, removes all of this.'),
+      p('Your birthday, your devices, your favourites, the characters you have raised, your queue, the selected look and the part the welcome page opens with, each with the time of the last change. An entry you have taken back remains marked as removed, with the time. In addition: the date of the last Export Save, the information needed to undo an import, a save that could not be read, and technical notes such as your position on a page.'),
+      p('The app does not transmit any of this. Delete my save, at the bottom of every page, removes what you ticked, entered, queued and set. Remove my data, below, removes all of this.'),
       p('A file created with Export Save can be read by anyone who has it.'))}
     ${part('Removing your data', `<ol>
         <li>Close other tabs with the app first. Remove my data, below, then deletes everything the app has stored in this browser: your save, your settings and the technical notes.</li>

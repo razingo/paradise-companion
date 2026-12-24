@@ -32,7 +32,7 @@ const LAB_WAYS = [
     about: 'On My Lab you mix three Tamas into a new one, or choose the same one three times for a plain one. Then you can try to raise it on Neon Planets.',
     mind: 'This ends your time with the Tama you have. It moves to the field of your Paradise or to the Garden of My Lab, and you start again with an egg.',
     steps: ['In the Laboratory of My Lab open the <b>DOCKING SIMULATOR</b>, choose three Tamas from your Lab Log and save the result.', 'Wait until your Tama on Neon Planets is an adult.', 'On My Lab choose <b>SEND FOOD</b>, then the saved result. At the question that follows, YES seems to send your present Tama to the Garden, and NO to keep it on its field.', 'On Neon Planets choose <b>SPECIAL FOOD</b>, then <b>GET FOOD</b>. It shows the planet for the new Tama. Choose YES, and then where your present Tama goes, best the same as on My Lab. If you choose the Garden and six live there, one of them has to go.', 'Join the two and press B on Neon Planets. You get a new egg.', 'Raise it on that planet. <b>SPECIAL FOOD</b>, then <b>RAISING</b> shows it again. Switch planets while it is a baby or a kid, as later it cannot move any more.', 'Give it the Special Food as a kid, and again as a young form. You find it under <b>MEAL</b> or <b>FEED</b>, then <b>FOOD</b>.'],
-    after: 'It may then grow into the Tama you made on My Lab, but that is not certain. How often it has to eat the food is not known yet. You start on Cosmic Planet. New Tamagotchi Planet opens at Galaxy Level 4 and Tamagotchi Planet at level 6.' },
+    after: 'It may then grow into the Tama you made on My Lab, but that is not certain. How often it has to eat the food is not known yet. Bandai\'s manual shows it once as a kid and once as a young. You start on Cosmic Planet. New Tamagotchi Planet opens at Galaxy Level 4 and Tamagotchi Planet at level 6.' },
   { id: 'invite', name: 'Move your Tama to My Lab', short: 'Lab Invite', warn: true,
     about: 'Your adult moves from Neon Planets to the Garden of My Lab.',
     mind: 'It cannot come back, and you start again with an egg.',
@@ -53,12 +53,12 @@ function labWay({ name, all, about, mind, warn, steps, after }) {
 // Who can come in Tama Search, one place at a time.
 function searchPart() {
   const button = (p) => `<button class="button" type="button" data-place="${placeId(p.name)}">${icon(lands.find((l) => l.f.name === p.name).f.icon)}<span>${safe(shortPlace(p.name))}</span></button>`;
-  const tileOf = (place, id, tag = '') => {
+  const tileOf = (place, id) => {
     const guest = LAB.newcomers.find((n) => n.id === id);
-    if (guest) return guestTile(guest, guest.on).replace('</b></a>', '</b><span class="tag">new</span></a>');
+    if (guest) return guestTile(guest, guest.on);
     const { v, f } = lands.find((l) => l.f.name === place);
     const a = adultsIn(v, f).find((x) => x.id === id);
-    return `<a class="tile" href="#field/${placeId(place)}/${id}" ${holds(a, CHARACTERS.get(id).on)}>${marked(a, mark(a.role))}<b>${safe(a.name)}</b>${tag}</a>`;
+    return `<a class="tile" href="#field/${placeId(place)}/${id}" ${holds(a, CHARACTERS.get(id).on)}>${marked(a, mark(a.role))}<b>${safe(a.name)}</b></a>`;
   };
   const list = (p) => `<div class="search" id="search-${placeId(p.name)}"><div class="band">${scene(p.name)}<h3>${safe(p.name)}</h3></div>
     ${p.foods.map((f) => `<section class="part"><h4 class="lure">${meal(f)}${safe(f.name)}</h4><div class="tiles">${f.who.map((id) => tileOf(p.name, id)).join('')}</div></section>`).join('')}

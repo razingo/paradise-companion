@@ -2,6 +2,7 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -12,14 +13,21 @@ import { headerRules } from './headers.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pictures = existsSync(join(root, 'images')) ? false : 'this copy has no pictures';
-const PAGE = ['_headers', 'app.js', 'app.webmanifest', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg', 'index.html', 'lab.js', 'privacy.js', 'save.js', 'settings.js', 'style.css'];
-const FONTS = ['fredoka-license.txt', 'fredoka.woff2', 'mplus-rounded-1c-400.woff2', 'mplus-rounded-1c-700.woff2', 'mplus-rounded-1c-license.txt', 'pixelify-sans-license.txt', 'pixelify-sans.woff2'];
-const LETTERS = ['Fredoka 300 700', 'MPLUS Rounded 1c 400', 'MPLUS Rounded 1c 700', 'Pixelify Sans 400 700'];
+const PAGE = ['_headers', 'app.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-round.png', 'icon.png', 'icon.svg', 'index.html'];
+// The places of eyes and mouths in breeding.js and the names of the colours have a licence, which goes along.
+const LICENCE = 'sprites-license.txt';
+// These stand in index.html on the website.
+const INSIDE = ['app.js', 'breed.js', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'grow.js', 'lab.js', 'plan.js', 'privacy.js', 'save.js', 'settings.js', 'sim.js', 'sky.js', 'steps.js', 'style.css'];
+const FONTS = ['cubic-11-license.txt', 'cubic-11.woff2', 'press-start-2p-license.txt', 'start-cut.woff2'];
+// What only the start page of 1.8.0 asks for. It stays on the website for one version.
+const BEFORE = ['app.js', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'lab.js', 'privacy.js', 'save.js', 'settings.js', 'style.css'];
+const FONTS_BEFORE = ['fredoka-license.txt', 'fredoka.woff2', 'mplus-rounded-1c-400.woff2', 'mplus-rounded-1c-700.woff2', 'mplus-rounded-1c-license.txt', 'pixelify-sans-license.txt', 'pixelify-sans.woff2'];
+const LETTERS = ['Cubic 11 400 700', 'Start Cut 400 700'];
 
 // Builds in a copy of its own, so that the tests never touch the site folder of the project.
 function copyOfProject({ withPictures }) {
   const copy = mkdtempSync(join(tmpdir(), 'tama-site-'));
-  for (const f of [...PAGE, 'fonts', 'package.json', 'scripts', 'source', 'tests', 'README.md']) cpSync(join(root, f), join(copy, f), { recursive: true });
+  for (const f of [...PAGE, ...INSIDE, 'before', 'fonts', 'package.json', 'scripts', 'source', 'tests', 'README.md']) cpSync(join(root, f), join(copy, f), { recursive: true });
   if (withPictures) cpSync(join(root, 'images'), join(copy, 'images'), { recursive: true });
   return copy;
 }
@@ -67,7 +75,7 @@ async function lookAround(site) {
   browser.errors.length = 0;
   browser.requests.length = 0;
   const seen = { faces: 0, drawings: 0 };
-  for (const address of ['', '#calendar', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', '#neon-planets/zatchi', '#my-lab', '#privacy', '#settings', '#credits', ...CHARTS]) {
+  for (const address of ['', '#calendar', '#pink-land', '#jade-forest', '#orange-tropics', '#neon-planets', '#neon-planets/mimimimitchi', '#neon-planets/zatchi', '#my-lab', '#privacy', '#settings', '#credits', '#plan', '#simulation', ...CHARTS]) {
     await browser.open(site.url + address);
     const found = await browser.run(`(async () => {
       const pictures = [...document.querySelectorAll('main img')];
@@ -93,16 +101,90 @@ test('the website holds the app and its pictures, and nothing else', { skip: pic
     writeFileSync(join(copy, 'site/old.txt'), 'left from an earlier build');
     const done = build(copy);
     assert.equal(done.status, 0, done.stderr);
-    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, 'fonts', 'images'].sort());
-    assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), FONTS);
+    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, ...BEFORE, LICENCE, 'fonts', 'images'].sort());
+    assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), [...FONTS, ...FONTS_BEFORE].sort());
     const names = readdirSync(join(copy, 'site/images'));
-    // Characters, the 22 new ones of My Lab, places, its lab, icons, foods and events.
-    assert.equal(names.length, 176 + 22 + 9 + 1 + 36 + 87 + 6);
-    assert.ok(names.every((n) => n.endsWith('.webp')));
+    // Everybody awake, everybody who can stand on the picture of a field in three ways of sleep, the steps of the kids, the places at
+    // seven times of the day, the sign of sleep, the plus of the queue, the lab, all adults happy, the Tama Cell and some eyes, the drawings for breeding, icons, foods and events. Then the characters and places of 1.8.0.
+    assert.equal(names.length, 198 + 3 * (140 + 22) + 2 * 9 + 7 * 9 + 1 + 1 + 1 + 151 + 6 + 1 + 36 + 87 + 6 + 176 + 22 + 9);
+    assert.deepEqual(names.filter((n) => !n.endsWith('.webp')).map((n) => n.replace(/-[0-9a-f]{10}\./, '-.')), ['breeding-.js']);
     site = await serve(join(copy, 'site'));
     const seen = await lookAround(site);
     assert.ok(seen.faces > 200);
     assert.equal(seen.drawings, 0);
+  } finally { site?.stop(); remove(copy); }
+});
+
+test('the drawings for breeding come under the rule of the page, only where they are needed, and a changed copy is refused', { skip: pictures }, async () => {
+  const copy = copyOfProject({ withPictures: true });
+  let site;
+  try {
+    assert.equal(build(copy).status, 0);
+    const [name] = readdirSync(join(copy, 'site/images')).filter((n) => n.endsWith('.js'));
+    site = await serve(join(copy, 'site'));
+    browser.errors.length = 0;
+    browser.requests.length = 0;
+    await browser.open(site.url);
+    await browser.run('new Promise((r) => setTimeout(r, 300))');
+    assert.equal(browser.requests.some((u) => u.includes('breeding')), false);
+    await browser.open(`${site.url}#simulation`);
+    assert.equal(await browser.run('BREED.load()'), true);
+    assert.deepEqual(browser.requests.filter((u) => u.includes('breeding')), [`${site.url}images/${name}`]);
+    await browser.run('document.querySelector("[data-sim=way][data-value=breed]").click()');
+    assert.equal(await browser.run('document.querySelectorAll(".parent canvas").length'), 2);
+    assert.deepEqual(browser.errors, []);
+    writeFileSync(join(copy, 'site/images', name), `${readFileSync(join(copy, 'site/images', name), 'utf8')}//`);
+    await browser.open(`${site.url}?again#simulation`);
+    assert.deepEqual([await browser.run('BREED.load()'), await browser.run('typeof window.BRED')], [false, 'undefined']);
+  } finally { site?.stop(); remove(copy); }
+});
+
+test('the start of the website is one file, so that old and new parts never meet, and its rule names each part', () => {
+  const copy = copyOfProject({ withPictures: false });
+  try {
+    const parts = () => {
+      assert.equal(build(copy, '--drawn').status, 0);
+      const html = readFileSync(join(copy, 'site/index.html'), 'utf8');
+      const rule = html.match(/Content-Security-Policy" content="([^"]+)"/)[1];
+      for (const [tag, many] of [['script', 15], ['style', 1]]) {
+        const inside = [...html.matchAll(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, 'g'))].map((m) => m[1]);
+        const named = rule.match(new RegExp(`${tag}-src ([^;]+)`))[1].split(' ');
+        assert.deepEqual(named, inside.map((x) => `'sha256-${createHash('sha256').update(x).digest('base64')}'`), tag);
+        assert.equal(inside.length, many, tag);
+      }
+      assert.doesNotMatch(html, /<script[^>]* src=|rel="stylesheet"/);
+      return rule;
+    };
+    const old = parts();
+    // A new version with one other line has another rule in the same file.
+    writeFileSync(join(copy, 'sky.js'), `${readFileSync(join(copy, 'sky.js'), 'utf8')}// New.\n`);
+    assert.notEqual(parts(), old);
+    // What would end a part too early stops the build.
+    writeFileSync(join(copy, 'sky.js'), 'const x = "</script>";\n');
+    assert.match(build(copy, '--drawn').stderr, /sky\.js holds signs/);
+  } finally { remove(copy); }
+});
+
+test('somebody who still gets the start page of 1.8.0 after the upload gets a whole app', async () => {
+  const withPictures = !pictures;
+  const copy = copyOfProject({ withPictures });
+  let site;
+  try {
+    const done = build(copy, ...(withPictures ? [] : ['--drawn']));
+    assert.equal(done.status, 0, done.stderr);
+    const old = readFileSync(join(copy, 'before/index.html'), 'utf8');
+    assert.match(old, /<script src="app\.js">/);
+    writeFileSync(join(copy, 'site/index.html'), old);
+    site = await serve(join(copy, 'site'));
+    browser.errors.length = 0;
+    for (const address of ['', '#pink-land', '#pink-land/mametchi', '#my-lab']) {
+      await browser.open(site.url + address);
+      assert.ok(await browser.run('document.querySelector("h1").innerText.length > 3 && document.fonts.check("16px Fredoka")'), address);
+      assert.match(await browser.run('document.body.innerText'), /Version 1\.8\.0/);
+      if (withPictures) assert.equal(await browser.run('document.querySelectorAll("svg.face").length'), 0, address);
+    }
+    assert.deepEqual(site.failed.filter((u) => !u.endsWith('favicon.ico')), []);
+    assert.deepEqual(browser.errors, []);
   } finally { site?.stop(); remove(copy); }
 });
 
@@ -112,8 +194,8 @@ test('the website can be made with drawings only', async () => {
   try {
     const done = build(copy, '--drawn');
     assert.equal(done.status, 0, done.stderr);
-    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, 'fonts'].sort());
-    assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), FONTS);
+    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, ...BEFORE, LICENCE, 'fonts'].sort());
+    assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), [...FONTS, ...FONTS_BEFORE].sort());
     site = await serve(join(copy, 'site'));
     const seen = await lookAround(site);
     assert.equal(seen.faces, 0);
@@ -124,7 +206,7 @@ test('the website can be made with drawings only', async () => {
 test('a missing picture or a misspelled option stops the build and leaves no website', () => {
   const copy = copyOfProject({ withPictures: false });
   try {
-    for (const [options, words] of [[[], /mametchi-paradise\.webp/], [['--draw'], /--draw/]]) {
+    for (const [options, words] of [[[], /mametchi-front\.webp/], [['--draw'], /--draw/]]) {
       mkdirSync(join(copy, 'site'), { recursive: true });
       const done = build(copy, ...options);
       assert.notEqual(done.status, 0);
@@ -156,7 +238,9 @@ test('the page runs and loads nothing from elsewhere, and asks search engines to
         return { stopped: stopped.sort(), foreign: window.foreign ?? null };
       })()`);
       const once = ['connect-src', 'font-src', 'frame-src', 'img-src', 'script-src-elem', 'script-src-elem'];
-      assert.deepEqual(stopped, { stopped: withHeaders ? [...once, ...once].sort() : once, foreign: null });
+      // The header lets a script in the page through, as the scripts stand there. The page itself knows its own by their hashes and stops it.
+      const again = once.slice(0, -1);
+      assert.deepEqual(stopped, { stopped: withHeaders ? [...once, ...again].sort() : once, foreign: null });
       assert.match(await browser.run('document.querySelector("meta[name=robots]").content'), /noindex/);
       assert.equal(await browser.run('document.querySelector("meta[name=referrer]").content'), 'no-referrer');
     } finally { site.stop(); }
@@ -172,7 +256,7 @@ test('the website brings its letters, and each with its licence', async () => {
     site = await serve(join(copy, 'site'));
     await browser.open(`${site.url}#pink-land`);
     assert.deepEqual(await browser.run('document.fonts.ready.then(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replaceAll(\'"\', "") + " " + f.weight).sort())'), LETTERS);
-    for (const name of FONTS.filter((f) => f.endsWith('.txt'))) assert.match(readFileSync(join(copy, 'site/fonts', name), 'utf8'), /^Copyright 20\d\d The (Fredoka|Pixelify Sans|Rounded M\+) Project Authors[\s\S]+SIL OPEN FONT LICENSE Version 1\.1/);
+    for (const name of FONTS.filter((f) => f.endsWith('.txt'))) assert.match(readFileSync(join(copy, 'site/fonts', name), 'utf8'), /^(Copyright 2012 The Press Start 2P Project Authors[\s\S]+|\[Cubic 11\][\s\S]+)SIL OPEN FONT LICENSE Version 1\.1/);
   } finally { site?.stop(); remove(copy); }
 });
 

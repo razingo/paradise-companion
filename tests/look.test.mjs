@@ -70,7 +70,7 @@ test('a look that another page has saved does not count', async () => {
 });
 
 test('the lightbulb changes the look, and the app remembers it', async () => {
-  const look = () => browser.run(`({ words: document.getElementById('look').innerText.trim(), dark: document.documentElement.classList.contains('dark'), paper: getComputedStyle(document.body).getPropertyValue('--card').trim() !== '#fff' })`);
+  const look = () => browser.run(`({ words: document.getElementById('look').innerText.trim(), dark: document.documentElement.classList.contains('dark'), paper: parseInt(getComputedStyle(document.body).getPropertyValue('--card').trim().slice(1, 3), 16) < 128 })`);
   const press = () => browser.run('document.getElementById("look").click()');
   await browser.dark(false);
   const forgets = await browser.onEveryPage('if (!sessionStorage.clean) { localStorage.removeItem("paradise-look"); indexedDB.deleteDatabase("paradise-companion"); sessionStorage.clean = 1; }');
@@ -119,11 +119,13 @@ test('the page moves, and holds still where the device asks for less motion', as
 test('the lightbulb stays in the top right corner of the window, has a picture for each look and never covers a button or a headline', async () => {
   await browser.stillness(true);
   for (const address of ['', '#pink-land', '#field/land-field', '#pink-land/mametchi', '#pink-land/chart/all', '#neon-planets/chart/all', '#pink-land/nobody']) {
-    await browser.size(2400, 700);
+    // The page that says somebody is not there is nearly empty. Its bar stays as long as the footer does not push it away.
+    const height = address.endsWith('nobody') ? 800 : 700;
+    await browser.size(2400, height);
     await browser.open(page + address);
     // The window gets narrower on the open page.
     for (const width of [2200, 1920, 1536, 1440, 1300, 1200, 900, 899, 820, 744, 700, 390]) {
-      await browser.size(width, 700);
+      await browser.size(width, height);
       await browser.run('new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)))');
       const where = `${width} ${address}`;
       const at = () => browser.run(`(() => {
@@ -393,7 +395,7 @@ test('words stand out enough from their background in every version, in the ligh
       const out = [];
       for (const v of [...TAMA.versions, { id: '', name: 'start' }]) {
         document.body.dataset.version = v.id;
-        for (const [words, on] of [['--on', '--shell'], ['--on', '--light'], ['--strong', '--tint'], ['--strong', '--card'], ['--quiet', '--tint'], ['--quiet', '--card'], ['--ink', '--tint'], ['--ink', '--card'], ['--on-strong', '--strong']]) {
+        for (const [words, on] of [['--on', '--shell'], ['--on', '--light'], ['--strong', '--tint'], ['--strong', '--card'], ['--quiet', '--tint'], ['--quiet', '--card'], ['--ink', '--tint'], ['--ink', '--card'], ['--on-strong', '--strong'], ['--strong', '--floor'], ['--strong', '--floor-mid'], ['--quiet', '--floor'], ['--quiet', '--floor-mid'], ['--ink', '--floor']]) {
           const r = ratio(colour('var(' + words + ')'), colour('var(' + on + ')'));
           if (!(r >= 4.5)) out.push([v.name, words, on, r.toFixed(2)].join(' '));
         }

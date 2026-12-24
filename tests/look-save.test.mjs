@@ -23,7 +23,7 @@ test('the lightbulb saves the look, and it holds when only the save is left', as
   await s.press('#look');
   await s.press('#look');
   assert.deepEqual([await shown(), await look()], [DARK, 'dark']);
-  assert.ok(Math.abs((await s.kept('save-1')).settings.look.at - Date.now()) < 60000);
+  assert.ok(Math.abs((await s.kept('save-1')).settings.look.at - (await s.browser.run('Date.now()'))) < 60000);
   await s.browser.run('localStorage.clear()');
   await s.browser.open(page);
   await s.browser.run('queue');

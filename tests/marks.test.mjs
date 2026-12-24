@@ -16,7 +16,7 @@ const middle = (selector) => run(`(() => { const e = document.querySelector(${JS
 const menuThere = () => run('new Promise((r) => { let n = 0; const look = () => (document.querySelector("#menu:not(.bye)") ? r(true) : (n += 1) > 80 ? r(false) : setTimeout(look, 25)); look(); })');
 // Waits until what a finger has set off is saved.
 const settled = () => run('(async () => { await new Promise((r) => setTimeout(r, 30)); await queue; await new Promise((r) => setTimeout(r, 30)); })()');
-const PARTS = { fav: [-60, 40], had: [60, 40], both: [0, -70], none: [0, 170] };
+const PARTS = { fav: [-60, 40], had: [60, 40], both: [0, -70], queue: [0, 70], none: [0, 170] };
 // Holds a character with a finger, drags to a part and lets go.
 async function hold(selector, part) {
   const [x, y] = await middle(selector);
@@ -38,7 +38,7 @@ const shownCards = () => run('[...document.querySelectorAll(".card, .tile")].fil
 const sift = (what) => run(`document.querySelector('[data-sift="${what}"]').click()`);
 const MEOW = 'a[href="#pink-land/meowtchi"]';
 
-test('a held character opens a menu: the heart at the lower left, the tick at the lower right, both on top', async () => {
+test('a held character opens a menu: the heart at the left, the tick at the right, both on top', async () => {
   for (const width of [390, 1200]) {
     await s.empty();
     await s.browser.size(width, 800);
@@ -50,7 +50,7 @@ test('a held character opens a menu: the heart at the lower left, the tick at th
     assert.deepEqual(await s.values(), { 'favourite/meowtchi': true, 'raised/pink-land/meowtchi': true });
     await hold('a[href="#pink-land/gumax"]', 'both');
     assert.deepEqual(await signs('a[href="#pink-land/gumax"]'), ['favourite', 'raised']);
-    // Let go outside of the three parts, nothing happens.
+    // Let go outside of the parts, nothing happens.
     await hold('a[href="#pink-land/ratchi"]', 'none');
     assert.equal(Object.keys(await s.values()).length, 4);
     // The same part once more takes the mark away, and on top both go when both are there.
@@ -78,11 +78,11 @@ test('the parts of the menu say what they do, and what is on says Remove', async
     assert.equal(await run('Boolean(menu)'), false);
     return r;
   };
-  assert.deepEqual(await words(MEOW), ['Both', 'Remove', 'Raised']);
-  assert.deepEqual(await words('a[href="#pink-land/gumax"]'), ['Both', 'Favourite', 'Raised']);
+  assert.deepEqual(await words(MEOW), ['Both', 'Remove', 'Raised', 'Queue']);
+  assert.deepEqual(await words('a[href="#pink-land/gumax"]'), ['Both', 'Favourite', 'Raised', 'Queue']);
   await s.put('save-1', on(['favourite/meowtchi', 'raised/pink-land/meowtchi']));
   await s.browser.reload();
-  assert.deepEqual(await words(MEOW), ['Remove both', 'Remove', 'Remove']);
+  assert.deepEqual(await words(MEOW), ['Remove both', 'Remove', 'Remove', 'Queue']);
 });
 
 test('without dragging the menu stays, and a tap picks a part or closes it', async () => {
@@ -236,17 +236,17 @@ test('the heart stands left of every character, the tick right, prey and predato
   }
 });
 
-test('a card names the other versions one has raised a character on, and a life has two buttons', async () => {
+test('a card names the other versions one has raised a character on, and a life has three buttons', async () => {
   await openWith(['raised/blue-water/meowtchi', 'raised/purple-sky/meowtchi'], '#pink-land');
   assert.match(await s.said(MEOW), /Raised on Blue Water and Purple Sky$/);
   assert.deepEqual(await signs(MEOW), []);
   await s.browser.open(`${page}#pink-land/meowtchi`);
-  assert.equal(await s.said('.mine'), 'Favourite Raised on Pink Land');
+  assert.equal(await s.said('.mine'), 'Favourite Raised on Pink Land Queue');
   assert.equal(await s.said('.mine + .elsewhere'), 'Raised on Blue Water and Purple Sky');
   await s.press('[data-mark="had"]');
   await s.press('[data-mark="fav"]');
   assert.equal(await s.said('.mine + .elsewhere'), 'Also raised on Blue Water and Purple Sky');
-  assert.deepEqual(await run('[...document.querySelectorAll("[data-mark]")].map((b) => b.getAttribute("aria-pressed"))'), ['true', 'true']);
+  assert.deepEqual(await run('[...document.querySelectorAll("[data-mark]")].map((b) => b.getAttribute("aria-pressed"))'), ['true', 'true', null]);
   const v = await s.values();
   assert.deepEqual([v['favourite/meowtchi'], v['raised/pink-land/meowtchi']], [true, true]);
   await s.press('[data-mark="had"]');
@@ -278,11 +278,11 @@ test('where several versions have a field, a window asks on which of them, and a
   assert.deepEqual([await run('Boolean(document.querySelector("dialog[open]"))'), (await s.values())['raised/pink-land/chodracotchi']], [false, true]);
   // The page of the life does the same.
   await s.browser.open(`${page}#field/land-field/mametchi`);
-  assert.equal(await s.said('.mine'), 'Favourite Raised');
+  assert.equal(await s.said('.mine'), 'Favourite Raised Queue');
   await s.press('[data-mark="had"]');
   assert.match(await s.said('dialog'), /Pink Land Blue Water Purple Sky Jade Forest Done$/);
   await s.browser.open(`${page}#field/cosmic-planet/mimimimitchi`);
-  assert.equal(await s.said('.mine'), 'Favourite Raised on Neon Planets');
+  assert.equal(await s.said('.mine'), 'Favourite Raised on Neon Planets Queue');
 });
 
 test('All fields shows everybody in small, counts each once, and its window has every version', async () => {
@@ -301,7 +301,7 @@ test('All fields shows everybody in small, counts each once, and its window has 
   // A life opened from there leads back, to the same picks and the same place.
   await run('document.querySelector(\'a[href="#field/tamagotchi-planet/mametchi"]\').click(); new Promise((r) => setTimeout(r, 80))');
   assert.equal(await s.said('.back'), 'Back to All fields');
-  assert.equal(await s.said('.mine'), 'Favourite Raised');
+  assert.equal(await s.said('.mine'), 'Favourite Raised Queue');
   await s.press('[data-mark="had"]');
   assert.match(await s.said('dialog'), /Pink Land Blue Water Purple Sky Jade Forest Neon Planets Done$/);
   await s.press('dialog [data-keep="close"]');
@@ -418,13 +418,18 @@ test('a save of 1.4.0 opens with everything in it, and what it has marked counts
   assert.deepEqual(await s.ticked(), ['jade-forest']);
 });
 
-test('a hint tells about holding until the first one is marked', async () => {
+test('a hint tells about holding, and only of the queue once somebody has marked one, until the first is queued', async () => {
   for (const address of ['#pink-land', '#field/land-field', '#all-fields', '#pink-land/chart/land-field']) {
     await s.empty();
     await s.browser.open(page + address);
-    assert.equal(await s.said('.hold-hint:not([hidden])'), 'Press and hold a character to mark it.', address);
+    assert.equal(await s.said('.hold-hint:not([hidden])'), 'Press and hold a character to mark it or to put it into your queue.', address);
     await run('setMarks([["favourite/mametchi", true]])');
+    assert.equal(await s.said('.hold-hint:not([hidden])'), 'Press and hold a character to put it into your queue.', address);
+    await run('editQueue(() => ["pink-land/mametchi"])');
     assert.equal(await s.said('.hold-hint:not([hidden])'), '', address);
+    // It does not come back when the queue is empty again, and is not there for a moment either when a page opens.
+    await run('editQueue(() => [])');
+    assert.deepEqual([await s.said('.hold-hint:not([hidden])'), await run('hint().includes("hidden")')], ['', true], address);
   }
 });
 
@@ -432,7 +437,7 @@ test('when nothing can be saved, a window says so at the first mark and only the
   await s.browser.open(`${page}#pink-land/meowtchi`);
   await run('IDBFactory.prototype.open = () => { throw new DOMException("no", "SecurityError"); }; 0');
   await s.press('[data-mark="fav"]');
-  assert.equal(await s.said('dialog'), 'This browser does not let the app save. What you tick or enter is gone when you close the page. Close');
+  assert.equal(await s.said('dialog'), 'This browser does not let the app save. What you tick, enter or queue is gone when you close the page. Close');
   await s.press('dialog [data-keep="close"]');
   assert.equal(await run('document.querySelector("[data-mark=fav]").getAttribute("aria-pressed")'), 'true');
   await s.press('[data-mark="had"]');
@@ -449,7 +454,7 @@ test('when nothing can be saved, the window with the versions still comes and sa
   await s.browser.open(`${page}#field/land-field`);
   await run('IDBFactory.prototype.open = () => { throw new DOMException("no", "SecurityError"); }; 0');
   await hold('a[href="#field/land-field/mametchi"]', 'both');
-  assert.match(await s.said('dialog'), /^On which versions have you raised Mametchi\? .* This browser does not let the app save\. What you tick or enter is gone when you close the page\. Done$/);
+  assert.match(await s.said('dialog'), /^On which versions have you raised Mametchi\? .* This browser does not let the app save\. What you tick, enter or queue is gone when you close the page\. Done$/);
   await s.press('[data-raised="raised/pink-land/mametchi"]');
   assert.match(await s.said('dialog'), /^On which versions/);
   await s.press('dialog [data-keep="close"]');

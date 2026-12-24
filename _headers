@@ -1,6 +1,8 @@
-# What Cloudflare sends along with every file. The first line is the rule of index.html, and a frame around the app is not allowed.
+# What Cloudflare sends along with every file. A frame around the app is not allowed. The scripts and the look stand in index.html,
+# whose own rule names the hash of each. Both rules count, so nothing else runs there. The hashes do not stand here too, as this file
+# and index.html could come from two versions for a moment after an upload.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=86400
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
