@@ -230,14 +230,15 @@ test('Raised marks the first one and takes it out, and Undo brings both back as 
   await run('document.querySelector("[data-plan=undo]").focus()');
   await key('Enter');
   await settled();
-  assert.deepEqual([await queued(), (await s.values())['raised/pink-land/meowtchi'], await told(), await used()], [THREE, false, 'Meowtchi on Pink Land is back in first place.', 'raised']);
+  assert.deepEqual([await queued(), (await s.values())['raised/pink-land/meowtchi'], await told(), await used()], [THREE, false, 'Meowtchi on Pink Land is back in first place.', 'P']);
   // Whoever was raised before stays raised after Undo.
   await run('setMarks([["raised/pink-land/meowtchi", true]]).then(() => editQueue((all) => ["pink-land/meowtchi", ...all]))');
-  await s.press('[data-plan="raised"]');
+  await raiseLater();
   await s.press('[data-plan="undo"]');
   assert.deepEqual([await queued(), (await s.values())['raised/pink-land/meowtchi']], [THREE, true]);
   // The last one leaves the page empty, and the keyboard still has a place.
   await run('editQueue(() => ["pink-land/gumax"])');
+  await run('new Promise((r) => setTimeout(r, 550))');
   await run('document.querySelector("[data-plan=raised]").focus()');
   await key('Enter');
   await settled();
@@ -495,16 +496,20 @@ test('an import names what is for a newer version in a queue, on both sides', as
   await openWith('plan', { queue: 'pink-land/meowtchi', own: ['pink-land'] });
   const own = { 'device/pink-land': entry(true, 9) };
   await s.bring(s.file(saveOf({ ...own, queue: entry('red-moon/newtchi pink-land/meowtchi', 9) })));
-  assert.deepEqual(await table(), ['Meowtchi on Pink Land', 'Meowtchi on Pink Land, 1 for a newer version of the app']);
+  assert.deepEqual(await table(), ['Meowtchi on Pink Land', 'Meowtchi on Pink Land, Newtchi on Red Moon (for a newer version)']);
   await take();
   assert.equal(await queued(), 'pink-land/meowtchi red-moon/newtchi');
   await s.press('dialog [data-keep="close"]');
-  await openWith('plan', { queue: 'red-moon/newtchi red-moon/oldtchi', own: ['pink-land'] });
+  await openWith('plan', { queue: 'red-moon/newtchi red-moon/old-tchi-2', own: ['pink-land'] });
   await s.bring(s.file(saveOf({ ...own, queue: entry('pink-land/ratchi', 9) })));
-  assert.deepEqual(await table(), ['2 for a newer version of the app', 'Ratchi on Pink Land']);
+  assert.deepEqual(await table(), ['Newtchi on Red Moon (for a newer version), Old Tchi 2 on Red Moon (for a newer version)', 'Ratchi on Pink Land']);
   await s.press('[data-keep="ask-app"]');
   await s.press('[data-keep="yes"]');
-  assert.equal(await queued(), 'red-moon/newtchi red-moon/oldtchi');
+  assert.equal(await queued(), 'red-moon/newtchi red-moon/old-tchi-2');
+  // Nobody sees the same words on both sides.
+  await openWith('plan', { queue: 'pink-land/gumax red-moon/newtchi', own: ['pink-land'] });
+  await s.bring(s.file(saveOf({ ...own, queue: entry('pink-land/gumax red-moon/oldtchi', 9) })));
+  assert.deepEqual(await table(), ['Gumax on Pink Land, Newtchi on Red Moon (for a newer version)', 'Gumax on Pink Land, Oldtchi on Red Moon (for a newer version)']);
   // The same ones on both sides are no difference.
   await openWith('plan', { queue: 'red-moon/newtchi', own: ['pink-land'] });
   await s.bring(s.file(saveOf({ ...own, queue: entry('red-moon/newtchi', 9) })));
@@ -537,6 +542,68 @@ test('a quick second tap on Raised does nothing, and a later one marks the next'
   await raiseLater();
   assert.equal(await queued(), rest[1]);
   assert.equal((await s.values())[`raised/${first}`], true);
+});
+
+test('a held key presses Raised only once, and a second press on Undo does nothing', async () => {
+  const hold1 = async (first) => {
+    const send = (type, autoRepeat = false) => s.browser.send('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: type === 'keyDown' ? '\r' : undefined, autoRepeat });
+    await send('keyDown');
+    await run(`new Promise((r) => setTimeout(r, ${first}))`);
+    for (let i = 0; i < 4; i += 1) await send('keyDown', true);
+    await send('keyUp');
+    await settled();
+  };
+  const [first, second, third] = THREE.split(' ');
+  await openWith('plan', { queue: THREE, own: ['pink-land'] });
+  await run('document.querySelector("[data-plan=raised]").focus()');
+  await hold1(600);
+  assert.deepEqual([await queued(), await told()], [`${second} ${third}`, 'Meowtchi is raised on Pink Land.']);
+  for (const wait of [80, 600]) {
+    await run('document.querySelector("[data-plan=undo]").focus()');
+    await key('Enter');
+    await run(`new Promise((r) => setTimeout(r, ${wait}))`);
+    await key('Enter');
+    await settled();
+    assert.deepEqual([await queued(), (await s.values())[`raised/${first}`], await told()], [THREE, false, 'Meowtchi on Pink Land is back in first place.'], `${wait}`);
+    await raiseLater();
+  }
+  // The last one in the queue: the keyboard goes on to a plus, and a held key opens no window.
+  await openWith('plan', { queue: first, own: ['pink-land'] });
+  await run('document.querySelector("[data-plan=raised]").focus()');
+  await hold1(600);
+  assert.deepEqual([await queued(), await window()], ['', '']);
+});
+
+test('Undo looks at the save before it writes, also in a browser where tabs cannot send messages', async () => {
+  const off = await s.browser.onEveryPage('delete window.BroadcastChannel;');
+  try {
+    await openWith('plan', { queue: THREE, own: ['pink-land'] });
+    await s.press('[data-plan="raised"]');
+    // Another tab has deleted the save, and this one does not know it yet.
+    await s.empty();
+    await s.press('[data-plan="undo"]');
+    await settled();
+    assert.deepEqual([await s.values(), await told()], [{}, '']);
+    // Here it has read the save again.
+    for (const change of [() => s.empty(), async () => {
+      const kept = await s.kept('save-1');
+      kept.entries.queue = entry('pink-land/gumax', 9e12);
+      await s.put('save-1', kept);
+      await s.put('here', { undo: { visit: 'other', before: {}, after: {} } });
+    }]) {
+      await openWith('plan', { queue: THREE, own: ['pink-land'] });
+      await s.press('[data-plan="raised"]');
+      assert.equal(await told(), 'Meowtchi is raised on Pink Land.');
+      await change();
+      await run('readAgain()');
+      assert.deepEqual([await told(), await run('document.querySelector("[data-plan=undo]").offsetHeight')], ['', 0]);
+    }
+  } finally { await off(); }
+  // A tap in the moment in which the line is already meant to go.
+  await openWith('plan', { queue: THREE, own: ['pink-land'] });
+  await s.press('[data-plan="raised"]');
+  await run('PLAN.forget(); document.querySelector("[data-plan=undo]").click()');
+  assert.deepEqual(faults(s.browser), []);
 });
 
 test('the line with Undo also goes when another tab deletes, imports or takes back', async () => {

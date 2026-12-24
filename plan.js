@@ -58,7 +58,7 @@ const PLAN = (() => {
     open = '';
     // Whoever was being dragged is let go of.
     drag = null;
-    return `${bar('Plan')}<div class="plan"><p class="hint" id="plan-hint"></p><p class="note" role="status"></p><section id="queue" aria-label="Queue"></section><div class="undo-line silent"><p role="status"></p>${button('undo', 'Undo')}</div><section id="how"></section></div>`;
+    return `${bar('Plan')}<div class="plan"><p class="hint" id="plan-hint"></p><p class="note" role="status"></p><section id="queue" aria-label="Queue"></section><div class="undo-line silent"><p role="status" tabindex="-1"></p>${button('undo', 'Undo')}</div><section id="how"></section></div>`;
   }
   function forget() {
     said = { words: '' };
@@ -130,9 +130,11 @@ const PLAN = (() => {
         (same ?? box.querySelector(`[data-plan="${other}"]:not(:disabled)`) ?? box.querySelector('.dots, [data-plan]')).focus({ preventScroll: true });
       }
     }
+    if (last && !stands(last, save, here)) forget();
     const line = document.querySelector('.undo-line');
     const undo = line.lastElementChild;
-    if (!last && undo === document.activeElement) (box.querySelector('.first-raised:not(:disabled)') ?? box.querySelector('[data-plan]')).focus({ preventScroll: true });
+    // Nothing stands under the keyboard then that a second press could set off.
+    if (!last && undo === document.activeElement) (said.words ? line.firstElementChild : document.querySelector('h1')).focus({ preventScroll: true });
     line.classList.toggle('silent', !said.words);
     undo.hidden = !last;
     if (line.firstElementChild.textContent !== said.words) line.firstElementChild.textContent = said.words;
@@ -142,6 +144,8 @@ const PLAN = (() => {
     document.getElementById('how').innerHTML = how;
   }
 
+  // Whether a save is still the one in which Raised marked somebody: not deleted, imported or taken back since.
+  const stands = (one, s, h) => thingIn(s, `raised/${one.pair}`)?.value === true && h.undo?.visit === one.visit;
   // Whether Undo finds room for a pair. Whoever waited behind the fifth place goes back there.
   const fits = (all, pair, most) => all.includes(pair) || all.length < most;
   // Marks from the menu or from Raised. When they take somebody out of the queue, one tap brings everything back.
@@ -149,7 +153,7 @@ const PLAN = (() => {
     const at = myQueue().indexOf(pair);
     forget();
     if (at >= 0 && marks.some(([name, on]) => on && name === `raised/${pair}`)) {
-      last = { pair, at, places: Math.max(PLACES, pairsIn(valueOf(QUEUE)).length), before: marks.map(([name]) => [name, valueOf(name) === true]) };
+      last = { pair, at, places: Math.max(PLACES, pairsIn(valueOf(QUEUE)).length), visit: here.undo?.visit, before: marks.map(([name]) => [name, valueOf(name) === true]) };
       said.words = `${words(pair).replace(' on ', ' is raised on ')}.`;
     }
     return setMarks(marks);
@@ -167,15 +171,20 @@ const PLAN = (() => {
   // The next one moves under the finger at once, so a quick second tap is not meant for it.
   let tapped = -Infinity;
   function undo() {
-    tapped = -Infinity;
-    const { pair, at, before, places: most } = last;
+    if (!last) return;
+    const one = last;
+    const { pair, at, before, places: most } = one;
     if (!fits(pairsIn(valueOf(QUEUE)), pair, most)) {
       sayFull(split(pair)[1]);
       return;
     }
     forget();
     const line = said;
-    changeSurely((s) => {
+    changeSurely((s, h) => {
+      if (!stands(one, s, h)) {
+        line.words = '';
+        return;
+      }
       for (const [name, on] of before) setEntry(s.entries, name, on);
       putQueue(s, (all) => sayPlace(line, pair, fits(all, pair, most) ? placed(all, pair, at) : all, `${words(pair)} is back in first place.`));
     });
@@ -210,6 +219,11 @@ const PLAN = (() => {
     // A finger or a mouse on the dots is seen below, where it is known whether it has dragged.
     if (!pressed.matches('.dots')) PRESSED[pressed.dataset.plan]();
     else if (!detail) tapDots(pressed.closest('.seat').dataset.pair);
+  });
+
+  // A key that is held presses once.
+  document.addEventListener('keydown', (event) => {
+    if (event.repeat && event.target.closest?.('[data-plan]')) event.preventDefault();
   });
 
   // Dragging at the dots. The others make room while the finger moves, and the order counts when it lets go.

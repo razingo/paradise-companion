@@ -559,8 +559,10 @@ function showOffer() {
     if (name === LOOK) return nameOfLook(value);
     if (name === VIEW) return PARTS.get(value);
     if (name === QUEUE) {
-      const later = strangersIn(value).length;
-      return safe([...pairsIn(value).map(PLAN.words), ...(later ? [`${later} for a newer version of the app`] : [])].join(', ')) || 'Empty';
+      // This version only has the short names of the others.
+      const long = (short) => short.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+      const later = strangersIn(value).map((pair) => `${pair.split('/').reverse().map(long).join(' on ')} (for a newer version)`);
+      return safe([...pairsIn(value).map(PLAN.words), ...later].join(', ')) || 'Empty';
     }
     return value ? 'Yes' : 'No';
   };
