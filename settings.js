@@ -39,7 +39,7 @@ const small = matchMedia('(max-width: 699px)');
 const openQuestion = () => (small.matches && firstVisit && firstPart === fromBrowser ? 'first' : whichVisit && which === undefined ? 'which' : '');
 function questionOf(name) {
   const [head, list, more] = QUESTIONS[name];
-  return `<h2 id="ask-head">${head}</h2><button class="shut" type="button" data-${name}="close" aria-label="Close">${sign(CROSS)}</button>
+  return `<h2 id="ask-head" tabindex="-1">${head}</h2><button class="shut" type="button" data-${name}="close" aria-label="Close">${sign(CROSS)}</button>
     <div class="row">${[...list].map(([value, words]) => `<button class="button" type="button" data-${name}="${value}">${words}</button>`).join('')}</div><p class="hint">You can change it in the <a href="#settings">settings</a>.${more}</p>`;
 }
 const askFirst = () => `<section class="ask" aria-labelledby="ask-head" data-ask="first" hidden>${questionOf('first')}</section>`;
@@ -112,6 +112,8 @@ function useWhich(name) {
   showFields();
   showMarks();
 }
+// The second question comes where the first one stood, so the second tap of a double tap would answer it unread.
+let changed = -Infinity;
 // After an answer or the x the second question does not come back.
 function whichNoMore() {
   whichVisit = false;
@@ -127,7 +129,7 @@ function chooseWhich(name) {
 document.addEventListener('change', ({ target }) => { if (target.matches?.('[name="which"]')) chooseWhich(target.value); });
 document.addEventListener('click', ({ target }) => {
   const button = target.closest?.('[data-which]');
-  if (!button) return;
+  if (!button || performance.now() - changed < 500) return;
   chooseWhich(button.dataset.which);
   document.querySelector(small.matches ? '.switch [aria-pressed="true"]' : '.everyone').focus({ preventScroll: true });
 });
@@ -145,7 +147,9 @@ document.addEventListener('click', ({ target }) => {
   if (!button) return;
   popUp('sifted');
   chooseFirst(button.dataset.first);
-  (document.querySelector('.ask:not([hidden]) .button') ?? document.querySelector('.switch [aria-pressed="true"]')).focus({ preventScroll: true });
+  changed = performance.now();
+  // On the words of the second question a held Enter presses nothing.
+  (document.querySelector('.ask:not([hidden]) h2') ?? document.querySelector('.switch [aria-pressed="true"]')).focus({ preventScroll: true });
 });
 document.addEventListener('change', ({ target }) => { if (target.matches?.('[name="first"]')) chooseFirst(target.value); });
 // A window that gets narrow can show the question for the first time.

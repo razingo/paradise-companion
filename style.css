@@ -25,7 +25,7 @@ footer { position: relative; padding-bottom: calc(max(14px, env(safe-area-inset-
 /* Back to top stands in that room, at the height of the corner. */
 .up { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center; }
 .up .button { gap: 6px; vertical-align: top; } .up .sign { width: 16px; height: 16px; }
-/* What depends on the save, until it has been read. */
+/* The i that says why some fields are missing. */
 .with-about { position: relative; display: flex; align-items: center; }
 #shown-far { flex: 1; min-width: 0; }
 .about summary { display: grid; place-items: center; width: 44px; height: 44px; list-style: none; cursor: pointer; }
@@ -33,6 +33,7 @@ footer { position: relative; padding-bottom: calc(max(14px, env(safe-area-inset-
 .about i { display: grid; place-items: center; width: 24px; height: 24px; font: 14px/1 "Cubic 11", system-ui, sans-serif; color: var(--strong); border: 2px solid; border-radius: 50%; }
 .about summary:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; border-radius: 16px; }
 .about p { position: absolute; z-index: 1; top: 100%; right: 0; max-width: 300px; padding: 12px 14px; background: var(--card); border: 2px solid var(--strong); border-radius: 18px; box-shadow: 0 4px 0 var(--edge); }
+/* What depends on the save, until it has been read. */
 .waiting .versions, .waiting .trios, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept, .unsure .plan, .waiting .far, .waiting .some, .waiting .ask, .waiting.fewer .lands, .waiting.fewer [data-land] { visibility: hidden; }
 a { color: var(--strong); }
 /* The letters are so coarse that a line with gaps for their tails falls apart. */
@@ -116,7 +117,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .crowd .resident { width: 84px; height: 84px; filter: drop-shadow(0 4px 3px #0004); }
 .crowd { position: absolute; right: 70px; bottom: 6px; display: flex; gap: 6px; }
 .crowd .zzz { top: 4%; }
-/* The question which part comes first. In a wide window both parts stand side by side, and nobody is asked. */
+/* The questions which part comes first and which fields show. In a wide window both parts stand side by side, and only the second one comes. */
 .ask { display: none; position: relative; margin-top: 14px; padding: 14px; background: var(--card); border: 2px dashed var(--strong); border-radius: 22px; }
 .ask:not([hidden]) { display: block; }
 .ask h2 { padding-right: 40px; font-size: 16px; }

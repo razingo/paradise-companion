@@ -33,6 +33,11 @@ async function openWith(own, value, address = '') {
   await s.put('save-1', saveOf(Object.fromEntries(own.map((id, i) => [`device/${id}`, entry(true, i + 1)])), value ? { settings: { fields: entry(value, 9) } } : {}));
   await anew(address);
 }
+// Reads the second question for a moment before it is answered, as a person does.
+const answer = async (value) => {
+  await run('new Promise((r) => setTimeout(r, 650))');
+  await s.press(`[data-which="${value}"]`);
+};
 // As on the first visit, where neither question has been seen.
 async function firstVisit(width) {
   await s.browser.size(width, 800);
@@ -117,9 +122,14 @@ test('the i is only there while a field is hidden, opens a box that moves nothin
     assert.equal(await s.said('.about p'), 'Only the fields and planets of your devices are shown. You can change it in the settings.');
     const r = await run('(() => { const p = document.querySelector(".about p").getBoundingClientRect(); const i = document.querySelector(".about summary").getBoundingClientRect(); return [p.left >= 0 && p.right <= innerWidth, i.width >= 44 && i.height >= 44, document.documentElement.scrollWidth <= innerWidth]; })()');
     assert.deepEqual([await box(), await place() === was, ...r], [true, true, true, true, true], `${width}`);
-    await run('document.querySelector("h1").click()');
-    assert.equal(await box(), false);
-    await s.press('.about summary');
+    // A tap in the box leaves it open, one beside it closes it, also where an iPhone reports only the touch and no click.
+    await run('document.querySelector(".about p").dispatchEvent(Object.assign(new Event("touchstart", { bubbles: true }), { touches: [{ clientX: 5, clientY: 5 }] }))');
+    assert.equal(await box(), true);
+    for (const beside of ['document.querySelector("h1").click()', 'document.querySelector("h1").dispatchEvent(Object.assign(new Event("touchstart", { bubbles: true }), { touches: [{ clientX: 5, clientY: 5 }] }))', 'document.querySelector("h1").dispatchEvent(new Event("pointerdown", { bubbles: true }))']) {
+      await run(`${beside}; 0`);
+      assert.equal(await box(), false, beside);
+      await s.press('.about summary');
+    }
     for (const type of ['keyDown', 'keyUp']) await s.browser.send('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
     assert.deepEqual([await box(), await run('document.activeElement.tagName')], [false, 'SUMMARY']);
   }
@@ -139,8 +149,8 @@ test('on a phone the second question comes right after the first, and its answer
   await s.press('[data-first="place"]');
   assert.equal(await asked(), SECOND);
   assert.equal(await s.said('.ask'), `${SECOND} All of them Only those of my devices You can change it in the settings. It counts once you have ticked a device.`);
-  assert.equal(await run('document.activeElement.dataset.which'), 'all', 'the keyboard goes on with the second question');
-  await s.press('[data-which="mine"]');
+  assert.equal(await run('document.activeElement === document.querySelector(".ask h2")'), true, 'the keyboard goes on with the second question');
+  await answer('mine');
   assert.deepEqual([await asked(), await kept(), await run('document.activeElement.dataset.way')], ['', 'mine', 'place']);
   await anew();
   assert.equal(await asked(), '');
@@ -151,10 +161,32 @@ test('the x of the first question also leads to the second, whose x leaves every
   await firstVisit(390);
   await s.press('[data-first="close"]');
   assert.equal(await asked(), SECOND);
-  await s.press('[data-which="close"]');
+  await answer('close');
   assert.deepEqual([await asked(), await kept(), await s.keys()], ['', undefined, []]);
   await anew();
   assert.equal(await asked(), '');
+});
+
+test('a double tap and a held Enter answer only the first question', async () => {
+  for (const value of ['device', 'place', 'close']) {
+    await s.fresh();
+    await firstVisit(390);
+    const [x, y] = await run(`(() => { const b = document.querySelector('[data-first="${value}"]').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
+    for (const clickCount of [1, 2]) for (const type of ['mousePressed', 'mouseReleased']) await s.browser.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount });
+    await run('queue');
+    assert.deepEqual([await asked(), await kept()], [SECOND, undefined], value);
+  }
+  await s.fresh();
+  await firstVisit(390);
+  await run('document.querySelector("[data-first=place]").focus()');
+  const enter = (type, autoRepeat) => s.browser.send('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: type === 'keyDown' ? '\r' : undefined, autoRepeat });
+  await enter('keyDown', false);
+  for (let i = 0; i < 10; i += 1) { await enter('keyDown', true); await run('new Promise((r) => setTimeout(r, 80))'); }
+  await enter('keyUp', false);
+  assert.deepEqual([await asked(), await kept()], [SECOND, undefined]);
+  // The next key leads into the question.
+  await s.browser.tab();
+  assert.equal(await run('Boolean(document.activeElement.closest(".ask"))'), true);
 });
 
 test('in a wide window only the second question comes, once, and so for somebody who has answered the first one before', async () => {

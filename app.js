@@ -279,7 +279,8 @@ function fieldPage({ v, f }) {
 const FEWER = '<details class="about" hidden><summary aria-label="Why some are missing"><i aria-hidden="true">i</i></summary><p>Only the fields and planets of your devices are shown. You can change it in the <a href="#settings">settings</a>.</p></details>';
 // It closes with a tap beside it and with Escape.
 const closeAbout = (except) => document.querySelectorAll('.about[open]').forEach((e) => { if (e !== except) e.open = false; });
-document.addEventListener('click', ({ target }) => closeAbout(target.closest?.('.about')));
+// An iPhone does not always report a tap beside it as a click.
+for (const kind of ['click', 'pointerdown', 'touchstart']) document.addEventListener(kind, ({ target }) => closeAbout(target.closest?.('.about')), { passive: true });
 document.addEventListener('keydown', ({ key }) => {
   const about = key === 'Escape' && document.querySelector('.about[open]');
   if (!about) return;
