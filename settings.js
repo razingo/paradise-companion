@@ -112,8 +112,14 @@ function useWhich(name) {
   showFields();
   showMarks();
 }
-// The second question comes where the first one stood, so the second tap of a double tap would answer it unread.
-let changed = -Infinity;
+// After an answer something else stands under the finger: the second question, or a field. So the second tap of a double tap does nothing.
+let answered = -Infinity;
+document.addEventListener('click', (event) => {
+  // A key has no detail and counts.
+  if (!event.detail || performance.now() - answered > 500) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}, true);
 // After an answer or the x the second question does not come back.
 function whichNoMore() {
   whichVisit = false;
@@ -129,8 +135,9 @@ function chooseWhich(name) {
 document.addEventListener('change', ({ target }) => { if (target.matches?.('[name="which"]')) chooseWhich(target.value); });
 document.addEventListener('click', ({ target }) => {
   const button = target.closest?.('[data-which]');
-  if (!button || performance.now() - changed < 500) return;
+  if (!button) return;
   chooseWhich(button.dataset.which);
+  answered = performance.now();
   document.querySelector(small.matches ? '.switch [aria-pressed="true"]' : '.everyone').focus({ preventScroll: true });
 });
 // A choice shows at once, also when somebody has used the other part before. The x leaves everything as it is.
@@ -147,7 +154,7 @@ document.addEventListener('click', ({ target }) => {
   if (!button) return;
   popUp('sifted');
   chooseFirst(button.dataset.first);
-  changed = performance.now();
+  answered = performance.now();
   // On the words of the second question a held Enter presses nothing.
   (document.querySelector('.ask:not([hidden]) h2') ?? document.querySelector('.switch [aria-pressed="true"]')).focus({ preventScroll: true });
 });

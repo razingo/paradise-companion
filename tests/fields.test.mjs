@@ -33,11 +33,6 @@ async function openWith(own, value, address = '') {
   await s.put('save-1', saveOf(Object.fromEntries(own.map((id, i) => [`device/${id}`, entry(true, i + 1)])), value ? { settings: { fields: entry(value, 9) } } : {}));
   await anew(address);
 }
-// Reads the second question for a moment before it is answered, as a person does.
-const answer = async (value) => {
-  await run('new Promise((r) => setTimeout(r, 650))');
-  await s.press(`[data-which="${value}"]`);
-};
 // As on the first visit, where neither question has been seen.
 async function firstVisit(width) {
   await s.browser.size(width, 800);
@@ -150,7 +145,7 @@ test('on a phone the second question comes right after the first, and its answer
   assert.equal(await asked(), SECOND);
   assert.equal(await s.said('.ask'), `${SECOND} All of them Only those of my devices You can change it in the settings. It counts once you have ticked a device.`);
   assert.equal(await run('document.activeElement === document.querySelector(".ask h2")'), true, 'the keyboard goes on with the second question');
-  await answer('mine');
+  await s.press('[data-which="mine"]');
   assert.deepEqual([await asked(), await kept(), await run('document.activeElement.dataset.way')], ['', 'mine', 'place']);
   await anew();
   assert.equal(await asked(), '');
@@ -161,7 +156,7 @@ test('the x of the first question also leads to the second, whose x leaves every
   await firstVisit(390);
   await s.press('[data-first="close"]');
   assert.equal(await asked(), SECOND);
-  await answer('close');
+  await s.press('[data-which="close"]');
   assert.deepEqual([await asked(), await kept(), await s.keys()], ['', undefined, []]);
   await anew();
   assert.equal(await asked(), '');
@@ -187,6 +182,35 @@ test('a double tap and a held Enter answer only the first question', async () =>
   // The next key leads into the question.
   await s.browser.tab();
   assert.equal(await run('Boolean(document.activeElement.closest(".ask"))'), true);
+});
+
+test('a double tap and a held Enter on the second question open no page', async () => {
+  for (const [width, value] of [[320, 'all'], [390, 'all'], [390, 'mine'], [800, 'all'], [1200, 'mine'], [1200, 'close']]) {
+    await s.fresh();
+    await firstVisit(width);
+    if (width < 700) await s.press('[data-first="place"]');
+    const [x, y] = await run(`(() => { const b = document.querySelector('[data-which="${value}"]').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
+    if (width < 700) await run('new Promise((r) => setTimeout(r, 600))');
+    for (const clickCount of [1, 2]) {
+      for (const type of ['mousePressed', 'mouseReleased']) await s.browser.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount });
+      await run('new Promise((r) => setTimeout(r, 120))');
+    }
+    assert.deepEqual([await run('location.hash'), await asked(), await kept()], ['', '', value === 'close' ? undefined : value], `${width} ${value}`);
+  }
+  // A moment later a tap opens a field as always.
+  await run('new Promise((r) => setTimeout(r, 500))');
+  const [x, y] = await run('(() => { const b = document.querySelector(".land:not(.everyone)").getBoundingClientRect(); return [b.x + 20, b.y + 20]; })()');
+  for (const type of ['mousePressed', 'mouseReleased']) await s.browser.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+  await run('new Promise((r) => setTimeout(r, 60))');
+  assert.match(await run('location.hash'), /^#field\//);
+  await s.fresh();
+  await firstVisit(1200);
+  await run('document.querySelector("[data-which=mine]").focus()');
+  const enter = (type, autoRepeat) => s.browser.send('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: type === 'keyDown' ? '\r' : undefined, autoRepeat });
+  await enter('keyDown', false);
+  for (let i = 0; i < 10; i += 1) { await enter('keyDown', true); await run('new Promise((r) => setTimeout(r, 80))'); }
+  await enter('keyUp', false);
+  assert.deepEqual([await run('location.hash'), await kept()], ['', 'mine']);
 });
 
 test('in a wide window only the second question comes, once, and so for somebody who has answered the first one before', async () => {
