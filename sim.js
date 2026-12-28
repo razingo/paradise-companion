@@ -37,7 +37,8 @@ const SIM = (() => {
   const cellPicture = (what) => (plainCells ? icon(what) : `<i class="cell-sprite" data-cell="${CELLS.indexOf(what)}"></i>`);
   const nameOfCell = ({ kind, what }) => (kind === 'field' ? shortPlace(what) : WORDS[kind] ?? what);
   const iconOf = ({ kind, what }) => (kind === 'field' ? v.fields.find((f) => f.name === what).icon : kind === 'food' ? what : kind);
-  const now = () => GROW.of(v, cells, { ...turns, guest: LAB.newcomers.find((n) => n.id === turns.guest) });
+  // What somebody has chosen stays, and counts only where it can: Special Food is for a new egg.
+  const now = () => GROW.of(v, cells, { ...turns, guest: way === 'egg' ? LAB.newcomers.find((n) => n.id === turns.guest) : null });
   const lookOf = (one) => ({ body: one, eyes: one, colour: BREED.colourOf(one) });
 
   // Until somebody has put something in, it goes with the first device they have ticked.
@@ -60,20 +61,14 @@ const SIM = (() => {
   }
   const wayNow = () => `<div class="sim-two">${press('way', 'egg', 'New egg', way === 'egg')}${press('way', 'breed', 'Breeding', way === 'breed')}</div>`;
   const pic = (cls, i) => `<canvas class="${cls}" data-draw="${i}"></canvas>`;
-  const plain = (p) => p.eyes.id === p.body.id && p.colour === BREED.colourOf(p.body);
-  const meet = (x, mine, partner) => plain(partner) && x.fields.some((f) => adultsIn(x, f).some((c) => c.id === partner.body.id) && [...adultsIn(x, f), ...guestsOf(x, f)].some((c) => c.id === mine.body.id));
   function parentsNow() {
     if (way !== 'breed') return '';
     if (!parents) return `<p class="notice">${BREED.failed() ? 'The drawings for breeding could not be loaded. Check your internet or update your browser, then open this page again.' : 'The drawings are loading.'}</p>`;
     const [a, b] = parents;
     const one = (p, i) => `<div class="parent"><h3>Parent ${i + 1}</h3>${BREED.knows(p.body) ? pic('bred', `p${i}`) : face(p.body)}
       ${press('body', i, `<small>Tama</small>${safe(p.body.name)}`, null)}${press('eyes', i, `<small>Eyes</small>${safe(p.eyes.name)}`, null)}${press('colour', i, `<small>Colour</small>${p.colour}`, null)}</div>`;
-    // On one device the partner comes from the field where the other one lives, and looks as it always does.
-    const both = (x) => meet(x, a, b) || meet(x, b, a);
-    const elsewhere = TAMA.versions.filter(both).map((x) => x.name);
     const roles = [a.body.role, b.body.role];
-    const line = roles.includes('Prey') && roles.includes('Predator') ? `${TOGETHER} They need two.`
-      : both(v) ? '' : elsewhere.length ? `On ${v.name} these two need two devices. On ${elsewhere.join(', ').replace(/, ([^,]*)$/, ' and $1')} one is enough.` : `These two need two devices. On one device the partners come from the same ${v.id === LAB_HOME ? 'planet' : 'field'} and have their own look.`;
+    const line = roles.includes('Prey') && roles.includes('Predator') ? `${TOGETHER} They need two.` : '';
     return `${TAMA.drawn ? '<p class="notice">The pictures are switched off, so the children are described in words.</p>' : ''}<div class="parents">${parents.map(one).join('')}</div>${line && `<p class="notice">${line}</p>`}<p class="hint">A child takes the eyes of one parent and the colour of one parent. Who it becomes depends on the cells below.</p>`;
   }
   function dishNow() {
@@ -99,22 +94,24 @@ const SIM = (() => {
     if (!is.kid) last.push(tick('late', turns.late, 'Four hours are over'));
     const sent = is.kid && planet && way === 'egg' ? guestsOf(v, is.field) : [];
     if (sent.length) last.push(`<label class="sim-pick"><span>Special Food</span><select data-sim="guest"><option value="">None</option>${sent.map((n) => `<option value="${n.id}"${n.id === turns.guest ? ' selected' : ''}>${safe(n.name)}</option>`).join('')}</select></label>`);
-    if (is.kid && is.can && !turns.guest) last.push(tick('met', turns.met, 'Met two other versions'));
-    rows.push(`<div class="sim-last">${last.join('')}${press('clear', '', 'Clear cells', null, cells.length || turns.late || turns.met || turns.guest ? '' : OFF)}</div>`);
+    if (is.can) last.push(tick('met', turns.met, 'Met two other versions'));
+    rows.push(`<div class="sim-last">${last.join('')}${press('clear', '', 'Clear cells', null, cells.length || turns.late ? '' : OFF)}</div>`);
     return rows.join('');
   }
   const STAGES = ['Baby', 'Kid', 'Young', 'Adult'];
   const kindsNow = () => (way === 'breed' && parents ? BREED.kinds(parents) : [null]);
+  // The chosen kind, or all of them where it is not there.
+  const shownOf = (kinds) => (kinds.length > 1 && shown !== 'all' && Number(shown) < kinds.length ? Number(shown) : 'all');
   function stagesNow(is) {
     const four = is.end ? [v.baby, is.end] : [v.baby, is.kid, is.young, is.adult];
     const kinds = kindsNow();
-    if (shown !== 'all' && Number(shown) >= kinds.length) shown = 'all';
+    const only = shownOf(kinds);
     const box = (one, i, k) => `<div class="stage-box${one ? '' : ' unknown'}">${one ? (kinds[k] && BREED.knows(one) ? pic('face', `${k}-${i}`) : face(one)) : '<span class="ask-mark" aria-hidden="true">?</span>'}<b>${one ? safe(one.name) : '<span class="unsaid">not known yet</span>'}</b><small>${STAGES[one === is.end && one ? 3 : i]}${is.unsure && (i === four.length - 1 || (is.adult?.planet && i === 2)) ? '<br>not certain' : ''}</small></div>`;
     const head = (kind, k) => `<h3>${kinds.length > 1 ? `${k + 1}. ` : ''}Eyes of ${safe(kind.eyes.name)}, ${kind.colour}</h3>`;
     const row = (k) => `<div class="stage-row">${four.map((one, i) => box(one, i, k)).join('')}</div>`;
-    const buttons = kinds[0] && kinds.length > 1 ? `<p>The child is one of these ${kinds.length}.</p><div class="kinds" role="group" aria-label="Kinds">${press('kind', 'all', 'All', shown === 'all')}${kinds.map((_, k) => press('kind', k, `${BREED.knows(v.baby) ? pic('small', `${k}-0`) : ''}${k + 1}`, shown === String(k))).join('')}</div>` : '';
-    if (shown === 'all' && kinds.length > 1) return [buttons, kinds.map((kind, k) => head(kind, k) + row(k)).join('')];
-    const k = shown === 'all' ? 0 : Number(shown);
+    const buttons = kinds[0] && kinds.length > 1 ? `<p>The child is one of these ${kinds.length}.</p><div class="kinds" role="group" aria-label="Kinds">${press('kind', 'all', 'All', only === 'all')}${kinds.map((_, k) => press('kind', k, `${BREED.knows(v.baby) ? pic('small', `${k}-0`) : ''}${k + 1}`, only === k)).join('')}</div>` : '';
+    if (only === 'all' && kinds.length > 1) return [buttons, kinds.map((kind, k) => head(kind, k) + row(k)).join('')];
+    const k = only === 'all' ? 0 : only;
     return [buttons + (kinds[k] ? head(kinds[k], k) : ''), row(k)];
   }
   // Why this one comes out, in one line.
@@ -123,7 +120,7 @@ const SIM = (() => {
     const kindOf = v.id === LAB_HOME ? 'planet' : 'field';
     if (is.end) return `Four hours are over without four cells of one ${kindOf}, so Bbmarutchi comes. It cannot breed.`;
     if (!is.kid) return `Put in four cells of one ${kindOf} for the kid.`;
-    if (is.adult.planet) return 'Special Food decides here. One source says that other food and care mistakes do not count.';
+    if (is.adult.planet) return 'Special Food decides here. Rumour has it that other food and care mistakes do not count.';
     const food = is.young.foods ? `${GROW.count(cells, 'food') === 1 ? 'The food cell is' : 'Most food cells are'} ${is.young.foods.type}` : GROW.count(cells, 'food') ? 'The food cells are even' : 'There are no food cells';
     const young = `${food}, so ${is.young.name} comes.`;
     if (is.special) return `${young} It has met two other versions, so the special adult comes.`;
@@ -132,10 +129,18 @@ const SIM = (() => {
       : is.place ? 'No care mistake, but fewer than five rice balls or five suns' : 'No care mistake, five rice balls and five suns';
     return `${young} ${care}: the ${PLACES_OF[is.place]} of its four adults.`;
   }
+  // The arrow of the corner stands above the row, however high it is, until there is room for it below the row.
+  function holdRow() {
+    const row = document.getElementById('sim-stages');
+    if (!row) return;
+    const { top, bottom } = row.getBoundingClientRect(); const html = document.documentElement;
+    html.classList.toggle('row-held', html.classList.contains('row-stays') && innerHeight - bottom < 50);
+    html.style.setProperty('--above-row', `${Math.ceil(innerHeight - top) + 4}px`);
+  }
   function show() {
     const root = document.getElementById('sim');
     if (!root) {
-      document.documentElement.classList.remove('row-stays');
+      document.documentElement.classList.remove('row-stays', 'row-held');
       return;
     }
     if (!begun) v = mine();
@@ -156,6 +161,7 @@ const SIM = (() => {
     const n = (kind) => `${GROW.count(cells, kind)} of ${GROW.MOST[kind]}`;
     document.getElementById('dish-count').textContent = `${v.id === LAB_HOME ? 'Planets' : 'Fields'} ${n('field')}, food ${n('food')}, rice balls ${n('hunger')}, suns ${n('happiness')}, care mistakes ${n('mistake')}`;
     document.getElementById('sim-says').textContent = saysNow(is);
+    holdRow();
     root.querySelectorAll('[data-cell]').forEach((e) => { e.style.backgroundPosition = `${(e.dataset.cell / (CELLS.length - 1)) * 100}% 0`; });
     const taken = {};
     document.querySelectorAll('.floats').forEach((e, i) => {
@@ -167,7 +173,8 @@ const SIM = (() => {
     });
     if (BREED.ready()) {
       const kinds = kindsNow();
-      const k = shown === 'all' ? 0 : Number(shown);
+      const only = shownOf(kinds);
+      const k = only === 'all' ? 0 : only;
       const four = is.end ? [v.baby, is.end] : [v.baby, is.kid, is.young, is.adult];
       // Without its pictures the middle is a drawing, which has eyes of its own.
       const eyes = document.getElementById('dish-eyes');
@@ -199,20 +206,13 @@ const SIM = (() => {
     openWindow(`<h2 id="window-head">Which colour does parent ${asked.who + 1} have?</h2><div class="shades">${BREED.colours().map((c) => `<button class="shade" type="button" data-sim="paint" data-value="${c}">${BREED.ready() ? `<i data-shade="${c}"></i>` : ''}${c}</button>`).join('')}</div>${closing('Cancel')}`);
     document.querySelectorAll('[data-shade]').forEach((e) => { e.style.background = BREED.shade(e.dataset.shade); });
   }
-  // A switch goes off where it can change nothing any more.
-  function settle() {
-    const f = GROW.fieldOf(v, cells);
-    const guest = LAB.newcomers.find((n) => n.id === turns.guest);
-    if (guest && (way !== 'egg' || guest.planet !== f?.name)) turns.guest = '';
-    if (!now().can) turns.met = false;
-  }
   const DO = {
-    way: (x) => { way = x; shown = 'all'; },
+    way: (x) => { way = x; },
     in: (x) => {
       const [kind, what] = x.split('/');
       cells = GROW.add(cells, kind, what);
       const f = GROW.fieldOf(v, cells);
-      if (f) { cells = cells.filter((c) => c.kind !== 'food' || GROW.foodsOf(f).includes(c.what)); turns.late = false; }
+      if (f) cells = cells.filter((c) => c.kind !== 'food' || GROW.foodsOf(f).includes(c.what));
     },
     out: (x) => { cells = cells.filter((_, i) => i !== Number(x)); },
     clear: () => { cells = []; turns = { late: false, met: false, guest: '' }; },
@@ -223,9 +223,13 @@ const SIM = (() => {
     eyes: (x) => { asked = { what: 'eyes', who: Number(x) }; askTama(); },
     colour: (x) => { asked = { what: 'colour', who: Number(x) }; askColour(); },
     place: (x) => { place = x; askTama(); document.querySelector('[data-sim="place"][aria-pressed="true"]').focus(); },
-    take: (x) => { byChance = null; const one = everyone.get(x); if (asked.what === 'body') parents[asked.who] = lookOf(one); else parents[asked.who].eyes = one; closeWindow(); },
+    take: (x) => { byChance = null; const one = everyone.get(x); parents[asked.who][asked.what] = one; closeWindow(); },
     paint: (x) => { byChance = null; parents[asked.who].colour = x; closeWindow(); },
   };
+  addEventListener('scroll', holdRow, { passive: true });
+  addEventListener('resize', holdRow);
+  // The letters and the pictures can move the row too.
+  if (window.ResizeObserver) new ResizeObserver(holdRow).observe(document.body);
   // A key that is held presses a button once. Without this it would also press what a window shows under it.
   document.addEventListener('keydown', (event) => {
     if (event.repeat && event.key === 'Enter' && event.target.closest?.('button[data-sim]')) event.preventDefault();
@@ -235,7 +239,6 @@ const SIM = (() => {
     if (!b || b.getAttribute('aria-disabled') === 'true') return;
     begun = true;
     DO[b.dataset.sim](b.dataset.value);
-    settle();
     show();
   });
   document.addEventListener('change', ({ target }) => {
@@ -247,7 +250,6 @@ const SIM = (() => {
       v = TAMA.versions.find((x) => x.id === target.value);
       DO.clear();
     }
-    settle();
     show();
   });
   return { page, show };

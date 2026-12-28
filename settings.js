@@ -18,26 +18,57 @@ try { firstVisit = !localStorage[shownHere]; } catch { /* no storage */ }
 // The answer that the installed app has from the browser. It does not keep the app from asking.
 let fromBrowser = onHomeScreen ? firstPart : undefined;
 
+// Which fields and planets the welcome page and All fields show. It is kept like the one above.
+const WHICH = new Map([['all', 'All of them'], ['mine', 'Only those of my devices']]);
+const isWhich = (name) => WHICH.has(name);
+const EVERY = 'all';
+function rememberedWhich() {
+  try { return isWhich(localStorage['paradise-fields']) ? localStorage['paradise-fields'] : undefined; } catch { return undefined; }
+}
+let which = rememberedWhich();
+const SHOWN_WHICH = 'paradise-asked-fields';
+let whichVisit = true;
+try { whichVisit = !localStorage[SHOWN_WHICH]; } catch { /* no storage */ }
+const onlyMine = () => which === 'mine';
+document.documentElement.classList.toggle('fewer', onlyMine());
+
 const CROSS = '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>';
-const askFirst = () => `<section class="ask" aria-labelledby="ask-head" hidden><h2 id="ask-head">What do you want to see first?</h2><button class="shut" type="button" data-first="close" aria-label="Close">${sign(CROSS)}</button>
-    <div class="row">${[...PARTS].map(([name, words]) => `<button class="button" type="button" data-first="${name}">${words}</button>`).join('')}</div><p class="hint">You can change it in the <a href="#settings">settings</a>.</p></section>`;
+// One box for two questions, one after the other. The first is for a phone, the second for every window.
+const QUESTIONS = { first: ['What do you want to see first?', PARTS, ''], which: ['Do you want to see all fields and planets?', WHICH, ' It counts once you have ticked a device.'] };
+const small = matchMedia('(max-width: 699px)');
+const openQuestion = () => (small.matches && firstVisit && firstPart === fromBrowser ? 'first' : whichVisit && which === undefined ? 'which' : '');
+function questionOf(name) {
+  const [head, list, more] = QUESTIONS[name];
+  return `<h2 id="ask-head" tabindex="-1">${head}</h2><button class="shut" type="button" data-${name}="close" aria-label="Close">${sign(CROSS)}</button>
+    <div class="row">${[...list].map(([value, words]) => `<button class="button" type="button" data-${name}="${value}">${words}</button>`).join('')}</div><p class="hint">You can change it in the <a href="#settings">settings</a>.${more}</p>`;
+}
+const askFirst = () => `<section class="ask" aria-labelledby="ask-head" data-ask="first" hidden>${questionOf('first')}</section>`;
 
 function settingsPage() {
-  const choices = [...PARTS].map(([name, words]) => `<label class="pick-one"><input type="radio" name="first" value="${name}"> ${words}</label>`).join('');
+  const pick = (group, list) => list.map(([name, words]) => `<label class="pick-one"><input type="radio" name="${group}" value="${name}"> ${words}</label>`).join('');
   return `${bar('Settings')}<div class="privacy">
-    <section class="box" role="radiogroup" aria-labelledby="first-head"><h2 id="first-head">First on the welcome page</h2><p>On a phone the welcome page shows one of its two parts at a time. Choose the one it opens with.</p>${choices}<p class="hint">In a wide window both parts stand side by side.</p></section>
+    <section class="box" role="radiogroup" aria-labelledby="look-head"><h2 id="look-head">Light or dark</h2>${pick('look', LOOKS)}<p class="hint">The lightbulb at the top of every page changes it too.</p></section>
+    <section class="box" role="radiogroup" aria-labelledby="first-head"><h2 id="first-head">First on the welcome page</h2><p>On a phone the welcome page shows one of its two parts at a time. Choose the one it opens with.</p>${pick('first', [...PARTS])}<p class="hint">In a wide window both parts stand side by side.</p></section>
+    <section class="box" role="radiogroup" aria-labelledby="which-head"><h2 id="which-head">Fields and planets</h2><p>Do you want to see all fields and planets, or only those of your devices? This counts for the welcome page and for All fields.</p>${pick('which', [...WHICH])}<p class="hint">As long as you have not ticked a device, you see all of them. My Lab Tamagotchi has no field or planet of its own.</p></section>
     <p class="note" role="status"></p>
     <section class="box" id="install">${installPart()}</section></div>`;
 }
 
-function noteAsked() {
-  try { localStorage[shownHere] = '1'; } catch { /* no storage */ }
+function noteAsked(name = shownHere) {
+  try { localStorage[name] = '1'; } catch { /* no storage */ }
 }
 function showFirst() {
   const question = document.querySelector('.ask');
-  if (question) question.hidden = !firstVisit || firstPart !== fromBrowser;
-  // Neither in a wide window nor on another page has anybody seen it.
-  if (question?.getClientRects().length) noteAsked();
+  const name = openQuestion();
+  if (question) {
+    if (name && question.dataset.ask !== name) {
+      question.dataset.ask = name;
+      question.innerHTML = questionOf(name);
+    }
+    question.hidden = !name;
+  }
+  // Neither in a wide window nor on another page has anybody seen the first one.
+  if (question?.getClientRects().length) noteAsked(name === 'which' ? SHOWN_WHICH : shownHere);
   for (const choice of document.querySelectorAll('[name="first"]')) choice.checked = choice.value === (firstPart ?? FIRST);
 }
 // After an answer, the x or a look at the settings the question does not come back.
@@ -49,8 +80,9 @@ function askNoMore() {
 // With the save the browser forgets the visit too.
 function visitAnew() {
   firstVisit = true;
+  whichVisit = true;
   fromBrowser = undefined;
-  try { for (const name of SHOWN) localStorage.removeItem(name); } catch { /* no storage */ }
+  try { for (const name of [...SHOWN, SHOWN_WHICH]) localStorage.removeItem(name); } catch { /* no storage */ }
   showFirst();
 }
 // Undefined when nothing is saved about it.
@@ -64,6 +96,50 @@ function useFirst(name) {
   showFirst();
   showWay();
 }
+function showWhich() {
+  for (const choice of document.querySelectorAll('[name="which"]')) choice.checked = choice.value === (which ?? EVERY);
+}
+function useWhich(name) {
+  try {
+    if (name === undefined) localStorage.removeItem('paradise-fields');
+    else localStorage['paradise-fields'] = name;
+  } catch { /* no storage */ }
+  if (name === which) return;
+  which = name;
+  showFirst();
+  document.documentElement.classList.toggle('fewer', onlyMine());
+  showWhich();
+  showFields();
+  showMarks();
+}
+// After an answer something else stands under the finger: the second question, or a field. So the second tap of a double tap does nothing.
+let answered = -Infinity;
+document.addEventListener('click', (event) => {
+  // A key has no detail and counts.
+  if (!event.detail || performance.now() - answered > 500) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}, true);
+// After an answer or the x the second question does not come back.
+function whichNoMore() {
+  whichVisit = false;
+  noteAsked(SHOWN_WHICH);
+  showFirst();
+}
+function chooseWhich(name) {
+  whichNoMore();
+  if (name === 'close') return;
+  useWhich(name);
+  setWhich(name);
+}
+document.addEventListener('change', ({ target }) => { if (target.matches?.('[name="which"]')) chooseWhich(target.value); });
+document.addEventListener('click', ({ target }) => {
+  const button = target.closest?.('[data-which]');
+  if (!button) return;
+  chooseWhich(button.dataset.which);
+  answered = performance.now();
+  document.querySelector(small.matches ? '.switch [aria-pressed="true"]' : '.everyone').focus({ preventScroll: true });
+});
 // A choice shows at once, also when somebody has used the other part before. The x leaves everything as it is.
 function chooseFirst(name) {
   askNoMore();
@@ -78,11 +154,13 @@ document.addEventListener('click', ({ target }) => {
   if (!button) return;
   popUp('sifted');
   chooseFirst(button.dataset.first);
-  document.querySelector('.switch [aria-pressed="true"]').focus({ preventScroll: true });
+  answered = performance.now();
+  // On the words of the second question a held Enter presses nothing.
+  (document.querySelector('.ask:not([hidden]) h2') ?? document.querySelector('.switch [aria-pressed="true"]')).focus({ preventScroll: true });
 });
 document.addEventListener('change', ({ target }) => { if (target.matches?.('[name="first"]')) chooseFirst(target.value); });
 // A window that gets narrow can show the question for the first time.
-matchMedia('(max-width: 699px)').addEventListener('change', showFirst);
+small.addEventListener('change', showFirst);
 
 // Installing the app. Some browsers offer it with an event, and only then there is a button. The installed app and a copy opened from
 // a folder say nothing about it.

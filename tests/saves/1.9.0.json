@@ -1,0 +1,29 @@
+{
+ "app": "paradise-companion",
+ "format": 1,
+ "entries": {
+  "device/jade-forest": {
+   "value": true,
+   "at": 1798455600546
+  },
+  "device/orange-tropics": {
+   "value": true,
+   "at": 1798455600551
+  },
+  "queue": {
+   "value": "jade-forest/kuchipatchi orange-tropics/manapatchi",
+   "at": 1798455600752
+  }
+ },
+ "settings": {
+  "look": {
+   "value": "light",
+   "at": 1798455600629
+  },
+  "view": {
+   "value": "place",
+   "at": 1798455600750
+  }
+ },
+ "saved": "2026-12-28T11:00:00.859Z"
+}

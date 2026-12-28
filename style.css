@@ -25,9 +25,19 @@ footer { position: relative; padding-bottom: calc(max(14px, env(safe-area-inset-
 /* Back to top stands in that room, at the height of the corner. */
 .up { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center; }
 .up .button { gap: 6px; vertical-align: top; } .up .sign { width: 16px; height: 16px; }
+/* The i that says why some fields are missing. */
+.with-about { position: relative; display: flex; align-items: center; }
+#shown-far { flex: 1; min-width: 0; }
+.about summary { display: grid; place-items: center; width: 44px; height: 44px; list-style: none; cursor: pointer; }
+.about summary::-webkit-details-marker { display: none; }
+.about i { display: grid; place-items: center; width: 24px; height: 24px; font: 14px/1 "Cubic 11", system-ui, sans-serif; color: var(--strong); border: 2px solid; border-radius: 50%; }
+.about summary:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; border-radius: 16px; }
+.about p { position: absolute; z-index: 1; top: 100%; right: 0; max-width: 300px; padding: 12px 14px; background: var(--card); border: 2px solid var(--strong); border-radius: 18px; box-shadow: 0 4px 0 var(--edge); }
 /* What depends on the save, until it has been read. */
-.waiting .versions, .waiting .trios, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept, .unsure .plan, .waiting .far, .waiting .some, .waiting .ask { visibility: hidden; }
+.waiting .versions, .waiting .trios, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept, .unsure .plan, .waiting .far, .waiting .some, .waiting .ask, .waiting.fewer .lands, .waiting.fewer [data-land] { visibility: hidden; }
 a { color: var(--strong); }
+/* The letters are so coarse that a line with gaps for their tails falls apart. */
+a, button { text-decoration-skip-ink: none; -webkit-text-decoration-skip: none; text-underline-offset: 3px; }
 h1:focus, h2:focus { outline: none; }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .top a:focus-visible, .top button:focus-visible { outline-color: var(--on); }
@@ -77,7 +87,8 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .sign { width: 22px; height: 22px; flex: none; }
 .home, .back { gap: 6px; padding: 4px 10px; }
 /* The lightbulb. Its words show below it, or, where there is room beside the page, it stands there and opens to the left.
-   app.js says which. So they never cover a button. */
+   app.js says which. So they never cover a button. Some letters reach a little past
+   the left of their line, so the words that open have 3px more there. */
 .lamp { position: relative; z-index: 1; width: 44px; height: 44px; }
 .lamp .button { position: absolute; right: 0; top: 0; height: 100%; padding: 4px 9px; white-space: nowrap; }
 .lamp-out .lamp { position: fixed; z-index: 3; right: max(16px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top)); }
@@ -85,7 +96,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .lamp .told .words { opacity: 1; }
 /* By itself: a browser that does not know :focus-visible drops the whole rule. */
 .lamp .button:focus-visible .words { opacity: 1; }
-.lamp-wide .lamp .words { position: static; max-width: 0; overflow: hidden; padding: 0; background: none; color: inherit; box-shadow: none; transition: max-width .25s, margin .25s, opacity 0s .25s; }
+.lamp-wide .lamp .words { position: static; max-width: 0; overflow: hidden; margin: -3px 0 -3px -3px; padding: 3px 0 3px 3px; border-radius: 0; background: none; color: inherit; box-shadow: none; transition: max-width .25s, margin .25s, opacity 0s .25s; }
 .lamp-wide .lamp .told .words { max-width: 9em; margin-right: 8px; transition-delay: 0s; }
 .lamp-wide .lamp .button:focus-visible .words { max-width: 9em; margin-right: 8px; transition-delay: 0s; }
 .jumps .button { flex: 1 1 0; padding: 4px 12px; }
@@ -107,8 +118,9 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .crowd .resident { width: 84px; height: 84px; filter: drop-shadow(0 4px 3px #0004); }
 .crowd { position: absolute; right: 70px; bottom: 6px; display: flex; gap: 6px; }
 .crowd .zzz { top: 4%; }
-/* The question which part comes first. In a wide window both parts stand side by side, and nobody is asked. */
+/* The questions which part comes first and which fields show. In a wide window both parts stand side by side, and only the second one comes. */
 .ask { display: none; position: relative; margin-top: 14px; padding: 14px; background: var(--card); border: 2px dashed var(--strong); border-radius: 22px; }
+.ask:not([hidden]) { display: block; }
 .ask h2 { padding-right: 40px; font-size: 16px; }
 .ask .row { margin-top: 12px; }
 .ask .hint { margin-top: 10px; }
@@ -401,7 +413,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .links-out .links .button { gap: 0; }
 .links-out .links .words { position: absolute; right: calc(100% + 10px); padding: 5px 12px; background: var(--bar-strong); color: #fff; border-radius: 12px; box-shadow: 0 3px 8px #0005; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .links-out .links .button:focus-visible .words { opacity: 1; }
-.lamp-wide.links-out .links .words { position: static; max-width: 0; overflow: hidden; padding: 0; background: none; color: inherit; box-shadow: none; transition: max-width .25s, margin .25s, opacity 0s .25s; }
+.lamp-wide.links-out .links .words { position: static; max-width: 0; overflow: hidden; margin: -3px 0 -3px -3px; padding: 3px 0 3px 3px; border-radius: 0; background: none; color: inherit; box-shadow: none; transition: max-width .25s, margin .25s, opacity 0s .25s; }
 .lamp-wide.links-out .links .button:focus-visible .words { max-width: 11em; margin-right: 8px; transition-delay: 0s; }
 .plain { min-height: 44px; padding: 0 2px; font: inherit; color: var(--strong); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .inset { margin-top: 10px; padding: 12px; background: var(--tint); border-radius: 16px; }
@@ -416,18 +428,18 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .birth select { display: block; min-width: 76px; min-height: 44px; padding: 4px 10px; font: inherit; font-size: 16px; color: inherit; background: var(--tint); border: 2px solid var(--edge); border-radius: 14px; }
 /* The three buttons of the welcome page: the calendar, the queue and the Simulation. */
 .trios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
-.trio { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 104px; padding: 8px 4px; background: var(--card); color: inherit; text-align: center; text-decoration: none; border-radius: 22px; box-shadow: 0 3px 0 var(--edge); transition: transform .15s; }
+.trio { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 104px; padding: 8px 4px; background: linear-gradient(var(--shine), #fff0 55%) var(--cap); color: var(--on-cap); text-align: center; text-decoration: none; border: 2px solid #ffffffb0; border-radius: 22px; box-shadow: 0 4px 0 var(--cap-edge); transition: transform .15s; }
 .trio b { font: 600 16px/1.2 "Cubic 11", system-ui, sans-serif; }
-.trio small { max-width: 100%; color: var(--quiet); font-size: 12px; line-height: 1.2; overflow-wrap: break-word; }
-.trio .pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; }
-.trio .event { width: 40px; height: 40px; }
-.trio .plus { width: 40px; }
+.trio small { max-width: 100%; font-size: 12px; line-height: 1.2; overflow-wrap: break-word; }
+.trio .pic { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; }
+.trio .event { width: 48px; height: 48px; }
+.trio .plus { width: 52px; }
 .trio .pic small { align-self: end; margin-left: 11px; }
 .small-one { flex: none; width: 40px; margin: 0 -9px; }
 .small-one .face { width: 40px; height: 40px; }
 .trio .small-one:first-child { margin-left: 0; }
 .trio .small-one:last-child { margin-right: 0; }
-.some-cell { position: relative; flex: none; width: 48px; height: 48px; }
+.some-cell { position: relative; flex: none; width: 56px; height: 56px; }
 .some-cell > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .some-cell .some-eyes { top: 10%; background: url(images/some-eyes.webp) 0 0 / 1200% 100% no-repeat; }
 .some-cell .beak, .nucleus .beak { left: -16.7%; top: 21%; width: 133.3%; height: 66.7%; max-width: none; }
@@ -476,6 +488,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .sim-last { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
 .sim-last > :not(.button) { flex: 1 1 0; min-width: 0; margin: 0; }
 .sim-last > .sim-pick { flex-basis: 100%; }
+.sim-last > .sim-turn { min-width: min-content; }
 .sim-last .button { flex: none; margin: 0; }
 .stage-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .stage-box { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 2px; min-height: 124px; padding: 6px 1px; background: var(--card); border: 2px solid var(--edge); border-radius: 14px; font-size: 12px; line-height: 1.2; text-align: center; }
@@ -505,6 +518,14 @@ button.tile { border: 0; font: 12px "Cubic 11", system-ui, sans-serif; }
   .stage-box { font-size: 16px; }
   .cell-row > div { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
 }
+/* With this much room the picture stands beside the words, also with the longest name of an event. */
+@media (min-width: 900px) {
+  .trio { display: grid; grid-template-columns: auto auto; align-content: center; gap: 0 16px; min-height: 84px; padding: 8px 16px; text-align: left; }
+  .trio .pic { grid-row: 1 / span 6; align-self: center; width: auto; }
+  .trio b, .trio > small { grid-column: 2; }
+  .trio b { font-size: 18px; }
+  .trio b:last-child { grid-row: 1 / span 6; align-self: center; }
+}
 /* A phone shows the screen, the cells and the Tamas together. */
 @media (max-width: 699px) {
   .sim { gap: 8px; }
@@ -519,14 +540,15 @@ button.tile { border: 0; font: 12px "Cubic 11", system-ui, sans-serif; }
   .cell-button .cell-sprite { width: 28px; }
   .stage-box { min-height: 0; padding: 3px 1px; }
   .stage-box .face { max-width: 72px; }
-  #sim-kinds { order: 2; }
   .sim .sim-last { padding-right: 54px; }
 }
-/* One row of Tamas stays at the lower edge, with the arrow of the corner above it, unless the phone lies on its side. */
+/* One row of Tamas stays at the lower edge, with the arrow of the corner above it, unless the phone lies on its side.
+   Further down the row is in its own place in the page, and the arrow in its corner, as soon as it has room there. */
 @media (max-width: 699px) and (min-height: 500px) {
   .row-stays { scroll-padding-bottom: 160px; }
   .row-stays #sim-stages { position: sticky; bottom: 0; z-index: 1; margin: 0 -8px; padding: 6px 8px 8px; background: var(--floor); border-top: 2px solid var(--shell); border-radius: 16px 16px 0 0; }
-  .row-stays #bottom { bottom: 170px; }
+  .row-stays #bottom { transition: bottom .2s; }
+  .row-held #bottom { bottom: max(170px, var(--above-row)); }
 }
 
 /* The page Plan: five places side by side, the first one with Raised below it, and the steps for it. */
@@ -578,7 +600,6 @@ button.tile { border: 0; font: 12px "Cubic 11", system-ui, sans-serif; }
 .stage-steps details { margin-top: 10px; padding: 0 12px 0; background: var(--tint); border-radius: 14px; }
 .stage-steps details[open] { padding-bottom: 12px; }
 .stage-steps summary { min-height: 44px; font-size: 16px; line-height: 44px; cursor: pointer; }
-.stage-steps small { color: var(--quiet); font-size: 12px; }
 a.toy { text-decoration: none; }
 .toy:disabled { opacity: .45; }
 @media (max-width: 380px) { .seat { font-size: 11px; } }
@@ -877,7 +898,6 @@ img.face.coming { background: radial-gradient(circle, var(--edge) 48%, transpare
 @media (max-width: 699px) {
   .ways { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
   .switch { display: flex; }
-  .ask:not([hidden]) { display: block; }
   .door:not(.chosen), .crowd .resident + .resident, .behind, .hello .star { display: none; }
   /* One of the crowd has room at the lower right. */
   .crowd { right: 14px; bottom: 6px; }
@@ -911,7 +931,7 @@ img.face.coming { background: radial-gradient(circle, var(--edge) 48%, transpare
 /* Where the parts have just come side by side, long words need the last bit of room. */
 @media (min-width: 700px) and (max-width: 739px) { .top { gap: 4px; } .top .jumps { gap: 4px; } .top .jumps .button { padding: 4px 8px; } }
 @media (min-width: 1100px) and (max-width: 1139px) { .steps { gap: 8px; } .who { gap: 2px; } }
-@media (max-width: 359px) { .sim-last .sim-pick { gap: 4px; } .places .button { padding: 4px 2px; font-size: 12px; } .field .some { white-space: normal; text-align: center; line-height: 1.2; } }
+@media (max-width: 359px) { .sim-last .sim-pick { gap: 4px; } .sim-last .sim-turn { gap: 6px; padding: 4px 6px; } .places .button { padding: 4px 2px; font-size: 12px; } .field .some { white-space: normal; text-align: center; line-height: 1.2; } }
 @media (max-width: 389px) { .small-one { width: 30px; margin: 0 -8px; } .small-one .face { width: 30px; height: 30px; } }
 @media (max-width: 389px) { .jumps .tab + .tab { margin-left: -3px; } }
 @media (max-width: 389px) { .early { padding: 10px 4px; gap: 4px; } .early .name { padding: 2px; } .takes { margin: 0 2px; padding: 4px 1px; } }

@@ -333,17 +333,19 @@ test('by day a Tama looks happy while it is dragged, and at night it sleeps on',
 });
 
 test('the button on the welcome page shows the first three of the queue and how many more, or a plus, and follows the night', async () => {
-  const end = await s.browser.clock('2026-12-20T18:59:58');
+  // Enough time before the night for a busy computer to open the page.
+  const end = await s.browser.clock('2026-12-20T18:59:52');
   try {
     await openWith('', { queue: '', own: ['pink-land'] });
     assert.deepEqual([await s.said('#queued'), await run('document.querySelectorAll("#queued .plus, #queued .sign").length')], ['Plan', 1]);
     await openWith('', { queue: FIVE, own: ['pink-land'] });
     assert.deepEqual([await s.said('#queued'), await run('document.querySelectorAll("#queued .small-one:not(.asleep)").length')], ['+2 Plan', 3]);
+    await run('new Promise((r) => { const wait = setInterval(() => { if (SKY.isNight()) { clearInterval(wait); r(); } }, 50); })');
     await waitFor('document.querySelectorAll("#queued .small-one.asleep").length === 3');
-    // However many there are, they stand in the middle.
+    // However many there are, they stand in the middle together with the word.
     for (const queue of ['pink-land/meowtchi', THREE, FIVE]) {
       await run(`editQueue(() => ${JSON.stringify(queue.split(' '))})`);
-      const off = await run('(() => { const o = document.querySelector("#queued").getBoundingClientRect(); const all = [...document.querySelectorAll("#queued .small-one, #queued small")].map((e) => e.getBoundingClientRect()); return Math.abs((Math.min(...all.map((r) => r.left)) + Math.max(...all.map((r) => r.right))) / 2 - (o.left + o.right) / 2); })()');
+      const off = await run('(() => { const o = document.querySelector("#queued").getBoundingClientRect(); const word = document.createRange(); word.selectNodeContents(document.querySelector("#queued b")); const all = [word, ...document.querySelectorAll("#queued .small-one, #queued small")].map((e) => e.getBoundingClientRect()); return Math.abs((Math.min(...all.map((r) => r.left)) + Math.max(...all.map((r) => r.right))) / 2 - (o.left + o.right) / 2); })()');
       assert.ok(off <= 1, `${queue}: ${off}`);
     }
     // With five in the queue nothing sticks out of the button.
@@ -352,6 +354,34 @@ test('the button on the welcome page shows the first three of the queue and how 
       assert.deepEqual(await run('(() => { const o = document.querySelector("#queued").getBoundingClientRect(); return [...document.querySelectorAll("#queued .small-one, #queued small")].map((e) => e.getBoundingClientRect()).filter((r) => r.left < o.left || r.right > o.right).length; })()'), 0, String(width));
     }
   } finally { await end(); }
+});
+
+test('Calendar, Plan and Simulation look like the buttons of the app, and what is in them stands in the middle', async () => {
+  try {
+    // Without a device the calendar names the events of all of them, so two at a time.
+    for (const queue of ['', FIVE]) {
+      await openWith('', { queue, own: queue ? ['pink-land'] : [] });
+      // Days with a short name on the calendar, a long one, two events and none soon. The page stays open, as loading it takes time.
+      for (const day of ['2026-12-28', '2026-12-23', '2027-01-12', '2026-11-30', '2026-12-26']) for (const width of [320, 390, 760, 899, 900, 1200]) {
+        await s.browser.size(width, 800);
+        await run(`window.Real ??= Date; window.Date = class extends Real { constructor(...p) { if (p.length) super(...p); else super('${day}T12:00'); } static now() { return new Real('${day}T12:00').getTime(); } }; showEvents()`);
+        const seen = await run(`[...document.querySelectorAll('.trio')].map((t) => {
+          const box = t.getBoundingClientRect(); const say = getComputedStyle(t); const button = getComputedStyle(document.querySelector('#look'));
+          const parts = [...t.children].map((e) => { const r = document.createRange(); r.selectNodeContents(e); const a = r.getBoundingClientRect(); return e.matches('.pic') ? e.getBoundingClientRect() : a; });
+          const [left, right, top, bottom] = [Math.min(...parts.map((r) => r.left)), Math.max(...parts.map((r) => r.right)), Math.min(...parts.map((r) => r.top)), Math.max(...parts.map((r) => r.bottom))];
+          const [pic, ...words] = parts;
+          return { like: say.backgroundImage === button.backgroundImage && say.color === button.color && say.borderTopColor === button.borderTopColor,
+            words: [...t.querySelectorAll('small')].every((e) => getComputedStyle(e).color === say.color),
+            middle: Math.abs(left + right - box.left - box.right) / 2 < 2 && Math.abs(top + bottom - box.top - box.bottom) / 2 < 4,
+            inside: left >= box.left && right <= box.right && top >= box.top && bottom <= box.bottom,
+            half: pic.right <= words[0].left ? Math.abs(pic.top + pic.bottom - Math.min(...words.map((w) => w.top)) - Math.max(...words.map((w) => w.bottom))) / 2 < 4 : true,
+            beside: words.every((w) => w.left >= pic.right), below: words.every((w) => w.top >= pic.top + pic.height / 2) };
+        })`);
+        const wide = width >= 900;
+        assert.deepEqual(seen, Array(3).fill({ like: true, words: true, middle: true, inside: true, half: true, beside: wide, below: !wide }), `${day} ${width} ${queue}`);
+      }
+    }
+  } finally { await s.browser.size(1200); }
 });
 
 test('with the pictures switched off the Tamas on the button of the welcome page are awake by day', async () => {
@@ -419,7 +449,7 @@ test('the steps for the first one stand below, tips open with a tap, and a devic
   assert.deepEqual(await run('[...document.querySelectorAll("#how h3")].map((h) => h.innerText)'), ['Before you start', 'Baby', 'Kid', 'Young']);
   assert.equal(await run('document.querySelectorAll("#how details[open]").length'), 0);
   await run('document.querySelector("#how .stage-steps:nth-of-type(2) summary").click()');
-  assert.match(await s.said('#how details[open]'), /A baby makes no care mistakes yet\. A baby that is ill cannot change the field\. Treat it first\. One source$/);
+  assert.match(await s.said('#how details[open]'), /A baby makes no care mistakes yet\. Rumour has it that a baby that is ill cannot change the field\. Treat it first\.$/);
   // What changes further back leaves the open tips alone.
   await run('editQueue((all) => all.slice(0, 2))');
   assert.equal(await run('document.querySelectorAll("#how details[open]").length'), 1);
@@ -1013,7 +1043,7 @@ test('the page Plan and all its windows fit from 320 wide up, can be read in bot
   for (const look of ['light', 'dark']) {
     await run(`setLook('${look}')`);
     await new Promise((r) => setTimeout(r, 400));
-    const colours = await run(`['.seat a > span', '.seat b', '.seat.in-use b', '.seat.in-use a > span:last-child', '.whose', '.stage-steps li', '.stage-steps small', '.stage-steps h3', '.plan > .hint', '#queue .button'].map((q) => {
+    const colours = await run(`['.seat a > span', '.seat b', '.seat.in-use b', '.seat.in-use a > span:last-child', '.whose', '.stage-steps li', '.stage-steps h3', '.plan > .hint', '#queue .button'].map((q) => {
       const e = document.querySelector(q);
       let back = e; while (back && /, 0\\)$|^transparent$/.test(getComputedStyle(back).backgroundColor)) back = back.parentElement;
       return [q, getComputedStyle(e).color, getComputedStyle(back ?? document.body).backgroundColor];

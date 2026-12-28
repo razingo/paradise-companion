@@ -19,15 +19,12 @@ const LICENCE = 'sprites-license.txt';
 // These stand in index.html on the website.
 const INSIDE = ['app.js', 'breed.js', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'grow.js', 'lab.js', 'plan.js', 'privacy.js', 'save.js', 'settings.js', 'sim.js', 'sky.js', 'steps.js', 'style.css'];
 const FONTS = ['cubic-11-license.txt', 'cubic-11.woff2', 'press-start-2p-license.txt', 'start-cut.woff2'];
-// What only the start page of 1.8.0 asks for. It stays on the website for one version.
-const BEFORE = ['app.js', 'chart.js', 'data.js', 'drawings.js', 'events.js', 'lab.js', 'privacy.js', 'save.js', 'settings.js', 'style.css'];
-const FONTS_BEFORE = ['fredoka-license.txt', 'fredoka.woff2', 'mplus-rounded-1c-400.woff2', 'mplus-rounded-1c-700.woff2', 'mplus-rounded-1c-license.txt', 'pixelify-sans-license.txt', 'pixelify-sans.woff2'];
 const LETTERS = ['Cubic 11 400 700', 'Start Cut 400 700'];
 
 // Builds in a copy of its own, so that the tests never touch the site folder of the project.
 function copyOfProject({ withPictures }) {
   const copy = mkdtempSync(join(tmpdir(), 'tama-site-'));
-  for (const f of [...PAGE, ...INSIDE, 'before', 'fonts', 'package.json', 'scripts', 'source', 'tests', 'README.md']) cpSync(join(root, f), join(copy, f), { recursive: true });
+  for (const f of [...PAGE, ...INSIDE, 'fonts', 'package.json', 'scripts', 'source', 'tests', 'README.md']) cpSync(join(root, f), join(copy, f), { recursive: true });
   if (withPictures) cpSync(join(root, 'images'), join(copy, 'images'), { recursive: true });
   return copy;
 }
@@ -101,12 +98,12 @@ test('the website holds the app and its pictures, and nothing else', { skip: pic
     writeFileSync(join(copy, 'site/old.txt'), 'left from an earlier build');
     const done = build(copy);
     assert.equal(done.status, 0, done.stderr);
-    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, ...BEFORE, LICENCE, 'fonts', 'images'].sort());
-    assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), [...FONTS, ...FONTS_BEFORE].sort());
+    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, LICENCE, 'fonts', 'images'].sort());
+    assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), [...FONTS].sort());
     const names = readdirSync(join(copy, 'site/images'));
     // Everybody awake, everybody who can stand on the picture of a field in three ways of sleep, the steps of the kids, the places at
-    // seven times of the day, the sign of sleep, the plus of the queue, the lab, all adults happy, the Tama Cell and some eyes, the drawings for breeding, icons, foods and events. Then the characters and places of 1.8.0.
-    assert.equal(names.length, 198 + 3 * (140 + 22) + 2 * 9 + 7 * 9 + 1 + 1 + 1 + 151 + 6 + 1 + 36 + 87 + 6 + 176 + 22 + 9);
+    // seven times of the day, the sign of sleep, the plus of the queue, the lab, all adults happy, the Tama Cell and some eyes, the drawings for breeding, icons, foods and events.
+    assert.equal(names.length, 198 + 3 * (140 + 22) + 2 * 9 + 7 * 9 + 1 + 1 + 1 + 151 + 6 + 1 + 36 + 87 + 6);
     assert.deepEqual(names.filter((n) => !n.endsWith('.webp')).map((n) => n.replace(/-[0-9a-f]{10}\./, '-.')), ['breeding-.js']);
     site = await serve(join(copy, 'site'));
     const seen = await lookAround(site);
@@ -165,37 +162,14 @@ test('the start of the website is one file, so that old and new parts never meet
   } finally { remove(copy); }
 });
 
-test('somebody who still gets the start page of 1.8.0 after the upload gets a whole app', async () => {
-  const withPictures = !pictures;
-  const copy = copyOfProject({ withPictures });
-  let site;
-  try {
-    const done = build(copy, ...(withPictures ? [] : ['--drawn']));
-    assert.equal(done.status, 0, done.stderr);
-    const old = readFileSync(join(copy, 'before/index.html'), 'utf8');
-    assert.match(old, /<script src="app\.js">/);
-    writeFileSync(join(copy, 'site/index.html'), old);
-    site = await serve(join(copy, 'site'));
-    browser.errors.length = 0;
-    for (const address of ['', '#pink-land', '#pink-land/mametchi', '#my-lab']) {
-      await browser.open(site.url + address);
-      assert.ok(await browser.run('document.querySelector("h1").innerText.length > 3 && document.fonts.check("16px Fredoka")'), address);
-      assert.match(await browser.run('document.body.innerText'), /Version 1\.8\.0/);
-      if (withPictures) assert.equal(await browser.run('document.querySelectorAll("svg.face").length'), 0, address);
-    }
-    assert.deepEqual(site.failed.filter((u) => !u.endsWith('favicon.ico')), []);
-    assert.deepEqual(browser.errors, []);
-  } finally { site?.stop(); remove(copy); }
-});
-
 test('the website can be made with drawings only', async () => {
   const copy = copyOfProject({ withPictures: false });
   let site;
   try {
     const done = build(copy, '--drawn');
     assert.equal(done.status, 0, done.stderr);
-    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, ...BEFORE, LICENCE, 'fonts'].sort());
-    assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), [...FONTS, ...FONTS_BEFORE].sort());
+    assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, LICENCE, 'fonts'].sort());
+    assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), [...FONTS].sort());
     site = await serve(join(copy, 'site'));
     const seen = await lookAround(site);
     assert.equal(seen.faces, 0);

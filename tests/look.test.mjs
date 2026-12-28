@@ -60,6 +60,14 @@ test('the ring of the keyboard on a field picture is dark in the dark look too',
   await browser.dark(false);
 });
 
+test('the underline of a link has no gaps and lies just below the letters', async () => {
+  for (const address of ['#credits', '#settings', '#privacy', '#plan']) {
+    await browser.open(page + address);
+    const r = await browser.run("[...new Set([...document.querySelectorAll('a, button')].map((e) => getComputedStyle(e)).map((c) => `${c.textDecorationSkipInk} ${c.textUnderlineOffset}`))]");
+    assert.deepEqual(r, ['none 3px'], address);
+  }
+});
+
 test('a look that another page has saved does not count', async () => {
   const other = await browser.onEveryPage('localStorage.setItem("look", "compact"); localStorage.setItem("paradise-look", "compact");');
   await browser.open(page);
@@ -199,6 +207,39 @@ test('the words of the lightbulb do not flash up when it changes its place', asy
   })()`);
   assert.deepEqual(closing, { open: true, empty: 0, shut: true });
   await browser.size(1200);
+});
+
+test('the words that open in the corner beside the page are whole, up to the edge of each letter', async () => {
+  await browser.stillness(true);
+  try {
+    await browser.size(1900, 950);
+    await browser.open(page);
+    await browser.run('document.fonts.ready.then(() => 0)');
+    assert.equal(await browser.run('document.querySelectorAll("#look, #links .button").length'), 6);
+    for (let i = 0; i < 6; i += 1) {
+      const seen = await browser.run(`(async () => {
+        const e = document.querySelectorAll('#look, #links .button')[${i}]; const shut = e.offsetWidth;
+        e.focus({ focusVisible: true });
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const w = e.querySelector('.words'); const c = getComputedStyle(w); const box = w.getBoundingClientRect();
+        // What the letters fill can be more than their line: the canvas knows how far they reach from the start of it.
+        const pen = document.createElement('canvas').getContext('2d');
+        pen.font = [c.fontStyle, c.fontWeight, c.fontSize, c.fontFamily].join(' ');
+        const text = w.textContent || w.dataset.words;
+        const m = pen.measureText(text);
+        const start = box.left + parseFloat(c.paddingLeft); const inner = box.height - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom);
+        const base = box.top + parseFloat(c.paddingTop) + (inner - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+        return { text, shut, round: parseFloat(c.borderBottomRightRadius), open: e.offsetWidth > shut + 30, free: [start - m.actualBoundingBoxLeft - box.left, box.right - start - m.actualBoundingBoxRight, base - m.actualBoundingBoxAscent - box.top, box.bottom - base - m.actualBoundingBoxDescent] };
+      })()`);
+      assert.equal(seen.shut, 44, 'shut it is as wide as it is high');
+      assert.equal(seen.open, true, seen.text);
+      assert.ok(seen.free.every((n) => n >= 0), JSON.stringify(seen));
+      assert.equal(seen.round, 0, `a round corner cuts the last letter of ${seen.text}`);
+    }
+  } finally {
+    await browser.stillness(false);
+    await browser.size(1200);
+  }
 });
 
 test('the lightbulb finds its corner again when the window changes or All needs the whole width', async () => {

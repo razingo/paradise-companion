@@ -17,7 +17,8 @@ const HANDS = `window.press = (q, n = 1) => { for (let i = 0; i < n; i += 1) { c
   window.parent2 = (what, i, id) => { press('[data-sim=' + what + '][data-value="' + i + '"]');
     if (what === 'colour') { press('[data-sim=paint][data-value="' + id + '"]'); return; }
     for (const p of [...document.querySelectorAll('[data-sim=place]')].map((b) => b.dataset.value)) { press('[data-sim=place][data-value="' + p + '"]'); if (document.querySelector('[data-sim=take][data-value="' + id + '"]')) { press('[data-sim=take][data-value="' + id + '"]'); return; } }
-    throw new Error('Nobody called ' + id); };0`;
+    throw new Error('Nobody called ' + id); };
+  window.as2 = (i, id) => { parent2('body', i, id); parent2('eyes', i, id); parent2('colour', i, BREED.colourOf(adultsOf(TAMA.versions.find((v) => adultsOf(v).some((a) => a.id === id))).find((a) => a.id === id))); };0`;
 async function open(entries = {}, width = 1200, height = 844) {
   await s.fresh();
   await s.browser.size(width, height);
@@ -156,7 +157,7 @@ test('the middle of the Tama Cell has the eyes of whoever it is now, and of the 
   await run('put("field/Land Field", 4)');
   assert.equal(await eyes(), await of('adultsOf(v).find((a) => a.name === "Potsunentchi")'));
   await breed();
-  await run('parent2("body", 0, "meowtchi"); parent2("body", 1, "pochitchi"); press("[data-sim=kind][data-value=\\"2\\"]")');
+  await run('as2(0, "meowtchi"); as2(1, "pochitchi"); press("[data-sim=kind][data-value=\\"2\\"]")');
   assert.equal(await eyes(), await of('adultsOf(v).find((a) => a.id === "pochitchi")'));
 });
 
@@ -180,7 +181,7 @@ test('somebody without sprites is drawn, and the page goes on', { skip: pictures
   } finally { await end(); }
 });
 
-test('each switch is only there where it can change something, and goes off where it no longer can', async () => {
+test('each switch is only there where it can change something, and comes back as it was', async () => {
   await open();
   await run('press("[data-sim=late]")');
   assert.deepEqual((await names()).at(-1), 'Bbmarutchi');
@@ -190,34 +191,51 @@ test('each switch is only there where it can change something, and goes off wher
   assert.equal((await names()).at(-1), 'not known yet');
   await run('put("field/Land Field", 4)');
   assert.deepEqual([await there('[data-sim=late]'), await there('[data-sim=met]')], [false, false]);
-  // "Four hours are over" goes off with the kid and does not come back by itself.
-  await run('press("[data-sim=clear]"); press("[data-sim=late]"); put("field/Land Field", 4); press("[data-sim=out]")');
-  assert.equal(await run('document.querySelector("[data-sim=late]").getAttribute("aria-pressed")'), 'false');
+  // "Four hours are over" counts for nothing while there is a kid, and is on again without one.
+  await run('press("[data-sim=clear]"); press("[data-sim=late]"); put("field/Land Field", 4)');
+  assert.equal((await names())[1], 'Land Kid');
+  await run('press("[data-sim=out]")');
+  assert.deepEqual([await run('document.querySelector("[data-sim=late]").getAttribute("aria-pressed")'), (await names()).at(-1)], ['true', 'Bbmarutchi']);
   await run('put("field/Land Field")');
   await run('put("food/Meat"); press("[data-sim=met]")');
   assert.equal((await names()).at(-1), 'Chodracotchi');
   assert.match(await says(), /It has met two other versions, so the special adult comes\.$/);
   await run('put("food/Worm")');
   assert.equal(await there('[data-sim=met]'), false);
+  assert.notEqual((await names()).at(-1), 'Chodracotchi');
   await run('put("food/Meat")');
-  assert.equal(await run('document.querySelector("[data-sim=met]").getAttribute("aria-pressed")'), 'false');
+  assert.deepEqual([await run('document.querySelector("[data-sim=met]").getAttribute("aria-pressed")'), (await names()).at(-1)], ['true', 'Chodracotchi']);
+  // Clear cells and another device put everything back.
+  for (const back of ['press("[data-sim=clear]")', 'pick("device", "blue-water"); pick("device", "pink-land")']) {
+    await run(`${back}; put("field/Land Field", 4); put("food/Meat")`);
+    assert.equal(await run('document.querySelector("[data-sim=met]").getAttribute("aria-pressed")'), 'false', back);
+    await run('press("[data-sim=met]")');
+  }
 });
 
-test('Special Food brings the characters of My Lab on their planet of Neon Planets, and is gone with it', async () => {
+test('Special Food brings the characters of My Lab on their planet of Neon Planets, and counts only there', async () => {
   await open();
   await run('pick("device", "neon-planets"); put("field/Tamagotchi Planet", 4)');
   assert.ok((await run('[...document.querySelectorAll("[data-sim=guest] option")].map((o) => o.innerText)')).includes('Pooptchi'));
   await run('pick("guest", "pooptchi")');
   assert.deepEqual((await names()).slice(2), ['Fluffy Young', 'Pooptchi']);
-  assert.equal(await says(), 'Special Food decides here. One source says that other food and care mistakes do not count.');
+  assert.equal(await says(), 'Special Food decides here. Rumour has it that other food and care mistakes do not count.');
   assert.deepEqual(await run('[...document.querySelectorAll(".stage-box")].map((b) => b.innerText.includes("not certain"))'), [false, false, true, true]);
   await run('while (document.querySelector("[data-sim=out]")) press("[data-sim=out]")');
   assert.equal(await run('document.querySelector("[data-sim=clear]").getAttribute("aria-disabled")'), 'true');
   await run('put("field/Tamagotchi Planet", 4)');
-  assert.equal(await run('document.querySelector("[data-sim=guest]").value'), '');
-  await run('pick("guest", "pooptchi")');
+  assert.deepEqual([await run('document.querySelector("[data-sim=guest]").value'), (await names()).at(-1)], ['pooptchi', 'Pooptchi']);
   await breed();
-  assert.equal(await there('[data-sim=guest]'), false);
+  assert.deepEqual([await there('[data-sim=guest]'), (await names()).includes('Pooptchi')], [false, false]);
+  // On another planet it does not count, and does not hide the switch for the special adult.
+  await run('press("[data-sim=way][data-value=egg]"); put("field/Cosmic Planet", 4); put("food/" + TAMA.versions.find((v) => v.id === "neon-planets").fields[0].groups.find((g) => g.young.foods).young.foods.type)');
+  assert.deepEqual([(await names()).includes('Pooptchi'), await there('[data-sim=met]')], [false, true]);
+  await run('pick("guest", document.querySelector("[data-sim=guest] option:nth-child(2)").value)');
+  assert.equal(await there('[data-sim=met]'), false);
+  await breed();
+  assert.equal(await there('[data-sim=met]'), true);
+  await run('press("[data-sim=way][data-value=egg]"); press("[data-sim=clear]"); put("field/Cosmic Planet", 4)');
+  assert.equal(await run('document.querySelector("[data-sim=guest]").value'), '');
 });
 
 test('somebody new without sprites has no colour yet: the page shows who they are, and offers them as no parent', { skip: pictures }, async () => {
@@ -310,7 +328,7 @@ test('children have the eyes of one parent and the colour of one parent, four ki
     await breed();
     assert.deepEqual(await notes(), ['The pictures are switched off, so the children are described in words.'].concat((await notes()).slice(1)));
     const kinds = async () => { const all = await run('[...document.querySelectorAll("#sim-stages h3, #sim-kinds h3")].map((h) => h.innerText)'); return all; };
-    await run('parent2("body", 0, "meowtchi"); parent2("body", 1, "pochitchi")');
+    await run('for (const [i, id] of ["meowtchi", "pochitchi"].entries()) as2(i, id)');
     const own = await run('["meowtchi", "pochitchi"].map((id) => BREED.colourOf(CHARACTERS.get(id) && TAMA.versions[0].fields[0].groups.flatMap((g) => g.adults).find((a) => a.id === id)))');
     assert.deepEqual(await kinds(), [`1. Eyes of Meowtchi, ${own[0]}`, `2. Eyes of Meowtchi, ${own[1]}`, `3. Eyes of Pochitchi, ${own[0]}`, `4. Eyes of Pochitchi, ${own[1]}`]);
     assert.equal(await s.said('#sim-kinds p'), 'The child is one of these 4.');
@@ -322,10 +340,10 @@ test('children have the eyes of one parent and the colour of one parent, four ki
     await run('parent2("eyes", 1, "meowtchi")');
     assert.deepEqual([await kinds(), await there('[data-sim=kind]')], [[`Eyes of Meowtchi, ${own[0]}`], false]);
     // These two have different names and the same eyes.
-    await run('parent2("body", 0, "meowtchi"); parent2("body", 1, "tropical-meowtchi")');
+    await run('as2(0, "meowtchi"); as2(1, "tropical-meowtchi")');
     assert.equal(await s.said('#sim-kinds p'), 'The child is one of these 2.');
     for (const [a, b] of [['mametchi', 'tropical-mametchi'], ['irukatchi', 'icy-irukatchi'], ['horhotchi', 'forest-horhotchi']]) {
-      await run(`parent2("body", 0, "${a}"); parent2("body", 1, "${b}"); parent2("colour", 0, "Red"); parent2("colour", 1, "Red")`);
+      await run(`as2(0, "${a}"); as2(1, "${b}"); parent2("colour", 0, "Red"); parent2("colour", 1, "Red")`);
       assert.equal(await there('[data-sim=kind]'), false, a);
     }
     assert.equal(await run('press("[data-sim=colour]"); document.querySelectorAll("[data-sim=paint]").length'), 16);
@@ -334,29 +352,55 @@ test('children have the eyes of one parent and the colour of one parent, four ki
   });
 });
 
-test('a line tells which two parents need two devices, and which other devices would do', async () => {
+test('another Tama as a parent keeps the eyes and the colour, and nothing else in the Simulation changes with it', async () => {
+  await withoutPictures(async () => {
+    await open();
+    await run('put("field/Land Field", 4); put("food/Meat"); press("[data-sim=met]")');
+    await breed();
+    const parent = (i) => run(`["body", "eyes", "colour"].map((what) => document.querySelector('[data-sim=' + what + '][data-value="${i}"]').lastChild.textContent.trim())`);
+    const other = await parent(1);
+    const [, eyes, colour] = await parent(0);
+    // Also the eyes and the colour that came by chance.
+    await run('parent2("body", 0, "gumax")');
+    assert.deepEqual(await parent(0), ['Gumax', eyes, colour]);
+    await run('parent2("eyes", 0, "irukatchi"); parent2("colour", 0, "Red"); parent2("body", 0, "meowtchi")');
+    assert.deepEqual([await parent(0), await parent(1)], [['Meowtchi', 'Irukatchi', 'Red'], other]);
+    assert.equal((await names()).at(-1), 'Chodracotchi', 'the cells and the switch stay');
+    // The chosen child stays chosen when one looks at a new egg in between.
+    await run('parent2("eyes", 1, "meowtchi"); parent2("colour", 1, "White"); press("[data-sim=kind][data-value=\\"1\\"]"); press("[data-sim=way][data-value=egg]")');
+    await breed();
+    assert.equal(await run('document.querySelector("[data-sim=kind][aria-pressed=true]").dataset.value'), '1');
+    // Another device takes the cells out and leaves the parents.
+    await run('pick("device", "blue-water")');
+    assert.deepEqual([await parent(0), await run('document.querySelectorAll(".floats").length')], [['Meowtchi', 'Irukatchi', 'Red'], 0]);
+  });
+});
+
+test('only a predator with a prey gets a line about two devices', async () => {
   await withoutPictures(async () => {
     await open();
     await breed();
-    const line = async (a, b) => { await run(`parent2("body", 0, "${a}"); parent2("body", 1, "${b}")`); return (await notes())[1] ?? ''; };
-    const TWO = 'These two need two devices. On one device the partners come from the same field and have their own look.';
-    assert.equal(await line('meowtchi', 'pochitchi'), '');
-    assert.equal(await line('meowtchi', 'konkotchi'), TWO);
-    assert.equal(await line('forest-horhotchi', 'konkotchi'), 'On Pink Land these two need two devices. On Jade Forest, Orange Tropics and White Glacier one is enough.');
-    await run('pick("device", "jade-forest")');
-    assert.equal((await notes())[1] ?? '', '');
-    await run('pick("device", "neon-planets")');
-    assert.equal(await line('meowtchi', 'konkotchi'), TWO.replace('field', 'planet'));
-    // One of the two may look like nobody on this device, as the partner has its own look.
-    await run('pick("device", "pink-land")');
-    await line('meowtchi', 'pochitchi');
-    await run('parent2("eyes", 0, "irukatchi")');
-    assert.equal((await notes())[1] ?? '', '');
-    await run('parent2("eyes", 1, "irukatchi")');
-    assert.equal((await notes())[1], TWO);
+    const line = async (a, b) => { await run(`parent2("body", 0, "${a}"); parent2("body", 1, "${b}")`); return (await notes()).slice(1); };
+    for (const two of [['meowtchi', 'pochitchi'], ['meowtchi', 'konkotchi'], ['forest-horhotchi', 'konkotchi']]) assert.deepEqual(await line(...two), [], two.join());
     const [prey, hunter] = await run('["Prey", "Predator"].map((r) => TAMA.versions[0].fields[0].groups.flatMap((g) => g.adults).find((a) => a.role === r).id)');
-    assert.equal(await line(prey, hunter), 'A predator and a prey cannot breed with each other on one device. They need two.');
+    assert.deepEqual(await line(prey, hunter), ['A predator and a prey cannot breed with each other on one device. They need two.']);
   });
+});
+
+test('the buttons for the kinds of children stand above the Tamas, on every width', async () => {
+  await withoutPictures(async () => {
+    for (const width of [320, 390, 430, 699, 800, 1200]) {
+      await open({}, width);
+      await breed();
+      await run('as2(0, "meowtchi"); as2(1, "pochitchi")');
+      for (const kind of ['all', '1']) {
+        await run(`press('[data-sim=kind][data-value="${kind}"]')`);
+        // One child stays at the lower edge of a phone, so its own place shows further down.
+        assert.ok(await run('(() => { scrollTo(0, document.body.scrollHeight); const b = document.querySelector(".kinds"); const t = document.querySelector(".stage-row"); return b.offsetParent !== null && Boolean(b.compareDocumentPosition(t) & 4) && b.getBoundingClientRect().top < t.getBoundingClientRect().top; })()'), `${width} ${kind}`);
+      }
+    }
+  });
+  await s.browser.size(1200);
 });
 
 test('without the file of the drawings the page says so, tries again, and the rest goes on', { skip: pictures }, async () => {
@@ -387,9 +431,12 @@ test('on a phone the row of Tamas stays at the lower edge, below the bar, and hi
       const low = '(() => { const r = document.querySelector("#sim-stages").getBoundingClientRect(); return [Math.round(r.bottom), Math.round(r.top)]; })()';
       const [bottom, top] = await run(low);
       assert.equal(bottom, 700);
+      // The arrow needs a moment to move there.
+      await run('new Promise((r) => setTimeout(r, 400))');
       assert.ok(await run('document.querySelector("#bottom").getBoundingClientRect().bottom') <= top + 1, 'the arrow stands above the row');
       // The highest row there is: names in two lines, and not certain.
       await run('press("[data-sim=clear]"); put("field/Land Field", 4); put("food/Meat"); put("mistake/mistake"); press("[data-sim=met]"); scrollTo(0, 0)');
+      await run('new Promise((r) => setTimeout(r, 400))');
       const [high, arrow] = await run('[document.querySelector("#sim-stages").getBoundingClientRect().top, document.querySelector("#bottom").getBoundingClientRect().bottom]');
       assert.ok(arrow <= high, `${width}: the arrow lies ${arrow - high} over the highest row`);
       await run('press("[data-sim=clear]"); put("field/Land Field", 4); put("food/Meat", 2); scrollTo(0, 0)');
@@ -421,10 +468,67 @@ test('on a phone the row of Tamas stays at the lower edge, below the bar, and hi
   } finally { await s.browser.dark(false); await s.browser.size(1200); }
 });
 
+test('the arrow stands above the row at the lower edge, and goes to its corner once there is room for it below the row', async () => {
+  // Where the arrow ends, counted from the lower edge, once it has stopped moving, and whether it lies on the row.
+  const arrow = async (y) => {
+    if (y !== undefined) await run(`scrollTo(0, ${y})`);
+    await run('new Promise((r) => setTimeout(r, 400))');
+    return run('(() => { const a = document.querySelector("#bottom").getBoundingClientRect(); return Math.round(innerHeight - a.bottom); })()');
+  };
+  // How far down the page has to be for the row to leave the edge.
+  const leaves = () => run('(() => { const e = document.querySelector("#sim-stages"); for (let y = 0; y < 3000; y += 1) { scrollTo(0, y); if (e.getBoundingClientRect().bottom < innerHeight - 1) return y; } })()');
+  try {
+    for (const width of [320, 390]) {
+      await open({}, width, 700);
+      await run('put("field/Land Field", 4); put("food/Meat", 2)');
+      const y = await leaves();
+      assert.deepEqual([await arrow(0), await arrow(y + 20), await arrow(y + 60), await arrow(9999), await arrow(y - 20)], [170, 170, 14, 14, 170], String(width));
+      // Without a scroll: the row leaves the edge as the window gets higher, and comes back.
+      await s.browser.size(width, 800);
+      assert.equal(await arrow(), 14);
+      await s.browser.size(width, 700);
+      assert.equal(await arrow(), 170);
+      // On its way the arrow hides nothing of the last Tama, also with the highest row there is.
+      for (const high of [false, true]) for (let more = 0; more <= 120; more += 10) {
+        if (high && !more) await run('press("[data-sim=clear]"); put("field/Land Field", 4); put("food/Meat"); put("mistake/mistake"); press("[data-sim=met]")');
+        await arrow((high ? await leaves() : y) + more);
+        const over = await run('(() => { const a = document.querySelector("#bottom").getBoundingClientRect(); const b = [...document.querySelectorAll(".stage-box")].at(-1).getBoundingClientRect(); return Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); })()');
+        assert.equal(over, 0, `${width}, ${high ? 'high row, ' : ''}${more} further down`);
+      }
+      await run('press("[data-sim=clear]"); put("field/Land Field", 4); put("food/Meat", 2)');
+      // Something above the row grows, and the row is at the edge again.
+      assert.equal(await arrow(y + 60), 14);
+      await run('document.documentElement.style.overflowAnchor = "none"; const more = document.createElement("div"); more.style.height = "200px"; document.querySelector("#sim").prepend(more); 0');
+      assert.equal(await arrow(), 170);
+    }
+    // On another page it is in the corner too.
+    await arrow(0);
+    await run('location.hash = "plan"');
+    assert.equal(await arrow(), 14);
+    assert.deepEqual(faults(s.browser), []);
+  } finally { await s.browser.size(1200); }
+});
+
+test('the words of Met two other versions stay inside their button, however narrow the window is', async () => {
+  try {
+    // A scrollbar takes 15 of the width here, so 335 is as much as a phone of 320 has.
+    for (const width of [290, 320, 335, 360, 390, 1200]) {
+      await open({}, width, 700);
+      await run('put("field/Land Field", 4); put("food/Meat", 1)');
+      const seen = await run(`(() => {
+        const met = document.querySelector('[data-sim=met]'); const clear = document.querySelector('[data-sim=clear]').getBoundingClientRect();
+        const words = document.createRange(); words.selectNodeContents(met.querySelector('span')); const w = words.getBoundingClientRect(); const box = met.getBoundingClientRect();
+        return { inside: w.right <= box.right && w.left >= box.left, apart: box.right <= clear.left || box.bottom <= clear.top, beside: Math.abs(box.top - clear.top) < 1, page: document.documentElement.scrollWidth <= innerWidth };
+      })()`);
+      assert.deepEqual(seen, { inside: true, apart: true, beside: width >= 335, page: true }, String(width));
+    }
+  } finally { await s.browser.size(1200); }
+});
+
 test('in Breeding the row stays only while one kind is shown, also right after a parent has changed', { skip: pictures }, async () => {
   await open({}, 390, 700);
   await breed();
-  await run('parent2("body", 0, "meowtchi"); parent2("body", 1, "pochitchi")');
+  await run('as2(0, "meowtchi"); as2(1, "pochitchi")');
   const now = () => run('[document.querySelectorAll(".stage-row").length, getComputedStyle(document.querySelector("#sim-stages")).position === "sticky"]');
   assert.deepEqual(await now(), [4, false]);
   await run('press("[data-sim=kind][data-value=\\"3\\"]")');

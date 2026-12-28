@@ -17,14 +17,17 @@ test('the card All fields turns to night only together with its kid', { skip: pi
     const own = await openBrowser();
     try {
       await own.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-      await own.clock('2026-12-20T18:59:58');
+      // Enough time before the night for a busy computer to open the page and hold the pictures back.
+      await own.clock('2026-12-20T18:59:48');
       await own.size(1200, 800);
       await own.open(page);
       await own.send('Network.enable');
       await own.send('Network.setBlockedURLs', { urls });
       if (drawn) await own.run(`{ ${DRAW} drawKid(document.querySelector('.walker')); }`);
       const look = '[SKY.isNight(), ...[".everyone", ".land:not(.everyone)"].flatMap((q) => { const e = document.querySelector(q); return [e.querySelector(".ground.in img.scene, :scope > img.scene, .scene").src.includes("-night"), Boolean(e.querySelector(".asleep"))]; })]';
-      assert.deepEqual(await own.run(`new Promise((r) => setTimeout(r, 4000)).then(() => ${look})`), [true, false, false, ...others], `${urls[0]} ${drawn ?? ''}`);
+      assert.equal(await own.run('SKY.isNight()'), false, 'the pictures were held back too late');
+      await own.run('new Promise((r) => { const wait = setInterval(() => { if (SKY.isNight()) { clearInterval(wait); setTimeout(r, 2000); } }, 50); })');
+      assert.deepEqual(await own.run(look), [true, false, false, ...others], `${urls[0]} ${drawn ?? ''}`);
       await own.send('Network.setBlockedURLs', { urls: [] });
       assert.deepEqual(await own.run(`dispatchEvent(new Event('online')); new Promise((r) => setTimeout(r, 1000)).then(() => ${look})`), [true, true, true, true, true], urls[0]);
     } finally { await own.close(); }
