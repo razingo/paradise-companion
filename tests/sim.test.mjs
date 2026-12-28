@@ -488,12 +488,14 @@ test('the arrow stands above the row at the lower edge, and goes to its corner o
       assert.equal(await arrow(), 14);
       await s.browser.size(width, 700);
       assert.equal(await arrow(), 170);
-      // On its way the arrow hides next to nothing of the last Tama.
-      for (let more = 0; more <= 120; more += 10) {
-        await arrow(y + more);
+      // On its way the arrow hides nothing of the last Tama, also with the highest row there is.
+      for (const high of [false, true]) for (let more = 0; more <= 120; more += 10) {
+        if (high && !more) await run('press("[data-sim=clear]"); put("field/Land Field", 4); put("food/Meat"); put("mistake/mistake"); press("[data-sim=met]")');
+        await arrow((high ? await leaves() : y) + more);
         const over = await run('(() => { const a = document.querySelector("#bottom").getBoundingClientRect(); const b = [...document.querySelectorAll(".stage-box")].at(-1).getBoundingClientRect(); return Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); })()');
-        assert.ok(over <= 8, `${width}, ${more} further down: ${over}`);
+        assert.equal(over, 0, `${width}, ${high ? 'high row, ' : ''}${more} further down`);
       }
+      await run('press("[data-sim=clear]"); put("field/Land Field", 4); put("food/Meat", 2)');
       // Something above the row grows, and the row is at the edge again.
       assert.equal(await arrow(y + 60), 14);
       await run('document.documentElement.style.overflowAnchor = "none"; const more = document.createElement("div"); more.style.height = "200px"; document.querySelector("#sim").prepend(more); 0');
@@ -504,6 +506,22 @@ test('the arrow stands above the row at the lower edge, and goes to its corner o
     await run('location.hash = "plan"');
     assert.equal(await arrow(), 14);
     assert.deepEqual(faults(s.browser), []);
+  } finally { await s.browser.size(1200); }
+});
+
+test('the words of Met two other versions stay inside their button, however narrow the window is', async () => {
+  try {
+    // A scrollbar takes 15 of the width here, so 335 is as much as a phone of 320 has.
+    for (const width of [290, 320, 335, 360, 390, 1200]) {
+      await open({}, width, 700);
+      await run('put("field/Land Field", 4); put("food/Meat", 1)');
+      const seen = await run(`(() => {
+        const met = document.querySelector('[data-sim=met]'); const clear = document.querySelector('[data-sim=clear]').getBoundingClientRect();
+        const words = document.createRange(); words.selectNodeContents(met.querySelector('span')); const w = words.getBoundingClientRect(); const box = met.getBoundingClientRect();
+        return { inside: w.right <= box.right && w.left >= box.left, apart: box.right <= clear.left || box.bottom <= clear.top, beside: Math.abs(box.top - clear.top) < 1, page: document.documentElement.scrollWidth <= innerWidth };
+      })()`);
+      assert.deepEqual(seen, { inside: true, apart: true, beside: width >= 335, page: true }, String(width));
+    }
   } finally { await s.browser.size(1200); }
 });
 

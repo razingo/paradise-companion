@@ -358,27 +358,28 @@ test('the button on the welcome page shows the first three of the queue and how 
 
 test('Calendar, Plan and Simulation look like the buttons of the app, and what is in them stands in the middle', async () => {
   try {
-    // Days with a short name on the calendar, a long one, two events and none soon.
-    for (const day of ['12-28', '12-23', '01-12', '11-30', '12-26']) for (const [width, queue] of [[320, ''], [390, FIVE], [760, ''], [899, FIVE], [900, FIVE], [1200, '']]) {
-      await s.browser.size(width, 800);
-      const end = await s.browser.clock(`${day.startsWith('01') ? 2027 : 2026}-${day}T12:00`);
-      // Without a device the calendar names the events of all of them, so two at a time.
+    // Without a device the calendar names the events of all of them, so two at a time.
+    for (const queue of ['', FIVE]) {
       await openWith('', { queue, own: queue ? ['pink-land'] : [] });
-      const seen = await run(`[...document.querySelectorAll('.trio')].map((t) => {
-        const box = t.getBoundingClientRect(); const say = getComputedStyle(t); const button = getComputedStyle(document.querySelector('#look'));
-        const parts = [...t.children].map((e) => { const r = document.createRange(); r.selectNodeContents(e); const a = r.getBoundingClientRect(); return e.matches('.pic') ? e.getBoundingClientRect() : a; });
-        const [left, right, top, bottom] = [Math.min(...parts.map((r) => r.left)), Math.max(...parts.map((r) => r.right)), Math.min(...parts.map((r) => r.top)), Math.max(...parts.map((r) => r.bottom))];
-        const [pic, ...words] = parts;
-        return { like: say.backgroundImage === button.backgroundImage && say.color === button.color && say.borderTopColor === button.borderTopColor,
-          words: [...t.querySelectorAll('small')].every((e) => getComputedStyle(e).color === say.color),
-          middle: Math.abs(left + right - box.left - box.right) / 2 < 2 && Math.abs(top + bottom - box.top - box.bottom) / 2 < 4,
-          inside: left >= box.left && right <= box.right && top >= box.top && bottom <= box.bottom,
-          half: pic.right <= words[0].left ? Math.abs(pic.top + pic.bottom - Math.min(...words.map((w) => w.top)) - Math.max(...words.map((w) => w.bottom))) / 2 < 4 : true,
-          beside: words.every((w) => w.left >= pic.right), below: words.every((w) => w.top >= pic.top + pic.height / 2) };
-      })`);
-      await end();
-      const wide = width >= 900;
-      assert.deepEqual(seen, Array(3).fill({ like: true, words: true, middle: true, inside: true, half: true, beside: wide, below: !wide }), `${day} ${width} ${queue}`);
+      // Days with a short name on the calendar, a long one, two events and none soon. The page stays open, as loading it takes time.
+      for (const day of ['2026-12-28', '2026-12-23', '2027-01-12', '2026-11-30', '2026-12-26']) for (const width of [320, 390, 760, 899, 900, 1200]) {
+        await s.browser.size(width, 800);
+        await run(`window.Real ??= Date; window.Date = class extends Real { constructor(...p) { if (p.length) super(...p); else super('${day}T12:00'); } static now() { return new Real('${day}T12:00').getTime(); } }; showEvents()`);
+        const seen = await run(`[...document.querySelectorAll('.trio')].map((t) => {
+          const box = t.getBoundingClientRect(); const say = getComputedStyle(t); const button = getComputedStyle(document.querySelector('#look'));
+          const parts = [...t.children].map((e) => { const r = document.createRange(); r.selectNodeContents(e); const a = r.getBoundingClientRect(); return e.matches('.pic') ? e.getBoundingClientRect() : a; });
+          const [left, right, top, bottom] = [Math.min(...parts.map((r) => r.left)), Math.max(...parts.map((r) => r.right)), Math.min(...parts.map((r) => r.top)), Math.max(...parts.map((r) => r.bottom))];
+          const [pic, ...words] = parts;
+          return { like: say.backgroundImage === button.backgroundImage && say.color === button.color && say.borderTopColor === button.borderTopColor,
+            words: [...t.querySelectorAll('small')].every((e) => getComputedStyle(e).color === say.color),
+            middle: Math.abs(left + right - box.left - box.right) / 2 < 2 && Math.abs(top + bottom - box.top - box.bottom) / 2 < 4,
+            inside: left >= box.left && right <= box.right && top >= box.top && bottom <= box.bottom,
+            half: pic.right <= words[0].left ? Math.abs(pic.top + pic.bottom - Math.min(...words.map((w) => w.top)) - Math.max(...words.map((w) => w.bottom))) / 2 < 4 : true,
+            beside: words.every((w) => w.left >= pic.right), below: words.every((w) => w.top >= pic.top + pic.height / 2) };
+        })`);
+        const wide = width >= 900;
+        assert.deepEqual(seen, Array(3).fill({ like: true, words: true, middle: true, inside: true, half: true, beside: wide, below: !wide }), `${day} ${width} ${queue}`);
+      }
     }
   } finally { await s.browser.size(1200); }
 });

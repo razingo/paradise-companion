@@ -129,10 +129,13 @@ const SIM = (() => {
       : is.place ? 'No care mistake, but fewer than five rice balls or five suns' : 'No care mistake, five rice balls and five suns';
     return `${young} ${care}: the ${PLACES_OF[is.place]} of its four adults.`;
   }
-  // The arrow of the corner stands above the row until there is room for it below the row.
+  // The arrow of the corner stands above the row, however high it is, until there is room for it below the row.
   function holdRow() {
     const row = document.getElementById('sim-stages');
-    if (row) document.documentElement.classList.toggle('row-held', document.documentElement.classList.contains('row-stays') && innerHeight - row.getBoundingClientRect().bottom < 50);
+    if (!row) return;
+    const { top, bottom } = row.getBoundingClientRect(); const html = document.documentElement;
+    html.classList.toggle('row-held', html.classList.contains('row-stays') && innerHeight - bottom < 50);
+    html.style.setProperty('--above-row', `${Math.ceil(innerHeight - top) + 4}px`);
   }
   function show() {
     const root = document.getElementById('sim');

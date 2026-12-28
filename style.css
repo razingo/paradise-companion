@@ -96,7 +96,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .lamp .told .words { opacity: 1; }
 /* By itself: a browser that does not know :focus-visible drops the whole rule. */
 .lamp .button:focus-visible .words { opacity: 1; }
-.lamp-wide .lamp .words { position: static; max-width: 0; overflow: hidden; margin-left: -3px; padding: 0 0 0 3px; background: none; color: inherit; box-shadow: none; transition: max-width .25s, margin .25s, opacity 0s .25s; }
+.lamp-wide .lamp .words { position: static; max-width: 0; overflow: hidden; margin: -3px 0 -3px -3px; padding: 3px 0 3px 3px; border-radius: 0; background: none; color: inherit; box-shadow: none; transition: max-width .25s, margin .25s, opacity 0s .25s; }
 .lamp-wide .lamp .told .words { max-width: 9em; margin-right: 8px; transition-delay: 0s; }
 .lamp-wide .lamp .button:focus-visible .words { max-width: 9em; margin-right: 8px; transition-delay: 0s; }
 .jumps .button { flex: 1 1 0; padding: 4px 12px; }
@@ -413,7 +413,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .links-out .links .button { gap: 0; }
 .links-out .links .words { position: absolute; right: calc(100% + 10px); padding: 5px 12px; background: var(--bar-strong); color: #fff; border-radius: 12px; box-shadow: 0 3px 8px #0005; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .links-out .links .button:focus-visible .words { opacity: 1; }
-.lamp-wide.links-out .links .words { position: static; max-width: 0; overflow: hidden; margin-left: -3px; padding: 0 0 0 3px; background: none; color: inherit; box-shadow: none; transition: max-width .25s, margin .25s, opacity 0s .25s; }
+.lamp-wide.links-out .links .words { position: static; max-width: 0; overflow: hidden; margin: -3px 0 -3px -3px; padding: 3px 0 3px 3px; border-radius: 0; background: none; color: inherit; box-shadow: none; transition: max-width .25s, margin .25s, opacity 0s .25s; }
 .lamp-wide.links-out .links .button:focus-visible .words { max-width: 11em; margin-right: 8px; transition-delay: 0s; }
 .plain { min-height: 44px; padding: 0 2px; font: inherit; color: var(--strong); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .inset { margin-top: 10px; padding: 12px; background: var(--tint); border-radius: 16px; }
@@ -488,6 +488,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .sim-last { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
 .sim-last > :not(.button) { flex: 1 1 0; min-width: 0; margin: 0; }
 .sim-last > .sim-pick { flex-basis: 100%; }
+.sim-last > .sim-turn { min-width: min-content; }
 .sim-last .button { flex: none; margin: 0; }
 .stage-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .stage-box { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 2px; min-height: 124px; padding: 6px 1px; background: var(--card); border: 2px solid var(--edge); border-radius: 14px; font-size: 12px; line-height: 1.2; text-align: center; }
@@ -547,7 +548,7 @@ button.tile { border: 0; font: 12px "Cubic 11", system-ui, sans-serif; }
   .row-stays { scroll-padding-bottom: 160px; }
   .row-stays #sim-stages { position: sticky; bottom: 0; z-index: 1; margin: 0 -8px; padding: 6px 8px 8px; background: var(--floor); border-top: 2px solid var(--shell); border-radius: 16px 16px 0 0; }
   .row-stays #bottom { transition: bottom .2s; }
-  .row-held #bottom { bottom: 170px; }
+  .row-held #bottom { bottom: max(170px, var(--above-row)); }
 }
 
 /* The page Plan: five places side by side, the first one with Raised below it, and the steps for it. */
@@ -930,7 +931,7 @@ img.face.coming { background: radial-gradient(circle, var(--edge) 48%, transpare
 /* Where the parts have just come side by side, long words need the last bit of room. */
 @media (min-width: 700px) and (max-width: 739px) { .top { gap: 4px; } .top .jumps { gap: 4px; } .top .jumps .button { padding: 4px 8px; } }
 @media (min-width: 1100px) and (max-width: 1139px) { .steps { gap: 8px; } .who { gap: 2px; } }
-@media (max-width: 359px) { .sim-last .sim-pick { gap: 4px; } .places .button { padding: 4px 2px; font-size: 12px; } .field .some { white-space: normal; text-align: center; line-height: 1.2; } }
+@media (max-width: 359px) { .sim-last .sim-pick { gap: 4px; } .sim-last .sim-turn { gap: 6px; padding: 4px 6px; } .places .button { padding: 4px 2px; font-size: 12px; } .field .some { white-space: normal; text-align: center; line-height: 1.2; } }
 @media (max-width: 389px) { .small-one { width: 30px; margin: 0 -8px; } .small-one .face { width: 30px; height: 30px; } }
 @media (max-width: 389px) { .jumps .tab + .tab { margin-left: -3px; } }
 @media (max-width: 389px) { .early { padding: 10px 4px; gap: 4px; } .early .name { padding: 2px; } .takes { margin: 0 2px; padding: 4px 1px; } }

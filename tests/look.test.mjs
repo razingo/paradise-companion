@@ -210,35 +210,33 @@ test('the words of the lightbulb do not flash up when it changes its place', asy
 });
 
 test('the words that open in the corner beside the page are whole, up to the edge of each letter', async () => {
-  // Drawn at four times the size, a button looks the same when nothing may cut its words.
-  const drawn = async (i) => {
-    const clip = await browser.run(`(() => { const r = document.querySelectorAll('#look, #links .button')[${i}].getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height, scale: 4 }; })()`);
-    return (await browser.send('Page.captureScreenshot', { format: 'png', clip })).data;
-  };
   await browser.stillness(true);
   try {
     await browser.size(1900, 950);
     await browser.open(page);
+    await browser.run('document.fonts.ready.then(() => 0)');
     assert.equal(await browser.run('document.querySelectorAll("#look, #links .button").length'), 6);
     for (let i = 0; i < 6; i += 1) {
-      const at = await browser.run(`(() => { const e = document.querySelectorAll('#look, #links .button')[${i}]; const r = e.getBoundingClientRect(); return { x: r.right - 20, y: r.y + r.height / 2, shut: r.width }; })()`);
-      assert.equal(at.shut, 44, 'shut it is as wide as it is high');
-      await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: at.x, y: at.y });
-      // A busy computer needs a moment until the button has opened and is drawn.
-      let same = false;
-      for (let tries = 0; tries < 12 && !same; tries += 1) {
-        await browser.run('new Promise((r) => setTimeout(r, 120))');
-        const both = [];
-        for (const overflow of ['', 'visible']) {
-          await browser.run(`document.querySelectorAll('#look, #links .button')[${i}].querySelector('.words').style.overflow = '${overflow}'; new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))`);
-          both.push(await drawn(i));
-        }
-        same = both[0] === both[1] && await browser.run(`document.querySelectorAll('#look, #links .button')[${i}].offsetWidth > 60`);
-      }
-      assert.equal(same, true, await browser.run(`document.querySelectorAll('#look, #links .button')[${i}].href ?? 'lightbulb'`));
+      const seen = await browser.run(`(async () => {
+        const e = document.querySelectorAll('#look, #links .button')[${i}]; const shut = e.offsetWidth;
+        e.focus({ focusVisible: true });
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const w = e.querySelector('.words'); const c = getComputedStyle(w); const box = w.getBoundingClientRect();
+        // What the letters fill can be more than their line: the canvas knows how far they reach from the start of it.
+        const pen = document.createElement('canvas').getContext('2d');
+        pen.font = [c.fontStyle, c.fontWeight, c.fontSize, c.fontFamily].join(' ');
+        const text = w.textContent || w.dataset.words;
+        const m = pen.measureText(text);
+        const start = box.left + parseFloat(c.paddingLeft); const inner = box.height - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom);
+        const base = box.top + parseFloat(c.paddingTop) + (inner - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+        return { text, shut, round: parseFloat(c.borderBottomRightRadius), open: e.offsetWidth > shut + 30, free: [start - m.actualBoundingBoxLeft - box.left, box.right - start - m.actualBoundingBoxRight, base - m.actualBoundingBoxAscent - box.top, box.bottom - base - m.actualBoundingBoxDescent] };
+      })()`);
+      assert.equal(seen.shut, 44, 'shut it is as wide as it is high');
+      assert.equal(seen.open, true, seen.text);
+      assert.ok(seen.free.every((n) => n >= 0), JSON.stringify(seen));
+      assert.equal(seen.round, 0, `a round corner cuts the last letter of ${seen.text}`);
     }
   } finally {
-    await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 500 });
     await browser.stillness(false);
     await browser.size(1200);
   }
