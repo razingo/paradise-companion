@@ -26,8 +26,17 @@ footer { position: relative; padding-bottom: calc(max(14px, env(safe-area-inset-
 .up { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center; }
 .up .button { gap: 6px; vertical-align: top; } .up .sign { width: 16px; height: 16px; }
 /* What depends on the save, until it has been read. */
-.waiting .versions, .waiting .trios, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept, .unsure .plan, .waiting .far, .waiting .some, .waiting .ask { visibility: hidden; }
+.with-about { position: relative; display: flex; align-items: center; }
+#shown-far { flex: 1; min-width: 0; }
+.about summary { display: grid; place-items: center; width: 44px; height: 44px; list-style: none; cursor: pointer; }
+.about summary::-webkit-details-marker { display: none; }
+.about i { display: grid; place-items: center; width: 24px; height: 24px; font: 14px/1 "Cubic 11", system-ui, sans-serif; color: var(--strong); border: 2px solid; border-radius: 50%; }
+.about summary:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; border-radius: 16px; }
+.about p { position: absolute; z-index: 1; top: 100%; right: 0; max-width: 300px; padding: 12px 14px; background: var(--card); border: 2px solid var(--strong); border-radius: 18px; box-shadow: 0 4px 0 var(--edge); }
+.waiting .versions, .waiting .trios, .waiting #soon, .waiting #month, .waiting #day, .waiting #birthday, .waiting #kept, .unsure .plan, .waiting .far, .waiting .some, .waiting .ask, .waiting.fewer .lands, .waiting.fewer [data-land] { visibility: hidden; }
 a { color: var(--strong); }
+/* The letters are so coarse that a line with gaps for their tails falls apart. */
+a, button { text-decoration-skip-ink: none; -webkit-text-decoration-skip: none; text-underline-offset: 3px; }
 h1:focus, h2:focus { outline: none; }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .top a:focus-visible, .top button:focus-visible { outline-color: var(--on); }
@@ -109,6 +118,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .crowd .zzz { top: 4%; }
 /* The question which part comes first. In a wide window both parts stand side by side, and nobody is asked. */
 .ask { display: none; position: relative; margin-top: 14px; padding: 14px; background: var(--card); border: 2px dashed var(--strong); border-radius: 22px; }
+.ask:not([hidden]) { display: block; }
 .ask h2 { padding-right: 40px; font-size: 16px; }
 .ask .row { margin-top: 12px; }
 .ask .hint { margin-top: 10px; }
@@ -519,7 +529,6 @@ button.tile { border: 0; font: 12px "Cubic 11", system-ui, sans-serif; }
   .cell-button .cell-sprite { width: 28px; }
   .stage-box { min-height: 0; padding: 3px 1px; }
   .stage-box .face { max-width: 72px; }
-  #sim-kinds { order: 2; }
   .sim .sim-last { padding-right: 54px; }
 }
 /* One row of Tamas stays at the lower edge, with the arrow of the corner above it, unless the phone lies on its side. */
@@ -578,7 +587,6 @@ button.tile { border: 0; font: 12px "Cubic 11", system-ui, sans-serif; }
 .stage-steps details { margin-top: 10px; padding: 0 12px 0; background: var(--tint); border-radius: 14px; }
 .stage-steps details[open] { padding-bottom: 12px; }
 .stage-steps summary { min-height: 44px; font-size: 16px; line-height: 44px; cursor: pointer; }
-.stage-steps small { color: var(--quiet); font-size: 12px; }
 a.toy { text-decoration: none; }
 .toy:disabled { opacity: .45; }
 @media (max-width: 380px) { .seat { font-size: 11px; } }
@@ -877,7 +885,6 @@ img.face.coming { background: radial-gradient(circle, var(--edge) 48%, transpare
 @media (max-width: 699px) {
   .ways { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
   .switch { display: flex; }
-  .ask:not([hidden]) { display: block; }
   .door:not(.chosen), .crowd .resident + .resident, .behind, .hello .star { display: none; }
   /* One of the crowd has room at the lower right. */
   .crowd { right: 14px; bottom: 6px; }

@@ -66,8 +66,9 @@ export async function openSaves() {
     async fresh() {
       await browser.size(1200);
       await browser.open(page);
-      // The settings that the browser remembers would come into the next save.
-      await browser.run('for (const name of ["look", "view", "asked", "asked-app"]) localStorage.removeItem(`paradise-${name}`); queue');
+      // The settings that the browser remembers would come into the next save. The question about the fields has been seen, as it would
+      // stand on every welcome page. Its own tests bring it back.
+      await browser.run('for (const name of ["look", "view", "fields", "asked", "asked-app"]) localStorage.removeItem(`paradise-${name}`); localStorage["paradise-asked-fields"] = "1"; queue');
       await s.empty();
       await browser.open(page);
       browser.errors.length = 0;

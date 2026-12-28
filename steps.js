@@ -7,13 +7,14 @@ const STEPS = (() => {
   const at = (place) => (isPlanet(place) ? `on ${place}` : `in the ${place}`);
   const the = (place) => (isPlanet(place) ? place : `the ${place}`);
   const list = (names) => names.join(', ').replace(/, ([^,]*)$/, ' and $1');
-  const one = (text) => ({ text, one: true });
+  // For what only one source says.
+  const RUMOUR = 'Rumour has it that';
   const everyDay = (place) => (TAMA.always.find((m) => m.on === place) ?? TAMA.always.find((m) => !m.on)).name;
   const PEACH = ['orange-tropics', 'white-glacier', 'neon-planets'];
   const ILL = 'Treat an illness at once: open the Tama Cell and press a button.';
   // The wiki tells of a sitter that left too early, only on these three.
   const LEAVES = ['pink-land', 'blue-water', 'purple-sky'];
-  const sitter = (v) => `Away for the day? In the Lab, under HELP, you can hire a sitter for 300 points until 19:00.${LEAVES.includes(v.id) ? ` One source says that on ${v.name} it can leave early, so look in now and then.` : ''}`;
+  const sitter = (v) => `Away for the day? In the Lab, under HELP, you can hire a sitter for 300 points until 19:00.${LEAVES.includes(v.id) ? ` ${RUMOUR} on ${v.name} it can leave early, so look in now and then.` : ''}`;
   const levelOf = (v) => (/Galaxy/.test(v.unlocks) ? 'Galaxy Level' : 'Planet Level');
   const a = (name) => `${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name}`;
 
@@ -35,7 +36,7 @@ const STEPS = (() => {
     if (field.level > 1) {
       const place = isPlanet(field.name) ? field.name : `The ${field.name}`;
       const kind = isPlanet(field.name) ? 'planet' : 'field';
-      const say = PEACH.includes(v.id) ? 'One source says that you' : 'You';
+      const say = PEACH.includes(v.id) ? `${RUMOUR} you` : 'You';
       steps.push(`${place} opens at ${levelOf(v)} ${field.level}. ${field.level === 4 ? 'You reach it when you start your second Tama, from a new egg or by breeding.'
         : `${say} reach level 5 when you change the ${kind} for the first time, and level 6 when your second Tama is an adult. That is for your third Tama at the earliest.`}`);
     }
@@ -64,7 +65,7 @@ const STEPS = (() => {
         `Stay ${at(field.name)} until four ${icons} are in the Tama Cell. That takes about an hour.`,
         `It calls. Open the Tama Cell and answer. Now it is ${a(field.kid.name)}.`,
       ],
-      tips: ['A baby makes no care mistakes yet.', one('A baby that is ill cannot change the field. Treat it first.')],
+      tips: ['A baby makes no care mistakes yet.', `${RUMOUR} a baby that is ill cannot change the field. Treat it first.`],
     };
   }
   // What a care mistake is worth hangs on the place in the group: none, at most one, two to five, or six and more.
@@ -83,7 +84,7 @@ const STEPS = (() => {
     if (guest) {
       steps.push('Give it the Special Food. A mark should come into the Tama Cell.');
       steps.push('Look after it as usual. About a day later it becomes a young.');
-      tips.push(`Stay ${at(field.name)}. After more than an hour somewhere else it turns into the kid of that place.`, one('Other food and care mistakes do not matter here.'), ILL);
+      tips.push(`Stay ${at(field.name)}. After more than an hour somewhere else it turns into the kid of that place.`, `${RUMOUR} other food and care mistakes do not matter here.`, ILL);
       return { name: 'Kid', steps, tips };
     }
     const young = rare ? v.special.youngs[0] : group.young;
@@ -110,7 +111,7 @@ const STEPS = (() => {
     const also = rare ? ` ${list(v.special.youngs.slice(1).map((y) => y.name))} work too, from the other foods of this ${isPlanet(field.name) ? 'planet' : 'field'}. Only ${field.groups.at(-1).young.name} does not.` : '';
     steps.push(`About a day later it becomes ${a(young.name)}.${wrong ? ` Your device calls it ${wrong} by mistake.` : ''}${also}`);
     tips.push(`Stay ${at(field.name)}. After more than an hour somewhere else it turns into the kid of that place and loses its food icons.`);
-    if (rare) tips.push(one('Care mistakes do not matter for this one.'));
+    if (rare) tips.push(`${RUMOUR} care mistakes do not matter for this one.`);
     else if (place > 1) tips.push('Do not leave hunger at 0 for long, and treat every illness at once. Hunger and illness can cost its life.');
     else tips.push(place === 1 ? 'Hunger may be full four times at most, kid and young counted together. Leaving it short every time is easier than counting.' : sitter(v));
     return { name: 'Kid', steps, tips };
@@ -127,7 +128,7 @@ const STEPS = (() => {
     if (place === 0) {
       return { name: 'Young',
         steps: ['Go on answering every call within 15 minutes.', 'Fill hunger and happiness to the top at least five times each. What you filled as a kid most likely counts too, but five times as a young is safe.', 'Look into the Tama Cell: at least five rice balls, at least five suns and no swirl. If you filled some as a kid, still fill five times as a young.', last],
-        tips: [one('A meter counts as filled again when just one point was gone.'), peach ? 'A swirl after all? A Golden Peach takes one care mistake away. It can come from an Egg Hunt with nine eggs.' : null, ILL].filter(Boolean) };
+        tips: [`${RUMOUR} a meter counts as filled again when just one point was gone.`, peach ? 'A swirl after all? A Golden Peach takes one care mistake away. It can come from an Egg Hunt with nine eggs.' : null, ILL].filter(Boolean) };
     }
     if (place === 1) {
       return { name: 'Young',

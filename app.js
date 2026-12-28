@@ -133,6 +133,13 @@ function card(adult, address, on) {
 const lands = TAMA.versions.map((v) => ({ v, f: v.fields[0] }));
 for (const v of TAMA.versions) for (const f of v.fields) if (!lands.some((l) => l.f.name === f.name)) lands.push({ v, f });
 const versionsWith = (place) => TAMA.versions.filter((v) => v.fields.some((f) => f.name === place));
+// The ones that the welcome page and All fields show: all, or by the settings only those of the ticked devices. Without a device that
+// has fields it is all of them.
+function landsNow() {
+  const mine = TAMA.versions.filter((v) => hasDevice(v.id));
+  if (!onlyMine() || !mine.length) return lands;
+  return lands.filter(({ f }) => mine.some((v) => v.fields.some((x) => x.name === f.name)));
+}
 const listOf = (versions) => versions.map((v) => safe(v.name)).join(', ').replace(/, ([^,]*)$/, ' and $1');
 
 // Another field each time, and three of the characters that grow up there.
@@ -165,9 +172,9 @@ function showQueued() {
   button.innerHTML = inside;
   liven(button);
 }
+const landTile = ({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${resident(f.kid)}<b>${safe(f.name)}</b></a>`;
 function startPage() {
   const devices = mineFirst().map((v) => `<div class="owner" data-version="${v.id}"><a class="version" data-version="${v.id}" href="#${v.id}">${scene(v.fields ? v.fields[0].name : v.name)}${stars}<i class="dial"></i><b>${safe(v.name)}</b></a>${tickBox(v)}</div>`).join('');
-  const places = lands.map(({ v, f }) => `<a class="land" data-version="${v.id}" href="#field/${placeId(f.name)}">${scene(f.name)}${resident(f.kid)}<b>${safe(f.name)}</b></a>`).join('');
   return `<div class="corner">${LAMP}</div>
     <header class="hello"><h1 tabindex="-1">Paradise Companion</h1><p>Welcome! See which characters you can raise on your Tamagotchi Paradise, and how to get each one.</p>${crowd()}${stars}</header>
     <nav class="trios" aria-label="More"><a class="trio" id="next" href="#calendar"></a><a class="trio" id="queued" href="#plan"></a><a class="trio" href="#simulation"><span class="pic">${cellByChance()}</span><b>Simulation</b></a></nav>
@@ -175,7 +182,7 @@ function startPage() {
     <div class="switch"><button class="button" type="button" data-way="device">Your device</button><button class="button" type="button" data-way="place">Fields and planets</button></div>
     <div class="ways">
       <section class="door" id="device"><div class="door-head"><h2>Choose your device</h2><p class="hint">Tick the ones you have.</p></div><nav class="versions">${devices}</nav><p class="note" role="status"></p></section>
-      <section class="door" id="place"><h2>Check out a field or planet</h2><nav class="lands">${everyoneTile()}${places}</nav></section>
+      <section class="door" id="place"><div class="with-about"><h2>Check out a field or planet</h2>${FEWER}</div><nav class="lands">${everyoneTile()}${landsNow().map(landTile).join('')}</nav></section>
     </div>`;
 }
 
@@ -268,12 +275,59 @@ function fieldPage({ v, f }) {
     <p class="nobody" role="status"></p>`;
 }
 
+// An i at a heading. Its box says why fields are missing, and where to get them back.
+const FEWER = '<details class="about" hidden><summary aria-label="Why some are missing"><i aria-hidden="true">i</i></summary><p>Only the fields and planets of your devices are shown. You can change it in the <a href="#settings">settings</a>.</p></details>';
+// It closes with a tap beside it and with Escape.
+const closeAbout = (except) => document.querySelectorAll('.about[open]').forEach((e) => { if (e !== except) e.open = false; });
+document.addEventListener('click', ({ target }) => closeAbout(target.closest?.('.about')));
+document.addEventListener('keydown', ({ key }) => {
+  const about = key === 'Escape' && document.querySelector('.about[open]');
+  if (!about) return;
+  about.open = false;
+  about.querySelector('summary').focus();
+});
+// How many somebody has raised on the fields and planets that are shown.
+function howManyShown() {
+  const now = landsNow();
+  const guests = now.flatMap(({ v, f }) => guestsOf(v, f));
+  return howMany([...new Map(now.flatMap(({ v, f }) => adultsIn(v, f)).map((a) => [a.id, a])).values()], TAMA.versions.map((v) => v.id)) + (guests.length ? andGuests(guests) : '');
+}
+// Brings the fields of an open page in line with the settings and the ticks.
+function showFields() {
+  const now = landsNow();
+  document.querySelectorAll('.about').forEach((e) => { e.hidden = now.length === lands.length; });
+  const list = document.querySelector('.lands');
+  if (list) {
+    let last = list.querySelector('.everyone');
+    let changed = false;
+    for (const land of lands) {
+      const here = list.querySelector(`[href="#field/${placeId(land.f.name)}"]`);
+      if (Boolean(here) !== now.includes(land)) {
+        changed = true;
+        if (here) here.remove();
+        else {
+          last.insertAdjacentHTML('afterend', landTile(land));
+          liven(last.nextElementSibling);
+        }
+      }
+      if (now.includes(land)) last = last.nextElementSibling;
+    }
+    if (changed) {
+      const place = list.querySelector('.ground.in [data-place]')?.dataset.place;
+      playFields(now.find((l) => l.f.name === place));
+      soften();
+    }
+  }
+  const counts = document.querySelector('#shown-far');
+  if (counts) counts.innerHTML = howManyShown();
+}
+
 // The characters of all fields and planets, small. A tick counts for every version a character lives on.
 function everyonePage() {
   const tile = (a, base) => `<a class="tile" href="#${base}/${a.id}" ${holds(a, CHARACTERS.get(a.id).on)} data-kind="${a.role ?? ''}">${marked(a, mark(a.role))}<b>${safe(a.name)}</b></a>`;
-  const part = ({ v, f }) => `<section class="part"><div class="band">${scene(f.name)}${resident(f.kid)}<h2>${safe(f.name)}</h2></div><div class="tiles">${adultsIn(v, f).map((a) => tile(a, `field/${placeId(f.name)}`)).join('')}</div></section>${guestPart(v, f, `field/${placeId(f.name)}`, 'h3')}`;
+  const part = ({ v, f }) => `<div data-land="${safe(f.name)}"><section class="part"><div class="band">${scene(f.name)}${resident(f.kid)}<h2>${safe(f.name)}</h2></div><div class="tiles">${adultsIn(v, f).map((a) => tile(a, `field/${placeId(f.name)}`)).join('')}</div></section>${guestPart(v, f, `field/${placeId(f.name)}`, 'h3')}</div>`;
   return `${bar('All fields')}
-    ${howMany([...CHARACTERS.values()].filter((c) => !c.guest), TAMA.versions.map((v) => v.id))}${andGuests(LAB.newcomers)}${FILTER}${hint()}
+    <div class="with-about"><div id="shown-far">${howManyShown()}</div>${FEWER}</div>${FILTER}${hint()}
     ${lands.map(part).join('')}
     <p class="nobody" role="status"></p>`;
 }
@@ -389,8 +443,9 @@ function show(address) {
   showPick(0);
   showLook();
   showWay();
-  if (address === 'settings') askNoMore();
+  if (address === 'settings') { askNoMore(); whichNoMore(); }
   else showFirst();
+  showWhich();
   showPlace();
   showMine();
   showEyes();
@@ -442,10 +497,12 @@ function showSift(address) {
   const { favourite: fav, raised: had, kind } = sift;
   const fits = ({ dataset: { who, on, kind: is } }) => (!fav || isFavourite(who)) && (!had || (had === 1) === raisedOn(who, on.split(' ')).length > 0) && !(had === 2 && CHARACTERS.get(who).guest && !hasDevice(LAB.id)) && (!kind || is === KINDS[kind]);
   // While a finger swipes there are two panels.
+  const there = new Set(landsNow().map((l) => l.f.name));
   for (const root of document.querySelectorAll(document.querySelector('.panel') ? '.panel' : '#page')) {
     for (const part of root.querySelectorAll('.part')) {
       const all = [...part.querySelectorAll('[data-who]')];
-      for (const c of all) c.hidden = !fits(c);
+      const place = part.closest('[data-land]')?.dataset.land;
+      for (const c of all) c.hidden = !fits(c) || Boolean(place && !there.has(place));
       part.hidden = all.every((c) => c.hidden);
     }
     // A field without anybody left goes, where others stand below it. Who cannot be marked is there only with all the others.
@@ -787,6 +844,7 @@ function showLook() {
   document.documentElement.classList.toggle('dark', name ? name === 'dark' : darkDevice.matches);
   const button = document.getElementById('look');
   if (button) button.innerHTML = `<span class="words">${words}</span>${picture}`;
+  for (const choice of document.querySelectorAll('[name="look"]')) choice.checked = choice.value === look;
 }
 // Undefined when nothing is saved about it.
 function useLook(name) {
@@ -801,16 +859,21 @@ function useLook(name) {
 darkDevice.addEventListener('change', showLook);
 let telling;
 let turning;
-document.addEventListener('click', ({ target }) => {
-  const button = target.closest?.('#look');
-  if (!button) return;
-  const [next] = LOOKS[(LOOKS.findIndex(([n]) => n === look) + 1) % LOOKS.length];
+// Somebody picks a look, with the lightbulb or on the page Settings.
+function chooseLook(name) {
   // The colours change softly, and only now: nothing else on the page is slowed down by it.
   document.documentElement.classList.add('turning');
   clearTimeout(turning);
   turning = setTimeout(() => document.documentElement.classList.remove('turning'), 350);
-  useLook(next);
-  setLook(next);
+  useLook(name);
+  setLook(name);
+}
+document.addEventListener('change', ({ target }) => { if (target.matches?.('[name="look"]')) chooseLook(target.value); });
+document.addEventListener('click', ({ target }) => {
+  const button = target.closest?.('#look');
+  if (!button) return;
+  const [next] = LOOKS[(LOOKS.findIndex(([n]) => n === look) + 1) % LOOKS.length];
+  chooseLook(next);
   // Nothing hovers on a tablet, so after a tap the words stay for a moment. On a phone only a screen reader has them.
   button.classList.add('told');
   clearTimeout(telling);
@@ -1236,7 +1299,7 @@ async function playFields(first = null) {
   const tile = document.querySelector('.everyone');
   if (!tile) return;
   const walker = tile.querySelector('.walker');
-  const order = anyOf(lands, lands.length);
+  const order = anyOf(landsNow(), lands.length);
   if (first) order.unshift(...order.splice(order.indexOf(first), 1));
   walker.dataset.look = SKY.look();
   const put = (ground, { f }) => { ground.innerHTML = scene(f.name); };
@@ -1347,7 +1410,7 @@ function turnSky() {
     if (old.dataset.look === SKY.look()) continue;
     // The card All fields begins again with the field that is there. A drawing has no picture to wait for.
     const place = old.parentElement.querySelector('.ground.in [data-place]');
-    const land = lands.find((l) => l.f.name === place?.dataset.place) ?? lands[0];
+    const land = lands.find((l) => l.f.name === place?.dataset.place) ?? landsNow()[0];
     swap(old, !place?.matches('img') ? [] : [scenePicture(land.f.name), ...picturesOfKid(land.f.kid)], () => { playFields(land); soften(); });
   }
   for (const old of document.querySelectorAll('#page img.scene')) {

@@ -1,5 +1,15 @@
 # Changelog
 
+## Version 1.10.0: fields of your devices and independent choices
+
+- A setting shows all fields and planets, or only those of your devices. The welcome page asks for it once, and the welcome page and All fields follow it. It is part of your save and of the save file.
+- While some fields are hidden, a small i next to them says why.
+- In the Simulation every choice stands for itself: another Tama as a parent keeps the eyes and the colour. Only another device still clears the cells. The line about two devices is gone.
+- The page Settings has light and dark too, next to the lightbulb of every page.
+- On a phone the buttons All, 1 and 2 stand above the Tamas they choose.
+- Links have an unbroken underline.
+- Tips that come from one source are now called a rumour.
+
 ## Version 1.9.0: sprites of the toy, day and night, Plan, Simulation
 
 - Every character, field and planet has the picture it has on the toy, with sharp dots. Babies, kids and young forms are smaller than adults, as they are there.

@@ -59,7 +59,7 @@ const PLAN = (() => {
   function stepsNow([pair]) {
     if (!pair) return '';
     const [version, id] = split(pair);
-    const tip = (t) => (t.one ? `<li>${safe(t.text)} <small>One source</small></li>` : `<li>${safe(t)}</li>`);
+    const tip = (t) => `<li>${safe(t)}</li>`;
     const stage = ({ name, steps, tips }) => `<section class="box stage-steps"><h3>${name}</h3><ol>${steps.map((s) => `<li>${safe(s)}</li>`).join('')}</ol>${tips.length ? `<details><summary>Tips</summary><ul>${tips.map(tip).join('')}</ul></details>` : ''}</section>`;
     return `<h2>How to raise ${safe(words(pair))}</h2>${hasDevice(version) ? '' : `<p class="notice">${safe(nameOf(version))} is not ticked among your devices.</p>`}${STEPS.of(version, id).stages.map(stage).join('')}`;
   }

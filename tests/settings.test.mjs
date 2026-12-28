@@ -14,7 +14,7 @@ beforeEach(async () => {
   await firstVisit();
 });
 const QUESTION = 'What do you want to see first?';
-const asks = () => s.browser.run('(() => { const q = document.querySelector(".ask"); return Boolean(q?.getClientRects().length) && getComputedStyle(q).visibility === "visible"; })()');
+const asks = () => s.browser.run(`(() => { const q = document.querySelector('.ask'); return Boolean(q?.getClientRects().length) && getComputedStyle(q).visibility === 'visible' && q.querySelector('h2').innerText.replace(/\\s+/g, ' ').trim() === '${QUESTION}'; })()`);
 // The part of the welcome page that a phone shows, and the button that says so.
 const part = () => s.browser.run('[[...document.querySelectorAll(".door")].filter((d) => d.getClientRects().length).map((d) => d.id).join(), document.querySelector(".switch [aria-pressed=true]").dataset.way]');
 const view = async () => (await s.kept('save-1'))?.settings?.view?.value;
@@ -330,4 +330,26 @@ test('the way back from Settings, Credits and Privacy leads to the same place, a
   // A life that is opened with a click still starts at its top.
   await s.browser.run('document.querySelector(\'a[href="#pink-land/mametchi"]\').click(); new Promise((r) => setTimeout(r, 80))');
   assert.deepEqual(await s.browser.run('[location.hash, scrollY]'), ['#pink-land/mametchi', 0]);
+});
+
+test('the settings have light and dark too, and the lightbulb and the page always show the same choice', async () => {
+  const chosen = () => s.browser.run('[document.querySelector("[name=look]:checked").value, look, document.documentElement.classList.contains("dark")]');
+  await s.browser.dark(false);
+  try {
+    await s.go('settings');
+    assert.match(await s.said('#page'), /Light or dark Follow device Light look Dark look The lightbulb at the top of every page changes it too\. First on the welcome page/);
+    const choose = (value) => s.browser.run(`(async () => { document.querySelector('[name=look][value="${value}"]').click(); await new Promise((r) => setTimeout(r, 0)); await queue; })()`);
+    const values = await s.browser.run('[...document.querySelectorAll("[name=look]")].map((e) => e.value)');
+    assert.deepEqual(await chosen(), [values[0], '', false]);
+    await choose('dark');
+    assert.deepEqual([await chosen(), (await s.kept('save-1')).settings.look.value, await s.browser.run('localStorage["paradise-look"]')], [['dark', 'dark', true], 'dark', 'dark']);
+    assert.match(await s.browser.run('document.getElementById("look").textContent'), /Dark look/);
+    // The lightbulb goes on to the next one, and the page follows.
+    await s.press('#look');
+    assert.deepEqual(await chosen(), ['', '', false]);
+    await choose('light');
+    await s.browser.dark(true);
+    assert.deepEqual(await chosen(), ['light', 'light', false]);
+    assert.deepEqual(faults(s.browser), []);
+  } finally { await s.browser.dark(false); }
 });

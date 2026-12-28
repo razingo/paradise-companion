@@ -60,6 +60,14 @@ test('the ring of the keyboard on a field picture is dark in the dark look too',
   await browser.dark(false);
 });
 
+test('the underline of a link has no gaps and lies just below the letters', async () => {
+  for (const address of ['#credits', '#settings', '#privacy', '#plan']) {
+    await browser.open(page + address);
+    const r = await browser.run("[...new Set([...document.querySelectorAll('a, button')].map((e) => getComputedStyle(e)).map((c) => `${c.textDecorationSkipInk} ${c.textUnderlineOffset}`))]");
+    assert.deepEqual(r, ['none 3px'], address);
+  }
+});
+
 test('a look that another page has saved does not count', async () => {
   const other = await browser.onEveryPage('localStorage.setItem("look", "compact"); localStorage.setItem("paradise-look", "compact");');
   await browser.open(page);

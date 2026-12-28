@@ -20,9 +20,9 @@ const RARE = { 'pink-land': 'Chodracotchi', 'blue-water': 'Mermarintchi', 'purpl
 const PEACH = ['orange-tropics', 'white-glacier', 'neon-planets'];
 // How one gets to the level that opens a field. For three devices only one source says it.
 const opens = (v, nth) => (nth === 1 ? 'Level 4. You reach it when you start your second Tama, from a new egg or by breeding.'
-  : `Level 6. ${PEACH.includes(v) ? 'One source says that you' : 'You'} reach level 5 when you change the ${v === 'neon-planets' ? 'planet' : 'field'} for the first time, and level 6 when your second Tama is an adult. That is for your third Tama at the earliest.`);
+  : `Level 6. ${PEACH.includes(v) ? 'Rumour has it that you' : 'You'} reach level 5 when you change the ${v === 'neon-planets' ? 'planet' : 'field'} for the first time, and level 6 when your second Tama is an adult. That is for your third Tama at the earliest.`);
 // What a stage says, steps and tips as one text.
-const said = (life, name) => { const s = life.stages.find((x) => x.name === name); return [...s.steps, ...s.tips.map((t) => t.text ?? t)].join('\n'); };
+const said = (life, name) => { const s = life.stages.find((x) => x.name === name); return [...s.steps, ...s.tips].join('\n'); };
 const everyone = TAMA.versions.flatMap((v) => [
   ...v.fields.flatMap((f, nth) => f.groups.flatMap((g) => g.adults.map((a, place) => ({ v, f, nth, g, a, place })))),
   { v, f: v.fields[0], nth: 0, a: v.special.adult, rare: true },
@@ -38,7 +38,7 @@ test('everybody one can raise has steps for all stages, with three tips at most 
     assert.equal(f.name, FIELDS[v.id][nth], about);
     for (const { steps, tips } of life.stages) {
       assert.ok(steps.length && tips.length <= 3, about);
-      for (const text of [...steps, ...tips.map((t) => t.text ?? t)]) {
+      for (const text of [...steps, ...tips]) {
         assert.doesNotMatch(text, /undefined|null|NaN| {2}|\ba [AEIOU]|\ban [^AEIOaeioh]|[\u2013\u2014]/, about);
         assert.match(text, /^[A-Z].*[.?]$/, about);
       }
@@ -92,7 +92,7 @@ test('the care leads to the adult: none, one, two to five, or six and more mista
     if (place === 2) assert.ok(/collect three care mistakes/.test(kid) && /Three swirls are there\? Then fill happiness again and answer every call/.test(kid) && /two to five swirls/.test(young) && /does not become six/.test(young), about);
     if (place === 3) assert.ok(/collect six care mistakes/.test(kid) && /Six swirls are there\?/.test(kid) && /You need six swirls/.test(young), about);
     assert.equal(/you can hire a sitter/.test(both), place === 0, about);
-    assert.equal(/One source says that .* leave early/.test(both), place === 0 && ['pink-land', 'blue-water', 'purple-sky'].includes(v.id), about);
+    assert.equal(/Rumour has it that .* leave early/.test(both), place === 0 && ['pink-land', 'blue-water', 'purple-sky'].includes(v.id), about);
     assert.equal(/takes one care mistake away/.test(both), PEACH.includes(v.id) && place !== 1, about);
   }
 });

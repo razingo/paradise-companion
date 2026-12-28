@@ -59,8 +59,9 @@ function isEntry(name, x) {
 }
 const LOOK = '@look';
 const VIEW = '@view';
+const FIELDS = '@fields';
 // Each setting with what its value has to be.
-const SETTINGS = new Map([[LOOK, (x) => isLook(x)], [VIEW, (x) => isFirst(x)]]);
+const SETTINGS = new Map([[LOOK, (x) => isLook(x)], [VIEW, (x) => isFirst(x)], [FIELDS, (x) => isWhich(x)]]);
 const isSetting = (name) => name.startsWith('@');
 // The entry or the setting of this name in a save. Undefined when it is not there or not in order.
 function thingIn(from, name) {
@@ -114,6 +115,7 @@ function setEntry(entries, name, value) {
 
 const setLook = (value) => change((s) => setEntry(...placeIn(s, LOOK), value));
 const setFirst = (value) => change((s) => setEntry(...placeIn(s, VIEW), value));
+const setWhich = (value) => change((s) => setEntry(...placeIn(s, FIELDS), value));
 
 // Everything in the storage is read and written in one step, so that two tabs cannot overwrite each other.
 function openStorage() {
@@ -182,7 +184,7 @@ function takeOver(found) {
   for (const edit of unwritten) edit(save, here);
   // When the app opens, the settings that the browser remembers count: the page may have been left before the save was written, and
   // before 1.7.0 the look stood nowhere else. They go along with the next write.
-  for (const [name, remembered, saved] of [[LOOK, rememberedLook(), valueOf(LOOK) ?? ''], [VIEW, rememberedFirst(), valueOf(VIEW)]]) {
+  for (const [name, remembered, saved] of [[LOOK, rememberedLook(), valueOf(LOOK) ?? ''], [VIEW, rememberedFirst(), valueOf(VIEW)], [FIELDS, rememberedWhich(), valueOf(FIELDS)]]) {
     if (!wasRead || !firstTime || remembered === undefined || remembered === saved) continue;
     const bringIn = (s) => setEntry(...placeIn(s, name), remembered);
     bringIn(save);
@@ -355,6 +357,7 @@ function showMine() {
   document.querySelectorAll('.note').forEach((n) => { n.textContent = NOTES[trouble]; });
   showBirthday();
   showKept();
+  showFields();
   showEvents();
   showQueued();
   PLAN.show();
@@ -364,6 +367,7 @@ function showMine() {
   if (wasRead) {
     useLook(valueOf(LOOK));
     useFirst(valueOf(VIEW));
+    useWhich(valueOf(FIELDS));
   }
 }
 
@@ -507,6 +511,7 @@ const GROUPS = [
   ['Your birthday', ['birthday']],
   ['Light or dark', [LOOK]],
   ['First on the welcome page', [VIEW]],
+  ['Fields and planets', [FIELDS]],
   ['Your devices', DEVICES.map((v) => `device/${v.id}`)],
   ['Your queue', [QUEUE]],
   ['Favourites', [...CHARACTERS.keys()].map(favourite)],
@@ -522,7 +527,7 @@ function compare(mine, file) {
   const onlyStrangers = ({ value }) => !pairsIn(value).length && strangersIn(value).length > 0;
   const valueIn = (name, entry) => (name === QUEUE ? queueText(pairsIn(entry?.value), entry?.value) : entry?.value);
   const known = GROUPS.flatMap(([, names]) => names).filter((name) => (!isSetting(name) && name !== QUEUE) || says(name))
-    .map((name) => ({ name, app: valueIn(name, thingIn(mine, name)) || (name === VIEW ? FIRST : ''), file: valueIn(name, theirs.get(name)) || '' })).filter((r) => r.app !== r.file);
+    .map((name) => ({ name, app: valueIn(name, thingIn(mine, name)) || ({ [VIEW]: FIRST, [FIELDS]: EVERY }[name] ?? ''), file: valueIn(name, theirs.get(name)) || '' })).filter((r) => r.app !== r.file);
   const foreign = file.entries.filter(([name, entry]) => {
     const own = thingIn(mine, name);
     if (name === QUEUE) return onlyStrangers(entry) && !own?.value;
@@ -560,6 +565,7 @@ function showOffer() {
     if (name === 'birthday') return value ? birthdayName(value) : 'Not entered';
     if (name === LOOK) return nameOfLook(value);
     if (name === VIEW) return PARTS.get(value);
+    if (name === FIELDS) return WHICH.get(value);
     if (name === QUEUE) {
       // This version only has the short names of the others.
       const long = (short) => short.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');

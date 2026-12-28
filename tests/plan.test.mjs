@@ -419,7 +419,7 @@ test('the steps for the first one stand below, tips open with a tap, and a devic
   assert.deepEqual(await run('[...document.querySelectorAll("#how h3")].map((h) => h.innerText)'), ['Before you start', 'Baby', 'Kid', 'Young']);
   assert.equal(await run('document.querySelectorAll("#how details[open]").length'), 0);
   await run('document.querySelector("#how .stage-steps:nth-of-type(2) summary").click()');
-  assert.match(await s.said('#how details[open]'), /A baby makes no care mistakes yet\. A baby that is ill cannot change the field\. Treat it first\. One source$/);
+  assert.match(await s.said('#how details[open]'), /A baby makes no care mistakes yet\. Rumour has it that a baby that is ill cannot change the field\. Treat it first\.$/);
   // What changes further back leaves the open tips alone.
   await run('editQueue((all) => all.slice(0, 2))');
   assert.equal(await run('document.querySelectorAll("#how details[open]").length'), 1);
@@ -1013,7 +1013,7 @@ test('the page Plan and all its windows fit from 320 wide up, can be read in bot
   for (const look of ['light', 'dark']) {
     await run(`setLook('${look}')`);
     await new Promise((r) => setTimeout(r, 400));
-    const colours = await run(`['.seat a > span', '.seat b', '.seat.in-use b', '.seat.in-use a > span:last-child', '.whose', '.stage-steps li', '.stage-steps small', '.stage-steps h3', '.plan > .hint', '#queue .button'].map((q) => {
+    const colours = await run(`['.seat a > span', '.seat b', '.seat.in-use b', '.seat.in-use a > span:last-child', '.whose', '.stage-steps li', '.stage-steps h3', '.plan > .hint', '#queue .button'].map((q) => {
       const e = document.querySelector(q);
       let back = e; while (back && /, 0\\)$|^transparent$/.test(getComputedStyle(back).backgroundColor)) back = back.parentElement;
       return [q, getComputedStyle(e).color, getComputedStyle(back ?? document.body).backgroundColor];
