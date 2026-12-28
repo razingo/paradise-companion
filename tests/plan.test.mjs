@@ -333,12 +333,14 @@ test('by day a Tama looks happy while it is dragged, and at night it sleeps on',
 });
 
 test('the button on the welcome page shows the first three of the queue and how many more, or a plus, and follows the night', async () => {
-  const end = await s.browser.clock('2026-12-20T18:59:58');
+  // Enough time before the night for a busy computer to open the page.
+  const end = await s.browser.clock('2026-12-20T18:59:52');
   try {
     await openWith('', { queue: '', own: ['pink-land'] });
     assert.deepEqual([await s.said('#queued'), await run('document.querySelectorAll("#queued .plus, #queued .sign").length')], ['Plan', 1]);
     await openWith('', { queue: FIVE, own: ['pink-land'] });
     assert.deepEqual([await s.said('#queued'), await run('document.querySelectorAll("#queued .small-one:not(.asleep)").length')], ['+2 Plan', 3]);
+    await run('new Promise((r) => { const wait = setInterval(() => { if (SKY.isNight()) { clearInterval(wait); r(); } }, 50); })');
     await waitFor('document.querySelectorAll("#queued .small-one.asleep").length === 3');
     // However many there are, they stand in the middle.
     for (const queue of ['pink-land/meowtchi', THREE, FIVE]) {
