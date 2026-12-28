@@ -7,6 +7,9 @@
 - In the Simulation every choice stands for itself: another Tama as a parent keeps the eyes and the colour. Only another device still clears the cells. The line about two devices is gone.
 - The page Settings has light and dark too, next to the lightbulb of every page.
 - On a phone the buttons All, 1 and 2 stand above the Tamas they choose.
+- In the Simulation on a phone the arrow goes back to its corner once the row of Tamas moves up into the page.
+- Calendar, Plan and Simulation on the welcome page look like the other buttons, and what is in them stands in the middle.
+- The buttons in the corner beside the page no longer cut the first letter of their words.
 - Links have an unbroken underline.
 - Tips that come from one source are now called a rumour.
 

@@ -431,9 +431,12 @@ test('on a phone the row of Tamas stays at the lower edge, below the bar, and hi
       const low = '(() => { const r = document.querySelector("#sim-stages").getBoundingClientRect(); return [Math.round(r.bottom), Math.round(r.top)]; })()';
       const [bottom, top] = await run(low);
       assert.equal(bottom, 700);
+      // The arrow needs a moment to move there.
+      await run('new Promise((r) => setTimeout(r, 400))');
       assert.ok(await run('document.querySelector("#bottom").getBoundingClientRect().bottom') <= top + 1, 'the arrow stands above the row');
       // The highest row there is: names in two lines, and not certain.
       await run('press("[data-sim=clear]"); put("field/Land Field", 4); put("food/Meat"); put("mistake/mistake"); press("[data-sim=met]"); scrollTo(0, 0)');
+      await run('new Promise((r) => setTimeout(r, 400))');
       const [high, arrow] = await run('[document.querySelector("#sim-stages").getBoundingClientRect().top, document.querySelector("#bottom").getBoundingClientRect().bottom]');
       assert.ok(arrow <= high, `${width}: the arrow lies ${arrow - high} over the highest row`);
       await run('press("[data-sim=clear]"); put("field/Land Field", 4); put("food/Meat", 2); scrollTo(0, 0)');
@@ -463,6 +466,45 @@ test('on a phone the row of Tamas stays at the lower edge, below the bar, and hi
     await run('location.hash = "plan"; new Promise((r) => setTimeout(r, 60))');
     assert.equal(await run('document.documentElement.classList.contains("row-stays")'), false);
   } finally { await s.browser.dark(false); await s.browser.size(1200); }
+});
+
+test('the arrow stands above the row at the lower edge, and goes to its corner once there is room for it below the row', async () => {
+  // Where the arrow ends, counted from the lower edge, once it has stopped moving, and whether it lies on the row.
+  const arrow = async (y) => {
+    if (y !== undefined) await run(`scrollTo(0, ${y})`);
+    await run('new Promise((r) => setTimeout(r, 400))');
+    return run('(() => { const a = document.querySelector("#bottom").getBoundingClientRect(); return Math.round(innerHeight - a.bottom); })()');
+  };
+  // How far down the page has to be for the row to leave the edge.
+  const leaves = () => run('(() => { const e = document.querySelector("#sim-stages"); for (let y = 0; y < 3000; y += 1) { scrollTo(0, y); if (e.getBoundingClientRect().bottom < innerHeight - 1) return y; } })()');
+  try {
+    for (const width of [320, 390]) {
+      await open({}, width, 700);
+      await run('put("field/Land Field", 4); put("food/Meat", 2)');
+      const y = await leaves();
+      assert.deepEqual([await arrow(0), await arrow(y + 20), await arrow(y + 60), await arrow(9999), await arrow(y - 20)], [170, 170, 14, 14, 170], String(width));
+      // Without a scroll: the row leaves the edge as the window gets higher, and comes back.
+      await s.browser.size(width, 800);
+      assert.equal(await arrow(), 14);
+      await s.browser.size(width, 700);
+      assert.equal(await arrow(), 170);
+      // On its way the arrow hides next to nothing of the last Tama.
+      for (let more = 0; more <= 120; more += 10) {
+        await arrow(y + more);
+        const over = await run('(() => { const a = document.querySelector("#bottom").getBoundingClientRect(); const b = [...document.querySelectorAll(".stage-box")].at(-1).getBoundingClientRect(); return Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); })()');
+        assert.ok(over <= 8, `${width}, ${more} further down: ${over}`);
+      }
+      // Something above the row grows, and the row is at the edge again.
+      assert.equal(await arrow(y + 60), 14);
+      await run('document.documentElement.style.overflowAnchor = "none"; const more = document.createElement("div"); more.style.height = "200px"; document.querySelector("#sim").prepend(more); 0');
+      assert.equal(await arrow(), 170);
+    }
+    // On another page it is in the corner too.
+    await arrow(0);
+    await run('location.hash = "plan"');
+    assert.equal(await arrow(), 14);
+    assert.deepEqual(faults(s.browser), []);
+  } finally { await s.browser.size(1200); }
 });
 
 test('in Breeding the row stays only while one kind is shown, also right after a parent has changed', { skip: pictures }, async () => {

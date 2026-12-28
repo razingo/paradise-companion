@@ -342,10 +342,10 @@ test('the button on the welcome page shows the first three of the queue and how 
     assert.deepEqual([await s.said('#queued'), await run('document.querySelectorAll("#queued .small-one:not(.asleep)").length')], ['+2 Plan', 3]);
     await run('new Promise((r) => { const wait = setInterval(() => { if (SKY.isNight()) { clearInterval(wait); r(); } }, 50); })');
     await waitFor('document.querySelectorAll("#queued .small-one.asleep").length === 3');
-    // However many there are, they stand in the middle.
+    // However many there are, they stand in the middle together with the word.
     for (const queue of ['pink-land/meowtchi', THREE, FIVE]) {
       await run(`editQueue(() => ${JSON.stringify(queue.split(' '))})`);
-      const off = await run('(() => { const o = document.querySelector("#queued").getBoundingClientRect(); const all = [...document.querySelectorAll("#queued .small-one, #queued small")].map((e) => e.getBoundingClientRect()); return Math.abs((Math.min(...all.map((r) => r.left)) + Math.max(...all.map((r) => r.right))) / 2 - (o.left + o.right) / 2); })()');
+      const off = await run('(() => { const o = document.querySelector("#queued").getBoundingClientRect(); const word = document.createRange(); word.selectNodeContents(document.querySelector("#queued b")); const all = [word, ...document.querySelectorAll("#queued .small-one, #queued small")].map((e) => e.getBoundingClientRect()); return Math.abs((Math.min(...all.map((r) => r.left)) + Math.max(...all.map((r) => r.right))) / 2 - (o.left + o.right) / 2); })()');
       assert.ok(off <= 1, `${queue}: ${off}`);
     }
     // With five in the queue nothing sticks out of the button.
@@ -354,6 +354,33 @@ test('the button on the welcome page shows the first three of the queue and how 
       assert.deepEqual(await run('(() => { const o = document.querySelector("#queued").getBoundingClientRect(); return [...document.querySelectorAll("#queued .small-one, #queued small")].map((e) => e.getBoundingClientRect()).filter((r) => r.left < o.left || r.right > o.right).length; })()'), 0, String(width));
     }
   } finally { await end(); }
+});
+
+test('Calendar, Plan and Simulation look like the buttons of the app, and what is in them stands in the middle', async () => {
+  try {
+    // Days with a short name on the calendar, a long one, two events and none soon.
+    for (const day of ['12-28', '12-23', '01-12', '11-30', '12-26']) for (const [width, queue] of [[320, ''], [390, FIVE], [760, ''], [899, FIVE], [900, FIVE], [1200, '']]) {
+      await s.browser.size(width, 800);
+      const end = await s.browser.clock(`${day.startsWith('01') ? 2027 : 2026}-${day}T12:00`);
+      // Without a device the calendar names the events of all of them, so two at a time.
+      await openWith('', { queue, own: queue ? ['pink-land'] : [] });
+      const seen = await run(`[...document.querySelectorAll('.trio')].map((t) => {
+        const box = t.getBoundingClientRect(); const say = getComputedStyle(t); const button = getComputedStyle(document.querySelector('#look'));
+        const parts = [...t.children].map((e) => { const r = document.createRange(); r.selectNodeContents(e); const a = r.getBoundingClientRect(); return e.matches('.pic') ? e.getBoundingClientRect() : a; });
+        const [left, right, top, bottom] = [Math.min(...parts.map((r) => r.left)), Math.max(...parts.map((r) => r.right)), Math.min(...parts.map((r) => r.top)), Math.max(...parts.map((r) => r.bottom))];
+        const [pic, ...words] = parts;
+        return { like: say.backgroundImage === button.backgroundImage && say.color === button.color && say.borderTopColor === button.borderTopColor,
+          words: [...t.querySelectorAll('small')].every((e) => getComputedStyle(e).color === say.color),
+          middle: Math.abs(left + right - box.left - box.right) / 2 < 2 && Math.abs(top + bottom - box.top - box.bottom) / 2 < 4,
+          inside: left >= box.left && right <= box.right && top >= box.top && bottom <= box.bottom,
+          half: pic.right <= words[0].left ? Math.abs(pic.top + pic.bottom - Math.min(...words.map((w) => w.top)) - Math.max(...words.map((w) => w.bottom))) / 2 < 4 : true,
+          beside: words.every((w) => w.left >= pic.right), below: words.every((w) => w.top >= pic.top + pic.height / 2) };
+      })`);
+      await end();
+      const wide = width >= 900;
+      assert.deepEqual(seen, Array(3).fill({ like: true, words: true, middle: true, inside: true, half: true, beside: wide, below: !wide }), `${day} ${width} ${queue}`);
+    }
+  } finally { await s.browser.size(1200); }
 });
 
 test('with the pictures switched off the Tamas on the button of the welcome page are awake by day', async () => {

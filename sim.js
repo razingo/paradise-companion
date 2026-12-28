@@ -129,10 +129,15 @@ const SIM = (() => {
       : is.place ? 'No care mistake, but fewer than five rice balls or five suns' : 'No care mistake, five rice balls and five suns';
     return `${young} ${care}: the ${PLACES_OF[is.place]} of its four adults.`;
   }
+  // The arrow of the corner stands above the row until there is room for it below the row.
+  function holdRow() {
+    const row = document.getElementById('sim-stages');
+    if (row) document.documentElement.classList.toggle('row-held', document.documentElement.classList.contains('row-stays') && innerHeight - row.getBoundingClientRect().bottom < 50);
+  }
   function show() {
     const root = document.getElementById('sim');
     if (!root) {
-      document.documentElement.classList.remove('row-stays');
+      document.documentElement.classList.remove('row-stays', 'row-held');
       return;
     }
     if (!begun) v = mine();
@@ -153,6 +158,7 @@ const SIM = (() => {
     const n = (kind) => `${GROW.count(cells, kind)} of ${GROW.MOST[kind]}`;
     document.getElementById('dish-count').textContent = `${v.id === LAB_HOME ? 'Planets' : 'Fields'} ${n('field')}, food ${n('food')}, rice balls ${n('hunger')}, suns ${n('happiness')}, care mistakes ${n('mistake')}`;
     document.getElementById('sim-says').textContent = saysNow(is);
+    holdRow();
     root.querySelectorAll('[data-cell]').forEach((e) => { e.style.backgroundPosition = `${(e.dataset.cell / (CELLS.length - 1)) * 100}% 0`; });
     const taken = {};
     document.querySelectorAll('.floats').forEach((e, i) => {
@@ -217,6 +223,10 @@ const SIM = (() => {
     take: (x) => { byChance = null; const one = everyone.get(x); parents[asked.who][asked.what] = one; closeWindow(); },
     paint: (x) => { byChance = null; parents[asked.who].colour = x; closeWindow(); },
   };
+  addEventListener('scroll', holdRow, { passive: true });
+  addEventListener('resize', holdRow);
+  // The letters and the pictures can move the row too.
+  if (window.ResizeObserver) new ResizeObserver(holdRow).observe(document.body);
   // A key that is held presses a button once. Without this it would also press what a window shows under it.
   document.addEventListener('keydown', (event) => {
     if (event.repeat && event.key === 'Enter' && event.target.closest?.('button[data-sim]')) event.preventDefault();

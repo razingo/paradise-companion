@@ -98,10 +98,10 @@ export async function openBrowser() {
     return r.result.value;
   };
   // The letters come a moment after the page, and the app puts things in order once more then.
-  // Until the save has been read, the app hides what depends on it.
+  // Until the save has been read, the app hides what depends on it, for half a second at most. On a busy computer the reading takes longer.
   const letters = async () => {
     await run('document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))))');
-    await until('the save to be read', () => run('!document.documentElement.classList.contains("waiting")'));
+    await until('the save to be read', () => run('!["waiting", "unsure"].some((c) => document.documentElement.classList.contains(c))'));
   };
   // Every page thinks it is noon to begin with, or the sky and the sleep would hang on the hour of the test. The date stays.
   const setClock = async (moment) => {
@@ -177,7 +177,8 @@ export async function openBrowser() {
       return Buffer.from(data, 'base64');
     },
     async close() {
-      await send('Browser.close').catch(() => {});
+      // A browser can be gone before it has answered.
+      await Promise.race([send('Browser.close').catch(() => {}), ended]);
       await ended;
       rmSync(profile, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
     },

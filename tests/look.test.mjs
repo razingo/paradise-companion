@@ -209,6 +209,41 @@ test('the words of the lightbulb do not flash up when it changes its place', asy
   await browser.size(1200);
 });
 
+test('the words that open in the corner beside the page are whole, up to the edge of each letter', async () => {
+  // Drawn at four times the size, a button looks the same when nothing may cut its words.
+  const drawn = async (i) => {
+    const clip = await browser.run(`(() => { const r = document.querySelectorAll('#look, #links .button')[${i}].getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height, scale: 4 }; })()`);
+    return (await browser.send('Page.captureScreenshot', { format: 'png', clip })).data;
+  };
+  await browser.stillness(true);
+  try {
+    await browser.size(1900, 950);
+    await browser.open(page);
+    assert.equal(await browser.run('document.querySelectorAll("#look, #links .button").length'), 6);
+    for (let i = 0; i < 6; i += 1) {
+      const at = await browser.run(`(() => { const e = document.querySelectorAll('#look, #links .button')[${i}]; const r = e.getBoundingClientRect(); return { x: r.right - 20, y: r.y + r.height / 2, shut: r.width }; })()`);
+      assert.equal(at.shut, 44, 'shut it is as wide as it is high');
+      await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: at.x, y: at.y });
+      // A busy computer needs a moment until the button has opened and is drawn.
+      let same = false;
+      for (let tries = 0; tries < 12 && !same; tries += 1) {
+        await browser.run('new Promise((r) => setTimeout(r, 120))');
+        const both = [];
+        for (const overflow of ['', 'visible']) {
+          await browser.run(`document.querySelectorAll('#look, #links .button')[${i}].querySelector('.words').style.overflow = '${overflow}'; new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))`);
+          both.push(await drawn(i));
+        }
+        same = both[0] === both[1] && await browser.run(`document.querySelectorAll('#look, #links .button')[${i}].offsetWidth > 60`);
+      }
+      assert.equal(same, true, await browser.run(`document.querySelectorAll('#look, #links .button')[${i}].href ?? 'lightbulb'`));
+    }
+  } finally {
+    await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 500 });
+    await browser.stillness(false);
+    await browser.size(1200);
+  }
+});
+
 test('the lightbulb finds its corner again when the window changes or All needs the whole width', async () => {
   const right = () => browser.run('document.documentElement.clientWidth - document.querySelector("#look").getBoundingClientRect().right');
   await browser.size(1600, 800);
