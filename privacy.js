@@ -1,6 +1,6 @@
 // The page on privacy: who is responsible, what stays in the browser, who delivers the site, and how to remove everything. Whoever
 // changes what the app stores or sends changes this page too, and the date on top of it.
-const PRIVACY_DATE = '2027-01-01';
+const PRIVACY_DATE = '2027-01-02';
 
 function privacyPage() {
   let number = 0;
