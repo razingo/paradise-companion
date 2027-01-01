@@ -12,7 +12,7 @@ test('the header and the page have the same rule on what may load from where, an
   const [all] = headerRules(read('_headers'));
   const inPage = read('index.html').match(/Content-Security-Policy" content="([^"]+)"/)[1];
   assert.equal(all.path, '/*');
-  // On the website the scripts and the look stand in the page itself, and its own rule names the hash of each, see site.test.
+  // On the website the scripts and the styles stand in the page itself, and its own rule names the hash of each, see site.test.
   const loose = inPage.replace(/(script|style)-src 'self'/g, "$& 'unsafe-inline'");
   assert.equal(all.headers['content-security-policy'], `${loose}; frame-ancestors 'none'`);
   assert.equal(all.headers['x-robots-tag'], 'noindex, nofollow');

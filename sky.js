@@ -1,4 +1,4 @@
-// The sky over the fields and planets, by the clock of the device, as on the toy: morning from 6, day from 10, evening from 16 and
+// The sky over the fields and planets, by the clock of the phone or computer, as on the toy: morning from 6, day from 10, evening from 16 and
 // night from 19. From time to time there are clouds, for everybody at the same time. In the evening there are none, as the toy has
 // no picture of that. At night the characters on these pictures sleep.
 const SKY = {
@@ -6,7 +6,7 @@ const SKY = {
   part(now = new Date()) {
     return SKY.parts.reduce((is, [from, name]) => (now.getHours() >= from ? name : is), 'night');
   },
-  // About one part of a day in four.
+  // About one in four of the mornings, days and nights.
   cloudy(now = new Date()) {
     const part = SKY.part(now);
     if (part === 'evening') return false;

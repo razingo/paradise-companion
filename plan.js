@@ -314,14 +314,14 @@ const PLAN = (() => {
   }
   for (const kind of ['pointerup', 'pointercancel']) document.addEventListener(kind, drop);
 
-  // The windows. Which one comes hangs on where somebody is: on the page of a device that device is meant, elsewhere they choose.
+  // The windows. Which one comes depends on where somebody is, see deviceHere().
   const owned = () => myDevices();
   const openMine = (inside) => {
     openWindow(inside);
     document.getElementById('window').className = 'of-queue';
   };
   const leave = (address, name) => `<a class="button" href="#${address}">${name}</a>`;
-  const sayNone = () => openMine(`<p id="window-head">Please choose owned devices first on the main page.</p><div class="row">${leave('', 'Home')}${choice('close', 'Cancel')}</div>`);
+  const sayNone = () => openMine(`<p id="window-head">Please choose owned devices first on the welcome page.</p><div class="row">${leave('', 'Home')}${choice('close', 'Cancel')}</div>`);
   const sayFull = (id) => openMine(`<h2 id="window-head">Your queue is full</h2><p>It has room for five Tamas. Take one out first, then add ${safe(CHARACTERS.get(id).name)}.</p><div class="row">${leave('plan', 'Open Plan')}${choice('close', 'Close')}</div>`);
   function sayNobody({ name, on, guest }) {
     const where = guest ? `It needs ${safe(nameOf(on[0]))} and ${safe(LAB.name)}.` : `It lives on ${listOf(TAMA.versions.filter((v) => on.includes(v.id)))}.`;
@@ -359,9 +359,9 @@ const PLAN = (() => {
     if (rows.includes(used) && used.disabled) (rows.find((b) => !b.disabled) ?? document.querySelector('#window .row button')).focus();
     document.getElementById('taken').textContent = full ? 'Your queue is full. Take one out first.' : `${all.length} of ${PLACES} places in your queue are taken.`;
   }
-  // The device whose page is open, when it is the one a character is meant for. There the menu adds and takes out at once.
+  // The device a character is meant for, when the page of that device or the page Plan is open. There the menu adds and takes out at once.
   const deviceHere = (on) => (on.length === 1 && [on[0], 'plan'].includes(baseOf(drawnAt)) ? on[0] : '');
-  // The place of a character in the queue, 0 for none. Not on the page of a device it counts wherever it is to be raised.
+  // The place of a character in the queue, 0 for none. Where deviceHere() names no device, its place counts for any device.
   const placeOf = (id, on) => myQueue().findIndex((pair) => split(pair)[1] === id && (!deviceHere(on) || on.includes(split(pair)[0]))) + 1;
   // What Queue does, in the menu and on the page of a life.
   function press(id, on) {

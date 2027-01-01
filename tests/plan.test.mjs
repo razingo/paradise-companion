@@ -112,7 +112,7 @@ test('on a field, on All fields and on My Lab a window has the ticked devices th
 });
 
 test('without a device that fits, a window says what is missing', async () => {
-  const NONE = 'Please choose owned devices first on the main page. Home Cancel';
+  const NONE = 'Please choose owned devices first on the welcome page. Home Cancel';
   await openWith('all-fields');
   await hold('.tile[data-who="meowtchi"]');
   assert.equal(await window(), NONE);
@@ -217,7 +217,7 @@ test('a plus says how to add a Tama and leads to the devices one has', async () 
   assert.equal(await window(), '');
   await openWith('plan');
   await s.press('.free button');
-  assert.equal(await window(), 'Please choose owned devices first on the main page. Home Cancel');
+  assert.equal(await window(), 'Please choose owned devices first on the welcome page. Home Cancel');
 });
 
 test('Raised marks the first one and takes it out, and Undo brings both back as they were', async () => {
@@ -361,7 +361,7 @@ test('Calendar, Plan and Simulation look like the buttons of the app, and what i
     // Without a device the calendar names the events of all of them, so two at a time.
     for (const queue of ['', FIVE]) {
       await openWith('', { queue, own: queue ? ['pink-land'] : [] });
-      // Days with a short name on the calendar, a long one, two events and none soon. The page stays open, as loading it takes time.
+      // Days before a short name on the calendar, a long one, two events at once, and one with the next event two days away. The page stays open, as loading it takes time.
       for (const day of ['2026-12-28', '2026-12-23', '2027-01-12', '2026-11-30', '2026-12-26']) for (const width of [320, 390, 760, 899, 900, 1200]) {
         await s.browser.size(width, 800);
         await run(`window.Real ??= Date; window.Date = class extends Real { constructor(...p) { if (p.length) super(...p); else super('${day}T12:00'); } static now() { return new Real('${day}T12:00').getTime(); } }; showEvents()`);

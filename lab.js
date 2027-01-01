@@ -85,7 +85,7 @@ document.addEventListener('click', ({ target }) => {
   showPlace();
 });
 
-// What decides who comes and how many. What else My Lab can do has no part in that and is not told.
+// What decides who comes and how many, and what one can do with them then. What else My Lab can do is not told.
 const LAB_FACTS = [
   ['Egg Hunt brings the food', 'Food comes from four games: Fluffy Catch, Egg Tree, Egg Well and Build a Bridge. The game and your result in it decide which food you get. Each game can bring food for every place, but each brings some foods more often. If a food is missing, try another game.'],
   ['Three foods for each search', 'You choose a place and three foods. Each food can bring the characters in its row. Three of the same raise the chance for each of them. Nobody comes twice in one search.'],

@@ -1,4 +1,4 @@
-// Whether every growth chart fits every width, in a hidden browser. It takes the longest of all tests, so it has a file of its own.
+// Whether every growth chart fits every width, in a hidden browser. It is one of the longest tests, so it has a file of its own.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';

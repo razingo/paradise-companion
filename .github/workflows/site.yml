@@ -1,4 +1,4 @@
-# Tests every pull request. After a merge into main it also puts the website online, at Cloudflare.
+# Tests every pull request. After a merge into main, or when it is started by hand there, it also puts the website online, at Cloudflare.
 name: Site
 on:
   pull_request:

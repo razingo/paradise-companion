@@ -10,6 +10,7 @@
   "white-glacier": ["Ice Field", "Tropical Field", "Forest Field"],
   "neon-planets": ["Cosmic Planet", "New Tamagotchi Planet", "Tamagotchi Planet"]
  },
+ "sameAsArticle": ["jade-forest", "orange-tropics", "white-glacier", "neon-planets"],
  "right": {
   "pink-land": ["Land Field", "Water Field", "Sky Field"],
   "blue-water": ["Water Field", "Sky Field", "Land Field"],

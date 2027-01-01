@@ -86,7 +86,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .top .jumps { display: flex; gap: 8px; flex: 0 1 auto; }
 .sign { width: 22px; height: 22px; flex: none; }
 .home, .back { gap: 6px; padding: 4px 10px; }
-/* The lightbulb. Its words show below it, or, where there is room beside the page, it stands there and opens to the left.
+/* The lightbulb. Its words show below it. Where there is room it stands beside the page, and with more room it opens to the left.
    app.js says which. So they never cover a button. Some letters reach a little past
    the left of their line, so the words that open have 3px more there. */
 .lamp { position: relative; z-index: 1; width: 44px; height: 44px; }
@@ -228,7 +228,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .needs span { flex: 1 1 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; text-align: center; font-size: 12px; line-height: 1.3; background: var(--tint); border-radius: 10px; padding: 4px 2px; }
 .needs b { font-size: 16px; white-space: nowrap; }
 
-/* Prey and predator: a sign with its word, a frame around the card, and the sign alone in the growth chart. */
+/* Prey and predator: a sign with its word, a frame around the card, and the sign alone in the growth chart and on small cards. */
 .prey { --sign: #2c7a3f; }
 .predator { --sign: #c0331c; }
 .dark .prey { --sign: #2f7f43; }
@@ -240,7 +240,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .mark .sign { width: 14px; height: 14px; }
 .gap { margin-top: 12px; }
 
-/* The page of a field: the versions that have it, and the buttons for one kind. */
+/* The page of a field: the versions that have it. Below that the four buttons that show only some characters, which the list of a version and All fields have too. */
 .on { display: inline-block; margin: 3px 0; padding: 4px 11px; background: linear-gradient(110deg, var(--shell) 40%, var(--light)); color: var(--on); font-size: 16px; font-weight: 600; line-height: 1.4; text-decoration: none; border-radius: 11px; }
 /* The four buttons have one size, whatever they show. */
 .filter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 720px; margin-top: 12px; }
@@ -308,7 +308,7 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .less { padding-top: 2px; font-size: 16px; }
 .less b { font-size: 16px; }
 .step .notice { margin: 0 0 12px; }
-/* All small cards have one size: room for a name with two lines, and the tag lies on the picture. */
+/* All small cards have one size: room for a name with two lines, and the sign lies on the picture. */
 .tile { min-height: 115px; }
 .tile > b { width: 100%; margin: auto 0; }
 .lab-part { margin-top: 28px; }
@@ -328,13 +328,22 @@ a.pressed, a.pressed:hover { transform: scale(.96); transition: transform .4s ea
 .box p { margin-top: 8px; }
 .privacy { max-width: 720px; margin: 0 auto; }
 .privacy > p:first-child { margin-top: 14px; }
-.privacy > .hint { margin-top: 14px; }
+/* The page Privacy is one column of text without boxes. */
+.policy > .hint + p { margin-top: 14px; }
+.policy section { margin-top: 28px; }
+.policy section p, .policy ul, .policy ol { margin-top: 8px; }
+.policy ol { padding-left: 24px; }
+.policy li + li { margin-top: 8px; }
+/* The letters have one weight, so a second print one dot further makes them bold. */
+.policy strong { text-shadow: 1px 0 currentColor; letter-spacing: 1px; }
+.policy a { overflow-wrap: break-word; }
 #install:empty { display: none; }
 .privacy > .thanks { margin-top: 18px; } .person a { display: inline-block; padding: 6px 0; }
 /* The page Settings. */
 .pick-one { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .pick-one input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--strong); }
 .pick-one input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* My Lab: the table of what each version can do, and the parts that open. */
 .can table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.25; }
 .can th, .can td { padding: 7px 1px; text-align: center; vertical-align: middle; }
 .can tr > :first-child { width: 28%; text-align: left; }
@@ -609,7 +618,7 @@ dialog { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 4; widt
 dialog:not([open]) { display: none; }
 dialog::backdrop { background: #33222c90; }
 dialog p { margin-top: 8px; }
-/* The app and a save file side by side, with a button below each. */
+/* The app and a save file side by side, with boxes to tick in each line. The three buttons stand below the table. */
 dialog table { width: 100%; margin-top: 10px; border-collapse: collapse; table-layout: fixed; font-size: 16px; line-height: 1.3; }
 dialog th, dialog td { padding: 8px 5px; text-align: left; vertical-align: top; }
 dialog thead th { font-family: "Cubic 11", system-ui, sans-serif; font-size: 16px; }
@@ -847,7 +856,7 @@ img.face.coming { background: radial-gradient(circle, var(--edge) 48%, transpare
   .across .diet::after { width: 26px; }
 }
 
-/* The dark look. app.js sets it, from the device or from the lightbulb on top. The bar, its buttons and the pictures of the fields stay as they are. */
+/* The dark look. app.js sets it, from the device, the lightbulb on top or the page Settings. The bar, its buttons and the pictures of the fields stay as they are. */
 :root { color-scheme: light; }
 .dark { color-scheme: dark; }
 /* A dark device sees no bright page while the app loads. */
@@ -890,8 +899,6 @@ img.face.coming { background: radial-gradient(circle, var(--edge) 48%, transpare
 @media (min-width: 700px) { .top { flex-wrap: nowrap; } .field { height: 220px; } .field .resident { width: 144px; height: 144px; } }
 /* The words of the lightbulb have the room to the right of the two views. */
 @media (min-width: 700px) and (max-width: 899px) { .views { max-width: 480px; margin-left: 0; } .top h1 { font-size: 16px; } }
-/* The longest name of a planet takes two lines and leaves the kid its room. */
-@media (max-width: 899px) { .land b { font-size: 16px; } }
 @media (max-width: 1099px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 699px) { .cards { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 16px; } .top .jumps { flex: 1 0 100%; } .jumps .button { flex: 1 1 auto; min-width: min-content; } .filter { gap: 6px; } .filter .button { font-size: 12px; } }
 /* A phone shows one way in, and the buttons of the bar are a third smaller. They answer to a finger a little around them. */

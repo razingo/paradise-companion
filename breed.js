@@ -3,7 +3,7 @@
 const BREED = (() => {
   const SIZE = 64;
   let pack = null;
-  // A letter behind a number says how many more of it follow, see scripts/make-pictures.mjs.
+  // The numbers go up to f. A capital letter behind one says how many of it stand in a row, see scripts/make-pictures.mjs.
   const cellsOf = (runs) => {
     const all = [];
     for (let i = 0; i < runs.length; i += 1) {

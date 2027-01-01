@@ -50,7 +50,7 @@ test('no words are there for a screen reader alone, apart from those that are me
       assert.deepEqual([...new Set(lost)], [], `${width} ${address}`);
     }
   }
-  // The same for the foods on the lines of a chart, which only a computer shows.
+  // The same for the foods on the lines of a chart, which only a wide window shows.
   await browser.open(`${page}#pink-land/chart/land-field`);
   assert.ok(await browser.run('[...document.querySelectorAll(".diet li.words, .meals li.words")].every((e) => e.offsetWidth > 100) && document.querySelectorAll("li.words").length === 2'));
 });

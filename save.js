@@ -1,6 +1,6 @@
-// What somebody ticks, marks, enters and sets: their devices, their birthday, their favourites, the characters they raised, the
-// look and the part of the welcome page that comes first. It is kept in this browser (IndexedDB) and goes nowhere else, apart from the
-// file that Export Save gives.
+// What somebody ticks, marks, enters and sets: their devices, their birthday, their favourites, the characters they raised, their
+// queue, the look, the part of the welcome page that comes first and which fields and planets are shown. It is kept in this browser
+// (IndexedDB) and goes nowhere else, apart from the file that Export Save gives.
 //
 // A save is { app, format, entries, settings }. Each entry has a name such as "birthday", "device/pink-land", "favourite/meowtchi" or
 // "raised/pink-land/meowtchi", a value, and the time of its
@@ -391,6 +391,11 @@ async function canWork() {
 }
 const closing = (words = 'Close') => `<div class="row">${choice('close', words)}</div>`;
 const canUndo = (h) => Boolean(h.undo && visit && h.undo.visit === visit);
+// What both questions before deleting add when it is there: nobody would expect it to go too. An undo that belongs to another tab
+// is left out, as nobody here can tell whether that tab is still open.
+const lostToo = () => (!wasRead && trouble !== 'newer'
+  ? ' The app could not look into its storage just now. A save that could not be read, or the undo of an import, may be lost too.'
+  : `${unread.length ? ' The save that could not be read is deleted too.' : ''}${canUndo(here) ? ' The import in this tab can then no longer be undone.' : ''}`);
 function showKept() {
   const box = document.getElementById('kept');
   const used = document.activeElement?.closest?.('#kept [data-keep]')?.dataset.keep;
@@ -399,9 +404,9 @@ function showKept() {
   const something = trouble !== 'newer' && (namesIn(save).length > 0 || unread.length > 0);
   const parts = [`<p class="hint" role="status">${told === 'nothing' ? 'There is nothing to export yet.' : last}${something && told !== 'delete' ? ` ${link('delete', 'Delete my save')}` : ''}</p>`];
   if (told === 'delete') {
-    parts.push(`<div class="inset"><p><b>Delete everything you have saved in this browser?</b> This cannot be undone here. With a save file you exported earlier you can bring it back.${unread.length ? ' The save that could not be read is deleted too.' : ''}</p><div class="row">${choice('gone', 'Delete')}${choice('no', 'Cancel')}</div></div>`);
+    parts.push(`<div class="inset"><p><b>Delete everything you have saved in this browser?</b> This cannot be undone here. With a save file you exported earlier you can bring it back.${lostToo()}</p><div class="row">${choice('gone', 'Delete')}${choice('no', 'Cancel')}</div></div>`);
   }
-  if (told === 'deleted') parts.push('<div class="inset" role="status"><p><b>Deleted.</b> Nothing you ticked, entered or queued is saved in this browser any more.</p></div>');
+  if (told === 'deleted') parts.push('<div class="inset" role="status"><p><b>Deleted.</b> Nothing you ticked, entered, queued or set is saved in this browser any more.</p></div>');
   if (unread.length) parts.push(`<div class="inset"><p>Your save could not be read. The app has kept it and started a new one. If you have a save file, import it.</p>${choice('unread', 'Export the unreadable save')}</div>`);
   if (canUndo(here)) parts.push(`<div class="inset undo"><p>You used a save file. The app can go back to how it was before.</p>${choice('undo', 'Undo')}</div>`);
   box.innerHTML = parts.join('');
@@ -441,7 +446,8 @@ function closeWindow() {
   undone = false;
 }
 
-// On an iPhone or iPad the browser may delete the save after a while, so the app says so before the first one.
+// On an iPhone or iPad the browser may delete the save after a while, so the app says so before the first one. Not for a
+// setting alone.
 const onApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const onHomeScreen = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 const WARNING = `<h2 id="window-head">Before you save here</h2><p>On an iPhone or iPad the browser can delete what this site has saved when you use the browser for about a week without using the site. An app on the Home Screen is not affected by that.</p>
@@ -757,7 +763,7 @@ function deleteSave() {
   });
 }
 
-const REMOVE = `<h2 id="window-head">Remove your data from this browser?</h2><p>This deletes your birthday, your devices, your favourites, the characters you have raised, your queue, your settings and the technical notes. Files you have exported are not deleted. Without such a file you cannot get your save back.</p>
+const removeQuestion = () => `<h2 id="window-head">Remove your data from this browser?</h2><p>This deletes your birthday, your devices, your favourites, the characters you have raised, your queue, your settings and the technical notes. Files you have exported are not deleted. Without such a file you cannot get your save back.${lostToo()}</p>
   <div class="row">${choice('remove-all', 'Remove')}${choice('close', 'Cancel')}</div>`;
 // Everything the app has stored, also a save of a newer version. What other pages of the same address have stored stays.
 function removeAll() {
@@ -812,7 +818,7 @@ const PRESSED = {
     change((s, h) => { h.warned = true; });
     then();
   },
-  remove: () => { openWindow(REMOVE); document.querySelector('#window [data-keep="close"]').focus(); },
+  remove: () => { openWindow(removeQuestion()); document.querySelector('#window [data-keep="close"]').focus(); },
   'remove-all': removeAll,
   'tick-and-add': () => PLAN.tickAndAdd(),
   close: keepAway,

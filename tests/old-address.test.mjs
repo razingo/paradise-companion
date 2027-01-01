@@ -236,7 +236,7 @@ test('the later page deletes what is left and leads on, also when it cannot dele
   } finally { await end().catch(() => {}); }
 });
 
-test('both pages use the https address of the old site before they touch a save, and need no script to show the way', () => {
+test('both pages load nothing from elsewhere, keep search engines away, and need no script to show the way', () => {
   for (const folder of ['pop-up', 'redirect']) {
     const html = readFileSync(join(root, `old-address/${folder}/index.html`), 'utf8');
     assert.match(html, /Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"/);

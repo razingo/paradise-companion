@@ -1,33 +1,60 @@
-// The page on privacy: what stays in the browser, who delivers the site, and how to remove everything. Whoever changes what the app
-// stores or sends changes this page too, and the date at its end.
-const PRIVACY_DATE = '2026-12-28';
+// The page on privacy: who is responsible, what stays in the browser, who delivers the site, and how to remove everything. Whoever
+// changes what the app stores or sends changes this page too, and the date on top of it.
+const PRIVACY_DATE = '2027-01-01';
 
 function privacyPage() {
-  const part = (head, ...inside) => `<section class="box"><h2>${head}</h2>${inside.join('')}</section>`;
+  let number = 0;
+  const part = (head, ...inside) => `<section><h2>${number += 1}. ${head}</h2>${inside.join('')}</section>`;
   const p = (words) => `<p>${words}</p>`;
-  const out = (address, words) => p(`<a href="${address}" target="_blank" rel="noopener">${words}</a>`);
-  return `${bar('Privacy')}<div class="privacy">
-    <p>Paradise Companion has no accounts, no advertising and no tracking scripts, and sets no cookies of its own. What you tick, enter, queue or set is stored in your browser only. What you do on the page Simulation is not stored.</p>
-    ${part('Stored in your browser',
-      p('Your birthday, your devices, your favourites, the characters you have raised, your queue, the selected look, the part the welcome page opens with and whether you see all fields and planets, each with the time of the last change. An entry you have taken back remains marked as removed, with the time. In addition: the date of the last Export Save, the information needed to undo an import, a save that could not be read, and technical notes such as your position on a page.'),
-      p('The app does not transmit any of this. Delete my save, at the bottom of every page, removes what you ticked, entered, queued and set. Remove my data, below, removes all of this.'),
-      p('A file created with Export Save can be read by anyone who has it.'))}
+  // Every point starts with what it is about.
+  const list = (...points) => `<ul>${points.map(([about, words]) => `<li><strong>${about}</strong> ${words}</li>`).join('')}</ul>`;
+  const out = (address, words) => `<a href="${address}" target="_blank" rel="noopener">${words}</a>`;
+  const MAIL = '<a href="mailto:contact@mk-compute.com">contact@mk-compute.com</a>';
+  return `${bar('Privacy')}<div class="privacy policy">
+    <p class="hint">Last updated: ${dayOf(PRIVACY_DATE)}</p>
+    <p>Paradise Companion has no accounts, no advertising, and no advertising or analytics scripts. What you tick, enter, queue or set is stored in your browser only and is not sent to the operator. What you do on the page Simulation is not stored. The app itself sets no cookies. Cloudflare, which delivers the site, can use cookies and scripts to protect it, see part 3.</p>
+    ${part('Controller and contact', p(`<strong>Mateusz K.</strong> operates this site and is the controller, the person responsible for the data processed for it. Some companies are responsible themselves for a part of what they process, see part 5. Questions about privacy: ${MAIL}`))}
+    ${part('Stored in your browser', list(
+      ['Your save.', 'Your birthday, your devices, your favourites, the characters you have raised, your queue, the selected look, the part the welcome page opens with and whether you see all fields and planets, each with the time of the last change. An entry you have taken back remains marked as removed, with the time. The birthday is only the day and the month, for the calendar. You can leave it empty.'],
+      ['Technical notes.', 'The date of the last Export Save, the information needed to undo an import, a save that could not be read, which questions you have already seen, and which hint you still need. Until you close the tab also your position on each page, the filters you have chosen and the way back.']),
+      p('The app stores this to keep what you enter, to remember your choices, and so that an import can be undone and a damaged save is not lost. It does not transmit any of it. In the settings of your browser you can limit what sites may store.'),
+      p('A file created with Export Save lies where you put it. Anyone who has it can read it.'))}
+    ${part('Processed when you use the site', list(
+      ['Delivery.', 'This site is delivered by Cloudflare. For this purpose Cloudflare processes your IP address, the type of your browser and the files requested. You are not obliged to provide any data, but without your IP address the site cannot be delivered to you.'],
+      ['Protection.', 'To tell people from bots, Cloudflare can show a page that checks your browser with scripts of its own, and can set cookies. cf_clearance notes that your browser has passed a check, and is valid for about 30 minutes. Cookies whose names begin with cf_chl_ help Cloudflare to find faults in its checks.'],
+      ['What the operator sees.', 'Cloudflare counts the requests to this site and can show the operator totals, such as the number from each country. It can also show details of single requests: a sample of all of them, and those that its security features have blocked or flagged. These details include the IP address, the country, the type of browser, the time and the file requested.'],
+      ['Email.', 'If you write to the contact address: your email address, your name if you give it, and your message, in order to answer you. Cloudflare forwards the email to a mailbox at Google and lists the sender, the recipient, the subject, the time and the result for the operator. You write only if you want to, but without your email address you cannot get an answer.'],
+      ['Installing the app.', 'When you install the app, your browser or your device can use a service of its maker. Chrome on Android phones with the services of Google sends Google, among other things, the address of the app, its name and icons, and the versions of Chrome and Android. Google builds the app that is installed on your device from them. Chrome can do this again later, to keep the installed app up to date. Your save is not part of it.'],
+      ['The old address.', 'The app was previously at razingo.github.io, which is delivered by GitHub. GitHub records the IP addresses of visitors there for security reasons. A save from there can still be in the browser you used then. Part 7 says how to remove it.'],
+      ['External links.', 'The app links to other sites, such as the Tamagotchi Wiki, GitHub and Buy Me a Coffee. The app loads nothing from them beforehand. They receive data, such as your IP address, when you open a link. The app tells your browser not to pass on which page you came from.']))}
+    ${part('Legal bases for processing', list(
+      ['Legitimate interests,', 'Article 6(1)(f) of the GDPR, the data protection law of the EU: delivering the site, protecting it from bots and attacks, and answering email.'],
+      ['Legal obligation,', 'Article 6(1)(c) of the GDPR: answering requests about your rights.']),
+      p('On request the operator explains how these interests were weighed against yours.'))}
+    ${part('Service providers and data transfers', list(
+      ['Cloudflare', `delivers and protects the site, counts its requests and forwards email, on behalf of the operator. For the data it uses to run and protect its own network, Cloudflare is responsible itself. ${out('https://www.cloudflare.com/privacypolicy/', 'Privacy policy of Cloudflare')}`],
+      ['Google', `provides the Gmail mailbox in which the email arrives. The company for Europe is Google Ireland Limited, which is responsible itself for the data it processes there. ${out('https://policies.google.com/privacy', 'Privacy policy of Google')}, ${out('https://policies.google.com/technologies/retention', 'Google on how long it keeps data')}`],
+      ['GitHub', `delivers the old address and is responsible itself for the records it keeps of visitors there. ${out('https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages', 'GitHub on the data collected by GitHub Pages')}, ${out('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'Privacy policy of GitHub')}`]),
+      p(`These companies can process data in the United States. Cloudflare, GitHub and, for Google, Google LLC take part in the EU-U.S. Data Privacy Framework, see the ${out('https://www.dataprivacyframework.gov/list', 'list of its members')}. The European Commission has ${out('https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj', 'decided')} that data sent to its members within this framework is adequately protected (Article 45 of the GDPR). Where that does not cover a transfer, they say that they use the ${out('https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj', 'standard contractual clauses')} of the EU (Article 46 of the GDPR). Their privacy policies say more. You can also write to the contact address, also about what a company does on behalf of the operator: for that the operator stays responsible.`))}
+    ${part('How long data is kept', list(
+      ['In your browser:', 'until you delete it, or until the browser does. The information needed to undo an import stays until the next import, an undo or a deletion. Part 3 says how long cf_clearance is valid. For the cookies whose names begin with cf_chl_ Cloudflare gives no time.'],
+      ['Details of single requests and the list of forwarded emails:', 'the operator can see them at Cloudflare for up to 31 days. Cloudflare does not say in days how long it keeps the data behind them.'],
+      ['Totals of requests:', 'Cloudflare can show them to the operator for at least the last 30 days. Cloudflare names no day on which they end.'],
+      ['Email:', 'deleted from the mailbox, and from its bin, no later than 6 months after the matter has been resolved. A message is kept longer only if the law requires it, or if it is needed to establish, exercise or defend legal claims, and only until that reason ends. A short note on a request about your rights is kept just as long. According to Google, removing it from its systems then generally takes around 2 months, sometimes longer, and its backups can hold it for up to 6 months.'],
+      ['Records of Cloudflare, Google and GitHub:', 'how long these companies keep the data they are responsible for themselves is up to them. Their privacy policies say more.']))}
     ${part('Removing your data', `<ol>
-        <li>Close other tabs with the app first. Remove my data, below, then deletes everything the app has stored in this browser: your save, your settings and the technical notes.</li>
+        <li>Close other tabs with the app first. Remove my data, below, then deletes everything the app has stored in this browser: your save with your settings, and the technical notes. Delete my save, at the bottom of every page once something is saved, deletes them too, apart from the notes of the open tab, which stay until you close it. The app then asks its first questions again.</li>
         <li>The app cannot remove the cookies of Cloudflare. Delete them in the settings of your browser.</li>
         <li>Every browser and every device has data of its own, and so does the app on the Home Screen of an iPhone or iPad. Repeat this there. On Android the installed app shares the data of the browser it came from.</li>
         <li>The app cannot reach files you created with Export Save. Delete them yourself, also copies you have sent to others.</li>
-        <li>For a save at the old address, delete the data of razingo.github.io in the settings of your browser. Until 30 December 2026 you can also delete it on the page there.</li>
+        <li>For a save at the old address, open ${out('https://razingo.github.io/paradise-companion/', 'razingo.github.io/paradise-companion')} in the browser you used then. The page there normally deletes the save and leads you back here. If it does not load, delete the data of razingo.github.io in the settings of that browser. If you have an old icon of the app on the Home Screen of an iPhone or iPad, open the app from there too.</li>
       </ol><div class="row">${choice('remove', 'Remove my data')}</div>`)}
-    ${part('Hosting',
-      p('This site is delivered by Cloudflare. For this purpose Cloudflare processes your IP address, the type of your browser and the files requested. To tell people from bots, Cloudflare can set the cookies __cf_bm and cf_clearance in your browser. The first one expires after 30 minutes without activity. Cloudflare can also add links to the page that only bots see. The operator of this site can see usage statistics, such as the number of requests from each country. For requests that the security features of Cloudflare have blocked or flagged, the operator can also see the IP address, the country, the type of browser and the page requested, for up to 31 days.'),
-      out('https://www.cloudflare.com/privacypolicy/', 'Privacy policy of Cloudflare'))}
-    ${part('Installing the app',
-      p('When you install the app, the browser can use a service of its maker. Chrome on Android sends Google the address of the app, its name and icons, and the versions of Chrome and Android. Google builds the app that is installed on your device from them.'))}
-    ${part('The old address',
-      p('The app was previously at razingo.github.io, which is delivered by GitHub. GitHub records the IP addresses of visitors there for security reasons. A save stored under the old address stays in your browser until you delete the data of that site in the settings of your browser, or until you open the old address after 30 December 2026, which deletes it. Until then you can export it or delete it on the page there.'),
-      out('https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages', 'GitHub on the data collected by GitHub Pages'))}
-    ${part('External links', p('The app links to other sites, such as the Tamagotchi Wiki, GitHub and Buy Me a Coffee. They receive data only when you open them. The app does not tell them which page you came from.'))}
-    ${part('Contact', p('Questions about privacy: <a href="mailto:contact@mk-compute.com">contact@mk-compute.com</a>'))}
-    <p class="hint">Last updated: ${dayOf(PRIVACY_DATE)}</p></div>`;
+    ${part('Security', p('The site is delivered over HTTPS, which encrypts what is sent between your browser and the site. The app loads its own files from this site only. A check by Cloudflare and the installing of the app can use other addresses. The app does not encrypt your save separately. Someone with access to your device and your browser profile may be able to read it.'))}
+    ${part('Your rights', p(`Under the conditions of the GDPR you can ask for access to your data, for its correction or deletion, and for its processing to be restricted. Write to ${MAIL}. You get an answer within one month. If a request is complex or there are many, it can take two months more, and you are told so within the first month.`),
+      p('If your request concerns a visit to this site, additional information, such as the IP address used and the approximate time of the visit, may be needed to locate relevant records. In some cases, the operator may no longer hold information that allows the visit to be identified. Only if there is reasonable doubt that a request comes from you can the operator ask for more, and only for what is needed to settle that. Please do not send copies of identity documents.'),
+      p('The operator cannot see, send or delete the save in your browser, as it was never sent. The right to take your data along to another service (data portability) does not apply to what this page describes, as none of it is based on consent or a contract. Export Save has nothing to do with that right: it is a part of the app that you can always use.'),
+      p(`You can also complain to a data protection authority, such as ${out('https://uodo.gov.pl/', 'UODO')} in Poland or ${out('https://www.edpb.europa.eu/about-edpb/our-members_en', 'the one of your country')}.`))}
+    ${part('Your right to object', p(`Some data is processed because of legitimate interests, see part 4. You can object to that at any time, for reasons that arise from your particular situation. Write to ${MAIL}.`))}
+    ${part('Younger visitors', p('You do not need an account, and no part of the app asks you to send personal information to the operator. As on every website, your IP address is processed when you open a page, see part 3. If you are a child and want to write to the contact address, you can ask a parent or guardian for help. Please write only what is needed to answer you.'))}
+    ${part('Changes', p('This page is updated when the app stores or sends something else, or when a provider changes. The date at the top is the day of the last change.'))}</div>`;
 }

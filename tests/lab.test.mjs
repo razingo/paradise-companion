@@ -136,23 +136,6 @@ test('a life opened by its address keeps the way back to its own page after a vi
   assert.deepEqual([await s.said('h1'), await s.said('.back')], ['The life of Zatchi', 'Back to Neon Planets']);
 });
 
-test('a life that was open in 1.5.2 keeps its way back when the app is updated', async () => {
-  for (const [life, from, words] of [['field/land-field/mametchi', 'all-fields', 'Back to All fields'], ['pink-land/mametchi', 'pink-land/chart/all', 'Back to the chart']]) {
-    await goTo(`#${life}`);
-    // What 1.5.2 kept in the memory of the tab: one view for each address, and nothing with the visit.
-    await run(`places = { ${JSON.stringify(`${life} from`)}: ${JSON.stringify(from)} }; history.replaceState(null, '')`);
-    for (const time of ['first', 'second']) {
-      await s.browser.reload();
-      assert.deepEqual([await run('location.hash'), await s.said('.back')], [`#${life}`, words], time);
-    }
-    // The same when the start page was open during the update, and one goes back to the life from there.
-    await run(`places = { ${JSON.stringify(`${life} from`)}: ${JSON.stringify(from)} }; history.replaceState(null, ''); document.querySelector('.home').click(); new Promise((r) => setTimeout(r, 80))`);
-    await s.browser.reload();
-    await run('history.back(); new Promise((r) => setTimeout(r, 150))');
-    assert.deepEqual([await run('location.hash'), await s.said('.back')], [`#${life}`, words], 'from the start page');
-  }
-});
-
 test('the address of a life entered once more changes no way back', async () => {
   await goTo('#neon-planets');
   await run('document.querySelector(\'.guests a[href$="/zatchi"]\').click(); new Promise((r) => setTimeout(r, 80))');

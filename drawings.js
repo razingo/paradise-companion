@@ -1,4 +1,4 @@
-// Drawn where the picture of an icon or a food is missing. Each is made of a few shapes in a square of 32.
+// Drawn where the picture of an icon, a food or an event is missing. The ways to get a food are always drawn. Each is made of a few shapes in a square of 32.
 const at = (x, y, size, shape) => `<g transform="translate(${x} ${y}) scale(${size})">${shape}</g>`;
 const spots = (colour, r, ...places) => places.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${colour}"/>`).join('');
 const line = (d, colour, width = 2) => `<path d="${d}" stroke="${colour}" stroke-width="${width}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;

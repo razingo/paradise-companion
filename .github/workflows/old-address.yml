@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       page:
-        description: pop-up helps to take a save along. redirect deletes what is left and only leads on, from 31 December 2026, 12:00 UTC.
+        description: redirect deletes what is left and leads on, from 31 December 2026, 12:00 UTC. pop-up helped to take a save along until 30 December 2026 and is over.
         type: choice
         options:
           - pop-up

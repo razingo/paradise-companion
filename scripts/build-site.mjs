@@ -30,7 +30,7 @@ if (missing.length) throw new Error(`Missing in images: ${missing.join(', ')}`);
 mkdirSync(site, { recursive: true });
 copyFileSync(new URL('_headers', root), new URL('_headers', site));
 for (const file of FILES) copyFileSync(new URL(file, root), new URL(file, site));
-// For a moment after an upload the host hands out old and new files side by side. So the scripts and the look go into index.html, and
+// For a moment after an upload the host hands out old and new files side by side. So the scripts and the styles go into index.html, and
 // nobody gets the parts of two versions. The rule of the page names the hash of each part, so nothing else runs in it.
 const read = (file) => readFileSync(new URL(file, root), 'utf8').replaceAll('\r\n', '\n');
 const hashes = { script: [], style: [] };
