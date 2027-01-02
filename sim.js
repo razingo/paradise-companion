@@ -63,7 +63,7 @@ const SIM = (() => {
   const pic = (cls, i) => `<canvas class="${cls}" data-draw="${i}"></canvas>`;
   function parentsNow() {
     if (way !== 'breed') return '';
-    if (!parents) return `<p class="notice">${BREED.failed() ? 'The drawings for breeding could not be loaded. Check your internet or update your browser, then open this page again.' : 'The drawings are loading.'}</p>`;
+    if (!parents) return `<p class="notice">${BREED.failed() ? 'The drawings for breeding could not be loaded. Check your internet or update your browser, then open this page again. A copy of the app without the pictures does not have them.' : 'The drawings are loading.'}</p>`;
     const [a, b] = parents;
     const one = (p, i) => `<div class="parent"><h3>Parent ${i + 1}</h3>${BREED.knows(p.body) ? pic('bred', `p${i}`) : face(p.body)}
       ${press('body', i, `<small>Tama</small>${safe(p.body.name)}`, null)}${press('eyes', i, `<small>Eyes</small>${safe(p.eyes.name)}`, null)}${press('colour', i, `<small>Colour</small>${p.colour}`, null)}</div>`;
@@ -186,7 +186,7 @@ const SIM = (() => {
         BREED.draw(c, four[i], kinds[kind].eyes, kinds[kind].colour);
       });
     }
-    // The button in use stays in use, or the last one of its kind. Without a cell left "Clear cells" can do nothing.
+    // The button in use stays in use, or the last one of its kind. Without a cell left it is "Clear cells".
     if (used && !used.isConnected) (root.querySelector(same) ?? [...root.querySelectorAll(`[data-sim="${used.dataset.sim}"]`)].pop() ?? root.querySelector('[data-sim="clear"]')).focus({ preventScroll: true });
   }
 

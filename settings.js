@@ -120,7 +120,7 @@ document.addEventListener('click', (event) => {
   event.preventDefault();
   event.stopImmediatePropagation();
 }, true);
-// After an answer or the x the second question does not come back.
+// After an answer, the x or a look at the settings the second question does not come back.
 function whichNoMore() {
   whichVisit = false;
   noteAsked(SHOWN_WHICH);

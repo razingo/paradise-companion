@@ -13,7 +13,7 @@ const icon = (name) => art('cell', name, TAMA.icons[name].picture);
 const meal = (food) => art('meal', food.name, food.picture);
 const amount = (name, number) => `<span class="amount">${icon(name)}<b>${number}</b></span>`;
 
-// The game's own drawing for a connection: two toys and a heart.
+// The app's own drawing for a connection: two toys and a heart.
 const TOYS = '<svg class="toys" viewBox="0 0 56 32" aria-hidden="true"><g stroke="#33222c" stroke-width="1.6"><ellipse cx="13" cy="17" rx="10.5" ry="12.5" fill="var(--shell)"/><ellipse cx="43" cy="17" rx="10.5" ry="12.5" fill="#ffe08a"/><rect x="7.5" y="11" width="11" height="9" rx="2" fill="#fff"/><rect x="37.5" y="11" width="11" height="9" rx="2" fill="#fff"/></g><path d="M28 14c-2-3-6 0 0 5 6-5 2-8 0-5z" fill="#e8487f"/></svg>';
 const THREE = '<svg class="cell three" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#33222c" stroke-width="1.5"><circle cx="11" cy="11" r="7" fill="#ffd34d"/><circle cx="22" cy="14" r="7" fill="#7bcf6b"/><circle cx="14" cy="22" r="7" fill="#6dbdf9"/></g></svg>';
 const TREE = '<svg class="tree" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h5M10 5v14M10 5h4M10 12h4M10 19h4" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="4" cy="12" r="3"/><circle cx="17" cy="5" r="3"/><circle cx="17" cy="12" r="3"/><circle cx="17" cy="19" r="3"/></g></svg>';

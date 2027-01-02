@@ -410,7 +410,7 @@ test('without the file of the drawings the page says so, tries again, and the re
   await run(HANDS);
   await run('new Promise((r) => setTimeout(r, 200))');
   await breed();
-  assert.deepEqual(await notes(), ['The drawings for breeding could not be loaded. Check your internet or update your browser, then open this page again.']);
+  assert.deepEqual(await notes(), ['The drawings for breeding could not be loaded. Check your internet or update your browser, then open this page again. A copy of the app without the pictures does not have them.']);
   assert.equal(await there('.nucleus .drawn-cell'), true);
   await run('put("field/Land Field", 4)');
   assert.equal((await names())[1], 'Land Kid');
@@ -469,7 +469,7 @@ test('on a phone the row of Tamas stays at the lower edge, below the bar, and hi
 });
 
 test('the arrow stands above the row at the lower edge, and goes to its corner once there is room for it below the row', async () => {
-  // Where the arrow ends, counted from the lower edge, once it has stopped moving, and whether it lies on the row.
+  // Where the arrow ends, counted from the lower edge, once it has stopped moving.
   const arrow = async (y) => {
     if (y !== undefined) await run(`scrollTo(0, ${y})`);
     await run('new Promise((r) => setTimeout(r, 400))');

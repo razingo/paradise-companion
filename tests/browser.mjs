@@ -103,7 +103,7 @@ export async function openBrowser() {
     await run('document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))))');
     await until('the save to be read', () => run('!["waiting", "unsure"].some((c) => document.documentElement.classList.contains(c))'));
   };
-  // Every page thinks it is noon to begin with, or the sky and the sleep would hang on the hour of the test. The date stays.
+  // Every page thinks it is noon to begin with, or the sky and the sleep would depend on the hour of the test. The date stays.
   const setClock = async (moment) => {
     const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `{
       const Real = Date;

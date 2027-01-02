@@ -20,7 +20,7 @@ const COMPARE = `window.dotsOf = (paint) => { const c = document.createElement('
 
 test('every adult drawn with its own eyes in its own colour is the picture of the app', { skip }, async () => {
   await browser.run(COMPARE);
-  // The young ones have the colour of the toy that their picture shows, whichever of the 16 that is.
+  // Only adults have one of the 16 colours in data.js. Babies, kids and young forms have none, so they are left out.
   const adults = await browser.run('[...all.values()].filter((c) => c.colour).map((c) => c.picture)');
   assert.equal(adults.length, 151);
   const wrong = [];

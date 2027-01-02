@@ -1,4 +1,4 @@
-// Turns the wiki text of the character list, the item list and the Tamagotchi Paradise article into the data of the app.
+// Turns the wiki text of the character list, the item list, the Tamagotchi Paradise article and the list of My Lab into the data of the app.
 // An empty cell becomes null or an empty list, a gap. Text that cannot be read or placed stops the import.
 
 const fileKey = (name) => name.trim().replace(/_/g, ' ');

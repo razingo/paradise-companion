@@ -1,12 +1,22 @@
 # Changelog
 
+## Version 1.10.1: privacy page and README
+
+- The page Privacy is one column with numbered parts. It now also says who is responsible, on which legal bases data is processed, which companies process data, how long data is kept and which rights you have.
+- It explains how to remove a save from the old address: opening that address in the browser you used then normally deletes it.
+- Remove my data and Delete my save say beforehand when an import made in the same tab can then no longer be undone. They cannot know this of another tab. Remove my data also says when it deletes a save that could not be read, and both say so when the app cannot look into its storage.
+- When Breeding cannot load its drawings, it also says that a copy of the app without the pictures does not have them.
+- The import checks the names in `source/fields.json` before it writes anything. It stops when a field is misspelt, missing or doubled, when the wiki has no such version, and when a version has no order of its own and is not named as one that follows the article. Its messages say what it found and what it expected.
+- Some sentences in the app are clearer, such as the one on the sitter.
+- The README and the comments in the code are corrected.
+
 ## Version 1.10.0: fields of your devices and independent choices
 
 - A setting shows all fields and planets, or only those of your devices. The welcome page asks for it once, and the welcome page and All fields follow it. It is part of your save and of the save file.
 - While some fields are hidden, a small i next to them says why.
 - In the Simulation every choice stands for itself: another Tama as a parent keeps the eyes and the colour. Only another device still clears the cells. The line about two devices is gone.
-- The page Settings has light and dark too, next to the lightbulb of every page.
-- On a phone the buttons All, 1 and 2 stand above the Tamas they choose.
+- Light and dark can be chosen on the page Settings too, not only with the lightbulb of every page.
+- On a phone the buttons All, 1, 2 and so on stand above the Tamas they choose.
 - In the Simulation on a phone the arrow goes back to its corner once the row of Tamas moves up into the page.
 - Calendar, Plan and Simulation on the welcome page look like the other buttons, and what is in them stands in the middle.
 - The buttons in the corner beside the page no longer cut the letters of their words.
@@ -19,7 +29,7 @@
 - Every character, field and planet has the picture it has on the toy, with sharp dots. Babies, kids and young forms are smaller than adults, as they are there.
 - The sky over the fields and planets changes with the clock of your device: morning, day, evening and night, now and then with clouds.
 - From 19 to 6 o'clock the characters on the fields and planets sleep.
-- By day the kids on All fields walk with the steps of the toy.
+- By day the kids on the button All fields walk with the steps of the toy.
 - New letters that look like the ones of the toy.
 - The light look is a little darker, and its boxes have the colour of the device.
 - The app starts safely right after a new version was put online. Before, it could get old and new parts at the same time for some minutes.

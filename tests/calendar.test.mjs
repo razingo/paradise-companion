@@ -274,7 +274,7 @@ test('every month is equally high, so that nothing below it moves', async () => 
   for (const width of [320, 390, 820, 1200]) {
     await browser.size(width);
     await openAt('2026-12-20T10:30');
-    // Christmas Day has three events then, the most a day can have.
+    // Christmas Day has three signs then, the most a day can have.
     await browser.run('change((s) => setEntry(s.entries, "birthday", "12-25"))');
     const r = await browser.run(`(() => {
       const out = { sheet: [], below: [], days: [], cut: 0, first: [] };

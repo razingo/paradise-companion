@@ -15,19 +15,20 @@ async function fetchPage(page) {
   return text;
 }
 
-// "Mametchi_paradise.png" on the wiki is images/mametchi-paradise.webp here.
+// The name of a picture on the wiki in small letters with hyphens is its name in images. Foods and icons have such pictures, the
+// characters have those of the toy, see toyPictures().
 export const pictureName = (wikiName) =>
   `${wikiName.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.webp`;
 
-// chart.js finds the picture of a field or planet by the same rule, see placeId there.
+// app.js finds the picture of a field or planet by the same rule, see scenePicture there and placeId in chart.js.
 export const placePicture = (place) => `${place.toLowerCase().replaceAll(' ', '-')}.webp`;
 // Fields and planets have one for each time of the day, see sky.js. There is none of an evening with clouds.
 const SKIES = ['morning', 'morning-clouds', 'day', 'day-clouds', 'evening', 'night', 'night-clouds'];
 const placePictures = (place) => SKIES.map((sky) => placePicture(place).replace('.webp', `-${sky}.webp`));
 
-// Every picture of a character, a field or a planet the app can ask for. Whoever stands on the picture of a field sleeps there at
-// night, and the kids walk on the card of all fields. Whoever can be queued looks happy while a finger drags them on the page Plan. The
-// rest are signs, buttons and the screen of the page Simulation. Data is what data.js holds.
+// Every picture the app can ask for, apart from those of the events, which build-site.mjs adds. Whoever stands on the picture of a
+// field sleeps there at night, and the kids walk on the card of all fields. Whoever can be queued looks happy while a finger drags
+// them on the page Plan. SINGLE has the signs, the buttons and the screen of the page Simulation. Data is what data.js holds.
 const SINGLE = ['zzz', 'plus', 'cells', 'dish', 'floating', 'nucleus', 'nucleus-beak', 'some-eyes'].map((n) => `${n}.webp`);
 export function picturesOf({ versions, myLab, ...rest }) {
   const names = new Set([...SINGLE, ...(myLab ? [placePicture(myLab.name)] : [])]);
@@ -102,13 +103,41 @@ export function checkPlaces(data, { places, gone }) {
 const readSource = (name) => JSON.parse(readFileSync(new URL(`source/${name}.json`, root), 'utf8'));
 
 // The article has the second and third field of three versions the other way round than the wiki's page of unlocks. The right order
-// and the level that opens each field stand in source/fields.json, next to what the article said when they were written down.
-function orderFields(versions, { levels, article, right }) {
-  const changed = versions.filter((v) => v.fields.map((f) => f.name).join() !== article[v.id]?.join());
-  if (changed.length) {
-    throw new Error(`The article has changed what it says on the order of the fields. Nothing is written.\n${changed.map((v) => `${v.name}: ${v.fields.map((f) => f.name).join(', ')}`).join('\n')}\nLook up which order is right, then change source/fields.json.`);
+// and the level that opens each field stand in source/fields.json, next to what the article said when they were written down. Every
+// version is named there, also one whose order in the article is right, so that none gets the order of the article by mistake.
+function orderFields(versions, { levels, article, sameAsArticle, right }) {
+  const isList = (x) => Array.isArray(x);
+  const isTable = (x) => Boolean(x) && typeof x === 'object' && !isList(x);
+  for (const [part, fits] of [['levels', isList(levels)], ['article', isTable(article)], ['sameAsArticle', isList(sameAsArticle)], ['right', isTable(right)]]) {
+    if (!fits) throw new Error(`"${part}" is missing in source/fields.json or is not written as it should be. Nothing is written.`);
   }
-  return versions.map((v) => ({ ...v, fields: (right[v.id] ?? article[v.id]).map((name, i) => ({ ...v.fields.find((f) => f.name === name), level: levels[i] })) }));
+  const names = (v) => v.fields.map((f) => f.name);
+  const said = (fields) => (isList(fields) && fields.length ? fields.join(', ') : 'nothing');
+  const changed = versions.filter((v) => said(names(v)) !== said(article[v.id]));
+  if (changed.length) {
+    throw new Error(`The order under "article" in source/fields.json is not the one in the article. Nothing is written.\n\n${changed.map((v) => `${v.name}\n  Found in source/fields.json: ${said(article[v.id])}\n  The article has: ${said(names(v))}`).join('\n\n')}\n\nCorrect a mistake in source/fields.json. If the article has changed, look up which order is right and write both down there. Then run the import again.`);
+  }
+  const ids = versions.map((v) => v.id);
+  const own = Object.keys(right).filter((id) => right[id]);
+  const unknown = [...Object.keys(right), ...sameAsArticle].filter((id) => !ids.includes(id));
+  if (unknown.length) {
+    throw new Error(`source/fields.json has versions under "right" or "sameAsArticle" that the wiki does not have. Nothing is written.\n\n  Found in source/fields.json: ${unknown.join(', ')}\n  Expected one of: ${ids.join(', ')}\n\nCorrect the names in source/fields.json and run the import again.`);
+  }
+  const notOnce = [
+    ['In neither list', ids.filter((id) => !own.includes(id) && !sameAsArticle.includes(id))],
+    ['In both lists', ids.filter((id) => own.includes(id) && sameAsArticle.includes(id))],
+  ].filter(([, found]) => found.length);
+  if (notOnce.length) {
+    throw new Error(`source/fields.json has to name every version once, under "right" or under "sameAsArticle". Nothing is written.\n\n${notOnce.map(([what, found]) => `  ${what}: ${found.join(', ')}`).join('\n')}\n\nWrite its order under "right", or its name under "sameAsArticle" when the article has the right order. Then run the import again.`);
+  }
+  const sorted = (fields) => said(isList(fields) ? [...fields].sort() : fields);
+  const wrong = versions.filter((v) => own.includes(v.id) && sorted(right[v.id]) !== sorted(names(v)));
+  if (wrong.length) {
+    throw new Error(`The fields under "right" in source/fields.json do not match the wiki. Nothing is written.\n\n${wrong.map((v) => `${v.name}\n  Found in source/fields.json: ${said(right[v.id])}\n  Expected, in any order: ${sorted(names(v))}`).join('\n\n')}\n\nCorrect the names in source/fields.json, but keep the order there, as the one of the wiki can be wrong. Then run the import again.`);
+  }
+  const uneven = versions.find((v) => v.fields.length !== levels.length);
+  if (uneven) throw new Error(`source/fields.json has ${levels.length} levels, but ${uneven.name} has ${uneven.fields.length} fields. Nothing is written.\n\nCorrect the list under "levels" in source/fields.json and run the import again.`);
+  return versions.map((v) => ({ ...v, fields: (right[v.id] ?? names(v)).map((name, i) => ({ ...v.fields.find((f) => f.name === name), level: levels[i] })) }));
 }
 
 // Everything the app knows from the wiki, and from source what the wiki does not have or has wrong.

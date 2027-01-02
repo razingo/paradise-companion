@@ -2,7 +2,11 @@
 // The expected values were read by hand from the wiki page, not taken from the program.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { readParadise } from '../scripts/read-wiki.mjs';
 import { checkPlaces, dataFile, pictureReport, toyPictures, readAll } from '../scripts/import.mjs';
 
@@ -43,11 +47,94 @@ test('the import stops when the article has another order of the fields than sou
     assert.ok(article.includes(from), from);
     return () => readAll({ list, article: article.replace(from, to), items, search });
   };
-  // The three with an order of their own, also when the article has come round to it, and one that follows the article.
+  // One with an order of its own, when the article has come round to it, and one that follows the article.
   for (const [from, to, name] of [
     ['Land Field and unlock Sky and Water as', 'Land Field and unlock Water and Sky as', 'Pink Land'],
     ['Forest Field and unlock Land and Water as', 'Forest Field and unlock Water and Land as', 'Jade Forest'],
   ]) assert.throws(other(from, to), (e) => e.message.includes('source/fields.json') && e.message.includes(name) && e.message.includes('Nothing is written'), name);
+});
+
+test('the import names what is wrong in source/fields.json, and writes nothing', () => {
+  const copy = mkdtempSync(join(tmpdir(), 'tama-import-'));
+  try {
+    for (const part of ['scripts', 'source', 'package.json']) cpSync(fileURLToPath(new URL(`../${part}`, import.meta.url)), join(copy, part), { recursive: true });
+    const list = join(copy, 'source/fields.json');
+    const good = JSON.parse(readFileSync(list, 'utf8'));
+    const importWith = (right, more = {}) => {
+      writeFileSync(list, JSON.stringify({ ...good, right: { ...good.right, ...right }, ...more }));
+      writeFileSync(join(copy, 'data.js'), 'as before');
+      const { status, stderr } = spawnSync(process.execPath, [join(copy, 'scripts/import.mjs')], { encoding: 'utf8' });
+      return { status, stderr: stderr.replaceAll('\r', ''), data: readFileSync(join(copy, 'data.js'), 'utf8') };
+    };
+    // A misspelt one, one too few, one too many, and one that stands twice.
+    for (const fields of [['Land Field', 'Watr Field', 'Sky Field'], ['Land Field', 'Water Field'], ['Land Field', 'Water Field', 'Sky Field', 'Ice Field'], ['Land Field', 'Water Field', 'Water Field']]) {
+      const { status, stderr, data: written } = importWith({ 'pink-land': fields });
+      assert.deepEqual([status, written], [1, 'as before'], fields.join());
+      assert.ok(stderr.includes(`The fields under "right" in source/fields.json do not match the wiki. Nothing is written.
+
+Pink Land
+  Found in source/fields.json: ${fields.join(', ')}
+  Expected, in any order: Land Field, Sky Field, Water Field
+
+Correct the names in source/fields.json, but keep the order there, as the one of the wiki can be wrong. Then run the import again.`), stderr);
+      assert.ok(!stderr.includes('Blue Water'), 'only the wrong version is named');
+    }
+    const { status, stderr, data: written } = importWith({ 'pink-lnd': ['Land Field', 'Water Field', 'Sky Field'] });
+    assert.deepEqual([status, written], [1, 'as before']);
+    assert.ok(stderr.includes(`source/fields.json has versions under "right" or "sameAsArticle" that the wiki does not have. Nothing is written.
+
+  Found in source/fields.json: pink-lnd
+  Expected one of: pink-land, blue-water, purple-sky, jade-forest, orange-tropics, white-glacier, neon-planets
+
+Correct the names in source/fields.json and run the import again.`), stderr);
+    // A version without an order of its own stops it too, or the order of the wiki would come in without a word.
+    const followers = good.sameAsArticle;
+    for (const [what, given, more, line] of [
+      ['left out', { 'pink-land': undefined }, {}, 'In neither list: pink-land'],
+      ['empty', { 'pink-land': null }, {}, 'In neither list: pink-land'],
+      ['left out of the other list', {}, { sameAsArticle: followers.filter((id) => id !== 'jade-forest') }, 'In neither list: jade-forest'],
+      ['in both', {}, { sameAsArticle: [...followers, 'pink-land'] }, 'In both lists: pink-land'],
+    ]) {
+      const { status: ended, stderr: said, data: left } = importWith(given, more);
+      assert.deepEqual([ended, left], [1, 'as before'], what);
+      assert.ok(said.includes(`source/fields.json has to name every version once, under "right" or under "sameAsArticle". Nothing is written.
+
+  ${line}
+
+Write its order under "right", or its name under "sameAsArticle" when the article has the right order. Then run the import again.`), said);
+    }
+    const astray = importWith({}, { sameAsArticle: [...followers, 'jade-forst'] });
+    assert.deepEqual([astray.status, astray.data], [1, 'as before']);
+    assert.ok(astray.stderr.includes('Found in source/fields.json: jade-forst'), astray.stderr);
+    const short = importWith({}, { levels: [1, 4] });
+    assert.deepEqual([short.status, short.data], [1, 'as before']);
+    assert.ok(short.stderr.includes('source/fields.json has 2 levels, but Pink Land has 3 fields. Nothing is written.'), short.stderr);
+    // A whole part that is missing or of another kind is named too.
+    for (const [part, given] of [['levels', undefined], ['article', null], ['sameAsArticle', undefined], ['sameAsArticle', 'jade-forest'], ['right', []]]) {
+      writeFileSync(list, JSON.stringify({ ...good, [part]: given }));
+      writeFileSync(join(copy, 'data.js'), 'as before');
+      const { status: ended, stderr: said } = spawnSync(process.execPath, [join(copy, 'scripts/import.mjs')], { encoding: 'utf8' });
+      assert.deepEqual([ended, readFileSync(join(copy, 'data.js'), 'utf8')], [1, 'as before'], part);
+      assert.ok(said.includes(`"${part}" is missing in source/fields.json or is not written as it should be. Nothing is written.`), said);
+    }
+    // A typing error under "article" is not told as a change of the article.
+    for (const [written, found] of [[['Land Field', 'Sky Feld', 'Water Field'], 'Land Field, Sky Feld, Water Field'], [undefined, 'nothing']]) {
+      const typed = importWith({}, { article: { ...good.article, 'pink-land': written } });
+      assert.deepEqual([typed.status, typed.data], [1, 'as before'], found);
+      assert.ok(typed.stderr.includes(`The order under "article" in source/fields.json is not the one in the article. Nothing is written.
+
+Pink Land
+  Found in source/fields.json: ${found}
+  The article has: Land Field, Sky Field, Water Field
+
+Correct a mistake in source/fields.json. If the article has changed, look up which order is right and write both down there. Then run the import again.`), typed.stderr);
+    }
+    // Without a fault it writes, and the order of the file counts, not the one of the wiki, which has Sky before Water.
+    const right = importWith({});
+    assert.equal(right.status, 0, right.stderr);
+    const { versions } = JSON.parse(right.data.slice(right.data.indexOf('{'), right.data.lastIndexOf(';')));
+    assert.deepEqual(versions.find((v) => v.id === 'pink-land').fields.map((f) => f.name), ['Land Field', 'Water Field', 'Sky Field']);
+  } finally { rmSync(copy, { recursive: true, force: true }); }
 });
 
 test('every version has 48 adults in three fields, four from each young form', () => {
@@ -186,7 +273,7 @@ test('foods, points and ways read by hand', () => {
   assert.deepEqual(food('Carrot', 'Shredded Carrots').way, { cook: 'Carrots', level: 5, price: '400G', shopLevel: 6 });
   assert.deepEqual(food('Red Berries', 'Borscht').way, { cook: 'Beets', level: 3, price: '700G', shopLevel: 3 });
   assert.equal(food('Northern Seafood', 'Northern Seafood').points, 2);
-  // The points of Syrup stand under Honey, and the shop of this food is written small.
+  // The points of Syrup stand under Honey, and the wiki writes the shop of Plankton Dumplings with a small letter.
   assert.equal(food('Syrup', 'Flower Syrup').points, 2);
   assert.deepEqual(food('Plankton', 'Plankton Dumplings').way, { cook: 'Meal Plankton', level: 5, price: '300G', shopLevel: 6 });
   // The same food counts for another type on Neon Planets, and its way is another one there.
@@ -425,7 +512,7 @@ test('the import names the characters without a picture, and the files that are 
   assert.equal(pictureReport(data('a-front.webp'), null), 'Characters without sprites in source/sprites.json: none. There is no images folder, so the app shows drawings.');
 });
 
-// What people mark is saved under the version and the character, such as pink-land/meowtchi. No place may get lost or change unseen.
+// Raised and queued characters are saved under the version and the character, such as pink-land/meowtchi. No place may get lost or change unseen.
 const source = (f) => JSON.parse(readFileSync(new URL(`../source/${f}.json`, import.meta.url), 'utf8'));
 const renamed = (text, from, to) => text.replaceAll(from, to);
 

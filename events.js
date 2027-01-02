@@ -1,4 +1,4 @@
-// The events of the toy, from the part "Monthly Events" of the article on the wiki, and the calendar that shows them.
+// The events of the toy, from the parts "Monthly Events" and "Emergencies" of the article on the wiki, and the calendar that shows them.
 // An event comes once a year (month and day), or every month (days). It lasts the whole day, unless it has hours or a last day.
 const EVENTS = [
   { id: 'new-year', name: "New Year's Day", month: 1, day: 1, text: "You get a New Year's gift of 1000 Gotchi Points." },

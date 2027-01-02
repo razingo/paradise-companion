@@ -1,5 +1,5 @@
-// The question on the welcome page and the page Settings: which part comes first there, also in the save and its file, and how to
-// install the app.
+// The question on the welcome page and the page Settings: which part comes first there, also in the save and its file, the
+// way back from the pages in the corner, and light and dark.
 import { after, before, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';

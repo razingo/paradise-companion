@@ -260,7 +260,7 @@ function versionPage(v, id = 'all') {
     ${apart}<p class="nobody" role="status"></p></div>`;
 }
 
-// A field or planet by itself. Its characters are the same on every version that has it.
+// A field or planet by itself. Its characters are the same on every version that has it, apart from the special one.
 function fieldPage({ v, f }) {
   const here = `field/${placeId(f.name)}`;
   const everyone = adultsIn(v, f);
@@ -275,7 +275,7 @@ function fieldPage({ v, f }) {
     <p class="nobody" role="status"></p>`;
 }
 
-// An i at a heading. Its box says why fields are missing, and where to get them back.
+// An i beside a heading or a count. Its box says why fields are missing, and where to get them back.
 const FEWER = '<details class="about" hidden><summary aria-label="Why some are missing"><i aria-hidden="true">i</i></summary><p>Only the fields and planets of your devices are shown. You can change it in the <a href="#settings">settings</a>.</p></details>';
 // It closes with a tap beside it and with Escape.
 const closeAbout = (except) => document.querySelectorAll('.about[open]').forEach((e) => { if (e !== except) e.open = false; });
@@ -440,7 +440,7 @@ function show(address) {
   if (sliding || swipe) cleanSwipe();
   // First of all, as older Safari keeps the height and tilt a move has when the page is first measured.
   liven();
-  // One name on the card of the young forms, before the width is noted: a shorter page can lose its scrollbar.
+  // One name on the card of the young forms, before the page is measured.
   showPick(0);
   showLook();
   showWay();
@@ -497,7 +497,7 @@ function showSift(address) {
   });
   const { favourite: fav, raised: had, kind } = sift;
   const fits = ({ dataset: { who, on, kind: is } }) => (!fav || isFavourite(who)) && (!had || (had === 1) === raisedOn(who, on.split(' ')).length > 0) && !(had === 2 && CHARACTERS.get(who).guest && !hasDevice(LAB.id)) && (!kind || is === KINDS[kind]);
-  // While a finger swipes there are two panels.
+  // On a touch screen the panels of the fields next to this one lie there too, see drawAhead().
   const there = new Set(landsNow().map((l) => l.f.name));
   for (const root of document.querySelectorAll(document.querySelector('.panel') ? '.panel' : '#page')) {
     for (const part of root.querySelectorAll('.part')) {
@@ -1456,7 +1456,7 @@ addEventListener('pageshow', turnSky);
 addEventListener('online', turnSky);
 
 // The pictures somebody will probably need next, one after the other while nothing else is going on. Not when the device asks to
-// save data, and not for a page opened as a file.
+// save data or the connection is very slow, and not for a page opened as a file.
 let ahead = 0;
 const fetched = new Set();
 async function fetchAhead(address) {
@@ -1527,9 +1527,7 @@ function follow() {
   // Only a view leads to a life. Each visit has a number of its own, so that the buttons of the browser find its view again.
   if (!history.state) {
     history.replaceState(Date.now(), '');
-    // Up to 1.5.2 the tab kept one view for each address, and a life can still be open from then.
-    const view = isView(from) && (near || from in LISTS) ? from : places[`${address} from`];
-    if (isLife && view) places[`visit ${history.state}`] = view;
+    if (isLife && isView(from) && (near || from in LISTS)) places[`visit ${history.state}`] = from;
   }
   const wayBack = openedFrom;
   visitNow = history.state;

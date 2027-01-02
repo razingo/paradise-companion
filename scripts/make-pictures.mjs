@@ -1,4 +1,5 @@
-// Makes the pictures of the characters, of the fields and planets and of the page Simulation from the sprites of the toy:
+// Makes the pictures of the characters, the fields and planets, the signs of sleep and of the queue, and the page Simulation from the
+// sprites of the toy:
 //   node scripts/make-pictures.mjs <folder of the sprites>
 // The sprites are not part of this project. source/sprites.json says where each one lies in that folder, and where the eyes and
 // the mouth go on a body. Every dot becomes three by three, and nothing of it is lost in the file. The pictures go into images,
@@ -18,7 +19,7 @@ const records = new Map(JSON.parse(catalog.slice(catalog.indexOf('{'), catalog.l
   .filter((r) => r.pack === 'main').map((r) => [`${r.source} ${r.id}`, r]));
 
 const browser = await openBrowser();
-// Draws the layers [sheet, frame, x, y] of each picture on a canvas of its own.
+// Draws the layers of each picture on a canvas of its own, see layer().
 await browser.run(`window.sheets = new Map();
   window.sheet = async (name, data) => { const i = new Image(); i.src = 'data:image/png;base64,' + data; await i.decode(); sheets.set(name, i); };
   window.draw = (width, height, layers) => {
@@ -114,8 +115,9 @@ save('screen', 'some-eyes', await picture(someEyes.length * 48, 48, await Promis
 await browser.close();
 
 // What a bred character is put together from, as numbers. A body, a mouth or eyes are lines of dots, 64 wide: the number of the colour,
-// and behind it a letter when more dots of it follow, A for one and Z for 26. The numbers 2 to 7 take the colour that is chosen, all
-// others stand beside the line.
+// and behind it a letter for how many of it stand in a row, B for two and Z for 26. The numbers go up to f,
+// in small letters. A single dot has no letter behind it. In a body and a mouth the
+// numbers 2 to 7 take the colour that is chosen. All others, and all of the eyes, stand beside the line.
 const hex = (v) => [[v >> 11, 31], [(v >> 5) & 63, 63], [v & 31, 31]].map(([x, most]) => Math.round((x * 255) / most).toString(16).padStart(2, '0')).join('');
 function rawSheet(source, id) {
   const r = records.get(`${source} ${id}`);

@@ -22,7 +22,7 @@ const CONTRAST = `
   const probe = document.body.appendChild(document.createElement('i'));
   const colour = (value) => { probe.style.color = value; return numbers(getComputedStyle(probe).color); };`;
 
-// The names of the moves that run now, apart from the ones that never end, and the longest of them.
+// How many of the moves that pop something up run now, and when the longest of them ends.
 const pops = (selector = '#page') => browser.run(`(() => {
   const all = document.getAnimations().filter((a) => a.animationName?.startsWith('pop') && a.effect.target.closest(${JSON.stringify(selector)}));
   return { many: all.length, longest: Math.max(0, ...all.map((a) => a.effect.getComputedTiming().endTime)) };
@@ -389,7 +389,7 @@ test('a star comes back at another place after each twinkle, stays on its button
   for (const [width, font] of [[390, ''], [1200, ''], [1200, 'Verdana, "DejaVu Sans"']]) {
     await browser.size(width);
     await browser.open(page);
-    // A phone shows the devices only when they were used last.
+    // A phone shows one of the two parts, so the devices are chosen first.
     await browser.run(`document.querySelector('[data-way="device"]').click(); (() => { const s = new CSSStyleSheet(); s.replaceSync(${JSON.stringify(font ? `* { font-family: ${font} !important; }` : '')}); document.adoptedStyleSheets = [s]; })()`);
     const r = await browser.run(`(async () => {
       const stars = [...document.querySelectorAll('.version .star')];

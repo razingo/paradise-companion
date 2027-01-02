@@ -1,5 +1,6 @@
-// What to do for one character on one device, stage by stage, with tips. Everything comes from data.js: the field, the food of the
-// young form, the place in its group, and whether it is the rare one of the device or comes from My Lab.
+// What to do for one character on one device, stage by stage, with tips. From data.js come the field, the
+// food of the young form, the place in its group, and whether it is the special one of the device or comes from My Lab. The rest stands
+// here: how to reach a level, the sitter, the Golden Peach and how much care it takes.
 const STEPS = (() => {
   const ICONS = { leaf: 'leaves', bubble: 'bubbles', cloud: 'clouds', bamboo: 'bamboo icons', hibiscus: 'hibiscus flowers', snowflake: 'snowflakes' };
   const TIMES = { 1: 'once', 2: 'twice' };
@@ -14,7 +15,7 @@ const STEPS = (() => {
   const ILL = 'Treat an illness at once: open the Tama Cell and press a button.';
   // The wiki tells of a sitter that left too early, only on these three.
   const LEAVES = ['pink-land', 'blue-water', 'purple-sky'];
-  const sitter = (v) => `Away for the day? In the Lab, under HELP, you can hire a sitter for 300 points until 19:00.${LEAVES.includes(v.id) ? ` ${RUMOUR} on ${v.name} it can leave early, so look in now and then.` : ''}`;
+  const sitter = (v) => `Away for the day? In the Lab of your Paradise, under HELP, you can hire a sitter for 300 Gotchi Points until 19:00.${LEAVES.includes(v.id) ? ` ${RUMOUR} on ${v.name} it can leave early, so look in now and then.` : ''}`;
   const levelOf = (v) => (/Galaxy/.test(v.unlocks) ? 'Galaxy Level' : 'Planet Level');
   const a = (name) => `${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name}`;
 
@@ -68,7 +69,7 @@ const STEPS = (() => {
       tips: ['A baby makes no care mistakes yet.', `${RUMOUR} a baby that is ill cannot change the field. Treat it first.`],
     };
   }
-  // What a care mistake is worth hangs on the place in the group: none, at most one, two to five, or six and more.
+  // How many care mistakes it takes depends on the place in the group: none, at most one, two to five, or six and more.
   const wanted = (place) => (place === 3 ? 'six' : 'three');
   const collect = (place) => [
     `Now collect ${wanted(place)} care mistakes. Let happiness run down to 0, but keep hunger above 0. When it calls, wait 15 minutes. A swirl in the Tama Cell is one care mistake.`,

@@ -71,6 +71,9 @@ test('a save file of 1.4.0 can be read, shows first what is different, and can b
   await s.press('[data-keep="close"]');
   await s.browser.reload();
   assert.match(await s.said('.foot'), /You used a save file\. The app can go back to how it was before\. Undo/);
+  await s.press('[data-keep="delete"]');
+  assert.match(await s.said('.foot'), /With a save file you exported earlier you can bring it back\. The import in this tab can then no longer be undone\. Delete Cancel/);
+  await s.press('[data-keep="no"]');
   // What one does after the import is not undone with it.
   await s.press('[data-own="jade-forest"]');
   await s.press('[data-own="pink-land"]');

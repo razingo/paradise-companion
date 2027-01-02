@@ -53,7 +53,7 @@ test('links to other sites open in a tab of their own, and links in the app do n
       if (other) found.add(href);
     }
   }
-  assert.equal(found.size, 16);
+  assert.equal(found.size, 25);
   // One of them, led to a page of this test: the app stays where it was.
   await s.browser.open(`${page}#credits`);
   const tabs = async () => (await s.browser.send('Target.getTargets')).targetInfos.filter((t) => t.type === 'page');

@@ -101,8 +101,8 @@ test('the website holds the app and its pictures, and nothing else', { skip: pic
     assert.deepEqual(readdirSync(join(copy, 'site')).sort(), [...PAGE, LICENCE, 'fonts', 'images'].sort());
     assert.deepEqual(readdirSync(join(copy, 'site/fonts')).sort(), [...FONTS].sort());
     const names = readdirSync(join(copy, 'site/images'));
-    // Everybody awake, everybody who can stand on the picture of a field in three ways of sleep, the steps of the kids, the places at
-    // seven times of the day, the sign of sleep, the plus of the queue, the lab, all adults happy, the Tama Cell and some eyes, the drawings for breeding, icons, foods and events.
+    // Everybody awake, everybody who can stand on the picture of a field in three ways of sleep, the steps of the kids, the places under
+    // seven skies, the sign of sleep, the plus of the queue, the lab, all adults happy, the Tama Cell and some eyes, the drawings for breeding, icons, foods and events.
     assert.equal(names.length, 198 + 3 * (140 + 22) + 2 * 9 + 7 * 9 + 1 + 1 + 1 + 151 + 6 + 1 + 36 + 87 + 6);
     assert.deepEqual(names.filter((n) => !n.endsWith('.webp')).map((n) => n.replace(/-[0-9a-f]{10}\./, '-.')), ['breeding-.js']);
     site = await serve(join(copy, 'site'));
